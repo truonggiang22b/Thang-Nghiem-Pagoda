@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch Phật sự | Luật Mật Viện Thắng Nghiêm</title>
+  <meta name="description" content="Lịch Phật sự, pháp hội, khóa tu và hoạt động tại Luật Mật Viện Thắng Nghiêm.">
+  <meta name="theme-color" content="#B87333">
+  <link rel="preload" as="image" href="assets/images/chua/hero-san-chua-loi-da.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site-pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <div class="site">
+    <header class="header" id="siteHeader"><nav class="nav container" aria-label="Điều hướng chính"><a class="brand" href="index.html">Luật Mật Viện Thắng Nghiêm <small>38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</small></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button><div class="nav-links" id="navLinks"><div class="nav-item"><a class="nav-parent" href="gioi-thieu.html">Giới thiệu</a><div class="submenu" aria-label="Trang con giới thiệu"><a href="lich-su-chua.html">Lịch sử của chùa</a><a href="ban-tu-tru-tri.html">Bản tự trụ trì</a><a href="gioi-thieu.html">Không gian kiến trúc</a></div></div><a href="phat-su.html" aria-current="page">Lịch Phật sự</a><a href="nghi-le.html">Nghi lễ</a><a href="thu-vien.html">Thư viện</a><a href="lien-he.html">Liên hệ</a><a class="btn btn-primary" href="lien-he.html">Gửi thông tin</a></div></nav></header>
+    <main id="main">
+      <section class="page-hero" aria-labelledby="page-title">
+        <img class="hero-photo" src="assets/images/chua/hero-san-chua-loi-da.jpg" width="1080" height="1442" alt="Sân chùa rộng với lối đá dẫn vào công trình gỗ, tường gạch và cây xanh hai bên.">
+        <div class="container page-hero-inner reveal">
+          <p class="page-kicker">Pháp sự và hoạt động</p>
+          <h1 id="page-title">Lịch Phật sự</h1>
+          <p class="page-lede">Trang tổng hợp lịch pháp hội, khóa tu, đại lễ và hoạt động cộng đồng. Dữ liệu chưa xác minh được giữ bằng TODO để tránh bịa sự kiện.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#lich">Xem lịch</a><a class="btn btn-secondary" href="lien-he.html">Hỏi thông tin tham dự</a></div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="lich">
+        <div class="container">
+          <div class="section-heading"><h2>Danh sách Phật sự</h2><p>Bộ lọc giữ cảm giác vận hành rõ ràng nhưng không biến hoạt động Phật sự thành trang bán vé hay dịch vụ.</p></div>
+          <div class="filters" data-filter-group data-filter-target=".event-item" data-filter-status="#eventStatus" data-filter-empty="#emptyEvents">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button class="filter-btn" type="button" data-filter="open" aria-pressed="false">Đang mở đăng ký</button>
+            <button class="filter-btn" type="button" data-filter="upcoming" aria-pressed="false">Sắp diễn ra</button>
+            <button class="filter-btn" type="button" data-filter="ended" aria-pressed="false">Đã kết thúc</button>
+          </div>
+          <p class="form-status" id="eventStatus" role="status" aria-live="polite">Hiển thị 4 mục.</p>
+          <div class="grid-2">
+            <article class="card event-item reveal" data-status="open"><div class="card-body"><span class="badge badge-red">Đang mở đăng ký</span><h3>Pháp hội / khóa tu</h3><p>Thời gian, địa điểm, lịch trình và điều kiện tham dự: TODO: Cần bổ sung thông tin</p><a class="btn btn-primary" href="lien-he.html">Hỏi thông tin</a></div></article>
+            <article class="card event-item reveal" data-status="upcoming"><div class="card-body"><span class="badge">Sắp diễn ra</span><h3>Đại lễ / hoạt động cộng đồng</h3><p>Thông tin sự kiện chính thức: TODO: Cần bổ sung thông tin</p><a class="btn btn-secondary" href="lien-he.html">Theo dõi cập nhật</a></div></article>
+            <article class="card event-item reveal" data-status="open"><div class="card-body"><span class="badge badge-red">Đang mở đăng ký</span><h3>Khóa tu</h3><p>Tên khóa tu, số lượng, nội quy và chuẩn bị cá nhân: TODO: Cần bổ sung thông tin</p><a class="btn btn-primary" href="lien-he.html">Gửi câu hỏi</a></div></article>
+            <article class="card event-item reveal" data-status="ended"><div class="card-body"><span class="badge">Đã kết thúc</span><h3>Tư liệu Phật sự đã qua</h3><p>Ảnh, video và bài tổng kết sau sự kiện: TODO: Cần bổ sung thông tin</p><a class="btn btn-secondary" href="thu-vien.html">Xem tư liệu</a></div></article>
+          </div>
+          <div class="empty-state" id="emptyEvents" hidden>TODO: Cần bổ sung thông tin</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid-2">
+          <figure class="card photo-card reveal"><img src="assets/images/chua/video-tran-dien-phuon-vang.jpg" width="1080" height="810" loading="lazy" alt="Góc nhìn nghiêng lên trần điện tối, phướn vàng và mảng chạm gỗ."><figcaption class="photo-caption"><strong>Không gian pháp hội</strong>Ảnh nội điện dùng làm lớp tư liệu, không thay thế lịch chính thức.</figcaption></figure>
+          <article class="card reveal"><div class="card-body"><p class="eyebrow">Thông tin tham dự</p><h2>Lưu ý trước khi tới chùa</h2><div class="list-stack"><div class="list-row"><span>Thời gian có mặt</span><strong>TODO: Cần bổ sung thông tin</strong></div><div class="list-row"><span>Trang phục và chuẩn bị</span><strong>TODO: Cần bổ sung thông tin</strong></div><div class="list-row"><span>Người phụ trách tiếp nhận</span><strong>TODO: Cần bổ sung thông tin</strong></div></div></div></article>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="container footer-inner"><div><p class="footer-kicker">Luật Mật Viện Thắng Nghiêm</p><p class="footer-title">Chùa Thắng Nghiêm</p><p class="footer-address">Địa chỉ: 38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</p></div><div><p class="footer-heading">Liên hệ</p><p class="footer-line">Hotline: <a href="tel:0344477777">0344 477 777</a></p><p class="footer-line">Email: TODO: Cần bổ sung thông tin</p></div><div><p class="footer-heading">Theo dõi chúng tôi</p><div class="footer-links"><a class="footer-social-link" href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/youtube-social.svg" width="24" height="24" alt=""></span><span>Kênh YouTube Chùa Thắng Nghiêm</span></a><a class="footer-social-link" href="https://www.facebook.com/thangnghiemquoctu" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/facebook-social.svg" width="24" height="24" alt=""></span><span>Facebook Thắng Nghiêm Quốc Tự</span></a></div></div></div></footer>
+  </div>
+  <script src="assets/site-pages.js"></script>
+</body>
+</html>

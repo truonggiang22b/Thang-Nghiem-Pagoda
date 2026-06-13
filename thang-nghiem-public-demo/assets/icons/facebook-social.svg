@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title desc">
+  <title id="title">Facebook</title>
+  <desc id="desc">Biểu tượng Facebook dạng chữ f tối giản</desc>
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#D4AF37" stroke-width="2.2"/>
+  <path d="M27.7 15.7h-2.5c-2.8 0-4.7 1.9-4.7 4.8v2.6h-3.1v4.2h3.1v7h4.6v-7h3.8l.6-4.2h-4.4v-2.2c0-.8.5-1.2 1.4-1.2h2.8v-4Z" fill="#D4AF37"/>
+</svg>

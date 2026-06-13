@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luật Mật Viện Thắng Nghiêm</title>
+  <meta name="description" content="Trang chủ concept cho Luật Mật Viện Thắng Nghiêm - Kim Cang Mạn Đà La, Hồn Việt Xứ Đoài.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-wood-950: #1a1411;
+      --deep-wood-900: #221a16;
+      --deep-wood-800: #2b211c;
+      --laterite-red-700: #8f3326;
+      --laterite-red-600: #a33b2b;
+      --laterite-earth-700: #a9602e;
+      --laterite-earth-600: #b87333;
+      --laterite-earth-500: #c98245;
+      --laterite-sand-300: #d9a260;
+      --sacred-gold-500: #d4af37;
+      --stone-green-700: #5e6f68;
+      --stone-green-600: #6b7d75;
+      --ivory-100: #f6efe3;
+      --parchment-150: #efe4d2;
+      --ivory-50: #faf5ec;
+      --ink: #241915;
+      --muted: #6b4d3f;
+      --font-heading: "Cormorant Garamond", "SVN-Sigokae", "SVN-Famous", serif;
+      --font-body: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-warm: 0 24px 80px rgba(61, 30, 13, .18);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--laterite-earth-600);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 18% 9%, rgba(212, 175, 55, .18), transparent 26rem),
+        radial-gradient(circle at 92% 18%, rgba(94, 111, 104, .22), transparent 24rem),
+        linear-gradient(180deg, #c77f3e 0%, var(--laterite-earth-600) 26%, #bd7436 68%, #9f5a2d 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .11;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.16) 1px, transparent 1px),
+        radial-gradient(circle, rgba(38,20,13,.24) 1px, transparent 1.5px);
+      background-size: 72px 72px, 72px 72px, 11px 11px;
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: 12px;
+      z-index: 30;
+      transform: translateY(-140%);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--ivory-50);
+      color: var(--deep-wood-950);
+      border: 1px solid var(--sacred-gold-500);
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 180ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 3px solid rgba(212, 175, 55, .45);
+    }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(26, 20, 17, .68);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, .5);
+      color: var(--ivory-50);
+      transition: background 260ms cubic-bezier(.23, 1, .32, 1), box-shadow 260ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .header.is-scrolled {
+      background: rgba(26, 20, 17, .92);
+      box-shadow: 0 14px 42px rgba(26, 20, 17, .22);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--sacred-gold-500);
+      line-height: 1;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 6px;
+      color: rgba(250, 245, 236, .72);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .nav-links a {
+      color: rgba(250, 245, 236, .84);
+      border-bottom: 1px solid transparent;
+      padding-block: 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--sacred-gold-500);
+      border-color: var(--sacred-gold-500);
+      outline: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(212, 175, 55, .45);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ivory-50);
+      cursor: pointer;
+    }
+
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      content: "";
+    }
+
+    .menu-icon {
+      position: relative;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-icon::before { top: -6px; }
+    .menu-icon::after { top: 6px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .72);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: transform 260ms cubic-bezier(.23, 1, .32, 1), background 260ms cubic-bezier(.23, 1, .32, 1), border-color 260ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid rgba(212, 175, 55, .45); outline-offset: 3px; }
+    .btn-primary { background: var(--laterite-red-700); color: var(--ivory-50); }
+    .btn-primary:hover { background: var(--laterite-red-600); }
+    .btn-secondary { background: rgba(250, 245, 236, .88); color: var(--deep-wood-950); border-color: rgba(94, 111, 104, .7); }
+    .btn-ghost { background: rgba(26, 20, 17, .22); color: var(--ivory-50); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 92px 0 56px;
+      color: var(--ivory-50);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(83, 45, 24, .78), rgba(126, 70, 32, .46) 42%, rgba(184, 115, 51, .14) 72%),
+        radial-gradient(circle at 78% 32%, rgba(212, 175, 55, .2), transparent 18rem),
+        linear-gradient(135deg, rgba(169, 96, 46, .38), rgba(217, 162, 96, .25)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900'%3E%3Crect width='1400' height='900' fill='%23b87333'/%3E%3Cpath d='M0 474 C230 390 391 418 612 334 C836 249 1119 282 1400 195 L1400 900 L0 900 Z' fill='%239f5a2d' opacity='.52'/%3E%3Cpath d='M161 388 L358 258 L568 389 Z M730 365 L939 218 L1163 366 Z' fill='%23221a16' opacity='.34'/%3E%3Cpath d='M121 402 H609 M698 378 H1200' stroke='%23d4af37' stroke-width='4' opacity='.45'/%3E%3Ccircle cx='1018' cy='418' r='170' fill='none' stroke='%23d4af37' stroke-width='2' opacity='.27'/%3E%3Ccircle cx='1018' cy='418' r='116' fill='none' stroke='%23d4af37' stroke-width='2' opacity='.18'/%3E%3Cpath d='M905 538 C969 480 1071 480 1132 540' fill='none' stroke='%235e6f68' stroke-width='12' opacity='.45'/%3E%3Cg opacity='.18'%3E%3Cpath d='M0 746 C271 708 524 802 760 744 C987 688 1176 721 1400 665' stroke='%23f6efe3' stroke-width='3' fill='none'/%3E%3Cpath d='M0 781 C298 727 507 838 779 784 C1004 739 1212 770 1400 720' stroke='%23f6efe3' stroke-width='2' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: min(520px, 58vw);
+      aspect-ratio: 1;
+      right: min(8vw, 110px);
+      top: 18%;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(from 0deg, rgba(212, 175, 55, .26) 0 2deg, transparent 2deg 9deg),
+        radial-gradient(circle, transparent 0 42%, rgba(212, 175, 55, .18) 42.5% 43%, transparent 43.5% 58%, rgba(212, 175, 55, .2) 58.5% 59%, transparent 59.5%);
+      opacity: .42;
+      animation: mandalaBreath 36s linear infinite;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, .55fr);
+      gap: 52px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--sacred-gold-500);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      letter-spacing: 0;
+      margin: 0;
+      line-height: .95;
+    }
+
+    h1 {
+      max-width: 820px;
+      font-size: clamp(58px, 8vw, 126px);
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .hero-lede {
+      max-width: 640px;
+      margin: 26px 0 0;
+      color: rgba(250, 245, 236, .84);
+      font-size: clamp(17px, 1.45vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-note {
+      background: rgba(26, 20, 17, .62);
+      border: 1px solid rgba(212, 175, 55, .48);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-note strong {
+      display: block;
+      color: var(--sacred-gold-500);
+      font-family: var(--font-heading);
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      padding: clamp(70px, 9vw, 128px) 0;
+      position: relative;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, .7fr) minmax(260px, .3fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section h2 {
+      color: var(--deep-wood-950);
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: rgba(36, 25, 21, .78);
+      max-width: 52ch;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 42px 0;
+      color: var(--sacred-gold-500);
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .72), transparent);
+    }
+
+    .wheel {
+      width: 28px;
+      height: 28px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      box-shadow: 0 -9px 0 -3px currentColor, 0 9px 0 -3px currentColor, 9px 0 0 -3px currentColor, -9px 0 0 -3px currentColor;
+    }
+
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(250, 245, 236, .98), rgba(239, 228, 210, .96));
+      border: 1px solid rgba(212, 175, 55, .58);
+      border-radius: var(--radius);
+      color: var(--deep-wood-950);
+      box-shadow: var(--shadow-warm);
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -34px;
+      width: 96px;
+      height: 136px;
+      border: 1px solid rgba(212, 175, 55, .35);
+      border-radius: 80% 0 80% 0;
+      transform: rotate(18deg);
+      pointer-events: none;
+    }
+
+    .gateway-card {
+      min-height: 218px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 260ms cubic-bezier(.23, 1, .32, 1), border-color 260ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .gateway-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sacred-gold-500);
+    }
+
+    .gateway-card:nth-child(1) { grid-row: span 2; min-height: 454px; }
+    .gateway-card:nth-child(4) { grid-column: span 2; min-height: 218px; }
+    .gateway-card:nth-child(6) { min-height: 218px; }
+
+    .card-kicker {
+      color: var(--stone-green-700);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin-top: 18px;
+      font-size: clamp(30px, 3.4vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .card p {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      color: rgba(36, 25, 21, .74);
+    }
+
+    .intro-band {
+      background: linear-gradient(180deg, rgba(239, 228, 210, .9), rgba(250, 245, 236, .76));
+      border-block: 1px solid rgba(212, 175, 55, .36);
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .45fr) minmax(0, .55fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .material-panel {
+      min-height: 520px;
+      border-radius: 28px;
+      border: 1px solid rgba(212, 175, 55, .48);
+      background:
+        linear-gradient(180deg, rgba(26,20,17,.12), rgba(26,20,17,.52)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1200' viewBox='0 0 900 1200'%3E%3Crect width='900' height='1200' fill='%23c98245'/%3E%3Cg opacity='.22'%3E%3Ccircle cx='122' cy='136' r='44' fill='%23d9a260'/%3E%3Ccircle cx='388' cy='302' r='34' fill='%23a9602e'/%3E%3Ccircle cx='704' cy='206' r='52' fill='%23d9a260'/%3E%3Ccircle cx='621' cy='732' r='70' fill='%23a9602e'/%3E%3Ccircle cx='203' cy='839' r='58' fill='%23d9a260'/%3E%3C/g%3E%3Cpath d='M0 350 C190 290 298 398 494 334 C636 288 746 294 900 248 L900 1200 L0 1200 Z' fill='%235e6f68' opacity='.35'/%3E%3C/svg%3E");
+      background-size: cover;
+      box-shadow: var(--shadow-warm);
+      padding: 26px;
+      display: flex;
+      align-items: end;
+      color: var(--ivory-50);
+    }
+
+    .material-panel p {
+      margin: 0;
+      max-width: 34ch;
+      color: rgba(250, 245, 236, .86);
+    }
+
+    .reading-card {
+      padding: clamp(28px, 4vw, 54px);
+    }
+
+    .reading-card h2 {
+      color: var(--deep-wood-950);
+      font-size: clamp(42px, 5.2vw, 72px);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 111, 104, .42);
+      color: var(--deep-wood-900);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(250, 245, 236, .68);
+    }
+
+    .events {
+      background: rgba(26, 20, 17, .09);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(94, 111, 104, .48);
+      border-radius: 999px;
+      background: rgba(250, 245, 236, .72);
+      color: var(--deep-wood-950);
+      min-height: 42px;
+      padding: 9px 15px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 220ms cubic-bezier(.23, 1, .32, 1), border-color 220ms cubic-bezier(.23, 1, .32, 1), background 220ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(212, 175, 55, .74);
+    }
+
+    .filter-btn:focus-visible,
+    .ritual-tab:focus-visible,
+    .menu-toggle:focus-visible {
+      outline: 3px solid rgba(212, 175, 55, .42);
+      outline-offset: 3px;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--deep-wood-950);
+      color: var(--ivory-50);
+      border-color: var(--sacred-gold-500);
+    }
+
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .event-card {
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .status {
+      justify-self: start;
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(143, 51, 38, .12);
+      color: var(--laterite-red-700);
+      border: 1px solid rgba(143, 51, 38, .28);
+    }
+
+    .status.closed {
+      background: rgba(94, 111, 104, .12);
+      color: var(--stone-green-700);
+      border-color: rgba(94, 111, 104, .34);
+    }
+
+    .event-card h3,
+    .ritual-card h3,
+    .media-card h3 {
+      font-size: 34px;
+      color: var(--deep-wood-950);
+    }
+
+    .ritual-wrap {
+      display: grid;
+      grid-template-columns: minmax(300px, .36fr) minmax(0, .64fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .ritual-tabs {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+    }
+
+    .ritual-tab {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid rgba(94, 111, 104, .32);
+      border-radius: 14px;
+      min-height: 54px;
+      padding: 13px 14px;
+      background: transparent;
+      color: var(--deep-wood-950);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+      transition: transform 220ms cubic-bezier(.23, 1, .32, 1), border-color 220ms cubic-bezier(.23, 1, .32, 1), background 220ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .ritual-tab:hover {
+      transform: translateX(3px);
+      border-color: rgba(212, 175, 55, .7);
+    }
+
+    .ritual-tab[aria-selected="true"] {
+      background: var(--deep-wood-950);
+      color: var(--ivory-50);
+      border-color: var(--sacred-gold-500);
+    }
+
+    .ritual-card {
+      padding: clamp(28px, 4vw, 52px);
+      min-height: 430px;
+    }
+
+    .guidance {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(94, 111, 104, .12);
+      border: 1px solid rgba(94, 111, 104, .32);
+      color: var(--deep-wood-900);
+    }
+
+    .archive-band {
+      background: linear-gradient(180deg, rgba(26, 20, 17, .96), rgba(43, 33, 28, .96));
+      color: var(--ivory-50);
+      border-block: 1px solid rgba(212, 175, 55, .34);
+    }
+
+    .archive-band h2 { color: var(--ivory-50); }
+    .archive-band .section-heading p { color: rgba(250,245,236,.72); }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .9fr .9fr;
+      gap: 18px;
+    }
+
+    .media-card {
+      min-height: 270px;
+      padding: 24px;
+      background: rgba(250, 245, 236, .95);
+    }
+
+    .image-placeholder {
+      min-height: 180px;
+      border-radius: 16px;
+      border: 1px dashed rgba(212, 175, 55, .74);
+      background:
+        linear-gradient(135deg, rgba(94, 111, 104, .22), rgba(217, 162, 96, .28)),
+        rgba(250, 245, 236, .48);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: rgba(36, 25, 21, .72);
+      font-weight: 700;
+      padding: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.2fr .9fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .gallery-heading {
+      margin-top: 72px;
+    }
+
+    .gallery-tile {
+      min-height: 260px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, .42);
+      background:
+        linear-gradient(180deg, rgba(26, 20, 17, .12), rgba(26, 20, 17, .58)),
+        radial-gradient(circle at 30% 22%, rgba(212, 175, 55, .26), transparent 12rem),
+        linear-gradient(135deg, rgba(201, 130, 69, .88), rgba(94, 111, 104, .52));
+      color: var(--ivory-50);
+      padding: 22px;
+      display: flex;
+      align-items: end;
+      box-shadow: 0 22px 64px rgba(26, 20, 17, .22);
+    }
+
+    .gallery-tile:nth-child(2) {
+      min-height: 320px;
+      background:
+        linear-gradient(180deg, rgba(26, 20, 17, .08), rgba(26, 20, 17, .5)),
+        radial-gradient(circle at 76% 18%, rgba(212, 175, 55, .24), transparent 13rem),
+        linear-gradient(135deg, rgba(169, 96, 46, .9), rgba(217, 162, 96, .6));
+    }
+
+    .gallery-tile strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 31px;
+      line-height: 1;
+      color: var(--sacred-gold-500);
+    }
+
+    .gallery-tile span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(250, 245, 236, .78);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
+      gap: 22px;
+    }
+
+    .contact-card,
+    .contact-form {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--deep-wood-950);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(94, 111, 104, .44);
+      border-radius: 14px;
+      background: rgba(250, 245, 236, .92);
+      min-height: 48px;
+      padding: 12px 14px;
+      color: var(--deep-wood-950);
+    }
+
+    textarea { min-height: 138px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 3px solid rgba(143, 51, 38, .22); border-color: var(--laterite-red-700); }
+
+    .form-status {
+      margin-top: 14px;
+      min-height: 24px;
+      color: var(--laterite-red-700);
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 44px 0;
+      color: rgba(250,245,236,.78);
+      background:
+        radial-gradient(circle at 88% 22%, rgba(212, 175, 55, .13), transparent 22rem),
+        var(--deep-wood-950);
+      border-top: 1px solid rgba(212, 175, 55, .5);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .footer strong {
+      display: block;
+      color: var(--sacred-gold-500);
+      font-family: var(--font-heading);
+      font-size: 28px;
+    }
+
+    @keyframes mandalaBreath {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 900ms cubic-bezier(.23, 1, .32, 1), transform 900ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 20px;
+        right: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        background: rgba(26, 20, 17, .96);
+        border: 1px solid rgba(212, 175, 55, .42);
+        border-radius: 18px;
+      }
+      .nav-links.is-open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid,
+      .section-heading,
+      .intro-layout,
+      .ritual-wrap,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .gateway-grid,
+      .event-list,
+      .media-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gateway-card:nth-child(1),
+      .gateway-card:nth-child(4) {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .hero { min-height: auto; padding: 70px 0 48px; }
+      .hero::after { width: 84vw; right: -32vw; top: 12%; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .gateway-grid,
+      .event-list,
+      .media-grid,
+      .gallery-grid,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <div class="site" id="top">
+    <header class="header" id="siteHeader">
+      <nav class="container nav" aria-label="Điều hướng chính">
+        <a class="brand" href="#top">Thắng Nghiêm <small>Kim Cang Mạn Đà La</small></a>
+        <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+        <div class="nav-links" id="navLinks">
+          <a href="#gioi-thieu">Giới thiệu</a>
+          <a href="#lich-phat-su">Lịch Phật sự</a>
+          <a href="#nghi-le">Nghi lễ</a>
+          <a href="#tu-hoc">Tu học</a>
+          <a href="#lien-he">Liên hệ</a>
+          <a class="btn btn-primary" href="#lien-he">Gửi thông tin</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <p class="eyebrow">Luật Mật Viện Thắng Nghiêm</p>
+            <h1>Kim Cang Mạn Đà La - Hồn Việt Xứ Đoài</h1>
+            <p class="hero-lede">Một không gian tự viện Mật tông mang hồn Việt: cổ kính trong vật liệu, huyền mật trong biểu tượng, trang nghiêm trong bố cục và an tĩnh trong trải nghiệm.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#lich-phat-su">Xem lịch Phật sự</a>
+              <a class="btn btn-secondary" href="#nghi-le">Đăng ký nghi lễ</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=38%20Kh%C3%BAc%20Th%E1%BB%A7y%2C%20C%E1%BB%B1%20Kh%C3%AA%2C%20Thanh%20Oai%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noreferrer">Tìm đường đến chùa</a>
+            </div>
+          </div>
+          <aside class="hero-note reveal" aria-label="Địa chỉ">
+            <strong>38 Khúc Thủy</strong>
+            <p>Cự Khê, Thanh Oai, Hà Nội</p>
+            <p>TODO: Cần bổ sung thông tin</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="loi-vao">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2 id="loi-vao">Những lối vào chính</h2>
+            <p>Mời chọn lối đi phù hợp để theo dõi Phật sự, gửi thông tin đăng ký, nghe pháp âm hoặc liên hệ nhà chùa.</p>
+          </div>
+          <div class="gateway-grid">
+            <a class="card gateway-card reveal" href="#lich-phat-su">
+              <span class="card-kicker">Phật sự</span>
+              <div>
+                <h3>Lịch Phật sự</h3>
+                <p>Theo dõi pháp hội, khóa tu và hoạt động cộng đồng. TODO: Cần bổ sung thông tin</p>
+              </div>
+            </a>
+            <a class="card gateway-card reveal" href="#nghi-le">
+              <span class="card-kicker">Tiếp nhận</span>
+              <div>
+                <h3>Nghi lễ</h3>
+                <p>Gửi thông tin cầu an, cầu siêu và các nghi lễ để nhà chùa tiếp nhận, hướng dẫn chuẩn bị.</p>
+              </div>
+            </a>
+            <a class="card gateway-card reveal" href="#nghi-le">
+              <span class="card-kicker">Tu tập</span>
+              <div>
+                <h3>Khóa tu</h3>
+                <p>Thông tin khóa tu sẽ được công bố khi nhà chùa xác nhận lịch chính thức.</p>
+              </div>
+            </a>
+            <a class="card gateway-card reveal" href="#tu-hoc">
+              <span class="card-kicker">Tu học</span>
+              <div>
+                <h3>Pháp âm</h3>
+                <p>Không gian lưu trữ pháp thoại, video và kinh văn khi có tư liệu xác minh.</p>
+              </div>
+            </a>
+            <a class="card gateway-card reveal" href="#thu-vien">
+              <span class="card-kicker">Không gian</span>
+              <div>
+                <h3>Thư viện</h3>
+                <p>Ảnh chùa, pháp hội và khóa tu sẽ được bổ sung bằng tư liệu thật.</p>
+              </div>
+            </a>
+            <a class="card gateway-card reveal" href="#lien-he">
+              <span class="card-kicker">Kết nối</span>
+              <div>
+                <h3>Liên hệ</h3>
+                <p>Chỉ hiển thị thông tin đã xác minh; các kênh còn thiếu giữ dạng TODO.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro-band" id="gioi-thieu" aria-labelledby="intro-title">
+        <div class="container intro-layout">
+          <div class="material-panel reveal">
+            <p>Không gian gợi sắc đá ong vàng đất, đá xanh, gỗ trầm và ánh kim mảnh của một tự viện Xứ Đoài.</p>
+          </div>
+          <article class="card reading-card reveal">
+            <p class="eyebrow">Tổng quan</p>
+            <h2 id="intro-title">Tự viện Mật tông mang hồn Việt</h2>
+            <p>TODO: Cần bổ sung thông tin</p>
+            <p>TODO: Cần bổ sung thông tin</p>
+            <div class="pill-row">
+              <span class="pill">Mật tông / Kim Cương thừa</span>
+              <span class="pill">Kiến trúc cổ Việt thời Lê</span>
+              <span class="pill">Đá ong Xứ Đoài</span>
+              <span class="pill">Mỹ thuật Lý - Trần</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section events" id="lich-phat-su" aria-labelledby="events-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2 id="events-title">Lịch Phật sự</h2>
+            <p>Theo dõi các Phật sự, pháp hội và khóa tu khi nhà chùa công bố lịch chính thức.</p>
+          </div>
+          <div class="filters reveal" role="group" aria-label="Lọc lịch Phật sự">
+            <button class="filter-btn" type="button" aria-pressed="true" data-filter="all">Tất cả</button>
+            <button class="filter-btn" type="button" aria-pressed="false" data-filter="open">Đang mở đăng ký</button>
+            <button class="filter-btn" type="button" aria-pressed="false" data-filter="soon">Sắp diễn ra</button>
+            <button class="filter-btn" type="button" aria-pressed="false" data-filter="closed">Đã kết thúc</button>
+          </div>
+          <div class="event-list">
+            <article class="card event-card reveal" data-status="open">
+              <span class="status">Đang mở đăng ký</span>
+              <h3>Pháp hội / Khóa tu</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+              <a class="btn btn-secondary" href="#lien-he">Xem hướng dẫn</a>
+            </article>
+            <article class="card event-card reveal" data-status="soon">
+              <span class="status">Sắp diễn ra</span>
+              <h3>Đại lễ / Hoạt động cộng đồng</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+              <a class="btn btn-secondary" href="#lien-he">Theo dõi thông tin</a>
+            </article>
+            <article class="card event-card reveal" data-status="closed">
+              <span class="status closed">Đã kết thúc</span>
+              <h3>Tổng kết Phật sự</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+              <a class="btn btn-secondary" href="#tu-hoc">Xem tư liệu</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="ornament-divider" aria-hidden="true"><span class="wheel"></span></div></div>
+
+      <section class="section" id="nghi-le" aria-labelledby="ritual-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2 id="ritual-title">Tiếp nhận đăng ký nghi lễ</h2>
+            <p>Phật tử gửi thông tin trước để nhà chùa tiếp nhận, sắp xếp và hướng dẫn chuẩn bị trong tinh thần trang nghiêm.</p>
+          </div>
+          <div class="ritual-wrap">
+            <div class="card ritual-tabs reveal" role="tablist" aria-label="Loại nghi lễ">
+              <button class="ritual-tab" type="button" role="tab" aria-selected="true" data-ritual="Quy y Tam Bảo">Quy y Tam Bảo <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Cầu an">Cầu an <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Cầu siêu">Cầu siêu <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Hằng thuận">Hằng thuận <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Nhập trạch - Động thổ">Nhập trạch - Động thổ <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Tạ mộ - Điền hoàn">Tạ mộ - Điền hoàn <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Bán khoán / Chuộc khoán">Bán khoán / Chuộc khoán <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Cắt tiền duyên">Cắt tiền duyên <span>›</span></button>
+              <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-ritual="Đưa vong linh lên chùa">Đưa vong linh lên chùa <span>›</span></button>
+            </div>
+            <article class="card ritual-card reveal">
+              <p class="eyebrow">Nghi lễ đang chọn</p>
+              <h3 id="ritualName">Quy y Tam Bảo</h3>
+              <p id="ritualText">TODO: Cần bổ sung thông tin</p>
+              <div class="guidance">Sau khi gửi thông tin, nhà chùa sẽ liên hệ lại để xác nhận và hướng dẫn chuẩn bị theo từng trường hợp.</div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#lien-he">Gửi thông tin đăng ký</a>
+                <a class="btn btn-secondary" href="#lich-phat-su">Xem lịch liên quan</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section archive-band" id="tu-hoc" aria-labelledby="archive-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2 id="archive-title">Pháp âm và thư viện</h2>
+            <p>Không gian tư liệu được tổ chức như một tàng thư thanh tĩnh: dễ tìm, ít nhiễu, ưu tiên sự lắng nghe và đọc sâu.</p>
+          </div>
+          <div class="media-grid">
+            <article class="card media-card reveal">
+              <div class="image-placeholder">TODO: Cần bổ sung ảnh thật</div>
+              <h3>Pháp âm - Tu học</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+            </article>
+            <article class="card media-card reveal">
+              <div class="image-placeholder">TODO: Cần bổ sung ảnh thật</div>
+              <h3>Video bài giảng</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+            </article>
+            <article class="card media-card reveal">
+              <div class="image-placeholder">TODO: Cần bổ sung ảnh thật</div>
+              <h3>Tư liệu sự kiện</h3>
+              <p>TODO: Cần bổ sung thông tin</p>
+            </article>
+          </div>
+          <div class="section-heading gallery-heading reveal" id="thu-vien">
+            <h2>Không gian chùa</h2>
+            <p>Thư viện ảnh cần dùng tư liệu thật của tự viện, cảnh quan và Phật sự; khi chưa có ảnh, giữ placeholder rõ ràng.</p>
+          </div>
+          <div class="gallery-grid">
+            <div class="gallery-tile reveal"><div><strong>Cảnh chùa</strong><span>TODO: Cần bổ sung ảnh thật</span></div></div>
+            <div class="gallery-tile reveal"><div><strong>Pháp hội</strong><span>TODO: Cần bổ sung ảnh thật</span></div></div>
+            <div class="gallery-tile reveal"><div><strong>Khóa tu</strong><span>TODO: Cần bổ sung ảnh thật</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="lien-he" aria-labelledby="contact-title">
+        <div class="container contact-layout">
+          <aside class="card contact-card reveal">
+            <p class="eyebrow">Liên hệ</p>
+            <h2 id="contact-title">Thông tin chính thức</h2>
+            <p><strong>Địa chỉ:</strong> 38 Khúc Thủy, Cự Khê, Thanh Oai, Hà Nội</p>
+            <p><strong>Điện thoại:</strong> TODO: Cần bổ sung thông tin</p>
+            <p><strong>Email:</strong> TODO: Cần bổ sung thông tin</p>
+            <p><strong>Facebook / YouTube / Zalo:</strong> TODO: Cần bổ sung thông tin</p>
+            <div class="image-placeholder">TODO: Cần bổ sung bản đồ hoặc chỉ dẫn chính thức</div>
+          </aside>
+          <form class="card contact-form reveal" id="contactForm" novalidate>
+            <p class="eyebrow">Gửi lời nhắn</p>
+            <div class="field-grid">
+              <label>Họ tên
+                <input name="name" autocomplete="name" required>
+              </label>
+              <label>Số điện thoại
+                <input name="phone" autocomplete="tel" required>
+              </label>
+            </div>
+            <label>Loại nhu cầu
+              <select name="need" required>
+                <option value="">Chọn một mục</option>
+                <option>Hỏi thông tin chung</option>
+                <option>Hỏi về khóa tu</option>
+                <option>Hỏi về nghi lễ</option>
+                <option>Góp ý website</option>
+                <option>Liên hệ truyền thông</option>
+                <option>Khác</option>
+              </select>
+            </label>
+            <label>Nội dung
+              <textarea name="message" required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Gửi thông tin</button>
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Luật Mật Viện Thắng Nghiêm</strong>
+          <span>Kim Cang Mạn Đà La - Hồn Việt Xứ Đoài</span>
+        </div>
+        <div>TODO: Cần bổ sung thông tin</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const siteHeader = document.querySelector('#siteHeader');
+    const updateHeader = () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    const navToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('#navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        eventCards.forEach((card) => {
+          const visible = filter === 'all' || card.dataset.status === filter;
+          card.hidden = !visible;
+        });
+      });
+    });
+
+    const ritualCopy = {
+      'Quy y Tam Bảo': 'TODO: Cần bổ sung thông tin',
+      'Cầu an': 'Gửi trước thông tin người cầu an để nhà chùa tiếp nhận và hướng dẫn chuẩn bị. TODO: Cần bổ sung thông tin',
+      'Cầu siêu': 'Gửi thông tin vong linh và thân nhân trong tinh thần rõ ràng, trang nghiêm. TODO: Cần bổ sung thông tin',
+      'Hằng thuận': 'Gửi thông tin đôi bên và thời gian mong muốn để nhà chùa xem xét, hướng dẫn. TODO: Cần bổ sung thông tin',
+      'Nhập trạch - Động thổ': 'TODO: Cần bổ sung thông tin',
+      'Tạ mộ - Điền hoàn': 'TODO: Cần bổ sung thông tin',
+      'Bán khoán / Chuộc khoán': 'TODO: Cần bổ sung thông tin',
+      'Cắt tiền duyên': 'TODO: Cần bổ sung thông tin',
+      'Đưa vong linh lên chùa': 'TODO: Cần bổ sung thông tin'
+    };
+
+    document.querySelectorAll('.ritual-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ritual-tab').forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        const name = tab.dataset.ritual;
+        document.querySelector('#ritualName').textContent = name;
+        document.querySelector('#ritualText').textContent = ritualCopy[name] || 'TODO: Cần bổ sung thông tin';
+      });
+    });
+
+    document.querySelector('#contactForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.querySelector('#formStatus');
+      if (!form.checkValidity()) {
+        status.textContent = 'Vui lòng điền các thông tin bắt buộc trước khi gửi.';
+        form.reportValidity();
+        return;
+      }
+      status.textContent = 'Thông tin đã được ghi nhận. Nhà chùa sẽ liên hệ lại để xác nhận.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
