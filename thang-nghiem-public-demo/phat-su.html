@@ -4,58 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lịch Phật sự | Luật Mật Viện Thắng Nghiêm</title>
-  <meta name="description" content="Lịch Phật sự, pháp hội, khóa tu và hoạt động tại Luật Mật Viện Thắng Nghiêm.">
+  <meta name="description" content="Lịch ngày lễ Phật giáo, lịch tham khảo và hoạt động Phật sự tại Luật Mật Viện Thắng Nghiêm.">
   <meta name="theme-color" content="#B87333">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1411'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d4af37'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/images/chua/hero-san-chua-loi-da.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site-pages.css">
 </head>
-<body>
+<body class="buddhist-calendar-page">
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
   <div class="site">
     <header class="header" id="siteHeader"><nav class="nav container" aria-label="Điều hướng chính"><a class="brand" href="index.html">Luật Mật Viện Thắng Nghiêm <small>38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</small></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button><div class="nav-links" id="navLinks"><div class="nav-item"><a class="nav-parent" href="gioi-thieu.html">Giới thiệu</a><div class="submenu" aria-label="Trang con giới thiệu"><a href="lich-su-chua.html">Lịch sử của chùa</a><a href="ban-tu-tru-tri.html">Bản tự trụ trì</a><a href="gioi-thieu.html">Không gian kiến trúc</a></div></div><a href="phat-su.html" aria-current="page">Lịch Phật sự</a><a href="nghi-le.html">Nghi lễ</a><a href="thu-vien.html">Thư viện</a><a href="lien-he.html">Liên hệ</a><a class="btn btn-primary" href="lien-he.html">Gửi thông tin</a></div></nav></header>
     <main id="main">
-      <section class="page-hero" aria-labelledby="page-title">
+      <section class="page-hero buddhist-calendar-hero" aria-labelledby="page-title">
         <img class="hero-photo" src="assets/images/chua/hero-san-chua-loi-da.jpg" width="1080" height="1442" alt="Sân chùa rộng với lối đá dẫn vào công trình gỗ, tường gạch và cây xanh hai bên.">
         <div class="container page-hero-inner reveal">
           <p class="page-kicker">Pháp sự và hoạt động</p>
           <h1 id="page-title">Lịch Phật sự</h1>
-          <p class="page-lede">Trang tổng hợp lịch pháp hội, khóa tu, đại lễ và hoạt động cộng đồng. Dữ liệu chưa xác minh được giữ bằng TODO để tránh bịa sự kiện.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#lich">Xem lịch</a><a class="btn btn-secondary" href="lien-he.html">Hỏi thông tin tham dự</a></div>
+          <p class="page-lede">Trang tổng hợp các ngày lễ Phật giáo, lịch tham khảo và hoạt động Phật sự tại Luật Mật Viện Thắng Nghiêm.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#ngay-le">Xem lịch</a><a class="btn btn-secondary" href="lien-he.html">Hỏi thông tin tham dự</a></div>
         </div>
       </section>
 
-      <section class="section section-soft" id="lich">
+      <section class="section section-soft annual-holy-days-section" id="ngay-le" aria-labelledby="holy-days-title">
         <div class="container">
-          <div class="section-heading"><h2>Danh sách Phật sự</h2><p>Bộ lọc giữ cảm giác vận hành rõ ràng nhưng không biến hoạt động Phật sự thành trang bán vé hay dịch vụ.</p></div>
-          <div class="filters" data-filter-group data-filter-target=".event-item" data-filter-status="#eventStatus" data-filter-empty="#emptyEvents">
-            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-            <button class="filter-btn" type="button" data-filter="open" aria-pressed="false">Đang mở đăng ký</button>
-            <button class="filter-btn" type="button" data-filter="upcoming" aria-pressed="false">Sắp diễn ra</button>
-            <button class="filter-btn" type="button" data-filter="ended" aria-pressed="false">Đã kết thúc</button>
+          <div class="calendar-section-intro reveal">
+            <p class="eyebrow">Lịch lễ Phật giáo</p>
+            <h2 id="holy-days-title">Các ngày lễ trong năm</h2>
+            <p>Những ngày vía, ngày kỷ niệm và đại lễ quan trọng trong năm để Phật tử tiện theo dõi, chiêm nghiệm và sắp xếp thời gian tu học.</p>
           </div>
-          <p class="form-status" id="eventStatus" role="status" aria-live="polite">Hiển thị 4 mục.</p>
-          <div class="grid-2">
-            <article class="card event-item reveal" data-status="open"><div class="card-body"><span class="badge badge-red">Đang mở đăng ký</span><h3>Pháp hội / khóa tu</h3><p>Thời gian, địa điểm, lịch trình và điều kiện tham dự: TODO: Cần bổ sung thông tin</p><a class="btn btn-primary" href="lien-he.html">Hỏi thông tin</a></div></article>
-            <article class="card event-item reveal" data-status="upcoming"><div class="card-body"><span class="badge">Sắp diễn ra</span><h3>Đại lễ / hoạt động cộng đồng</h3><p>Thông tin sự kiện chính thức: TODO: Cần bổ sung thông tin</p><a class="btn btn-secondary" href="lien-he.html">Theo dõi cập nhật</a></div></article>
-            <article class="card event-item reveal" data-status="open"><div class="card-body"><span class="badge badge-red">Đang mở đăng ký</span><h3>Khóa tu</h3><p>Tên khóa tu, số lượng, nội quy và chuẩn bị cá nhân: TODO: Cần bổ sung thông tin</p><a class="btn btn-primary" href="lien-he.html">Gửi câu hỏi</a></div></article>
-            <article class="card event-item reveal" data-status="ended"><div class="card-body"><span class="badge">Đã kết thúc</span><h3>Tư liệu Phật sự đã qua</h3><p>Ảnh, video và bài tổng kết sau sự kiện: TODO: Cần bổ sung thông tin</p><a class="btn btn-secondary" href="thu-vien.html">Xem tư liệu</a></div></article>
+          <div class="holy-carousel-shell reveal" data-holy-carousel>
+            <div class="holy-carousel-toolbar">
+              <p class="holy-carousel-note">Các ngày đang được hiểu là ngày âm lịch theo dữ liệu cung cấp.</p>
+              <div class="holy-carousel-controls" aria-label="Điều khiển carousel ngày lễ">
+                <button class="carousel-control" type="button" data-carousel-prev aria-label="Xem ngày lễ phía trước">‹</button>
+                <button class="carousel-control" type="button" data-carousel-next aria-label="Xem ngày lễ tiếp theo">›</button>
+              </div>
+            </div>
+            <div class="holy-carousel-viewport" tabindex="0" data-carousel-viewport aria-label="Danh sách ngày lễ Phật giáo">
+              <div class="holy-carousel-track" data-carousel-track></div>
+            </div>
           </div>
-          <div class="empty-state" id="emptyEvents" hidden>TODO: Cần bổ sung thông tin</div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container grid-2">
-          <figure class="card photo-card reveal"><img src="assets/images/chua/video-tran-dien-phuon-vang.jpg" width="1080" height="810" loading="lazy" alt="Góc nhìn nghiêng lên trần điện tối, phướn vàng và mảng chạm gỗ."><figcaption class="photo-caption"><strong>Không gian pháp hội</strong>Ảnh nội điện dùng làm lớp tư liệu, không thay thế lịch chính thức.</figcaption></figure>
-          <article class="card reveal"><div class="card-body"><p class="eyebrow">Thông tin tham dự</p><h2>Lưu ý trước khi tới chùa</h2><div class="list-stack"><div class="list-row"><span>Thời gian có mặt</span><strong>TODO: Cần bổ sung thông tin</strong></div><div class="list-row"><span>Trang phục và chuẩn bị</span><strong>TODO: Cần bổ sung thông tin</strong></div><div class="list-row"><span>Người phụ trách tiếp nhận</span><strong>TODO: Cần bổ sung thông tin</strong></div></div></div></article>
+      <section class="section today-calendar-section" aria-labelledby="today-calendar-title">
+        <div class="container">
+          <div class="calendar-section-intro narrow reveal">
+            <p class="eyebrow">Lịch tham khảo</p>
+            <h2 id="today-calendar-title">Lịch hôm nay</h2>
+            <p>Theo dõi lịch dương, lịch âm và các ngày trong tháng để thuận tiện sắp xếp thời gian đi lễ, tham dự pháp hội và tu học.</p>
+          </div>
+          <div class="today-calendar-grid reveal">
+            <article class="today-panel" data-today-panel aria-label="Lịch hôm nay"></article>
+            <article class="mini-month-card" aria-label="Lịch tháng">
+              <div class="mini-month-header">
+                <button class="mini-month-btn" type="button" data-month-prev aria-label="Xem tháng trước">‹</button>
+                <h3 data-month-title></h3>
+                <button class="mini-month-btn" type="button" data-month-next aria-label="Xem tháng sau">›</button>
+              </div>
+              <div class="mini-month-weekdays" aria-hidden="true">
+                <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+              </div>
+              <div class="mini-month-grid" data-month-grid></div>
+              <div class="calendar-legend" data-calendar-legend></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft dharma-activities-section" aria-labelledby="activities-title">
+        <div class="container">
+          <div class="calendar-section-intro reveal">
+            <p class="eyebrow">Hoạt động tại tự viện</p>
+            <h2 id="activities-title">Danh sách Phật sự</h2>
+            <p>Thông tin các khóa lễ, pháp hội, chương trình tu học và hoạt động cộng đồng sẽ được cập nhật trong giai đoạn tiếp theo.</p>
+          </div>
+          <div class="activity-placeholder-grid reveal" data-activities-placeholder></div>
+        </div>
+      </section>
+
+      <section class="section visitor-info-section" id="tham-du" aria-labelledby="visitor-info-title">
+        <div class="container visitor-info-grid">
+          <figure class="visitor-photo-card reveal">
+            <img src="assets/images/chua/video-tran-dien-phuon-vang.jpg" width="1080" height="810" loading="lazy" alt="Không gian nội điện trang nghiêm với phướn vàng và chi tiết gỗ trong ánh sáng ấm.">
+            <figcaption>
+              <strong>Không gian pháp hội</strong>
+              <span>Hình ảnh minh họa, có thể thay thế bằng tư liệu chính thức của tự viện.</span>
+            </figcaption>
+          </figure>
+          <article class="visitor-info-card reveal">
+            <p class="eyebrow">Thông tin tham dự</p>
+            <h2 id="visitor-info-title">Lưu ý trước khi tới chùa</h2>
+            <div class="visitor-info-list" data-visitor-info-list></div>
+          </article>
         </div>
       </section>
     </main>
     <footer class="footer"><div class="container footer-inner"><div><p class="footer-kicker">Luật Mật Viện Thắng Nghiêm</p><p class="footer-title">Chùa Thắng Nghiêm</p><p class="footer-address">Địa chỉ: 38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</p></div><div><p class="footer-heading">Liên hệ</p><p class="footer-line">Hotline: <a href="tel:0344477777">0344 477 777</a></p><p class="footer-line">Email: TODO: Cần bổ sung thông tin</p></div><div><p class="footer-heading">Theo dõi chúng tôi</p><div class="footer-links"><a class="footer-social-link" href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/youtube-social.svg" width="24" height="24" alt=""></span><span>Kênh YouTube Chùa Thắng Nghiêm</span></a><a class="footer-social-link" href="https://www.facebook.com/thangnghiemquoctu" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/facebook-social.svg" width="24" height="24" alt=""></span><span>Facebook Thắng Nghiêm Quốc Tự</span></a></div></div></div></footer>
   </div>
+  <script src="assets/phat-su-data.js"></script>
+  <script src="assets/phat-su-page.js"></script>
   <script src="assets/site-pages.js"></script>
 </body>
 </html>
