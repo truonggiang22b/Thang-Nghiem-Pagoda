@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thư viện | Luật Mật Viện Thắng Nghiêm</title>
-  <meta name="description" content="Thư viện ảnh, pháp âm, video và tư liệu của Luật Mật Viện Thắng Nghiêm.">
-  <meta name="theme-color" content="#B87333">
+  <meta name="description" content="Thư viện ảnh và pháp âm của Luật Mật Viện Thắng Nghiêm: kiến trúc, nội điện và các biểu tượng của chùa.">
+  <meta name="theme-color" content="#1a1411">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a1411'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d4af37'/%3E%3Cpath d='M32 14v36M14 32h36M19.3 19.3l25.4 25.4M44.7 19.3L19.3 44.7' stroke='%23d4af37' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/images/chua/gallery-mai-chua-ho-sen.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,51 +17,130 @@
 <body>
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
   <div class="site">
-    <header class="header" id="siteHeader"><nav class="nav container" aria-label="Điều hướng chính"><a class="brand" href="index.html">Luật Mật Viện Thắng Nghiêm <small>38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</small></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button><div class="nav-links" id="navLinks"><div class="nav-item"><a class="nav-parent" href="gioi-thieu.html">Giới thiệu</a><div class="submenu" aria-label="Trang con giới thiệu"><a href="lich-su-chua.html">Lịch sử của chùa</a><a href="ban-tu-tru-tri.html">Bản tự trụ trì</a><a href="gioi-thieu.html">Không gian kiến trúc</a></div></div><a href="phat-su.html">Lịch Phật sự</a><a href="nghi-le.html">Nghi lễ</a><a href="thu-vien.html" aria-current="page">Thư viện</a><a href="lien-he.html">Liên hệ</a><a class="btn btn-primary" href="lien-he.html">Gửi thông tin</a></div></nav></header>
+    <header class="header" id="siteHeader">
+      <nav class="nav container" aria-label="Điều hướng chính">
+        <a class="brand" href="index.html">Luật Mật Viện Thắng Nghiêm<small>38 Khúc Thủy, xã Bình Minh, TP. Hà Nội</small></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Mở menu"><span class="menu-icon" aria-hidden="true"></span></button>
+        <div class="nav-links" id="navLinks">
+          <div class="nav-item">
+            <a class="nav-parent" href="gioi-thieu.html">Giới thiệu</a>
+            <div class="submenu" aria-label="Trang con giới thiệu">
+              <a href="lich-su-chua.html">Lịch sử của chùa</a>
+              <a href="ban-tu-tru-tri.html">Bản tự trụ trì</a>
+              <a href="gioi-thieu.html#kien-truc">Không gian kiến trúc</a>
+            </div>
+          </div>
+          <a href="phat-su.html">Lịch Phật sự</a>
+          <a href="nghi-le.html">Nghi lễ</a>
+          <a href="thu-vien.html" aria-current="page">Thư viện</a>
+          <a href="lien-he.html">Liên hệ</a>
+          <a class="btn btn-nav" href="lien-he.html#form">Gửi thông tin</a>
+        </div>
+      </nav>
+    </header>
+
     <main id="main">
-      <section class="page-hero" aria-labelledby="page-title">
-        <img class="hero-photo" src="assets/images/chua/gallery-mai-chua-ho-sen.jpg" width="1080" height="1920" alt="Mái chùa phía sau hồ sen và bờ cây xanh trong sân vườn.">
-        <div class="container page-hero-inner reveal">
-          <p class="page-kicker">Thư viện ảnh và tư liệu</p>
-          <h1 id="page-title">Không gian chùa, pháp âm và tư liệu</h1>
-          <p class="page-lede">Một thư viện tĩnh, giàu hình ảnh thật, chia nhóm theo không gian, kiến trúc, nội điện và biểu tượng. Dữ liệu album chính thức vẫn để TODO.</p>
+      <section class="page-hero" aria-labelledby="page-title" style="--hero-position: center 45%">
+        <img class="hero-photo" src="assets/images/chua/gallery-mai-chua-ho-sen.jpg" width="1080" height="1920" alt="Mái chùa nhiều tầng phía sau hồ sen và hàng cây xanh." fetchpriority="high">
+        <div class="container page-hero-inner">
+          <p class="page-kicker">Thư viện</p>
+          <h1 id="page-title">Hình ảnh và pháp âm</h1>
+          <p class="page-lede">Kiến trúc, nội điện và các biểu tượng của Luật Mật Viện Thắng Nghiêm qua hình ảnh.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#album">Xem ảnh</a>
+            <a class="btn btn-ghost" href="#phap-am">Pháp âm</a>
+          </div>
         </div>
       </section>
 
-      <section class="section section-soft">
+      <section class="section section-soft" id="album" aria-labelledby="album-title">
         <div class="container">
-          <div class="section-heading"><h2>Album hình ảnh</h2><p>Ảnh được chọn từ tư liệu thật, tránh stock và tránh nhồi quá nhiều ảnh trong một màn.</p></div>
-          <div class="filters" data-filter-group data-filter-target=".gallery-tile" data-filter-status="#galleryStatus" data-filter-empty="#emptyGallery">
+          <div class="section-heading reveal">
+            <h2 id="album-title">Thư viện ảnh</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Lọc ảnh theo chủ đề" data-filter-group data-filter-target=".gallery-item" data-filter-status="#galleryStatus" data-filter-empty="#emptyGallery">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-            <button class="filter-btn" type="button" data-filter="space" aria-pressed="false">Không gian chùa</button>
+            <button class="filter-btn" type="button" data-filter="space" aria-pressed="false">Cảnh quan</button>
             <button class="filter-btn" type="button" data-filter="symbol" aria-pressed="false">Biểu tượng</button>
             <button class="filter-btn" type="button" data-filter="interior" aria-pressed="false">Nội điện</button>
           </div>
-          <p class="form-status" id="galleryStatus" role="status" aria-live="polite">Hiển thị 9 mục.</p>
+          <p class="filter-status" id="galleryStatus" role="status" aria-live="polite"></p>
           <div class="gallery-grid">
-            <figure class="gallery-tile large reveal" data-category="space"><img src="assets/images/chua/hero-mat-tien-chinh-dien.png" width="1448" height="1086" loading="lazy" alt="Mặt tiền chính điện với mái cong, cửa Mạn Đà La, bậc đá và tường đá ong."><figcaption><strong>Mặt tiền chính điện</strong><span>Kiến trúc và tường đá ong</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="space"><img src="assets/images/chua/gallery-loi-di-canh-mai-chua.jpg" width="1080" height="1442" loading="lazy" alt="Lối đi lát gạch dài giữa mái chùa đỏ, tường gạch và cây xanh."><figcaption><strong>Lối đi mái đỏ</strong><span>Cảnh quan tự viện</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="symbol"><img src="assets/images/chua/gallery-cua-man-da-la-phu-dieu.jpg" width="1080" height="812" loading="lazy" alt="Mặt cửa gỗ đỏ với biểu tượng Mạn Đà La trung tâm và phù điêu phía dưới."><figcaption><strong>Cửa Mạn Đà La</strong><span>Biểu tượng và phù điêu</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="symbol"><img src="assets/images/chua/gallery-huou-phap-luan.jpg" width="1080" height="812" loading="lazy" alt="Phù điêu hai con hươu và bánh xe pháp trên nền gỗ đỏ."><figcaption><strong>Hươu và pháp luân</strong><span>Chi tiết biểu tượng</span></figcaption></figure>
-            <figure class="gallery-tile tall reveal" data-category="space"><img src="assets/images/chua/gallery-mai-chua-ho-sen.jpg" width="1080" height="1920" loading="lazy" alt="Mái chùa phía sau hồ sen và bờ cây xanh trong không gian sân vườn."><figcaption><strong>Mái chùa bên hồ sen</strong><span>Cảnh quan thanh tĩnh</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="symbol"><img src="assets/images/chua/gallery-rong-da-chan-tru.jpg" width="1080" height="1440" loading="lazy" alt="Rồng đá quấn quanh chân trụ trước nền tường gạch đỏ."><figcaption><strong>Rồng đá chân trụ</strong><span>Chất liệu đá và tường gạch</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="interior"><img src="assets/images/chua/nghi-le-chinh-dien-hoa-le.jpg" width="1080" height="1440" loading="lazy" alt="Chính điện trang hoàng tượng thờ, hoa, đèn và đồ cúng trong không gian gỗ chạm."><figcaption><strong>Chính điện hoa lễ</strong><span>Nội điện trang nghiêm</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="interior"><img src="assets/images/chua/phap-am-noi-dien-phuon-trang-nghiem.jpg" width="1080" height="1440" loading="lazy" alt="Không gian nội điện tối với các cột gỗ và phướn nghi lễ."><figcaption><strong>Phướn nghi lễ</strong><span>Nội điện và pháp khí</span></figcaption></figure>
-            <figure class="gallery-tile reveal" data-category="symbol"><img src="assets/images/chua/gallery-phu-dieu-nhac-than.jpg" width="1080" height="810" loading="lazy" alt="Phù điêu nhạc thần cầm đàn trên nền gỗ sơn son thếp vàng."><figcaption><strong>Phù điêu nhạc thần</strong><span>Mỹ thuật gỗ sơn son</span></figcaption></figure>
+            <figure class="frame-photo gallery-item reveal" data-category="space">
+              <div class="frame"><img src="assets/images/chua/hero-mat-tien-chinh-dien.png" width="1448" height="1086" loading="lazy" alt="Mặt tiền chính điện với mái cong, cửa Mạn Đà La, bậc đá và tường đá ong."></div>
+              <figcaption><strong>Mặt tiền chính điện</strong>Kiến trúc và tường đá ong</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="space">
+              <div class="frame"><img src="assets/images/chua/gallery-loi-di-canh-mai-chua.jpg" width="1080" height="1442" loading="lazy" alt="Lối đi lát gạch dài giữa mái chùa đỏ, tường gạch và cây xanh."></div>
+              <figcaption><strong>Lối đi mái đỏ</strong>Cảnh quan tự viện</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="space">
+              <div class="frame"><img src="assets/images/chua/gallery-mai-chua-ho-sen.jpg" width="1080" height="1920" loading="lazy" alt="Mái chùa nhiều tầng phía sau hồ sen và hàng cây xanh."></div>
+              <figcaption><strong>Mái chùa bên hồ sen</strong>Cảnh quan thanh tĩnh</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="symbol">
+              <div class="frame"><img src="assets/images/chua/gallery-cua-man-da-la-phu-dieu.jpg" width="1080" height="812" loading="lazy" alt="Mặt cửa gỗ đỏ với biểu tượng Mạn Đà La trung tâm và phù điêu phía dưới."></div>
+              <figcaption><strong>Cửa Mạn Đà La</strong>Biểu tượng và phù điêu</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="symbol">
+              <div class="frame"><img src="assets/images/chua/gallery-huou-phap-luan.jpg" width="1080" height="812" loading="lazy" alt="Phù điêu hai con hươu chầu bánh xe pháp trên nền gỗ đỏ."></div>
+              <figcaption><strong>Hươu và pháp luân</strong>Chi tiết biểu tượng</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="symbol">
+              <div class="frame"><img src="assets/images/chua/gallery-rong-da-chan-tru.jpg" width="1080" height="1440" loading="lazy" alt="Rồng đá quấn quanh chân trụ trước nền tường gạch đỏ."></div>
+              <figcaption><strong>Rồng đá chân trụ</strong>Chất liệu đá và tường gạch</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="interior">
+              <div class="frame"><img src="assets/images/chua/nghi-le-chinh-dien-hoa-le.jpg" width="1080" height="1440" loading="lazy" alt="Chính điện trang hoàng tượng thờ, hoa, đèn và đồ cúng trong không gian gỗ chạm."></div>
+              <figcaption><strong>Chính điện hoa lễ</strong>Nội điện</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="interior">
+              <div class="frame"><img src="assets/images/chua/phap-am-noi-dien-phuon-trang-nghiem.jpg" width="1080" height="812" loading="lazy" alt="Nội điện với các cột gỗ và phướn nghi lễ."></div>
+              <figcaption><strong>Phướn nghi lễ</strong>Nội điện và pháp khí</figcaption>
+            </figure>
+            <figure class="frame-photo gallery-item reveal" data-category="symbol">
+              <div class="frame"><img src="assets/images/chua/gallery-phu-dieu-nhac-than.jpg" width="1080" height="810" loading="lazy" alt="Phù điêu nhạc thần cầm đàn trên nền gỗ sơn son thếp vàng."></div>
+              <figcaption><strong>Phù điêu nhạc thần</strong>Gỗ sơn son thếp vàng</figcaption>
+            </figure>
           </div>
-          <div class="empty-state" id="emptyGallery" hidden>TODO: Cần bổ sung thông tin</div>
+          <p class="empty-state" id="emptyGallery" hidden>Chưa có ảnh trong mục này.</p>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container grid-3">
-          <article class="card reveal"><div class="card-body"><p class="eyebrow">Pháp âm</p><h3>Âm thanh tu học</h3><p>Danh sách pháp âm, người giảng, ngày đăng và chủ đề: TODO: Cần bổ sung thông tin</p></div></article>
-          <article class="card reveal"><div class="card-body"><p class="eyebrow">Video</p><h3>Video bài giảng</h3><p>Nguồn video chính thức và mô tả nội dung: TODO: Cần bổ sung thông tin</p></div></article>
-          <article class="card reveal"><div class="card-body"><p class="eyebrow">Tư liệu</p><h3>Tàng kinh các</h3><p>Bản quyền, nguồn văn bản và phạm vi công bố: TODO: Cần bổ sung thông tin</p></div></article>
+      <section class="section section-wood" id="phap-am" aria-labelledby="dharma-title">
+        <div class="container-narrow section-heading reveal">
+          <h2 id="dharma-title">Pháp âm</h2>
+          <p>Theo dõi pháp thoại và hình ảnh Phật sự trên kênh YouTube chính thức của chùa.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ghost" href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer">Mở kênh YouTube</a>
+          </div>
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="container footer-inner"><div><p class="footer-kicker">Luật Mật Viện Thắng Nghiêm</p><p class="footer-title">Chùa Thắng Nghiêm</p><p class="footer-address">Địa chỉ: 38 Khúc Thuỷ, xã Bình Minh, Tp. Hà Nội</p></div><div><p class="footer-heading">Liên hệ</p><p class="footer-line">Hotline: <a href="tel:0344477777">0344 477 777</a></p><p class="footer-line">Email: TODO: Cần bổ sung thông tin</p></div><div><p class="footer-heading">Theo dõi chúng tôi</p><div class="footer-links"><a class="footer-social-link" href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/youtube-social.svg" width="24" height="24" alt=""></span><span>Kênh YouTube Chùa Thắng Nghiêm</span></a><a class="footer-social-link" href="https://www.facebook.com/groups/126430964217720" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon" aria-hidden="true"><img src="assets/icons/phat-tu-group.svg" width="24" height="24" alt=""></span><span>Nhóm Phật tử chùa Thắng Nghiêm</span></a></div></div></div></footer>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">Luật Mật Viện Thắng Nghiêm</p>
+          <p class="footer-line">Phật Quang Đại Tùng Lâm</p>
+          <p class="footer-line">38 Khúc Thủy, xã Bình Minh, TP.&nbsp;Hà&nbsp;Nội</p>
+        </div>
+        <div>
+          <p class="footer-heading">Liên hệ</p>
+          <p class="footer-line">Hotline: <a href="tel:0344477777">0344 477 777</a></p>
+          <p class="footer-line"><a href="lien-he.html#duong-di">Đường đến chùa</a></p>
+        </div>
+        <div>
+          <p class="footer-heading">Kênh chính thức</p>
+          <ul class="social-list">
+            <li><a href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer"><img src="assets/icons/youtube-social.svg" width="18" height="18" alt="">YouTube Chùa Thắng Nghiêm</a></li>
+            <li><a href="https://www.facebook.com/thangnghiemquoctu" target="_blank" rel="noopener noreferrer"><img src="assets/icons/facebook-social.svg" width="18" height="18" alt="">Facebook Thắng Nghiêm Quốc Tự</a></li>
+            <li><a href="https://www.facebook.com/groups/126430964217720" target="_blank" rel="noopener noreferrer"><img src="assets/icons/phat-tu-group.svg" width="18" height="18" alt="">Nhóm Phật tử chùa Thắng Nghiêm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">© 2026 Luật Mật Viện Thắng Nghiêm</div>
+    </footer>
   </div>
   <script src="assets/site-pages.js"></script>
 </body>

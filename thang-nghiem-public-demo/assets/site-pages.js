@@ -69,7 +69,7 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
         }
       });
       if (status) {
-        status.textContent = `Hiển thị ${visibleCount} mục.`;
+        status.textContent = `Đang hiển thị ${visibleCount} ảnh.`;
       }
       if (emptyState) {
         emptyState.hidden = visibleCount > 0;
@@ -77,6 +77,42 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
     });
   });
 });
+
+// Danh sách nghi lễ ở trang chủ: nội dung từng mục nằm trong data-* của nút.
+const ritualCard = document.querySelector('.ritual-card');
+const ritualTabs = document.querySelectorAll('.ritual-tab');
+if (ritualCard && ritualTabs.length) {
+  const ritualName = ritualCard.querySelector('#ritualName');
+  const ritualText = ritualCard.querySelector('#ritualText');
+  const selectRitual = (tab) => {
+    ritualTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+    ritualCard.setAttribute('aria-labelledby', tab.id);
+    const update = () => {
+      ritualName.textContent = tab.dataset.ritual;
+      ritualText.textContent = tab.dataset.text;
+      ritualCard.classList.remove('is-changing');
+    };
+    if (prefersReducedMotion) {
+      update();
+      return;
+    }
+    ritualCard.classList.add('is-changing');
+    window.setTimeout(update, 140);
+  };
+  ritualTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectRitual(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+        return;
+      }
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const next = ritualTabs[(index + direction + ritualTabs.length) % ritualTabs.length];
+      next.focus();
+      selectRitual(next);
+    });
+  });
+}
 
 document.querySelectorAll('form[data-validate]').forEach((form) => {
   const status = form.querySelector('.form-status');
@@ -115,7 +151,7 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
 
     window.setTimeout(() => {
       if (status) {
-        status.textContent = 'Thông tin đã hợp lệ. TODO: Cần bổ sung cấu hình gửi thông tin.';
+        status.textContent = 'Thông tin đã đầy đủ. Bản xem thử chưa kết nối máy chủ nên lời nhắn chưa được gửi đi.';
         status.classList.add('is-success');
       }
       if (submitButton) {
