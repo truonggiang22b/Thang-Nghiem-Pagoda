@@ -25,3 +25,7 @@ yarn-error.log*
 _preview*.png
 _preview*.jpg
 _preview*.webp
+
+# Playwright screenshots and saved web pages from image research
+output/
+anh_thich_vien_thanh/*.htm
