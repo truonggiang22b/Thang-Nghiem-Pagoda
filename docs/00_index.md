@@ -43,9 +43,11 @@ Website mới được định hướng là một cổng thông tin Phật sự,
 | `22_stitch_admin_screen_prompts.md` | Prompt chi tiết cho các màn hình admin/CMS |
 | `23_stitch_generation_workflow.md` | Quy trình dùng Stitch, tạo biến thể và checklist nghiệm thu |
 | `24_font_assets_and_typography_usage.md` | Kiểm kê font trong `font_chu`, phân vai font local và quy tắc typography |
+| `25_danh_gia_hien_trang_va_huong_phat_trien.md` | Hiện trạng bản demo, phân vai với `thangnghiem.vn`, phạm vi điều chỉnh, khuôn khổ kỹ thuật và lộ trình |
 
 ### Thứ tự đọc đề xuất
 
+0. Đọc `25_danh_gia_hien_trang_va_huong_phat_trien.md` để nắm hiện trạng và phạm vi đã điều chỉnh.
 1. Đọc `01_project_overview.md` để hiểu mục tiêu và bối cảnh.
 2. Đọc `02_stakeholders_and_users.md` và `03_business_scope.md` để nắm người dùng, phạm vi và giới hạn.
 3. Đọc `04_information_architecture.md`, `05_feature_list.md`, `06_user_flows.md`, `07_use_cases.md` để nắm cấu trúc và nghiệp vụ.

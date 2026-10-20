@@ -4,6 +4,8 @@
 
 Tài liệu này tóm tắt dự án, module, route, entity, chức năng admin, quy tắc và thứ tự triển khai để AI Coding Agent có thể bắt đầu dựng project.
 
+> Cập nhật 19/10/2026: **không xây** CMS bài viết (`Post`, `Category`), tin tức, thư viện video/pháp âm riêng. Các nội dung này do `thangnghiem.vn` đảm nhận. Đọc `25_danh_gia_hien_trang_va_huong_phat_trien.md` trước khi triển khai; khi mâu thuẫn, ưu tiên tài liệu 25.
+
 ## Nội dung chính
 
 ### Tóm tắt dự án

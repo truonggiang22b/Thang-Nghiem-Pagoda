@@ -1,43 +1,85 @@
 (function () {
   const data = window.ThangNghiemPhatSu;
-  if (!data) return;
+  const amLich = window.ThangNghiemAmLich;
+  if (!data || !amLich) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DAY_MS = 86400000;
   const html = (value) => String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+  const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-  const vietnameseDate = new Intl.DateTimeFormat('vi-VN', {
+  const weekdayDate = new Intl.DateTimeFormat('vi-VN', {
     weekday: 'long',
     day: '2-digit',
     month: '2-digit',
     year: 'numeric'
   });
 
-  const monthLabel = new Intl.DateTimeFormat('vi-VN', {
-    month: 'long',
-    year: 'numeric'
-  });
+  const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const today = startOfDay(new Date());
 
-  function detailHref(item) {
-    return `lich-phat-su.html?slug=${encodeURIComponent(item.slug)}`;
+  const lunarMonthName = (month) => (month === 1 ? 'Giêng' : month === 12 ? 'Chạp' : String(month));
+  const lunarDayName = (day) => (day <= 10 ? `mùng ${day}` : day === 15 ? 'rằm' : String(day));
+
+  // Tháng thiếu (29 ngày) không có ngày 30: lễ ngày 30 khi ấy được làm vào ngày 29.
+  function isLastDayOfShortMonth(date, lunar) {
+    if (lunar.day !== 29) return false;
+    return amLich.solarToLunar(new Date(date.getTime() + DAY_MS)).day === 1;
   }
 
-  function createHolyDayCard(item, cloneLabel) {
+  function holyDayOn(date, lunar) {
+    if (lunar.leap) return null;
+    return holyDays.find((item) => item.lunar.month === lunar.month && (
+      item.lunar.day === lunar.day || (item.lunar.day === 30 && isLastDayOfShortMonth(date, lunar))
+    )) || null;
+  }
+
+  function lunarToSolarObserved(day, month, year) {
+    const solar = amLich.lunarToSolar(day, month, year, false);
+    if (!solar || day !== 30) return solar;
+    return amLich.solarToLunar(solar).day === 30 ? solar : amLich.lunarToSolar(29, month, year, false);
+  }
+
+  // Ngày dương lịch gần nhất, tính từ hôm nay, ứng với ngày âm của ngày lễ.
+  function nextOccurrence(lunar) {
+    const lunarYear = amLich.solarToLunar(today).year;
+    for (let year = lunarYear; year <= lunarYear + 1; year += 1) {
+      const solar = lunarToSolarObserved(lunar.day, lunar.month, year);
+      if (solar && solar >= today) return solar;
+    }
+    return null;
+  }
+
+  const holyDays = data.holyDaysData.map((item) => {
+    const [day, month] = item.date.split('/').map(Number);
+    const lunar = { day, month };
+    return { ...item, lunar, next: nextOccurrence(lunar) };
+  });
+
+  const upcoming = holyDays
+    .filter((item) => item.next)
+    .sort((a, b) => a.next - b.next)[0] || null;
+
+  const detailHref = (item) => `lich-phat-su.html?slug=${encodeURIComponent(item.slug)}`;
+
+  function createHolyDayCard(item) {
+    const isNext = upcoming && item.slug === upcoming.slug;
+    const solar = item.next
+      ? `<span class="holy-day-solar">${isNext ? 'Sắp tới · ' : ''}${html(capitalize(weekdayDate.format(item.next)))}</span>`
+      : '';
     return `
-      <article class="holy-day-card${cloneLabel ? ' is-clone' : ''}" data-holy-card data-slug="${html(item.slug)}">
-        <a href="${detailHref(item)}" aria-label="Xem thêm về ${html(item.title)}">
-          <div class="holy-day-image" role="img" aria-label="Ảnh minh họa đang chờ cập nhật cho ${html(item.title)}">
-            <span>Ảnh sẽ cập nhật</span>
-          </div>
+      <article class="holy-day-card${isNext ? ' is-next' : ''}" data-holy-card>
+        <a href="${detailHref(item)}">
+          <div class="holy-day-seal"><b>${item.lunar.day}</b><span>tháng ${lunarMonthName(item.lunar.month)}</span><small>âm lịch</small></div>
           <div class="holy-day-content">
-            <span class="holy-day-date">${html(item.date)}</span>
             <h3>${html(item.title)}</h3>
             <p>${html(item.meaning)}</p>
-            <span class="holy-day-link">Xem thêm</span>
+            ${solar}
           </div>
         </a>
       </article>
@@ -52,271 +94,205 @@
     const track = shell.querySelector('[data-carousel-track]');
     const prev = shell.querySelector('[data-carousel-prev]');
     const next = shell.querySelector('[data-carousel-next]');
-    const items = data.holyDaysData;
-    if (!viewport || !track || !items.length) return;
+    if (!viewport || !track || !holyDays.length) return;
 
-    const first = items[0];
-    const last = items[items.length - 1];
-    track.innerHTML = [
-      createHolyDayCard(last, 'last'),
-      ...items.map((item) => createHolyDayCard(item)),
-      createHolyDayCard(first, 'first')
-    ].join('');
-
+    track.innerHTML = holyDays.map(createHolyDayCard).join('');
     const cards = Array.from(track.querySelectorAll('[data-holy-card]'));
-    let activeIndex = 1;
-    let paused = false;
-    let timer = null;
-    let dragging = false;
-    let startX = 0;
-    let startScroll = 0;
+    const positionOf = (index) => cards[index].offsetLeft - cards[0].offsetLeft;
 
-    function cardStep() {
-      const current = cards[activeIndex] || cards[1];
-      const nextCard = cards[activeIndex + 1] || current;
-      return Math.max(1, nextCard.offsetLeft - current.offsetLeft);
-    }
-
-    function scrollToIndex(index, smooth) {
-      activeIndex = index;
-      const card = cards[activeIndex];
-      if (!card) return;
-      viewport.scrollTo({
-        left: card.offsetLeft,
-        behavior: smooth && !reduceMotion ? 'smooth' : 'auto'
+    const nearestIndex = () => {
+      let best = 0;
+      let bestDistance = Infinity;
+      cards.forEach((_, index) => {
+        const distance = Math.abs(positionOf(index) - viewport.scrollLeft);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
       });
-    }
+      return best;
+    };
 
-    function normalizeLoop() {
-      const maxIndex = cards.length - 2;
-      const nearest = Math.round(viewport.scrollLeft / cardStep());
-      activeIndex = Math.min(Math.max(nearest, 0), cards.length - 1);
-      if (activeIndex === 0) scrollToIndex(maxIndex, false);
-      if (activeIndex === cards.length - 1) scrollToIndex(1, false);
-    }
+    const goTo = (index, smooth) => {
+      const target = Math.max(0, Math.min(index, cards.length - 1));
+      viewport.scrollTo({ left: positionOf(target), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    };
 
-    function move(delta) {
-      scrollToIndex(activeIndex + delta, true);
-      window.setTimeout(normalizeLoop, reduceMotion ? 0 : 520);
-    }
+    const updateButtons = () => {
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth - 4;
+      if (prev) prev.disabled = viewport.scrollLeft <= 4;
+      if (next) next.disabled = viewport.scrollLeft >= maxScroll;
+    };
 
-    function stopAuto() {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    }
-
-    function startAuto() {
-      stopAuto();
-      if (reduceMotion || paused) return;
-      timer = window.setInterval(() => move(1), 3600);
-    }
-
-    prev?.addEventListener('click', () => {
-      paused = true;
-      move(-1);
-      window.setTimeout(() => {
-        paused = false;
-        startAuto();
-      }, 5200);
-    });
-
-    next?.addEventListener('click', () => {
-      paused = true;
-      move(1);
-      window.setTimeout(() => {
-        paused = false;
-        startAuto();
-      }, 5200);
-    });
+    prev?.addEventListener('click', () => goTo(nearestIndex() - 1, true));
+    next?.addEventListener('click', () => goTo(nearestIndex() + 1, true));
 
     viewport.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        move(-1);
-      }
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        move(1);
-      }
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      goTo(nearestIndex() + (event.key === 'ArrowRight' ? 1 : -1), true);
     });
 
-    ['mouseenter', 'focusin'].forEach((eventName) => {
-      shell.addEventListener(eventName, () => {
-        paused = true;
-        stopAuto();
-      });
-    });
+    viewport.addEventListener('scroll', () => window.requestAnimationFrame(updateButtons), { passive: true });
+    window.addEventListener('resize', () => goTo(nearestIndex(), false));
 
-    ['mouseleave', 'focusout'].forEach((eventName) => {
-      shell.addEventListener(eventName, () => {
-        paused = false;
-        startAuto();
-      });
-    });
+    // Kéo bằng chuột; cảm ứng và bàn di chuột dùng cuộn ngang sẵn có của trình duyệt.
+    let drag = null;
+    let suppressClick = false;
 
     viewport.addEventListener('pointerdown', (event) => {
-      dragging = true;
-      paused = true;
-      stopAuto();
-      startX = event.clientX;
-      startScroll = viewport.scrollLeft;
-      viewport.classList.add('is-dragging');
-      viewport.setPointerCapture?.(event.pointerId);
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { x: event.clientX, left: viewport.scrollLeft, moved: false, id: event.pointerId };
     });
 
     viewport.addEventListener('pointermove', (event) => {
-      if (!dragging) return;
-      event.preventDefault();
-      viewport.scrollLeft = startScroll - (event.clientX - startX);
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) {
+        drag.moved = true;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture?.(drag.id);
+      }
+      if (drag.moved) viewport.scrollLeft = drag.left - dx;
     });
 
-    viewport.addEventListener('pointerup', (event) => {
-      if (!dragging) return;
-      dragging = false;
+    const endDrag = () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
       viewport.classList.remove('is-dragging');
-      viewport.releasePointerCapture?.(event.pointerId);
-      normalizeLoop();
-      window.setTimeout(() => {
-        paused = false;
-        startAuto();
-      }, 4000);
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 0);
+      goTo(nearestIndex(), true);
+    };
+
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (event) => {
+      if (suppressClick) event.preventDefault();
     });
 
-    viewport.addEventListener('pointercancel', () => {
-      dragging = false;
-      viewport.classList.remove('is-dragging');
-      normalizeLoop();
-      paused = false;
-      startAuto();
-    });
-
-    viewport.addEventListener('scrollend', normalizeLoop);
-    window.addEventListener('resize', () => scrollToIndex(activeIndex, false));
-    scrollToIndex(1, false);
-    startAuto();
+    goTo(upcoming ? holyDays.indexOf(upcoming) : 0, false);
+    updateButtons();
   }
 
   function initTodayPanel() {
     const panel = document.querySelector('[data-today-panel]');
     if (!panel) return;
-    const now = new Date();
+    const lunar = amLich.solarToLunar(today);
+    let nextHtml = '';
+    if (upcoming) {
+      const daysLeft = Math.round((upcoming.next - today) / DAY_MS);
+      const when = daysLeft === 0 ? 'Hôm nay' : `Còn ${daysLeft} ngày · ${capitalize(weekdayDate.format(upcoming.next))}`;
+      nextHtml = `<p class="today-next">Ngày lễ sắp tới<a href="${detailHref(upcoming)}">${html(upcoming.title)}</a>${html(when)}</p>`;
+    }
     panel.innerHTML = `
       <p class="today-label">Hôm nay</p>
-      <strong>${html(String(now.getDate()).padStart(2, '0'))}</strong>
-      <span>${html(vietnameseDate.format(now))}</span>
-      <em>${html(data.mockCalendarData.lunarDateLabel)}</em>
-      <p>${html(data.mockCalendarData.note)}</p>
+      <p class="today-day">${today.getDate()}</p>
+      <p class="today-date">${html(capitalize(weekdayDate.format(today)))}</p>
+      <p class="today-lunar"><strong>${capitalize(lunarDayName(lunar.day))} tháng ${lunarMonthName(lunar.month)}${lunar.leap ? ' nhuận' : ''}</strong>Năm ${amLich.yearName(lunar.year)} · âm lịch</p>
+      ${nextHtml}
     `;
   }
 
-  function markedType(day) {
-    const mark = data.mockCalendarData.markedDays.find((item) => item.day === day);
-    return mark ? mark.type : '';
-  }
-
-  function renderMiniMonth(date) {
+  function renderMonth(viewDate) {
     const title = document.querySelector('[data-month-title]');
     const grid = document.querySelector('[data-month-grid]');
-    const legend = document.querySelector('[data-calendar-legend]');
-    if (!title || !grid || !legend) return;
+    if (!title || !grid) return;
 
-    const today = new Date();
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const first = new Date(year, month, 1);
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const mondayOffset = (first.getDay() + 6) % 7;
+    const offset = (new Date(year, month, 1).getDay() + 6) % 7;
     const cells = [];
 
-    for (let index = 0; index < mondayOffset; index += 1) {
+    for (let index = 0; index < offset; index += 1) {
       cells.push('<span class="calendar-day is-empty" aria-hidden="true"></span>');
     }
 
     for (let day = 1; day <= daysInMonth; day += 1) {
-      const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-      const mark = markedType(day);
+      const date = new Date(year, month, day);
+      const lunar = amLich.solarToLunar(date);
+      const holy = holyDayOn(date, lunar);
+      const isToday = date.getTime() === today.getTime();
       const classes = ['calendar-day'];
       if (isToday) classes.push('is-today');
-      if (mark) classes.push(`has-${mark}`);
-      cells.push(`<span class="${classes.join(' ')}"${isToday ? ' aria-current="date"' : ''}>${day}</span>`);
+      if (lunar.day === 1 || lunar.day === 15) classes.push('is-lunar-key');
+      if (holy) classes.push('has-holy');
+      const lunarText = lunar.day === 1 ? `${lunar.day}/${lunar.month}${lunar.leap ? 'N' : ''}` : String(lunar.day);
+      const spoken = `âm lịch ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' nhuận' : ''}${holy ? `, ${holy.title}` : ''}`;
+      cells.push(
+        `<span class="${classes.join(' ')}"${holy ? ` title="${html(holy.title)}"` : ''}${isToday ? ' aria-current="date"' : ''}>` +
+        `<b>${day}</b><small>${lunarText}</small><span class="sr-only">${html(spoken)}</span></span>`
+      );
     }
 
-    title.textContent = monthLabel.format(date);
+    title.textContent = `Tháng ${month + 1} năm ${year}`;
     grid.innerHTML = cells.join('');
-    legend.innerHTML = data.mockCalendarData.legend.map((item) => (
-      `<span class="legend-item legend-${html(item.type)}">${html(item.label)}</span>`
-    )).join('');
   }
 
-  function initMiniMonthCalendar() {
-    let current = new Date();
-    current = new Date(current.getFullYear(), current.getMonth(), 1);
-    const prev = document.querySelector('[data-month-prev]');
-    const next = document.querySelector('[data-month-next]');
-
-    prev?.addEventListener('click', () => {
+  function initMonthCalendar() {
+    let current = new Date(today.getFullYear(), today.getMonth(), 1);
+    document.querySelector('[data-month-prev]')?.addEventListener('click', () => {
       current = new Date(current.getFullYear(), current.getMonth() - 1, 1);
-      renderMiniMonth(current);
+      renderMonth(current);
     });
-
-    next?.addEventListener('click', () => {
+    document.querySelector('[data-month-next]')?.addEventListener('click', () => {
       current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
-      renderMiniMonth(current);
+      renderMonth(current);
     });
-
-    renderMiniMonth(current);
-  }
-
-  function renderActivities() {
-    const target = document.querySelector('[data-activities-placeholder]');
-    if (!target) return;
-    target.innerHTML = data.activityPlaceholderData.map((item) => `
-      <article class="activity-placeholder-card">
-        <span class="activity-icon" aria-hidden="true"><img src="${html(item.icon)}" alt=""></span>
-        <h3>${html(item.title)}</h3>
-        <p>${html(item.description)}</p>
-        <span class="badge">${html(item.badge)}</span>
-      </article>
-    `).join('');
+    renderMonth(current);
   }
 
   function renderVisitorInfo() {
-    const target = document.querySelector('[data-visitor-info-list]');
+    const target = document.querySelector('[data-visitor-info]');
     if (!target) return;
-    target.innerHTML = data.visitorInfoData.map((item) => `
-      <div class="visitor-info-row">
-        <span>${html(item.label)}</span>
-        <strong>${html(item.value)}</strong>
-      </div>
-    `).join('');
+    target.innerHTML = data.visitorInfoData.map((item) => {
+      const value = item.href ? `<a href="${html(item.href)}">${html(item.value)}</a>` : html(item.value);
+      return `<div><dt>${html(item.label)}</dt><dd>${value}</dd></div>`;
+    }).join('');
   }
 
   function initDetailPage() {
     const target = document.querySelector('[data-holy-detail]');
     if (!target) return;
-    const params = new URLSearchParams(window.location.search);
-    const pathParts = window.location.pathname.split('/').filter(Boolean);
-    const pathSlug = pathParts[pathParts.length - 1] !== 'lich-phat-su.html' ? pathParts[pathParts.length - 1] : '';
-    const slug = params.get('slug') || pathSlug;
-    const item = data.holyDaysData.find((entry) => entry.slug === slug);
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    const item = holyDays.find((entry) => entry.slug === slug);
 
+    if (!item) {
+      target.innerHTML = `
+        <p class="card-kicker">Ngày lễ Phật giáo</p>
+        <h1>Không tìm thấy ngày lễ</h1>
+        <p>Đường dẫn có thể đã thay đổi. Quý Phật tử vui lòng xem lại danh sách các ngày lễ trong năm.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="phat-su.html#ngay-le">Xem lịch Phật sự</a></div>
+      `;
+      return;
+    }
+
+    document.title = `${item.title} | Luật Mật Viện Thắng Nghiêm`;
+    const solarRow = item.next
+      ? `<div><dt>Dương lịch sắp tới</dt><dd>${html(capitalize(weekdayDate.format(item.next)))}</dd></div>`
+      : '';
     target.innerHTML = `
-      <p class="eyebrow">Bài viết chi tiết</p>
-      <h1>${html(item ? item.title : 'Lịch Phật sự')}</h1>
-      ${item ? `<p class="detail-date">Ngày tham khảo: ${html(item.date)} âm lịch</p><p>${html(item.meaning)}</p>` : '<p>Thông tin ngày lễ chưa được tìm thấy trong dữ liệu hiện tại.</p>'}
-      <div class="detail-placeholder">
-        <strong>Bài viết đang được biên soạn.</strong>
-        <span>Nội dung chi tiết sẽ được cập nhật khi có tư liệu chính thức.</span>
+      <p class="card-kicker">Ngày lễ Phật giáo</p>
+      <h1>${html(item.title)}</h1>
+      <p>${html(item.meaning)}</p>
+      <dl class="facts">
+        <div><dt>Âm lịch</dt><dd>Ngày ${item.lunar.day} tháng ${lunarMonthName(item.lunar.month)}</dd></div>
+        ${solarRow}
+      </dl>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="phat-su.html#ngay-le">Quay lại lịch</a>
+        <a class="btn btn-secondary" href="https://thangnghiem.vn/tin-tuc?cat=phat-phap" target="_blank" rel="noopener"><span class="ext">Đọc bài Phật pháp</span></a>
       </div>
-      <a class="btn btn-primary" href="phat-su.html#ngay-le">Quay lại lịch</a>
     `;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initHolyDayCarousel();
     initTodayPanel();
-    initMiniMonthCalendar();
-    renderActivities();
+    initMonthCalendar();
     renderVisitorInfo();
     initDetailPage();
   });

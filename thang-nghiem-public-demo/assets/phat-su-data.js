@@ -62,7 +62,7 @@
     {
       date: '20/04',
       title: 'Ngày vía Bồ Tát Quảng Đức vị pháp thiêu thân',
-      meaning: 'Tưởng niệm Hòa thượng Thích Quảng Đức, người đã vị pháp thiêu thân để bảo vệ Phật pháp, thể hiện tinh thần xả thân vì đạo và vì lợi ích chúng sinh.'
+      meaning: 'Tưởng niệm Hòa Thượng Thích Quảng Đức, người đã vị pháp thiêu thân để bảo vệ Phật pháp, thể hiện tinh thần xả thân vì đạo và vì lợi ích chúng sinh.'
     },
     {
       date: '23/04',
@@ -102,7 +102,7 @@
     {
       date: '15/07',
       title: 'Ngày Vu Lan báo hiếu, ngày chư Tăng tự tứ',
-      meaning: 'Ngày lễ lớn nhắc nhở đạo hiếu, tri ân cha mẹ, tổ tiên. Đồng thời là ngày chư Tăng kết thúc mùa an cư kiết hạ và làm lễ tự tứ.'
+      meaning: 'Ngày lễ lớn nhắc nhở đạo hiếu, tri ân cha mẹ, tổ tiên. Đồng thời là ngày chư Tăng kết thúc mùa an cư kết hạ và làm lễ tự tứ.'
     },
     {
       date: '30/07',
@@ -111,7 +111,7 @@
     },
     {
       date: '01/08',
-      title: 'Ngày Huệ Viễn Tuệ Sư Sơ Tổ Tịnh Độ Tông',
+      title: 'Ngày vía Đại sư Huệ Viễn, Sơ Tổ Tịnh Độ Tông',
       meaning: 'Tưởng niệm ngài Huệ Viễn, vị được tôn kính là Sơ Tổ Tịnh Độ Tông, gắn với pháp môn niệm Phật cầu vãng sinh.'
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       date: '05/10',
-      title: 'Ngày vía Đức Bồ Đề Đạt Ma, Sơ tổ Thiền tông',
+      title: 'Ngày vía Đức Bồ Đề Đạt Ma, Sơ Tổ Thiền tông',
       meaning: 'Tưởng niệm Tổ Bồ Đề Đạt Ma, vị được xem là Sơ Tổ Thiền tông Trung Hoa, biểu tượng cho tinh thần thiền quán và trực chỉ chân tâm.'
     },
     {
@@ -171,65 +171,29 @@
     slug: slugify(item.title)
   }));
 
-  const mockCalendarData = {
-    lunarDateLabel: 'Âm lịch: đang đối chiếu',
-    note: 'Thông tin lịch âm cần đối chiếu lại với nguồn lịch chính thức.',
-    markedDays: [
-      { day: 1, type: 'newMoon', label: 'Mùng một' },
-      { day: 15, type: 'fullMoon', label: 'Ngày rằm' }
-    ],
-    legend: [
-      { type: 'today', label: 'Hôm nay' },
-      { type: 'newMoon', label: 'Mùng một' },
-      { type: 'fullMoon', label: 'Ngày rằm' }
-    ]
-  };
-
   const visitorInfoData = [
     {
       label: 'Trang phục và chuẩn bị',
       value: 'Trang phục kín đáo, lịch sự; nên chuẩn bị tâm thế trang nghiêm khi vào khuôn viên tự viện.'
     },
     {
-      label: 'Người phụ trách',
+      label: 'Thời gian có mặt',
+      value: 'Nên có mặt trước thời gian diễn ra lễ để ổn định vị trí và được hướng dẫn.'
+    },
+    {
+      label: 'Hướng dẫn tại chùa',
       value: 'Ban tiếp lễ hoặc bộ phận hướng dẫn Phật tử tại chùa.'
     },
     {
-      label: 'Số điện thoại liên lạc',
-      value: 'Đang cập nhật số điện thoại chính thức.'
-    },
-    {
-      label: 'Thời gian có mặt',
-      value: 'Nên có mặt trước thời gian diễn ra lễ để ổn định vị trí và được hướng dẫn.'
-    }
-  ];
-
-  const activityPlaceholderData = [
-    {
-      icon: 'assets/icons/ritual.svg',
-      title: 'Khóa lễ định kỳ',
-      description: 'Thông tin khóa lễ sẽ được cập nhật khi có lịch chính thức.',
-      badge: 'Đang cập nhật'
-    },
-    {
-      icon: 'assets/icons/calendar.svg',
-      title: 'Pháp hội đặc biệt',
-      description: 'Các chương trình pháp hội sẽ được bổ sung sau khi xác nhận nội dung.',
-      badge: 'Đang cập nhật'
-    },
-    {
-      icon: 'assets/icons/phat-tu-group.svg',
-      title: 'Hoạt động cộng đồng',
-      description: 'Hoạt động thiện nguyện và sinh hoạt Phật tử sẽ được thông tin sau.',
-      badge: 'Đang cập nhật'
+      label: 'Liên hệ trước',
+      value: 'Hotline 0344 477 777',
+      href: 'tel:0344477777'
     }
   ];
 
   window.ThangNghiemPhatSu = {
     slugify,
     holyDaysData,
-    mockCalendarData,
-    visitorInfoData,
-    activityPlaceholderData
+    visitorInfoData
   };
 }());

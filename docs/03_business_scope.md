@@ -4,6 +4,8 @@
 
 Tài liệu này xác định phạm vi nghiệp vụ, các phần ngoài phạm vi hiện tại, giả định, ràng buộc, phụ thuộc và câu hỏi cần làm rõ trước khi phát triển.
 
+> Cập nhật 19/10/2026: tin tức, bài viết hằng ngày, pháp thoại, kinh sách, video do trang tin `thangnghiem.vn` đảm nhận; website này chỉ dẫn link sang. Phạm vi đã điều chỉnh xem tại `25_danh_gia_hien_trang_va_huong_phat_trien.md`.
+
 ## Nội dung chính
 
 ### In-scope
