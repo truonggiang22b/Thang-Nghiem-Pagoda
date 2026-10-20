@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="1000" height="1000">
+  <!--
+    Mandala Bát Nhã – các vòng ngoài, từ ngoài vào trong:
+    lửa trí tuệ năm sắc (r 442–497), chày kim cương (r 404–438), sen hai lớp (r 346–400),
+    dải cầu vồng năm sắc (r 333–346). Phần cung điện nằm ở mandala-cung-dien.svg.
+    Mỗi họa tiết vẽ một lần trong <defs> (hướng lên trên), rồi xoay quanh tâm.
+  -->
+  <defs>
+    <path id="flame" d="M-36-442C-46-456-30-466-30-478C-24-470-18-470-14-474C-22-486-10-494-2-497C-8-488 2-484 8-488C16-494 24-490 22-482C20-476 14-476 14-472C22-470 30-474 32-482C42-468 44-454 36-442Z"/>
+    <path id="flame-core" d="M-16-442C-24-454-10-460-8-470C-12-478-4-484 2-486C-2-478 8-474 12-466C16-458 18-448 14-442Z"/>
+    <g id="vajra-half" fill="none" stroke="#d9b45a" stroke-linecap="round">
+      <path d="M7-8C12-8 14-4 14 0C14 4 12 8 7 8" stroke-width="2"/>
+      <path d="M14 0H44" stroke-width="2.2"/>
+      <path d="M14-3C22-15 36-15 44 0M14 3C22 15 36 15 44 0" stroke-width="2.2"/>
+      <path d="M14-1.5C24-8 34-8 44 0M14 1.5C24 8 34 8 44 0" stroke-width="1.1"/>
+      <circle cx="44" r="2" fill="#f2d488" stroke="none"/>
+    </g>
+    <g id="vajra">
+      <use href="#vajra-half"/>
+      <use href="#vajra-half" transform="scale(-1 1)"/>
+      <circle r="5.5" fill="#f2d488" stroke="#d9b45a" stroke-width="1"/>
+    </g>
+    <path id="petal-back" d="M0-346C30-352 36-380 0-400C-36-380-30-352 0-346Z"/>
+    <path id="petal-front" d="M0-346C24-350 30-372 0-389C-30-372-24-350 0-346Z"/>
+    <path id="petal-glow" d="M0-352C12-356 15-368 0-381C-15-368-12-356 0-352Z"/>
+  </defs>
+
+  <!-- Lửa trí tuệ: bốn mươi ngọn lửa xoay vòng theo năm sắc lam, trắng, đỏ, lục, vàng. -->
+  <g stroke="#1a0f0a" stroke-opacity=".45" stroke-width="1">
+    <g transform="rotate(0)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(9)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(18)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(27)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(36)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(45)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(54)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(63)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(72)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(81)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(90)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(99)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(108)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(117)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(126)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(135)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(144)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(153)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(162)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(171)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(180)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(189)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(198)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(207)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(216)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(225)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(234)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(243)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(252)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(261)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(270)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(279)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(288)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(297)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(306)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+    <g transform="rotate(315)"><use href="#flame" fill="#3d6bb3"/><use href="#flame-core" fill="#8fb0e6"/></g>
+    <g transform="rotate(324)"><use href="#flame" fill="#ece6d8"/><use href="#flame-core" fill="#ffffff"/></g>
+    <g transform="rotate(333)"><use href="#flame" fill="#b8352b"/><use href="#flame-core" fill="#f2876a"/></g>
+    <g transform="rotate(342)"><use href="#flame" fill="#2f8a5c"/><use href="#flame-core" fill="#86d3a6"/></g>
+    <g transform="rotate(351)"><use href="#flame" fill="#e0aa3e"/><use href="#flame-core" fill="#ffe08a"/></g>
+  </g>
+  <circle r="441" fill="none" stroke="#d9b45a" stroke-width="2.4"/>
+
+  <!-- Vòng kim cương: hai mươi bốn chày nằm theo tiếp tuyến, xen hạt vàng. -->
+  <circle r="421" fill="none" stroke="#151a3f" stroke-width="34"/>
+  <circle r="438.5" fill="none" stroke="#d9b45a" stroke-width="1.6"/>
+  <circle r="403.5" fill="none" stroke="#d9b45a" stroke-width="1.6"/>
+  <g>
+    <use href="#vajra" transform="rotate(0) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(15) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(30) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(45) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(60) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(75) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(90) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(105) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(120) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(135) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(150) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(165) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(180) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(195) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(210) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(225) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(240) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(255) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(270) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(285) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(300) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(315) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(330) translate(0 -421)"/>
+    <use href="#vajra" transform="rotate(345) translate(0 -421)"/>
+  </g>
+  <g fill="#f2d488">
+    <circle cx="54.95" cy="-417.4" r="3"/>
+    <circle cx="161.11" cy="-388.95" r="3"/>
+    <circle cx="256.29" cy="-334" r="3"/>
+    <circle cx="334" cy="-256.29" r="3"/>
+    <circle cx="388.95" cy="-161.11" r="3"/>
+    <circle cx="417.4" cy="-54.95" r="3"/>
+    <circle cx="417.4" cy="54.95" r="3"/>
+    <circle cx="388.95" cy="161.11" r="3"/>
+    <circle cx="334" cy="256.29" r="3"/>
+    <circle cx="256.29" cy="334" r="3"/>
+    <circle cx="161.11" cy="388.95" r="3"/>
+    <circle cx="54.95" cy="417.4" r="3"/>
+    <circle cx="-54.95" cy="417.4" r="3"/>
+    <circle cx="-161.11" cy="388.95" r="3"/>
+    <circle cx="-256.29" cy="334" r="3"/>
+    <circle cx="-334" cy="256.29" r="3"/>
+    <circle cx="-388.95" cy="161.11" r="3"/>
+    <circle cx="-417.4" cy="54.95" r="3"/>
+    <circle cx="-417.4" cy="-54.95" r="3"/>
+    <circle cx="-388.95" cy="-161.11" r="3"/>
+    <circle cx="-334" cy="-256.29" r="3"/>
+    <circle cx="-256.29" cy="-334" r="3"/>
+    <circle cx="-161.11" cy="-388.95" r="3"/>
+    <circle cx="-54.95" cy="-417.4" r="3"/>
+  </g>
+
+  <!-- Sen hai lớp: lớp sau đỏ thẫm, lớp trước hồng, so le nửa cánh. -->
+  <g fill="#8f2f47" stroke="#d9b45a" stroke-width=".9">
+    <use href="#petal-back" transform="rotate(5.63)"/>
+    <use href="#petal-back" transform="rotate(16.88)"/>
+    <use href="#petal-back" transform="rotate(28.13)"/>
+    <use href="#petal-back" transform="rotate(39.38)"/>
+    <use href="#petal-back" transform="rotate(50.63)"/>
+    <use href="#petal-back" transform="rotate(61.88)"/>
+    <use href="#petal-back" transform="rotate(73.13)"/>
+    <use href="#petal-back" transform="rotate(84.38)"/>
+    <use href="#petal-back" transform="rotate(95.63)"/>
+    <use href="#petal-back" transform="rotate(106.88)"/>
+    <use href="#petal-back" transform="rotate(118.13)"/>
+    <use href="#petal-back" transform="rotate(129.38)"/>
+    <use href="#petal-back" transform="rotate(140.63)"/>
+    <use href="#petal-back" transform="rotate(151.88)"/>
+    <use href="#petal-back" transform="rotate(163.13)"/>
+    <use href="#petal-back" transform="rotate(174.38)"/>
+    <use href="#petal-back" transform="rotate(185.63)"/>
+    <use href="#petal-back" transform="rotate(196.88)"/>
+    <use href="#petal-back" transform="rotate(208.13)"/>
+    <use href="#petal-back" transform="rotate(219.38)"/>
+    <use href="#petal-back" transform="rotate(230.63)"/>
+    <use href="#petal-back" transform="rotate(241.88)"/>
+    <use href="#petal-back" transform="rotate(253.13)"/>
+    <use href="#petal-back" transform="rotate(264.38)"/>
+    <use href="#petal-back" transform="rotate(275.63)"/>
+    <use href="#petal-back" transform="rotate(286.88)"/>
+    <use href="#petal-back" transform="rotate(298.13)"/>
+    <use href="#petal-back" transform="rotate(309.38)"/>
+    <use href="#petal-back" transform="rotate(320.63)"/>
+    <use href="#petal-back" transform="rotate(331.88)"/>
+    <use href="#petal-back" transform="rotate(343.13)"/>
+    <use href="#petal-back" transform="rotate(354.38)"/>
+  </g>
+  <g stroke="#d9b45a" stroke-width=".9">
+    <g transform="rotate(0)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(11.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(22.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(33.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(45)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(56.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(67.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(78.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(90)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(101.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(112.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(123.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(135)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(146.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(157.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(168.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(180)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(191.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(202.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(213.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(225)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(236.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(247.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(258.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(270)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(281.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(292.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(303.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(315)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(326.25)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(337.5)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+    <g transform="rotate(348.75)"><use href="#petal-front" fill="#c4566c"/><use href="#petal-glow" fill="#eaa0ab" stroke="none"/><path d="M0-350V-384" stroke="#7a2338" stroke-width=".8"/></g>
+  </g>
+
+  <!-- Dải cầu vồng năm sắc ôm sát cung điện. -->
+  <g fill="none" stroke-width="2.5">
+    <circle r="334.25" stroke="#ece6d8"/>
+    <circle r="336.75" stroke="#e0aa3e"/>
+    <circle r="339.25" stroke="#b8352b"/>
+    <circle r="341.75" stroke="#2f8a5c"/>
+    <circle r="344.25" stroke="#3d6bb3"/>
+  </g>
+  <circle r="346" fill="none" stroke="#d9b45a" stroke-width="1.6"/>
+</svg>

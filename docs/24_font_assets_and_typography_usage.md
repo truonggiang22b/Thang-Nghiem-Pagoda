@@ -37,6 +37,7 @@ Lưu ý pháp lý:
 | `NVN Morning Calm` | `font_chu/NVN Morning Calm/NVN Morning Calm.ttf` | Display cổ kính, đậm nét, hơi bia ký | Candidate tốt cho hero title/section title ngắn nếu kiểm thử render tiếng Việt đạt |
 | `SVN-Famous` | `font_chu/SVN-Famous/SVN-Famous.otf` | Serif display thanh, sang, ít cực đoan hơn | Candidate cho hero title phụ, quote ngắn, visual title nếu cần khác Cormorant |
 | `SVN-Sigokae` | `font_chu/SVN-Sigokae/SVN-Sigokae.otf` | Serif cổ điển, mềm, có khí chất heritage | Candidate mạnh nhất cho heading/hero nếu cần font local có bản sắc hơn Cormorant |
+| `Big Shoulders Stencil Display` | `font_chu/Big Shoulders Stencil Display/BigShouldersStencilDisplay-VF.ttf` | Chữ hẹp, nét đứt như khắc ấn; mỗi âm tiết được kéo vừa một ô vuông thành ấn triện | Chỉ dùng cho ấn triện trên trang `bat-nha-tam-kinh.html`, thay tạm cho phông Điền Thể (FontZin, thương mại, chưa mua). Giấy phép SIL OFL 1.1 (kèm `OFL.txt`), được self-host và dùng thương mại |
 
 ## Phân cấp typography chính thức
 
