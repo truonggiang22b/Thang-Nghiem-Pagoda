@@ -39,9 +39,15 @@ Phạm vi: khối `.bn-om-seat` trong HTML, các quy tắc `.bn-om-*` / `.om-*` 
 | Quầng sau chữ | Quầng vàng nhòe, độ đậm .2 → .75, thở 8 giây | Giữ, dịu hơn: độ đậm .15 → .5 |
 | Nguyệt luân | Nền trong suốt, viền kem 1,6 | Nền ánh trăng nhạt, một viền vàng mảnh, thêm một viền mờ phía trong |
 | Ngũ sắc | 5 vòng kẻ mảnh, sắc cạnh | Một quầng sáng năm màu nhòe nhẹ, độ đậm thấp, quanh trăng |
-| Đài sen | 25 cánh hồng kẹo, đai chấm bi | Nét vàng mảnh cùng phong cách hoa sen phần Hồi hướng; lòng cánh đỏ son trầm thật nhạt; 7 cánh trước, 6 cánh sau, một hàng cánh úp ngắn chỉ có nét; một đường đế mảnh; hẹp và thấp hơn để trăng làm trọng tâm |
+| Đài sen | 25 cánh giống hệt nhau, đai chấm bi to | Kiểu tòa sen thangka (xem "Cập nhật: đài sen"): 6 cánh sau sẫm, 7 cánh trước chuyển sắc đỏ thẫm → hồng → trắng ngà ở mũi có nét sáng bên trong, dải cánh úp rộng chồng nhau làm tầng dưới, một đường đế vàng mảnh; hẹp và thấp hơn để trăng làm trọng tâm |
 | Tia nền | `repeating-conic-gradient` độ đậm .09 | Độ đậm .045 |
 | Chớp sáng (`om-flare`), vệt lướt (`om-sweep`) | Có | Bỏ cả phần tử lẫn keyframes |
+
+### Cập nhật: đài sen
+
+Bản đầu tiên vẽ đài sen bằng nét vàng, lòng đỏ nâu trầm. Chủ dự án thấy vẫn thô và không hòa với độ chi tiết của trang. Nhận định ban đầu rằng màu hồng là "ngoài bảng màu" là sai: vòng sen trong mandala của chính trang dùng `#c4566c` và `#8f2f47`; cái thô của bản gốc nằm ở hình dáng, không ở màu.
+
+Đã dựng thử ba kiểu cạnh nhau (A theo vòng sen mandala, B theo tòa sen thangka, C sơn son thếp vàng). Chủ dự án chọn **B**: cùng lối vẽ với tòa sen của Phật Mẫu trong tranh thangka ngay bên dưới, mềm và tinh, không lặp y hệt mô-típ mandala.
 
 Chuyển động, khi người xem không yêu cầu giảm chuyển động:
 
