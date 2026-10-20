@@ -188,7 +188,9 @@ html:has(.page-bat-nha) { background: var(--night-950, #0b0a17); }
 }
 
 /*
-  Chữ Om trên nguyệt luân và đài sen. Trạng thái gốc là hình hoàn chỉnh (dùng luôn cho chế độ giảm chuyển động);
+  Chữ Om trên nguyệt luân và đài sen, hướng "tinh giản, vàng lá"
+  (docs/superpowers/specs/2026-10-20-bat-nha-om-design.md).
+  Trạng thái gốc là hình hoàn chỉnh (dùng luôn cho chế độ giảm chuyển động);
   hiệu ứng mở đầu và nhịp thở chỉ thêm khi người xem không yêu cầu giảm chuyển động.
   Mọi chuyển động là của phần tử bên trong SVG nên được vẽ lại từ vector, chữ Om không bị nhòe.
 */
@@ -203,7 +205,7 @@ html:has(.page-bat-nha) { background: var(--night-950, #0b0a17); }
   width: 190%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  background: repeating-conic-gradient(from 0deg, rgba(240, 176, 74, .09) 0deg 1.2deg, transparent 1.2deg 7.5deg);
+  background: repeating-conic-gradient(from 0deg, rgba(240, 176, 74, .045) 0deg 1.2deg, transparent 1.2deg 7.5deg);
   -webkit-mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
   mask-image: radial-gradient(circle closest-side, #000 25%, transparent 100%);
   pointer-events: none;
@@ -211,36 +213,32 @@ html:has(.page-bat-nha) { background: var(--night-950, #0b0a17); }
 
 .bn-om-art { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
 
-.bn-om-art .om-flare,
-.bn-om-art .om-rainbow,
+.bn-om-art .om-aura,
 .bn-om-art .om-moon,
 .bn-om-art .om-moon-halo,
 .bn-om-art .om-lotus { transform-box: fill-box; transform-origin: center; }
 
-.bn-om-art .om-flare { opacity: 0; }
-.bn-om-art .om-rainbow { opacity: .75; }
-.bn-om-art .om-moon-halo { opacity: .35; }
-.bn-om-art .om-glow { opacity: .45; }
+.bn-om-art .om-aura { opacity: .3; }
+.bn-om-art .om-moon-halo { opacity: .15; }
+.bn-om-art .om-glow { opacity: .15; }
 .bn-om-art .om-trace { opacity: 0; stroke-dasharray: 1; }
-.bn-om-art .om-sweep { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bn-om-seat::before { animation: bn-fade-in 2s ease 2.6s both, bn-spin 600s linear infinite; }
   .bn-om-art .om-moon { animation: bn-om-rise 1.6s var(--motion-curve) both; }
   .bn-om-art .om-lotus { animation: bn-om-rise 1.6s var(--motion-curve) .2s both; }
   .bn-om-art .om-trace { animation: bn-om-trace 2.4s cubic-bezier(.45, 0, .25, 1) .5s both; }
-  .bn-om-art .om-fill { animation: bn-fade-in 1.3s ease 2.1s both; }
-  .bn-om-art .om-rainbow { animation: bn-om-ring 1.4s var(--motion-curve) 2.7s both; }
-  .bn-om-art .om-flare { animation: bn-om-flare 1.8s ease-out 2.9s both; }
-  /* Ba nhịp dưới cùng chu kỳ 8 giây với lời "Hít vào… / Thở ra…": sáng nhất và vệt sáng lướt qua ở cuối hơi hít vào. */
+  .bn-om-art .om-fill,
+  .bn-om-art .om-glow-wrap { animation: bn-fade-in 1.3s ease 2.1s both; }
+  .bn-om-art .om-aura { animation: bn-om-aura 1.6s var(--motion-curve) 2.7s both; }
+  /* Hai nhịp dưới cùng chu kỳ 8 giây với lời "Hít vào… / Thở ra…": sáng nhất ở cuối hơi hít vào. */
   .bn-om-art .om-glow { animation: bn-om-glow 8s ease-in-out infinite; }
   .bn-om-art .om-moon-halo { animation: bn-om-halo 8s ease-in-out infinite; }
-  .bn-om-art .om-sweep { animation: bn-om-sweep 8s ease-in-out infinite; }
 }
 
 @keyframes bn-fade-in { from { opacity: 0; } }
 @keyframes bn-om-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes bn-om-ring { from { opacity: 0; transform: scale(.82); } }
+@keyframes bn-om-aura { from { opacity: 0; transform: scale(.9); } }
 
 @keyframes bn-om-trace {
   0% { opacity: 1; stroke-dashoffset: 1; }
@@ -248,27 +246,14 @@ html:has(.page-bat-nha) { background: var(--night-950, #0b0a17); }
   100% { opacity: 0; stroke-dashoffset: 0; }
 }
 
-@keyframes bn-om-flare {
-  0% { opacity: 0; transform: scale(.4); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-
 @keyframes bn-om-glow {
-  0%, 100% { opacity: .2; }
-  50% { opacity: .75; }
+  0%, 100% { opacity: .15; }
+  50% { opacity: .5; }
 }
 
 @keyframes bn-om-halo {
-  0%, 100% { opacity: .2; transform: scale(.96); }
-  50% { opacity: .6; transform: scale(1.04); }
-}
-
-@keyframes bn-om-sweep {
-  0%, 42% { opacity: 0; transform: translateX(0); }
-  45% { opacity: 1; }
-  60% { opacity: 1; transform: translateX(230px); }
-  62%, 100% { opacity: 0; transform: translateX(230px); }
+  0%, 100% { opacity: .15; transform: scale(.97); }
+  50% { opacity: .45; transform: scale(1.03); }
 }
 
 .bn-breath-cue {
