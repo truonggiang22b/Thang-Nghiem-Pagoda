@@ -12,7 +12,16 @@ const w = loadDemoScripts([
 ]);
 const view = w.ThangNghiemBanTonView;
 const records = w.ThangNghiemBanTon.banTonData;
-const kctd = records.find((r) => r.id === 'kim-cuong-tat-doa');
+const kctdThat = records.find((r) => r.id === 'kim-cuong-tat-doa');
+// Từ 21/10/2026 dữ liệu thật đã được duyệt công khai; các test về cơ chế duyệt dùng bản nháp giả lập dựng từ dữ liệu thật.
+const banNhap = (r) => ({
+  ...r,
+  phoThong: { ...r.phoThong, trangThai: 'cho-duyet' },
+  chuyenSau: r.chuyenSau && { ...r.chuyenSau, trangThai: 'nhap' },
+  anh: (r.anh || []).map((image) => ({ ...image, daXacNhan: false }))
+});
+const kctd = banNhap(kctdThat);
+const recordsNhap = records.map(banNhap);
 const ctx = (preview) => ({
   preview,
   holyDays: w.ThangNghiemPhatSu.holyDaysData,
@@ -27,14 +36,14 @@ const section = (out, id) => {
 };
 
 test('danh sách công khai không có vị chưa duyệt và không có ô giữ chỗ', () => {
-  const out = view.renderList(records, ctx(false));
+  const out = view.renderList(recordsNhap, ctx(false));
   assert.ok(!out.includes('Kim Cương Tát Đỏa'));
   assert.ok(out.includes('phat-su.html'));
   assert.ok(!/đang cập nhật|sẽ cập nhật/i.test(out));
 });
 
 test('thẻ ở danh sách xem nháp dùng ảnh nhỏ, đúng vị trí lấy nét, giữ xem-nhap', () => {
-  const out = view.renderList(records, ctx(true));
+  const out = view.renderList(recordsNhap, ctx(true));
   assert.ok(out.includes('Kim Cương Tát Đỏa'));
   assert.ok(out.includes('Bồ Tát'));
   assert.ok(out.includes('Bản nháp – chờ nhà chùa duyệt'));
@@ -424,4 +433,14 @@ test('Quán Thế Âm: mọi chương Tìm hiểu sâu đều có ảnh minh h�
     else assert.ok(c.images.length > 0, `chương ${c.id} chưa có ảnh`);
   });
   assert.ok(list.reduce((n, c) => n + c.images.length, 0) >= 27);
+});
+
+test('dữ liệu thật đã duyệt: danh sách và trang chi tiết công khai hiện đủ ba vị, ảnh, phần Tìm hiểu sâu, không có nhãn nháp', () => {
+  const list = view.renderList(records, ctx(false));
+  ['Kim Cương Tát Đỏa', 'Văn Thù Sư Lợi Bồ Tát', 'Quán Thế Âm Bồ Tát'].forEach((ten) => assert.ok(list.includes(ten), ten));
+  records.forEach((r) => {
+    const out = view.renderDetail(r, ctx(false));
+    ['id="bt-chuyen-sau"', 'id="bt-nhan-biet"', 'id="bt-bo-suu-tap"', '.webp'].forEach((part) => assert.ok(out.includes(part), `${r.id}: ${part}`));
+    assert.ok(!out.includes('Bản nháp') && !out.includes('Ảnh chờ nhà chùa xác nhận'), `${r.id} còn nhãn nháp`);
+  });
 });

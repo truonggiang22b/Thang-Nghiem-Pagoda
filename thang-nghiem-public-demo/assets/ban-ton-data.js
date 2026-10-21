@@ -33,7 +33,7 @@
       nhom: 'bo-tat',
       thuTu: 1,
       phoThong: {
-        trangThai: 'cho-duyet',
+        trangThai: 'da-duyet',
         tomLuoc: 'Vị bản tôn của sự thanh tịnh hóa trong Mật tông; tên Phạn Vajrasattva nghĩa là “hữu tình kim cương”.',
         yNghia: 'Tên Phạn Vajrasattva ghép từ vajra, tức kim cương, biểu trưng cho sự bền chắc không gì phá hoại được, và sattva, tức chúng sinh, cũng chỉ bậc dũng mãnh. Trong Mật tông, Kim Cương Tát Đỏa là vị bản tôn gắn với sự thanh tịnh hóa: hành giả nương vào hình tướng và chân ngôn của Ngài để sám hối, gột rửa nghiệp chướng và những giới nguyện đã sai phạm, trước khi bước vào các pháp tu sâu hơn.\n\nỞ Mật giáo Đông Á (Hán truyền và Chân Ngôn tông Nhật Bản), Ngài được tôn là vị tổ thứ hai của Mật giáo, sau Đức Đại Nhật Như Lai, và được xem là mặt Mật giáo của Bồ Tát Phổ Hiền.',
         hanhNguyen: [
@@ -76,7 +76,7 @@
         }
       },
       chuyenSau: {
-        trangThai: 'nhap',
+        trangThai: 'da-duyet',
         hinhTuong: {
           mauThan: 'Thân màu trắng, tướng an tịnh (theo tranh thangka Tây Tạng).',
           tuThe: 'Ngồi kiết già trên tòa sen, đội mũ báu, mang trang sức như các vị Bồ Tát.',
@@ -110,7 +110,7 @@
           giayPhep: 'Đã được phép sử dụng',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-tay-tang-the-ky-18',
@@ -127,7 +127,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'mu-bau-ngu-phuong-phat',
@@ -144,7 +144,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-kashmir-the-ky-8',
@@ -161,7 +161,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-java-the-ky-8',
@@ -178,7 +178,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-trung-hoa-doi-duong',
@@ -195,7 +195,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-tay-tang-the-ky-11',
@@ -212,7 +212,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 8%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-campuchia-the-ky-12',
@@ -229,7 +229,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-man-da-la',
@@ -246,7 +246,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-the-ky-19',
@@ -263,7 +263,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-tu-xuyen',
@@ -280,7 +280,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         }
       ],
       lienKetNgoai: [
@@ -349,7 +349,7 @@
       nhom: 'bo-tat',
       thuTu: 2,
       phoThong: {
-        trangThai: 'cho-duyet',
+        trangThai: 'da-duyet',
         tomLuoc: 'Vị Bồ Tát tiêu biểu cho trí tuệ; tên Phạn Mañjuśrī được dịch nghĩa là Diệu Đức, Diệu Cát Tường.',
         yNghia: 'Văn Thù Sư Lợi là tên Phạn Mañjuśrī đọc theo âm Hán, cũng phiên là Mạn Thù Thất Lợi. Sách Phiên dịch danh nghĩa tập dịch nghĩa là Diệu Đức, và dẫn Tây Vực ký dịch là Diệu Cát Tường. Kinh điển thường gọi Ngài là Văn Thù Sư Lợi Đồng Chân, tức mang hình tướng đồng tử, và Văn Thù Sư Lợi Pháp Vương Tử.\n\nNgài là vị Bồ Tát tiêu biểu cho trí tuệ. Theo các nhà Hoa Nghiêm, Văn Thù và Phổ Hiền là hai vị Bồ Tát hầu hai bên Đức Phật Tỳ Lô Giá Na, hợp thành Hoa Nghiêm Tam Thánh: Văn Thù tiêu biểu cho lòng tin, sự hiểu và trí tuệ, Phổ Hiền tiêu biểu cho hạnh nguyện và sự thực hành. Tranh tượng cũng thường đặt hai Ngài hai bên Đức Thích Ca, gọi là Thích Ca Tam Tôn. Vì tiêu biểu cho trí tuệ, Ngài còn được xưng tán là Đại Trí Văn Thù Sư Lợi Bồ Tát. Trong Kinh Hoa Nghiêm, Ngài là vị thiện tri thức đầu tiên chỉ đường cho Thiện Tài đồng tử; trong Kinh Duy Ma Cật, Ngài đến thăm bệnh cư sĩ Duy Ma Cật và tán thán sự im lặng của ông là thật sự vào pháp môn không hai.\n\nPhẩm Chư Bồ Tát Trụ Xứ của Kinh Hoa Nghiêm chép rằng ở phương Đông Bắc có núi Thanh Lương, nơi Bồ Tát Văn Thù cùng một vạn vị Bồ Tát thường thuyết pháp. Ngài Trừng Quán đời Đường giải thích núi Thanh Lương chính là Ngũ Đài Sơn ở Trung Hoa, vì thế Ngũ Đài Sơn được tôn là đạo tràng của Ngài.\n\nNgày vía Đức Văn Thù là mùng 4 tháng 4 âm lịch. Ngày này không có trong kinh mà theo truyền thống: tương truyền ngài Đỗ Thuận, Sơ tổ tông Hoa Nghiêm, là hóa thân của Bồ Tát Văn Thù, người đời sau lấy ngày sinh của ngài làm ngày đản sinh của Bồ Tát.',
         hanhNguyen: [
@@ -398,7 +398,7 @@
         }
       },
       chuyenSau: {
-        trangThai: 'nhap',
+        trangThai: 'da-duyet',
         hinhTuong: {
           mauThan: 'Thân màu uất kim, tức vàng nghệ (Kinh Đại Nhật); tranh Tây Tạng thường vẽ thân vàng cam như màu nghệ tươi. Cũng có dạng thân trắng, như bức tranh thời Minh ở trang này.',
           tuThe: 'Hình đồng tử, đầu có năm búi tóc, ngồi trên tòa sen trắng (Kinh Đại Nhật). Tranh tượng Đông Á thường vẽ Ngài cưỡi sư tử; tượng Ấn Độ và Tây Tạng phần nhiều ngồi kiết già trên tòa sen.',
@@ -431,7 +431,7 @@
           giayPhep: 'Đã được phép sử dụng',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-rigsum-gonpo',
@@ -448,7 +448,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-situ-panchen',
@@ -465,7 +465,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-a-ra-ba-gia-na',
@@ -482,7 +482,7 @@
           giayPhep: 'Phạm vi công cộng',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-ngu-ke-cuoi-su-tu',
@@ -499,7 +499,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-nepal-the-ky-15',
@@ -516,7 +516,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-trung-hoa-vinh-lac',
@@ -533,7 +533,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-ngu-ke-nha-lieu',
@@ -550,7 +550,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-go-bac-tong',
@@ -567,7 +567,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-bat-ke-nhat-ban',
@@ -584,7 +584,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-bengal-the-ky-11',
@@ -601,7 +601,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-java-sen-xanh',
@@ -618,7 +618,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-dong-tu-cuoi-su-tu',
@@ -635,7 +635,7 @@
           giayPhep: 'Phạm vi công cộng',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-nha-minh',
@@ -652,7 +652,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-tam-thanh',
@@ -669,7 +669,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-gokei-the-ky-18',
@@ -686,7 +686,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-in-don-hoang',
@@ -703,7 +703,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-kiyohara-yukinobu',
@@ -720,7 +720,7 @@
           giayPhep: 'Phạm vi công cộng',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         }
       ],
       lienKetNgoai: [
@@ -837,7 +837,7 @@
       nhom: 'bo-tat',
       thuTu: 3,
       phoThong: {
-        trangThai: 'cho-duyet',
+        trangThai: 'da-duyet',
         tomLuoc: 'Vị Bồ Tát Đại Bi, quán xét tiếng kêu cầu của chúng sinh mà cứu khổ; tên Phạn Avalokiteśvara được dịch là Quán Tự Tại.',
         yNghia: 'Tên Phạn Avalokiteśvara ghép từ avalokita (quán sát) và īśvara (tự tại), nên ngài Huyền Trang dịch là Quán Tự Tại, như câu mở đầu Bát Nhã Tâm Kinh: “Quán Tự Tại Bồ Tát hành thâm Bát Nhã Ba La Mật Đa thời”. Một số bản kinh cổ ghi tên với chữ svara, nghĩa là âm thanh, nên ngài Cưu Ma La Thập dịch là Quán Thế Âm, ngài Trúc Pháp Hộ dịch là Quang Thế Âm. Người Việt quen gọi là Quán Âm hay Quan Âm.\n\nKinh Pháp Hoa, phẩm Phổ Môn giải thích danh hiệu: chúng sinh gặp khổ não, nghe danh Bồ Tát mà một lòng xưng niệm thì Quán Thế Âm liền quán xét âm thanh ấy, khiến đều được giải thoát. Phẩm kinh kể Ngài tùy người cần độ mà hiện thân Phật, Bích-chi-phật, Thanh văn, Phạm vương, vua, quan, cư sĩ, tỳ-kheo, phụ nữ, đồng nam, đồng nữ, trời, rồng…; cách đếm truyền thống gọi là ba mươi ba ứng thân, dù kinh không nêu con số này. Ngài còn được gọi là Thí Vô Úy, bậc ban sự không sợ hãi cho chúng sinh.\n\nTrong Kinh Hoa Nghiêm, Thiện Tài đồng tử đến núi Bổ Đát Lạc Ca (Potalaka) ở phương Nam để học hạnh Đại Bi với Bồ Tát Quán Tự Tại. Theo Kinh Quán Vô Lượng Thọ, Quán Thế Âm và Đại Thế Chí đứng hầu hai bên Đức Phật A Di Đà; trong mũ báu của Quán Thế Âm có một vị hóa Phật đứng. Người đời sau gọi bộ ba là Tây Phương Tam Thánh.\n\nHình ảnh quen thuộc với người Việt là Quán Âm cầm cành dương liễu và bình nước. Kinh Thỉnh Quán Thế Âm Bồ Tát tiêu phục độc hại Đà La Ni (ngài Trúc Nan Đề dịch đời Đông Tấn) kể khi thành Tỳ Xá Ly gặp dịch bệnh, dân chúng sắm cành dương và nước sạch (楊枝淨水) dâng lên Bồ Tát Quán Thế Âm, rồi Ngài nói chú cứu giúp. Kinh Đại Bi cũng ghi trong bốn mươi tay của Thiên Thủ Quán Âm có tay cầm cành dương, dành cho người cầu khỏi các bệnh trên thân.\n\nỞ Việt Nam, hình tượng Quán Âm gắn với các truyện Quán Âm Nam Hải (công chúa Diệu Thiện tu ở Hương Tích) và Quán Âm Thị Kính. Tượng Quán Thế Âm nghìn mắt nghìn tay chùa Bút Tháp (Bắc Ninh) được công nhận là Bảo vật quốc gia năm 2012. Theo Thiền môn nhật tụng, ngày vía Đức Quán Thế Âm là 19 tháng 2 (đản sinh), 19 tháng 6 (thành đạo) và 19 tháng 9 (xuất gia) âm lịch.',
         hanhNguyen: [
@@ -885,7 +885,7 @@
         }
       },
       chuyenSau: {
-        trangThai: 'nhap',
+        trangThai: 'da-duyet',
         hinhTuong: {
           tieuDe: 'Hình tướng bốn tay theo nghi quỹ',
           tomTat: 'Lục Tự Quán Âm: màu thân, tư thế, tay ấn và pháp khí theo nghi quỹ Tây Tạng',
@@ -1287,7 +1287,7 @@
           giayPhep: 'Đã được phép sử dụng',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-luc-tu-the-ky-19',
@@ -1304,7 +1304,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-but-thap',
@@ -1321,7 +1321,7 @@
           giayPhep: 'Ảnh chụp: Khangoii, giấy phép CC BY-SA 4.0',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-viet-nam-the-ky-7',
@@ -1338,7 +1338,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-nepal-the-ky-10',
@@ -1355,7 +1355,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-dai-ly-nhieu-tay',
@@ -1372,7 +1372,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-go-bac-tong',
@@ -1389,7 +1389,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-thap-nhat-dien-go',
@@ -1406,7 +1406,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 20%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-thanh-quan-am',
@@ -1423,7 +1423,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-nam-hai-duc-hoa',
@@ -1440,7 +1440,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-can-long',
@@ -1457,7 +1457,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-potala-the-ky-13',
@@ -1474,7 +1474,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-thien-thu-the-ky-14',
@@ -1491,7 +1491,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-thap-nhat-dien-1800',
@@ -1508,7 +1508,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'man-da-la-luc-tu',
@@ -1525,7 +1525,7 @@
           giayPhep: 'Phạm vi công cộng',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-thuy-nguyet-cao-ly',
@@ -1542,7 +1542,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-duong-lieu-the-ky-17',
@@ -1559,7 +1559,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-binh-duong-lieu-nha-minh',
@@ -1576,7 +1576,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-nhu-y-luan-kamakura',
@@ -1593,7 +1593,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-bach-y-nam-tong',
@@ -1610,7 +1610,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         // Ảnh minh họa cho các chương Tìm hiểu sâu (21/10/2026). Ảnh dùng trong chương không lặp lại ở bộ sưu tập;
         // loai 'minh-hoa' là ảnh chỉ dùng trong bài (ảnh chùa, đá khắc, tượng thờ đang được thờ).
@@ -1629,7 +1629,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'bich-hoa-ajanta-padmapani',
@@ -1646,7 +1646,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-sri-lanka-the-ky-8',
@@ -1663,7 +1663,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-karunamaya-nala',
@@ -1679,7 +1679,7 @@
           giayPhep: 'Ảnh chụp CC0',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'thangka-padmapani-the-ky-18',
@@ -1696,7 +1696,7 @@
           giayPhep: 'Phạm vi công cộng (PD-Art)',
           tieuDiem: '55% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'da-mani-rewalsar',
@@ -1711,7 +1711,7 @@
           giayPhep: 'Ảnh chụp: Christopher J. Fynn, giấy phép CC BY 4.0',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-nam-hai-pho-da',
@@ -1726,7 +1726,7 @@
           giayPhep: 'Ảnh chụp: Jakub Hałun, giấy phép CC BY-SA 3.0',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-dai-huu-champa',
@@ -1743,7 +1743,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'chua-mot-cot',
@@ -1758,7 +1758,7 @@
           giayPhep: 'Ảnh chụp: Jakub Hałun, giấy phép CC BY 4.0',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-quan-am-toa-son',
@@ -1775,7 +1775,7 @@
           giayPhep: 'Ảnh chụp: GV, giấy phép CC BY-SA 3.0',
           tieuDiem: '50% 25%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-quan-am-tong-tu',
@@ -1792,7 +1792,7 @@
           giayPhep: 'Phạm vi công cộng; ảnh chụp CC0',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-ngu-lam-quan-am',
@@ -1809,7 +1809,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         // Ảnh bổ sung đợt hai cho các chương Tìm hiểu sâu (21/10/2026, người dùng muốn phần mở rộng có nhiều hình hơn).
         {
@@ -1825,7 +1825,7 @@
           giayPhep: 'Wellcome Collection, giấy phép CC BY 4.0',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'kinh-phap-hoa-cao-ly',
@@ -1842,7 +1842,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'kinh-quan-vo-luong-tho-heian',
@@ -1859,7 +1859,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-thuy-nguyet-the-ky-11',
@@ -1876,7 +1876,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-tam-thanh-cao-ly',
@@ -1893,7 +1893,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-nghenh-tiep-kamakura',
@@ -1910,7 +1910,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 35%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-theu-thap-nhat-dien-1778',
@@ -1927,7 +1927,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-theu-thien-thu-nhat-ban',
@@ -1944,7 +1944,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 60%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-nhu-y-luan-go',
@@ -1961,7 +1961,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-bach-y-kamakura',
@@ -1978,7 +1978,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-su-tu-hong-nha-minh',
@@ -1995,7 +1995,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 30%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tuong-thuy-nguyet-dong-vang',
@@ -2012,7 +2012,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'tranh-in-chomeiji',
@@ -2029,7 +2029,7 @@
           giayPhep: 'Phạm vi công cộng (CC0)',
           tieuDiem: '50% 40%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'dong-huong-tich',
@@ -2043,7 +2043,7 @@
           giayPhep: 'Ảnh chụp: lumoplank, CC0',
           tieuDiem: '50% 45%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         },
         {
           id: 'kinh-luan-swayambhunath',
@@ -2057,7 +2057,7 @@
           giayPhep: 'Ảnh chụp: Jorge Láscar, giấy phép CC BY 2.0',
           tieuDiem: '50% 50%',
           quyenDung: 'duoc-phep',
-          daXacNhan: false
+          daXacNhan: true
         }
       ],
       lienKetNgoai: [
