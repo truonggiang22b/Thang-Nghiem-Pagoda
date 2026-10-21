@@ -44,6 +44,8 @@ Website mới được định hướng là một cổng thông tin Phật sự,
 | `23_stitch_generation_workflow.md` | Quy trình dùng Stitch, tạo biến thể và checklist nghiệm thu |
 | `24_font_assets_and_typography_usage.md` | Kiểm kê font trong `font_chu`, phân vai font local và quy tắc typography |
 | `25_danh_gia_hien_trang_va_huong_phat_trien.md` | Hiện trạng bản demo, phân vai với `thangnghiem.vn`, phạm vi điều chỉnh, khuôn khổ kỹ thuật và lộ trình |
+| `26_tu_lieu_thangnghiem_vn_va_nghiep_vu_quan_tri.md` | Bộ tư liệu thu từ `thangnghiem.vn`, cách nhà chùa đang tổ chức Phật sự và nhận đăng ký, nghiệp vụ quản trị cần có |
+| `27_ra_soat_luong_chinh_va_viec_tiep_theo.md` | Rà soát từng trang ngày 21/10/2026, Phật sự tại chùa và Thư viện ảnh đã làm, việc tiếp theo và câu hỏi cho nhà chùa |
 
 ### Thứ tự đọc đề xuất
 

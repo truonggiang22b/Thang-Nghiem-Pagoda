@@ -176,6 +176,6 @@ Thời lượng dưới đây là ước lượng thô cho một lập trình vi
 - Đã sửa trên website (20/10/2026): “cúng ràng” → “cúng dàng”, “sam cứu” → “tham cứu”. Cần báo đơn vị vận hành `thangnghiem.vn` sửa tương ứng.
 - TODO: Xin phép sử dụng 9 ảnh minh họa lấy từ bài Lịch sử chùa trên `thangnghiem.vn`, đặc biệt ảnh toàn cảnh có dấu “Lộc Du Ký” (ảnh của bên thứ ba).
 - TODO: Xin phép sử dụng ảnh chính điện làm ảnh đầu trang Lịch sử chùa (gốc 4472×2981, lấy từ bài “Chùa Thắng Nghiêm – nơi nuôi dưỡng thời trai trẻ của Đức Thánh Trần, phần 3” trên `thangnghiem.vn`; đã cắt bỏ phần người ở tiền cảnh).
-- TODO: Ảnh đầu trang của các trang còn lại đều rộng tối đa 1448 px nên mờ trên màn hình lớn; cần nhà chùa cung cấp ảnh gốc độ phân giải cao (ngang, từ 2560 px).
+- Đã xử lý (21/10/2026): ảnh đầu trang 6 trang con thay bằng ảnh album của chùa rộng 2560 px (xem `27_ra_soat_luong_chinh_va_viec_tiep_theo.md`, mục 3.3). Trang chủ vẫn dùng ảnh mặt tiền rộng 1448 px; khi có ảnh gốc độ phân giải cao thì thay.
 - TODO: Người duy trì kỹ thuật sau bàn giao (quyết định 6).
 - TODO: Danh sách 31 ngày lễ trong `assets/phat-su-data.js` cần người phụ trách Phật sự duyệt lại, đặc biệt các ngày vía có nhiều cách tính.
