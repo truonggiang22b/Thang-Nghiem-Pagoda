@@ -35,6 +35,20 @@ document.addEventListener('keydown', (event) => {
 });
 
 const revealItems = document.querySelectorAll('.reveal');
+// Các .reveal cùng khối cha hiện lệch nhau một chút (tối đa 6 bậc).
+const revealSteps = new Map();
+revealItems.forEach((item) => {
+  const step = revealSteps.get(item.parentElement) || 0;
+  item.style.setProperty('--reveal-step', String(Math.min(step, 5)));
+  revealSteps.set(item.parentElement, step + 1);
+});
+// Phần đã nằm trong màn hình lúc tải trang hiện ngay, không chờ hiệu ứng.
+const showNow = (item) => {
+  item.style.transition = 'none';
+  item.classList.add('is-visible');
+  void item.offsetWidth;
+  item.style.transition = '';
+};
 if ('IntersectionObserver' in window && !prefersReducedMotion) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -44,10 +58,32 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
       }
     });
   }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
+  revealItems.forEach((item) => {
+    if (item.getBoundingClientRect().top < window.innerHeight) showNow(item);
+    else observer.observe(item);
+  });
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
+
+// Nút lên đầu trang: hiện khi đã cuộn quá 1,5 màn hình (trang ngắn không bao giờ tới mức này).
+const toTop = document.createElement('button');
+toTop.type = 'button';
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', 'Lên đầu trang');
+toTop.innerHTML = '<span aria-hidden="true">↑</span>';
+document.body.appendChild(toTop);
+const updateToTop = () => toTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 1.5);
+updateToTop();
+window.addEventListener('scroll', updateToTop, { passive: true });
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  const main = document.querySelector('#main');
+  if (main) {
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+  }
+});
 
 document.querySelectorAll('[data-filter-group]').forEach((group) => {
   const buttons = group.querySelectorAll('.filter-btn');
@@ -78,15 +114,31 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
   });
 });
 
+// Các nghi lễ nhà chùa tiếp nhận; liên kết lien-he.html?nghi-le=<id>#form chọn sẵn nghi lễ trong form.
+const NGHI_LE = {
+  'quy-y': 'Quy y Tam Bảo',
+  'cau-an': 'Cầu an',
+  'cau-sieu': 'Cầu siêu',
+  'hang-thuan': 'Hằng thuận',
+  'nhap-trach': 'Nhập trạch – Động thổ',
+  'ta-mo': 'Tạ mộ – Điền hoàn',
+  'ban-khoan': 'Bán khoán – Chuộc khoán',
+  'cat-tien-duyen': 'Cắt tiền duyên',
+  'dua-vong': 'Đưa vong linh lên chùa'
+};
+const ritualHref = (id) => `lien-he.html?nghi-le=${encodeURIComponent(id)}#form`;
+
 // Danh sách nghi lễ ở trang chủ: nội dung từng mục nằm trong data-* của nút.
 const ritualCard = document.querySelector('.ritual-card');
 const ritualTabs = document.querySelectorAll('.ritual-tab');
 if (ritualCard && ritualTabs.length) {
   const ritualName = ritualCard.querySelector('#ritualName');
   const ritualText = ritualCard.querySelector('#ritualText');
+  const ritualCta = ritualCard.querySelector('#ritualCta');
   const selectRitual = (tab) => {
     ritualTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
     ritualCard.setAttribute('aria-labelledby', tab.id);
+    if (ritualCta && NGHI_LE[tab.dataset.nghiLe]) ritualCta.href = ritualHref(tab.dataset.nghiLe);
     const update = () => {
       ritualName.textContent = tab.dataset.ritual;
       ritualText.textContent = tab.dataset.text;
@@ -112,6 +164,15 @@ if (ritualCard && ritualTabs.length) {
       selectRitual(next);
     });
   });
+}
+
+// Đến form liên hệ từ một nghi lễ: chọn sẵn mục "Nghi lễ" và ghi tên nghi lễ vào đầu lời nhắn.
+const contactNeed = document.querySelector('#contactNeed');
+const ritualParam = new URLSearchParams(window.location.search).get('nghi-le');
+if (contactNeed && NGHI_LE[ritualParam]) {
+  contactNeed.value = 'Nghi lễ';
+  const message = document.querySelector('#contactMessage');
+  if (message && !message.value) message.value = `Nghi lễ: ${NGHI_LE[ritualParam]}\n`;
 }
 
 document.querySelectorAll('form[data-validate]').forEach((form) => {

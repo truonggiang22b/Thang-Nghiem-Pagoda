@@ -2,6 +2,10 @@
   const data = window.ThangNghiemPhatSu;
   const amLich = window.ThangNghiemAmLich;
   if (!data || !amLich) return;
+  // Phật sự tại chùa (không bắt buộc): đánh dấu trên lịch tháng và thêm dòng ở khung "Hôm nay".
+  const chuaData = window.ThangNghiemPhapHoiChua;
+  const chuaCore = window.ThangNghiemPhatSuChuaCore;
+  const chuaView = window.ThangNghiemPhatSuChuaView;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DAY_MS = 86400000;
@@ -187,6 +191,9 @@
       const when = daysLeft === 0 ? 'Hôm nay' : `Còn ${daysLeft} ngày · ${capitalize(weekdayDate.format(upcoming.next))}`;
       nextHtml = `<p class="today-next">Ngày lễ sắp tới<a href="${detailHref(upcoming)}">${html(upcoming.title)}</a>${html(when)}</p>`;
     }
+    if (chuaCore && chuaView && chuaData) {
+      nextHtml += chuaView.renderTodayLine(chuaCore.lichNam(chuaData.phapHoiData, today, amLich)[0]);
+    }
     panel.innerHTML = `
       <p class="today-label">Hôm nay</p>
       <p class="today-day">${today.getDate()}</p>
@@ -206,6 +213,10 @@
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const offset = (new Date(year, month, 1).getDay() + 6) % 7;
     const cells = [];
+    // Khoảng ngày các Phật sự tại chùa quanh năm âm lịch của tháng đang xem.
+    const chuaRanges = chuaCore && chuaData
+      ? chuaCore.khoangQuanhNam(chuaData.phapHoiData, amLich.solarToLunar(new Date(year, month, 15)).year, amLich)
+      : [];
 
     for (let index = 0; index < offset; index += 1) {
       cells.push('<span class="calendar-day is-empty" aria-hidden="true"></span>');
@@ -215,15 +226,18 @@
       const date = new Date(year, month, day);
       const lunar = amLich.solarToLunar(date);
       const holy = holyDayOn(date, lunar);
+      const chua = chuaCore ? chuaCore.dipTrongNgay(chuaRanges, date) : [];
       const isToday = date.getTime() === today.getTime();
       const classes = ['calendar-day'];
       if (isToday) classes.push('is-today');
       if (lunar.day === 1 || lunar.day === 15) classes.push('is-lunar-key');
       if (holy) classes.push('has-holy');
+      if (chua.length) classes.push('has-chua');
       const lunarText = lunar.day === 1 ? `${lunar.day}/${lunar.month}${lunar.leap ? 'N' : ''}` : String(lunar.day);
-      const spoken = `âm lịch ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' nhuận' : ''}${holy ? `, ${holy.title}` : ''}`;
+      const names = [holy && holy.title, ...chua.map((dip) => dip.ten)].filter(Boolean);
+      const spoken = `âm lịch ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' nhuận' : ''}${names.length ? `, ${names.join(', ')}` : ''}`;
       cells.push(
-        `<span class="${classes.join(' ')}"${holy ? ` title="${html(holy.title)}"` : ''}${isToday ? ' aria-current="date"' : ''}>` +
+        `<span class="${classes.join(' ')}"${names.length ? ` title="${html(names.join(' · '))}"` : ''}${isToday ? ' aria-current="date"' : ''}>` +
         `<b>${day}</b><small>${lunarText}</small><span class="sr-only">${html(spoken)}</span></span>`
       );
     }
@@ -257,11 +271,17 @@
   function initDetailPage() {
     const target = document.querySelector('[data-holy-detail]');
     if (!target) return;
-    const slug = new URLSearchParams(window.location.search).get('slug');
+    const params = new URLSearchParams(window.location.search);
+    // Trang chi tiết Phật sự tại chùa (?dip=) do phat-su-chua-page.js dựng.
+    if (params.has('dip')) return;
+    const slug = params.get('slug');
     const item = holyDays.find((entry) => entry.slug === slug);
+    const crumb = (last) => '<nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="index.html">Trang chủ</a></li>'
+      + `<li><a href="phat-su.html">Lịch Phật sự</a></li><li aria-current="page">${html(last)}</li></ol></nav>`;
 
     if (!item) {
       target.innerHTML = `
+        ${crumb('Không tìm thấy')}
         <p class="card-kicker">Ngày lễ Phật giáo</p>
         <h1>Không tìm thấy ngày lễ</h1>
         <p>Đường dẫn có thể đã thay đổi. Quý Phật tử vui lòng xem lại danh sách các ngày lễ trong năm.</p>
@@ -274,7 +294,17 @@
     const solarRow = item.next
       ? `<div><dt>Dương lịch sắp tới</dt><dd>${html(capitalize(weekdayDate.format(item.next)))}</dd></div>`
       : '';
+    // Dẫn sang trang của vị bản tôn có ngày vía này (nếu đã được duyệt hoặc đang xem nháp).
+    const btCore = window.ThangNghiemBanTonCore;
+    const btData = window.ThangNghiemBanTon;
+    const btPreview = btCore ? btCore.isPreview(window.location.search) : false;
+    const banTonLinks = btCore && btData
+      ? btCore.banTonForHolyDay(btData.banTonData, item.slug, btPreview).map((record) => (
+        `<a class="btn btn-secondary" href="${html(btCore.withPreview(`ban-ton.html?slug=${encodeURIComponent(record.id)}`, btPreview))}">Tìm hiểu về ${html(record.ten)}</a>`
+      )).join('')
+      : '';
     target.innerHTML = `
+      ${crumb(item.title)}
       <p class="card-kicker">Ngày lễ Phật giáo</p>
       <h1>${html(item.title)}</h1>
       <p>${html(item.meaning)}</p>
@@ -284,6 +314,7 @@
       </dl>
       <div class="hero-actions">
         <a class="btn btn-primary" href="phat-su.html#ngay-le">Quay lại lịch</a>
+        ${banTonLinks}
         <a class="btn btn-secondary" href="https://thangnghiem.vn/tin-tuc?cat=phat-phap" target="_blank" rel="noopener"><span class="ext">Đọc bài Phật pháp</span></a>
       </div>
     `;

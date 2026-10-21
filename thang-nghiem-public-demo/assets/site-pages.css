@@ -87,6 +87,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Font Cormorant mặc định dùng số kiểu cổ ("1" giống "ı"); dùng số thẳng hàng trên toàn site. */
+body { font-variant-numeric: lining-nums; }
+
 body::selection { background: rgba(143, 51, 38, .24); }
 [id] { scroll-margin-top: 84px; }
 a { color: inherit; text-decoration: none; }
@@ -834,7 +837,12 @@ input:focus, textarea:focus, select:focus { outline: 2px solid rgba(168, 134, 42
 /* ---------- Chuyển động ---------- */
 
 /* Chỉ ẩn để hiện dần khi JavaScript đã chạy; thiếu JS thì nội dung vẫn hiển thị. */
-.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 700ms var(--motion-curve), transform 700ms var(--motion-curve); }
+.js .reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms var(--motion-curve), transform 420ms var(--motion-curve);
+  transition-delay: calc(var(--reveal-step, 0) * 60ms);
+}
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Màn hình nhỏ ---------- */
@@ -1193,4 +1201,968 @@ ol.work-list li::before { content: counter(work) "."; top: 11px; left: 0; width:
   .calendar-day b { font-size: 14px; }
   .calendar-day small { font-size: 10px; }
   .calendar-day.has-holy::after { top: 5px; right: 5px; width: 6px; height: 6px; }
+}
+
+/* ---------- Chuyển trang liền mạch (View Transitions giữa các trang) ---------- */
+
+@view-transition { navigation: auto; }
+.header { view-transition-name: site-header; }
+::view-transition-old(site-header) { animation: none; opacity: 0; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root) { animation: vt-mo-di 200ms var(--motion-curve) both; }
+::view-transition-new(root) { animation: vt-hien-ra 280ms var(--motion-curve) both; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--motion-curve); }
+@keyframes vt-mo-di { to { opacity: 0; } }
+@keyframes vt-hien-ra { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Đường dẫn vị trí ---------- */
+
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 18px; padding: 0; list-style: none; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.breadcrumb li { display: inline-flex; align-items: center; color: var(--muted); }
+.breadcrumb li + li::before { content: "›"; margin: 0 10px; color: var(--sacred-gold-700); }
+.breadcrumb a { color: var(--deep-wood-950); border-bottom: 1px solid var(--line-gold); transition: border-color 200ms var(--motion-curve); }
+.breadcrumb a:hover { border-color: var(--laterite-red-700); }
+.page-hero .breadcrumb li, .bt-hero .breadcrumb li { color: rgba(250, 245, 236, .72); }
+.page-hero .breadcrumb a, .bt-hero .breadcrumb a { color: var(--ivory-50); border-color: rgba(212, 175, 55, .5); }
+.page-hero .breadcrumb li + li::before, .bt-hero .breadcrumb li + li::before { color: var(--sacred-gold-500); }
+
+/* ---------- Tiếp tục tìm hiểu ---------- */
+
+.next-steps-section { padding-block: clamp(48px, 6vw, 80px); }
+.next-steps-title { margin-bottom: 26px; color: var(--deep-wood-950); font-size: clamp(28px, 3vw, 38px); text-align: center; }
+.next-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+.next-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius);
+  background: var(--ivory-50);
+  box-shadow: var(--shadow-frame);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: transform 220ms var(--motion-curve), border-color 220ms var(--motion-curve);
+}
+
+.next-step:hover { transform: translateY(-2px); border-color: var(--sacred-gold-700); }
+.next-step:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 3px; }
+.next-step strong { display: block; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 22px; font-weight: 600; line-height: 1.2; }
+
+.next-step-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-gold);
+  border-radius: 50%;
+  background: var(--parchment-150);
+  position: relative;
+}
+
+.next-step-icon::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  background: var(--sacred-gold-700);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-calendar { --icon: url("icons/calendar.svg"); }
+.icon-ritual { --icon: url("icons/ritual.svg"); }
+.icon-lotus { --icon: url("icons/lotus.svg"); }
+.icon-scroll { --icon: url("icons/scroll.svg"); }
+.icon-retreat { --icon: url("icons/retreat.svg"); }
+.icon-contact { --icon: url("icons/contact.svg"); }
+.icon-audio { --icon: url("icons/audio.svg"); }
+.icon-gallery { --icon: url("icons/gallery.svg"); }
+
+/* ---------- Nút lên đầu trang ---------- */
+
+.to-top {
+  position: fixed;
+  z-index: 25;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(212, 175, 55, .7);
+  border-radius: 50%;
+  background: var(--deep-wood-950);
+  color: var(--ivory-50);
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 220ms var(--motion-curve), transform 220ms var(--motion-curve), visibility 220ms;
+}
+
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--sacred-gold-700); }
+.to-top:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .next-steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- Chư Phật và Bản tôn ---------- */
+
+:root {
+  /* Hoa văn mạn-đà-la nét vàng: thay cho ảnh khi chưa có ảnh được phép hiện, và làm hoa văn chìm ở đầu trang. */
+  --bt-mandala: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Ccircle cx='100' cy='100' r='80' stroke-opacity='.5'/%3E%3Crect x='46' y='46' width='108' height='108'/%3E%3Cpath d='M86 46v-8h28v8M86 154v8h28v-8M46 86h-8v28h8M154 86h8v28h-8'/%3E%3Ccircle cx='100' cy='100' r='42'/%3E%3Cpath d='M100 58c10 14 10 28 0 42-10-14-10-28 0-42zM100 142c10-14 10-28 0-42-10 14-10 28 0 42zM58 100c14-10 28-10 42 0-14 10-28 10-42 0zM142 100c-14-10-28-10-42 0 14 10 28 10 42 0z'/%3E%3Ccircle cx='100' cy='100' r='9'/%3E%3C/svg%3E");
+  --bt-frame: 0 24px 48px -28px rgba(0, 0, 0, .65);
+}
+
+.bt-ornament {
+  width: 100%;
+  aspect-ratio: var(--ratio, 4 / 5);
+  background: var(--deep-wood-900) var(--bt-mandala) center / 58% no-repeat;
+}
+
+/* ---------- Nhãn duyệt, dải xem nháp ---------- */
+
+.bt-preview-bar {
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--laterite-red-700);
+  color: var(--ivory-50);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+[data-ban-ton-list] > .bt-preview-bar { margin-bottom: clamp(28px, 4vw, 44px); }
+
+.bt-badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  border: 1px solid var(--laterite-red-700);
+  background: var(--ivory-50);
+  color: var(--laterite-red-700);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ---------- Nút mở ảnh lớn ---------- */
+
+.bt-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.bt-zoom img { display: block; width: 100%; height: auto; }
+
+.bt-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border: 1px solid rgba(212, 175, 55, .7);
+  background: rgba(26, 20, 17, .82);
+  color: var(--ivory-50);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms var(--motion-curve), transform 220ms var(--motion-curve);
+}
+
+.bt-zoom:hover .bt-zoom-hint,
+.bt-zoom:focus-visible .bt-zoom-hint { opacity: 1; transform: none; }
+.bt-zoom:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 4px; }
+
+.bt-license { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.bt-license .ext { border-bottom: 1px solid var(--line-gold); }
+
+/* ---------- Trang danh sách ---------- */
+
+.bt-group + .bt-group { margin-top: clamp(48px, 6vw, 72px); }
+.bt-group-title { margin-bottom: 24px; color: var(--deep-wood-950); font-size: clamp(30px, 3.4vw, 42px); }
+.bt-card { transition: transform 280ms var(--motion-curve), box-shadow 280ms var(--motion-curve); }
+.bt-card:hover { transform: translateY(-3px); box-shadow: 0 26px 46px -30px rgba(61, 30, 13, .7); }
+.bt-card-link { display: block; height: 100%; }
+.bt-card-link:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 4px; }
+.bt-card-figure { overflow: hidden; }
+.bt-card-figure img { aspect-ratio: 4 / 5; background: #ddd8cf; transition: transform 600ms var(--motion-curve); }
+.bt-card:hover .bt-card-figure img { transform: scale(1.03); }
+.card .bt-card-names { margin-top: 6px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 18px; font-style: italic; }
+.card .bt-card-upcoming { padding-top: 12px; border-top: 1px solid var(--line-ink); color: var(--deep-wood-950); font-size: 14px; }
+.bt-empty { padding: 22px; border: 1px solid var(--line-gold-soft); background: var(--ivory-50); text-align: center; }
+.bt-credit { margin-top: clamp(40px, 5vw, 56px); color: var(--muted); font-size: 13px; text-align: center; }
+.bt-credit .ext { border-bottom: 1px solid var(--line-gold); }
+
+/* ---------- Đầu trang chi tiết: nền gỗ trầm, hoa văn chìm, ảnh trong khung vàng ---------- */
+
+.bt-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(56px, 7vw, 104px) 0;
+  background:
+    radial-gradient(ellipse at 78% 40%, rgba(212, 175, 55, .16), transparent 58%),
+    linear-gradient(180deg, var(--deep-wood-950), var(--deep-wood-900));
+  color: var(--ivory-50);
+}
+
+.bt-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -12%;
+  width: min(900px, 90vw);
+  aspect-ratio: 1;
+  background: var(--bt-mandala) center / contain no-repeat;
+  opacity: .07;
+  transform: translateY(-50%);
+}
+
+.bt-hero-grid { display: grid; grid-template-columns: minmax(0, .56fr) minmax(0, .44fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+
+.bt-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  color: var(--sacred-gold-500);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+}
+
+.bt-hero-kicker::after { content: ""; width: 56px; height: 1px; background: rgba(212, 175, 55, .7); }
+.bt-hero h1 { color: var(--ivory-50); font-size: clamp(46px, 6.2vw, 88px); line-height: 1.02; }
+/* Mỗi đoạn của danh hiệu (theo tenNgat) không bị ngắt giữa chừng, để không tách đôi tên. */
+.bt-ten-doan { white-space: nowrap; }
+.bt-lede { max-width: 52ch; margin-top: 22px; color: rgba(250, 245, 236, .86); font-size: clamp(16px, 1.3vw, 19px); }
+
+.bt-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 30px 0 0;
+  border-top: 1px solid rgba(212, 175, 55, .35);
+}
+
+.bt-names div { padding: 12px 0; border-bottom: 1px solid rgba(212, 175, 55, .2); }
+.bt-names dt { color: rgba(212, 175, 55, .85); font-family: var(--font-heading); font-size: 17px; font-style: italic; }
+.bt-names dd { margin: 2px 0 0; color: var(--ivory-50); font-size: 18px; font-weight: 500; }
+
+.bt-upcoming {
+  margin-top: 26px;
+  padding: 14px 18px;
+  border: 1px solid rgba(212, 175, 55, .55);
+  background: rgba(212, 175, 55, .07);
+  color: var(--ivory-50);
+  font-size: 15px;
+}
+
+.bt-upcoming span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--sacred-gold-500);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-style: italic;
+}
+
+.bt-hero-figure { margin: 0; }
+
+.bt-hero-figure .bt-zoom {
+  padding: 10px;
+  border: 1px solid rgba(212, 175, 55, .7);
+  background: var(--deep-wood-800);
+  box-shadow: inset 0 0 0 4px var(--deep-wood-900), inset 0 0 0 5px rgba(212, 175, 55, .35), var(--bt-frame);
+}
+
+.bt-hero-figure img { max-height: 76vh; object-fit: contain; background: #d8d4cd; }
+.bt-hero-figure .bt-ornament { border: 1px solid rgba(212, 175, 55, .5); }
+.bt-hero-figure figcaption { margin-top: 14px; color: rgba(250, 245, 236, .72); font-size: 14px; }
+.bt-hero-figure figcaption strong { display: block; color: var(--ivory-50); font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.bt-hero-figure .bt-license { color: rgba(250, 245, 236, .6); }
+.bt-hero-figure .bt-license .ext { border-color: rgba(212, 175, 55, .55); }
+
+/* ---------- Giới thiệu ---------- */
+
+.prose .bt-note > p { margin: 0; }
+.prose .bt-note > p + p { margin-top: 12px; }
+
+/* Đại nguyện: số thứ tự trong vòng tròn vàng, tên Hán Việt, chữ Hán, lời giải. */
+.prose .bt-vows-title { margin-top: 26px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 22px; font-style: italic; line-height: 1.3; }
+.bt-vows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+.bt-vows li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line-ink); }
+
+.bt-vow-no {
+  font-variant-numeric: lining-nums;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--sacred-gold-700);
+  border-radius: 50%;
+  color: var(--sacred-gold-700);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bt-vows b { color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.bt-vow-han { display: inline-block; margin-left: 8px; color: var(--sacred-gold-700); font-size: 15px; letter-spacing: .06em; white-space: nowrap; }
+.bt-vow-desc { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.prose .bt-vow-source { margin-top: 12px; color: var(--muted); font-size: 13px; font-style: italic; }
+.prose .bt-h4 { margin-top: 30px; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+
+/* ---------- Nhận biết hình tướng ---------- */
+
+.bt-nb-grid { display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, .42fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.bt-nb-figure { margin: 0; }
+
+.bt-nb-stage {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--line-gold);
+  background: #d8d4cd;
+  box-shadow: var(--shadow-frame);
+}
+
+.bt-nb-stage img { display: block; width: 100%; height: auto; }
+
+.bt-marker {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ivory-50);
+  border-radius: 50%;
+  background: var(--laterite-red-700);
+  color: var(--ivory-50);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(26, 20, 17, .45);
+  transform: translate(-50%, -50%);
+  transition: transform 220ms var(--motion-curve), background 220ms var(--motion-curve), box-shadow 220ms var(--motion-curve);
+}
+
+.bt-marker.is-active {
+  background: var(--sacred-gold-500);
+  color: var(--deep-wood-950);
+  box-shadow: 0 0 0 7px rgba(212, 175, 55, .35), 0 4px 12px rgba(26, 20, 17, .5);
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+.bt-nb-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.bt-nb-figure figcaption strong { display: block; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 20px; font-weight: 600; }
+
+.bt-legend { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+
+.bt-legend li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 2px 14px;
+  padding: 14px 12px 14px 8px;
+  border-bottom: 1px solid var(--line-ink);
+  border-left: 2px solid transparent;
+  transition: background 200ms var(--motion-curve), border-color 200ms var(--motion-curve);
+}
+
+.bt-legend li::before {
+  content: attr(data-diem);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--laterite-red-700);
+  color: var(--ivory-50);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bt-legend b { color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.bt-legend span { color: var(--muted); font-size: 15px; }
+.bt-legend li:hover, .bt-legend li:focus, .bt-legend li.is-active { outline: none; border-left-color: var(--sacred-gold-700); background: var(--parchment-150); }
+.bt-legend li.is-active::before, .bt-legend li:focus::before { background: var(--sacred-gold-500); color: var(--deep-wood-950); }
+
+.bt-nb-detail { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; margin: 28px 0 0; }
+.bt-nb-detail .bt-zoom { padding: 6px; border: 1px solid var(--line-gold); background: var(--ivory-50); box-shadow: var(--shadow-frame); }
+.bt-nb-detail figcaption { color: var(--muted); font-size: 14px; }
+.bt-nb-detail figcaption strong { display: block; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 18px; font-weight: 600; line-height: 1.3; }
+
+/* ---------- Bộ sưu tập: giữ nguyên khổ ảnh, xếp cột ---------- */
+
+.bt-gallery-group + .bt-gallery-group { margin-top: clamp(44px, 5vw, 64px); }
+
+.bt-gallery-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  color: var(--deep-wood-950);
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+
+.bt-gallery-title::after { content: ""; flex: 1; height: 1px; background: var(--line-gold); }
+/* Lưới theo hàng để giữ thứ tự niên đại khi đọc từ trái sang phải. */
+.bt-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 36px 28px; align-items: start; }
+.bt-gallery-item { margin: 0; }
+/* Nền chờ khi ảnh đang tải; phải đứng trước các quy tắc theo loại ảnh bên dưới để tranh giữ được nền gỗ. */
+.bt-gallery-item img { background: #ddd8cf; }
+/* Tượng: khung 4:5 đồng đều, cắt theo điểm lấy nét; ảnh nguyên vẹn xem trong hộp xem lớn. */
+.bt-gallery--tuong img, .bt-gallery--anh-chua img { aspect-ratio: 4 / 5; object-fit: cover; }
+/* Thangka: không cắt tranh, đặt trong khung dọc nền gỗ như tranh bồi. */
+.bt-gallery--thangka img { aspect-ratio: 3 / 5; object-fit: contain; background: var(--deep-wood-900); }
+/* Tranh Đông Á (tranh cuộn, tranh in): có tranh dọc lẫn bộ ba tranh nằm ngang, nên khung 3:4 và không cắt. */
+.bt-gallery--tranh-dong-a img { aspect-ratio: 3 / 4; object-fit: contain; background: var(--deep-wood-900); }
+.bt-nb-detail img { aspect-ratio: 4 / 5; object-fit: contain; }
+
+.bt-gallery-item .bt-zoom {
+  padding: 8px;
+  border: 1px solid var(--line-gold);
+  background: var(--ivory-50);
+  box-shadow: var(--shadow-frame);
+  transition: transform 280ms var(--motion-curve), box-shadow 280ms var(--motion-curve);
+}
+
+.bt-gallery-item .bt-zoom:hover { transform: translateY(-3px); box-shadow: 0 26px 46px -30px rgba(61, 30, 13, .7); }
+.bt-gallery-item figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.bt-gallery-item figcaption strong { display: block; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 19px; font-weight: 600; line-height: 1.3; }
+
+/* Bộ sưu tập đặt trên nền gỗ trầm như phòng trưng bày: chữ ngà, khung vàng. */
+.bt-gallery-section { padding-block: clamp(64px, 8vw, 112px); }
+.bt-gallery-section .section-heading p { color: rgba(250, 245, 236, .78); }
+.bt-gallery-section .bt-gallery-title { color: var(--ivory-50); }
+.bt-gallery-section .bt-gallery-title::after { background: rgba(212, 175, 55, .45); }
+.bt-gallery-section .bt-gallery-item .bt-zoom { border-color: rgba(212, 175, 55, .55); background: var(--deep-wood-800); box-shadow: var(--bt-frame); }
+.bt-gallery-section .bt-gallery-item figcaption { color: rgba(250, 245, 236, .72); }
+.bt-gallery-section .bt-gallery-item figcaption strong { color: var(--ivory-50); }
+.bt-gallery-section .bt-license { color: rgba(250, 245, 236, .58); }
+.bt-gallery-section .bt-license .ext { border-color: rgba(212, 175, 55, .5); }
+
+/* ---------- Tại chùa: dòng thời gian ---------- */
+
+.bt-occasion + .bt-occasion { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line-ink); }
+.card .bt-occasion h3 { margin-top: 18px; font-size: clamp(22px, 2.2vw, 28px); }
+.card .bt-when { margin-top: 6px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 18px; font-style: italic; }
+.bt-timeline { position: relative; margin: 16px 0 0; padding: 0; list-style: none; }
+.bt-timeline::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 31px; width: 1px; background: var(--line-gold); }
+.bt-timeline li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 7px 0; }
+
+.bt-tl-year {
+  font-variant-numeric: lining-nums;
+  position: relative;
+  justify-self: center;
+  padding: 1px 8px;
+  border: 1px solid var(--sacred-gold-700);
+  background: var(--ivory-50);
+  color: var(--sacred-gold-700);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bt-tl-text { color: var(--deep-wood-950); }
+.card .bt-sub { margin-top: 32px; font-size: clamp(22px, 2.2vw, 28px); }
+.bt-links { margin: 12px 0 0; padding: 0; list-style: none; }
+.bt-links li { padding: 9px 0; border-bottom: 1px solid var(--line-ink); }
+/* Liên kết sang bài của chùa: cùng kiểu với .text-link để người xem nhận ra là bấm được. */
+.bt-links a.ext, .bt-tl-text a.ext {
+  color: var(--laterite-red-700);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(143, 51, 38, .35);
+  transition: border-color 200ms var(--motion-curve);
+}
+.bt-links a.ext:hover, .bt-tl-text a.ext:hover { border-color: var(--laterite-red-700); }
+.bt-tag, .bt-year { color: var(--muted); font-size: 13px; }
+.bt-tag { padding: 1px 8px; border: 1px solid var(--line-gold); }
+
+/* ---------- Tìm hiểu sâu ---------- */
+
+.bt-deep-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.bt-deep-head .card-kicker { margin-bottom: 4px; }
+.bt-deep-toggle { min-height: 40px; padding: 8px 18px; font-size: 14px; }
+.bt-deep-lede { margin-top: 12px; color: var(--muted); }
+.bt-deep .bt-badge { margin-top: 12px; }
+
+/* Mỗi chủ đề là một hàng: số thứ tự, tên và một dòng tóm tắt, dấu cộng xoay thành dấu trừ khi mở. */
+.bt-chapters { margin-top: 24px; border-top: 1px solid var(--line-gold); }
+.bt-chuong { border-bottom: 1px solid var(--line-ink); }
+.bt-chuong summary {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 30px;
+  gap: 14px;
+  align-items: start;
+  padding: 18px 6px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 200ms var(--motion-curve);
+}
+.bt-chuong summary::-webkit-details-marker { display: none; }
+.bt-chuong summary:hover { background: rgba(212, 175, 55, .08); }
+.bt-chuong summary:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: -2px; }
+.bt-ch-no { padding-top: 2px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 30px; font-weight: 600; line-height: 1; }
+.bt-chuong[open] .bt-ch-no { color: var(--laterite-red-700); }
+.bt-ch-head h3 { margin: 0; color: var(--deep-wood-950); font-size: clamp(22px, 2.2vw, 26px); line-height: 1.25; }
+.bt-ch-sum { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.bt-ch-icon { position: relative; width: 30px; height: 30px; border: 1px solid var(--line-gold); border-radius: 50%; }
+.bt-ch-icon::before,
+.bt-ch-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--sacred-gold-700);
+  transform: translate(-50%, -50%);
+  transition: transform 220ms var(--motion-curve);
+}
+.bt-ch-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.bt-chuong[open] .bt-ch-icon::after { transform: translate(-50%, -50%); }
+.bt-ch-body { padding: 0 6px 32px 72px; }
+.bt-ch-body .facts { margin-top: 0; }
+.bt-mantra-note { margin-top: -6px; color: var(--muted); font-size: 15px; }
+
+/* Trích kinh: chữ Hán nguyên văn, lời Việt, rồi tên kinh và chỗ trong Đại Chánh tạng. */
+.bt-trich { margin: 24px 0; padding: 18px 22px; border-left: 2px solid var(--sacred-gold-700); background: var(--parchment-150); }
+.bt-trich p { margin: 0; color: var(--deep-wood-950); }
+.bt-trich p + p { margin-top: 8px; }
+.bt-trich-han { font-size: 19px; letter-spacing: .05em; line-height: 1.7; }
+.bt-trich cite { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; font-style: normal; }
+
+.bt-muc-list { display: grid; gap: 14px; margin-top: 24px; }
+.bt-muc { padding: 4px 0 6px 18px; border-left: 2px solid var(--line-gold); }
+.bt-muc h4 { margin: 0; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 22px; font-weight: 600; line-height: 1.3; }
+.bt-muc-phu { margin-left: 10px; color: var(--sacred-gold-700); font-family: var(--font-body); font-size: 15px; font-style: italic; font-weight: 400; }
+.bt-muc p { margin-top: 6px; }
+
+.prose .bt-ds-title { margin-top: 26px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 21px; font-style: italic; line-height: 1.3; }
+.prose .bt-ds { margin-top: 10px; padding-left: 26px; columns: 2; column-gap: 36px; border-top: 1px solid var(--line-ink); }
+.bt-ds li { padding: 7px 0; border-bottom: 1px solid var(--line-ink); break-inside: avoid; color: var(--deep-wood-950); font-size: 16px; }
+.bt-ds li::marker { color: var(--sacred-gold-700); font-size: 14px; font-weight: 600; }
+
+.bt-table-wrap { margin-top: 24px; }
+.bt-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.bt-table caption { margin-bottom: 8px; color: var(--sacred-gold-700); font-family: var(--font-heading); font-size: 21px; font-style: italic; text-align: left; }
+.bt-table th { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--sacred-gold-700); color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 18px; font-weight: 600; text-align: left; }
+.bt-table td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line-ink); vertical-align: top; }
+.bt-table td:first-child { min-width: 7.5em; color: var(--deep-wood-950); font-weight: 600; }
+
+/* auto-fill giữ chỗ cho các cột trống: một ảnh đơn chỉ rộng bằng một cột, không bị kéo ra hết bề ngang. */
+.bt-ch-figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; margin-top: 26px; }
+.bt-ch-figure { margin: 0; }
+.bt-ch-figure .bt-zoom { padding: 6px; border: 1px solid var(--line-gold); background: var(--ivory-50); box-shadow: var(--shadow-frame); }
+.bt-ch-figure img { aspect-ratio: 4 / 5; object-fit: contain; background: var(--deep-wood-900); }
+.bt-ch-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+/* Ảnh ngang (trang kinh, kinh luân…) chiếm hai cột để không bị thu nhỏ trong khung dọc. */
+@media (min-width: 641px) {
+  .bt-ch-figure--ngang { grid-column: span 2; }
+  .bt-ch-figure--ngang img { aspect-ratio: 3 / 2; }
+}
+.bt-ch-figure figcaption strong { display: block; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 18px; font-weight: 600; line-height: 1.3; }
+
+.bt-doc-them { margin-top: 20px; padding: 0; list-style: none; }
+.bt-doc-them li { padding: 4px 0; }
+.bt-doc-them a.ext { color: var(--laterite-red-700); font-weight: 600; border-bottom: 1px solid rgba(143, 51, 38, .35); }
+.bt-doc-them a.ext:hover { border-color: var(--laterite-red-700); }
+.prose .bt-ch-source { margin-top: 14px; color: var(--muted); font-size: 13px; font-style: italic; }
+
+@media (max-width: 640px) {
+  .bt-chuong summary { grid-template-columns: 34px minmax(0, 1fr) 26px; gap: 10px; padding: 16px 2px; }
+  .bt-ch-no { font-size: 23px; }
+  .bt-ch-icon { width: 26px; height: 26px; }
+  .bt-ch-body { padding: 0 2px 26px; }
+  .prose .bt-ds { columns: 1; }
+  .bt-trich { padding: 14px 16px; }
+  /* Bảng thành từng khối: tên cột hiện nhỏ phía trên mỗi ô. */
+  .bt-table thead { display: none; }
+  .bt-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line-ink); }
+  .bt-table td { display: block; padding: 3px 0; border: 0; }
+  .bt-table td::before { content: attr(data-label); display: block; color: var(--sacred-gold-700); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  /* Ô đầu là tên của hàng, không cần nhãn cột. */
+  .bt-table td:first-child { padding-bottom: 4px; font-family: var(--font-heading); font-size: 20px; }
+  .bt-table td:first-child::before { display: none; }
+}
+
+/* ---------- Nguồn ---------- */
+
+.bt-small-title { font-size: clamp(26px, 2.6vw, 32px); }
+.bt-sources { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: nguon; }
+.bt-sources li { position: relative; padding: 10px 0 10px 32px; border-bottom: 1px solid var(--line-ink); }
+.bt-sources li::before { counter-increment: nguon; content: counter(nguon) "."; position: absolute; left: 0; color: var(--sacred-gold-700); font-weight: 700; }
+.bt-sources span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.card .bt-image-note { margin-top: 18px; font-size: 14px; }
+
+/* ---------- Hộp xem ảnh lớn ---------- */
+
+/* Hộp xem ảnh trải trọn màn hình như Thư viện: ảnh lớn nhất có thể, vẫn chừa chỗ cho chú thích và nguồn. */
+.bt-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory-50);
+}
+
+.bt-lightbox::backdrop { background: rgba(16, 12, 10, .95); }
+.bt-lb-body { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 12px; align-items: center; height: 100%; padding: 12px 16px; }
+.bt-lb-figure { margin: 0; text-align: center; }
+.bt-lb-figure img { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); margin: 0 auto; background: #d8d4cd; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.bt-lb-figure figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; max-width: 110ch; margin: 12px auto 0; color: rgba(250, 245, 236, .75); font-size: 14px; }
+.bt-lb-figure strong { flex-basis: 100%; color: var(--ivory-50); font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.3; }
+.bt-lb-figure .bt-license { color: rgba(250, 245, 236, .62); }
+.bt-lb-figure .ext { display: inline-block; color: var(--sacred-gold-500); border-bottom: 1px solid rgba(212, 175, 55, .5); }
+.bt-lb-count { color: rgba(250, 245, 236, .5); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.bt-lb-nav,
+.bt-lb-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(212, 175, 55, .6);
+  border-radius: 50%;
+  background: rgba(26, 20, 17, .7);
+  color: var(--ivory-50);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bt-lb-nav:hover, .bt-lb-close:hover { background: var(--sacred-gold-700); }
+.bt-lb-nav:focus-visible, .bt-lb-close:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 3px; }
+.bt-lb-close { position: absolute; z-index: 1; top: 12px; right: 16px; }
+
+/* ---------- Màn hình hẹp ---------- */
+
+@media (max-width: 980px) {
+  .bt-hero-grid, .bt-nb-grid { grid-template-columns: 1fr; }
+  .bt-hero-figure { max-width: 460px; }
+  .bt-nb-figure { max-width: 560px; }
+}
+
+@media (max-width: 360px) {
+  .bt-names { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .bt-vows { grid-template-columns: 1fr; }
+  .bt-names { gap: 0 18px; }
+  .bt-names dd { font-size: 16px; }
+  .bt-marker { width: 24px; height: 24px; font-size: 12px; }
+  /* Màn hình hẹp: ảnh trải hết bề ngang, hai nút chuyển ảnh nằm dưới ảnh. */
+  .bt-lb-body { grid-template-columns: 1fr 1fr; align-content: center; gap: 14px 16px; padding: 8px; }
+  .bt-lb-figure { grid-column: 1 / -1; grid-row: 1; }
+  .bt-lb-figure img { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
+  .bt-lb-close { top: 8px; right: 8px; }
+  .bt-lb-prev { grid-row: 2; justify-self: end; }
+  .bt-lb-next { grid-row: 2; justify-self: start; }
+  .bt-timeline::before { left: 27px; }
+  .bt-timeline li { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-card, .bt-card-figure img, .bt-zoom-hint, .bt-marker, .bt-legend li, .bt-gallery-item .bt-zoom { transition: none; }
+  .bt-card:hover, .bt-gallery-item .bt-zoom:hover, .bt-card:hover .bt-card-figure img { transform: none; }
+}
+
+/* ==========================================================================
+   Phật sự tại chùa, Thư viện ảnh (đợt 21/10/2026)
+   Tiền tố: .ps- cho Phật sự tại chùa, .tv- cho Thư viện ảnh.
+   ========================================================================== */
+
+/* ---------- Thư viện: danh sách album ---------- */
+
+.tv-albums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.tv-album { display: grid; align-content: start; gap: 14px; color: var(--deep-wood-950); }
+
+.tv-album-cover {
+  display: block;
+  padding: 8px;
+  background: var(--ivory-50);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-frame);
+  transition: border-color 200ms var(--motion-curve);
+}
+
+.tv-album-cover img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.tv-album-text strong { display: block; font-family: var(--font-heading); font-size: 23px; font-weight: 600; line-height: 1.2; transition: color 200ms var(--motion-curve); }
+.tv-album-text span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+.tv-album:hover .tv-album-cover { border-color: var(--sacred-gold-700); }
+.tv-album:hover strong { color: var(--laterite-red-700); }
+.tv-album:focus-visible { outline: 2px solid var(--sacred-gold-700); outline-offset: 6px; }
+
+/* ---------- Trang album ---------- */
+
+.tv-album-head { max-width: 880px; margin-bottom: clamp(32px, 4vw, 48px); }
+.tv-album-head h1 { color: var(--deep-wood-950); font-size: clamp(34px, 4.4vw, 54px); }
+.tv-album-meta { margin-top: 12px; color: var(--sacred-gold-700); font-size: 15px; font-weight: 600; }
+.tv-album-desc { max-width: 72ch; margin-top: 14px; color: var(--muted); }
+
+.tv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.tv-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line-gold-soft);
+  background: var(--parchment-150);
+  cursor: zoom-in;
+}
+
+.tv-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity 200ms var(--motion-curve); }
+.tv-thumb:hover img { opacity: .85; }
+.tv-thumb:focus-visible { outline: 2px solid var(--sacred-gold-700); outline-offset: 3px; }
+
+/* ---------- Hộp phóng ảnh của Thư viện ---------- */
+
+/* Hộp phóng ảnh trải gần trọn màn hình; ảnh lớn nhất có thể mà vẫn thấy nút và chú thích. */
+.tv-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory-50);
+}
+
+.tv-lightbox::backdrop { background: rgba(16, 12, 10, .92); }
+.tv-lb-body { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 12px; align-items: center; height: 100%; padding: 12px 16px; }
+.tv-lb-figure { margin: 0; text-align: center; touch-action: pan-y; }
+/* Khung ảnh cố định theo tỉ lệ ảnh lớn, nên lúc thay ảnh nhỏ bằng ảnh lớn không bị giật. */
+.tv-lb-figure img { display: block; width: 100%; height: auto; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); margin: 0 auto; object-fit: contain; }
+.tv-lb-figure figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 10px; color: rgba(250, 245, 236, .8); font-size: 14px; }
+.tv-lb-count { color: rgba(250, 245, 236, .55); font-variant-numeric: tabular-nums; }
+
+.tv-lb-nav,
+.tv-lb-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(212, 175, 55, .6);
+  border-radius: 50%;
+  background: rgba(26, 20, 17, .7);
+  color: var(--ivory-50);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tv-lb-nav:hover, .tv-lb-close:hover { background: var(--sacred-gold-700); }
+.tv-lb-nav:focus-visible, .tv-lb-close:focus-visible { outline: 2px solid var(--sacred-gold-500); outline-offset: 3px; }
+.tv-lb-close { position: absolute; z-index: 1; top: 12px; right: 16px; }
+
+@media (max-width: 980px) {
+  .tv-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .tv-albums { grid-template-columns: 1fr; gap: 32px; }
+  .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  /* Màn hình hẹp: ảnh trải hết bề ngang, hai nút chuyển ảnh nằm dưới ảnh (vuốt ngang cũng được). */
+  .tv-lb-body { grid-template-columns: 1fr 1fr; align-content: center; gap: 14px 16px; padding: 8px; }
+  .tv-lb-figure img { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+  .tv-lb-close { top: 8px; right: 8px; }
+  .tv-lb-figure { grid-column: 1 / -1; grid-row: 1; }
+  .tv-lb-prev { grid-row: 2; justify-self: end; }
+  .tv-lb-next { grid-row: 2; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-album-cover, .tv-album-text strong, .tv-thumb img { transition: none; }
+}
+
+/* ---------- Phật sự tại chùa: thẻ dịp (trang chủ, Lịch Phật sự) ---------- */
+
+.ps-home { padding-block: clamp(40px, 5vw, 64px); }
+.ps-home-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+.ps-home-head h2 { color: var(--deep-wood-950); font-size: clamp(30px, 3.2vw, 40px); }
+.ps-fallback { color: var(--muted); }
+
+.ps-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ps-cards-all { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+
+.ps-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius);
+  background: var(--ivory-50);
+  color: var(--deep-wood-950);
+  box-shadow: var(--shadow-frame);
+  transition: border-color 200ms var(--motion-curve), background 200ms var(--motion-curve);
+}
+
+.ps-card:hover { border-color: var(--sacred-gold-700); background: #fffdf8; }
+.ps-card:focus-visible { outline: 2px solid var(--sacred-gold-700); outline-offset: 3px; }
+
+.ps-date {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 16px 8px;
+  background: var(--deep-wood-950);
+  color: var(--ivory-50);
+  text-align: center;
+}
+
+.ps-date b { color: var(--sacred-gold-500); font-family: var(--font-heading); font-size: 44px; font-weight: 600; line-height: .95; font-variant-numeric: lining-nums; }
+.ps-date span { font-family: var(--font-heading); font-size: 17px; font-style: italic; }
+.ps-date small { color: rgba(250, 245, 236, .62); font-size: 11.5px; }
+
+.ps-text { display: grid; align-content: start; gap: 6px; padding: 16px 18px 18px; }
+.ps-text strong { font-family: var(--font-heading); font-size: 22px; font-weight: 600; line-height: 1.2; transition: color 200ms var(--motion-curve); }
+.ps-card:hover .ps-text strong { color: var(--laterite-red-700); }
+.ps-sub { color: var(--muted); font-size: 14px; }
+
+.ps-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ps-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius);
+  color: var(--sacred-gold-700);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.ps-tag.is-now { border-color: var(--sacred-gold-700); background: var(--sacred-gold-700); color: var(--ivory-50); }
+.ps-tag.is-open { border-color: var(--laterite-red-700); background: var(--laterite-red-700); color: var(--ivory-50); }
+
+/* ---------- Phật sự tại chùa: lịch tháng ---------- */
+
+.calendar-day.has-chua::before { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: var(--laterite-earth-600); }
+.calendar-day.is-today.has-chua::before { background: var(--sacred-gold-500); }
+.legend-chua::before { height: 4px; border: 0; background: var(--laterite-earth-600); }
+
+/* ---------- Phật sự tại chùa: trang chi tiết ---------- */
+
+.ps-dd-note { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.ps-list { margin: 0; padding-left: 18px; }
+.ps-list li + li { margin-top: 4px; }
+.ps-h2 { margin-top: 44px; color: var(--deep-wood-950); font-size: clamp(28px, 3vw, 36px); }
+.card p.ps-schedule-note { margin-top: 6px; font-size: 15px; }
+
+.ps-schedule { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+.ps-schedule li { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-ink); color: var(--deep-wood-950); }
+.ps-when { color: var(--laterite-red-700); font-size: 15px; font-weight: 600; font-variant-numeric: lining-nums; }
+
+.ps-register { margin-top: 30px; padding: 20px 24px; border-left: 3px solid var(--sacred-gold-700); background: var(--parchment-150); }
+.ps-register.is-open { border-left-color: var(--laterite-red-700); }
+.card .ps-register p { margin-top: 8px; }
+.card .ps-register .card-kicker { margin: 0; }
+.card .ps-register p.ps-register-title { margin-top: 2px; color: var(--deep-wood-950); font-family: var(--font-heading); font-size: 24px; font-weight: 600; line-height: 1.25; }
+.card .ps-register p.ps-register-note { font-size: 14px; }
+.ps-register .hero-actions { margin-top: 16px; }
+
+.ps-history { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+.ps-history li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line-ink); }
+.ps-year { color: var(--laterite-red-700); font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; }
+.ps-history-text a.ext { border-bottom: 1px solid var(--line-gold); }
+.ps-album-link { margin-left: 8px; color: var(--laterite-red-700); font-size: 14px; font-weight: 600; border-bottom: 1px solid currentColor; }
+
+.ps-albums { margin: 16px 0 0; padding: 0; list-style: none; }
+.ps-albums li { padding: 6px 0; }
+.ps-albums span { color: var(--muted); font-size: 14px; }
+
+/* ---------- Nghi lễ theo đợt ---------- */
+
+.ritual-list p.ps-dot-next { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-ink); color: var(--deep-wood-950); font-size: 14px; }
+.ps-dot-next a { border-bottom: 1px solid var(--line-gold); font-weight: 600; }
+.ritual-list p.ps-dot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 14px; }
+
+@media (max-width: 980px) {
+  .ps-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .ps-cards-all { grid-template-columns: 1fr; }
+  .ps-card { grid-template-columns: 76px minmax(0, 1fr); }
+  .ps-date b { font-size: 36px; }
+  .ps-schedule li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-card, .ps-text strong { transition: none; }
+}
+
+/* ---------- Không gian kiến trúc (kien-truc.html) ---------- */
+
+.kt-revival { align-items: start; }
+/* Phần giới thiệu bên trái đứng yên khi cuộn dòng thời gian dài bên phải. */
+.kt-revival .feature-copy { position: sticky; top: 104px; }
+.kt-revival .facts.chronicle div { grid-template-columns: 128px minmax(0, 1fr); }
+.card p.kt-meta { margin-top: 4px; color: var(--sacred-gold-700); font-size: 14px; font-weight: 600; }
+
+.kt-symbols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+
+.kt-symbol {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line-gold-soft);
+  border-radius: var(--radius);
+  background: var(--ivory-50);
+}
+
+.kt-symbol-figure { margin: 0; }
+.kt-symbol-figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.kt-symbol h3 { color: var(--deep-wood-950); font-size: 25px; }
+.kt-symbol p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.kt-symbol p.kt-source { font-size: 13px; }
+.kt-source a.ext { border-bottom: 1px solid var(--line-gold); }
+
+.kt-album-links { justify-content: center; margin-top: 28px; }
+
+@media (max-width: 980px) {
+  .kt-symbols { grid-template-columns: 1fr; }
+  .kt-revival .feature-copy { position: static; }
+}
+
+@media (max-width: 640px) {
+  .kt-symbol { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .kt-symbol-figure img { aspect-ratio: 16 / 9; }
+  .kt-revival .facts.chronicle div { grid-template-columns: 1fr; gap: 2px; }
 }

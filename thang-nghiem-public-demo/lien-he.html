@@ -8,12 +8,13 @@
   <meta name="theme-color" content="#1a1411">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a1411'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d4af37'/%3E%3Cpath d='M32 14v36M14 32h36M19.3 19.3l25.4 25.4M44.7 19.3L19.3 44.7' stroke='%23d4af37' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets/images/chua/gallery-loi-di-canh-mai-chua.jpg">
+  <link rel="preload" as="image" href="assets/images/hero/lien-he.webp" imagesrcset="assets/images/album/be-mac-khoa-tu-mua-he-2026/025.webp 1600w, assets/images/hero/lien-he.webp 2560w" imagesizes="(max-width: 640px) 200vw, 100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/site-pages.css">
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
@@ -28,22 +29,23 @@
             <div class="submenu" aria-label="Trang con giới thiệu">
               <a href="lich-su-chua.html">Lịch sử của chùa</a>
               <a href="ban-tu-tru-tri.html">Bản tự trụ trì</a>
-              <a href="gioi-thieu.html#kien-truc">Không gian kiến trúc</a>
+              <a href="chu-phat-ban-ton.html">Chư Phật và Bản tôn</a>
+              <a href="kien-truc.html">Không gian kiến trúc</a>
             </div>
           </div>
           <a href="phat-su.html">Lịch Phật sự</a>
           <a href="nghi-le.html">Nghi lễ</a>
           <a href="thu-vien.html">Thư viện</a>
           <a class="ext" href="https://thangnghiem.vn/tin-tuc" target="_blank" rel="noopener">Tin tức</a>
-          <a href="lien-he.html" aria-current="page">Liên hệ</a>
+          <a class="is-active" href="lien-he.html" aria-current="page">Liên hệ</a>
           <a class="btn btn-nav" href="lien-he.html#form">Gửi thông tin</a>
         </div>
       </nav>
     </header>
 
     <main id="main">
-      <section class="page-hero" aria-labelledby="page-title" style="--hero-position: center 55%">
-        <img class="hero-photo" src="assets/images/chua/gallery-loi-di-canh-mai-chua.jpg" width="1080" height="1442" alt="Lối đi lát gạch dài giữa mái chùa đỏ, tường gạch và cây xanh." fetchpriority="high">
+      <section class="page-hero" aria-labelledby="page-title" style="--hero-position: center 26%">
+        <img class="hero-photo" src="assets/images/hero/lien-he.webp" srcset="assets/images/album/be-mac-khoa-tu-mua-he-2026/025.webp 1600w, assets/images/hero/lien-he.webp 2560w" sizes="(max-width: 640px) 200vw, 100vw" width="2560" height="1703" alt="Lối đi lát đá giữa sân chùa, hai bên cây cảnh và dãy nhà mái cong, đoàn khóa sinh cầm phướn đi phía xa." fetchpriority="high">
         <div class="container page-hero-inner">
           <p class="page-kicker">Liên hệ</p>
           <h1 id="page-title">Liên hệ nhà chùa</h1>
@@ -101,6 +103,16 @@
               <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
             </div>
           </form>
+        </div>
+      </section>
+      <section class="section next-steps-section" aria-labelledby="next-steps-title">
+        <div class="container">
+          <h2 class="next-steps-title" id="next-steps-title">Tiếp tục tìm hiểu</h2>
+          <nav class="next-steps" aria-labelledby="next-steps-title">
+            <a class="next-step" href="phat-su.html"><span class="next-step-icon icon-calendar" aria-hidden="true"></span><span class="next-step-text"><strong>Lịch Phật sự</strong>Ngày vía, pháp hội và lịch âm dương trong năm</span></a>
+            <a class="next-step" href="nghi-le.html"><span class="next-step-icon icon-ritual" aria-hidden="true"></span><span class="next-step-text"><strong>Nghi lễ</strong>Các nghi lễ nhà chùa tiếp nhận và cách gửi thông tin</span></a>
+            <a class="next-step" href="gioi-thieu.html"><span class="next-step-icon icon-gallery" aria-hidden="true"></span><span class="next-step-text"><strong>Giới thiệu</strong>Luật Mật Viện Thắng Nghiêm và không gian chùa</span></a>
+          </nav>
         </div>
       </section>
     </main>
