@@ -29,3 +29,7 @@ _preview*.webp
 # Playwright screenshots and saved web pages from image research
 output/
 anh_thich_vien_thanh/*.htm
+
+# Brainstorm companion scratch files and Python caches
+.superpowers/
+__pycache__/
