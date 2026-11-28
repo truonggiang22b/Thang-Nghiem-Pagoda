@@ -33,3 +33,15 @@ anh_thich_vien_thanh/*.htm
 # Brainstorm companion scratch files and Python caches
 .superpowers/
 __pycache__/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# Giao diện mới: ba thư mục nối (junction) trỏ ra ngoài thư mục, không lưu vào git.
+# assets/images, assets/icons -> thang-nghiem-public-demo/assets (đã có trong git);
+# assets/sach -> D:\Chua_Thang_Nghiem_Tu_Lieu\kinh-sach\web (ảnh trang kinh ~432 MB, chưa được nhà chùa cho phép công bố rộng).
+giao-dien-moi/assets/images
+giao-dien-moi/assets/icons
+giao-dien-moi/assets/sach
