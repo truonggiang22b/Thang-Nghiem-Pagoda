@@ -124,9 +124,10 @@
         ],
         nguon: [{ href: 'https://vi.wikipedia.org/wiki/Th%C3%A1p_(Ph%E1%BA%ADt_gi%C3%A1o)', text: 'Wikipedia: Tháp (Phật giáo)' }],
         anh: {
-          src: `${A}vuon-thap-suong-2019-gpt-1536.webp`,
-          w: 1536, h: 1024, tranh: false, nam: '2019',
-          alt: 'Lối đi giữa vườn tháp đá trong sương mù, đèn đá và chậu cây hai bên.'
+          src: `${A}kien-truc-vuon-thap-2026-1200.webp`,
+          srcset: `${A}kien-truc-vuon-thap-2026-640.webp 640w, ${A}kien-truc-vuon-thap-2026-1200.webp 1200w, ${A}kien-truc-vuon-thap-2026-1440.webp 1440w`,
+          w: 1440, h: 960, tranh: false,
+          alt: 'Nhìn qua khe giữa hai hàng tháp đá xanh chạm hoa văn; cuối lối là bức tường đá ong khắc chữ chân ngôn mạ vàng và hàng kinh luân bằng đồng.'
         },
         hinh: [[[375, 455], [560, 462], [552, 520], [520, 640], [505, 780], [470, 815], [265, 815], [262, 780], [330, 630], [360, 470]]],
         diem: [[440, 600]]

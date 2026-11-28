@@ -27,3 +27,9 @@ if __name__ == "__main__":
     for nguon, ten, cat in DS:
         # Ảnh nội điện rất dẹt (2,2:1): giữ nguyên bề rộng gốc để chiều cao đủ cho đầu trang, không phải phóng to
         nhe.luu(nhe.mo(nguon, cat), ten, (4600, 1600) if "noi-dien" in ten else (2560, 1600))
+
+# 28/11/2026: ảnh người dùng gửi (tháp đá xanh, tường đá ong khắc chân ngôn, kinh luân), 1440×960, lưu gốc ở
+# D:/Chua_Thang_Nghiem_Tu_Lieu/anh-moi/nguoi-dung-gui/. Dùng cho mục Vườn tháp Tổ trên bản đồ (không dùng làm ảnh đầu trang).
+VUON_THAP = ("D:/Chua_Thang_Nghiem_Tu_Lieu/anh-moi/nguoi-dung-gui/2026-11-28-vuon-thap-kinh-luan.png", "kien-truc-vuon-thap-2026", (1440, 1200, 640))
+if __name__ == "__main__":
+    nhe.luu(nhe.mo(VUON_THAP[0]), VUON_THAP[1], VUON_THAP[2])

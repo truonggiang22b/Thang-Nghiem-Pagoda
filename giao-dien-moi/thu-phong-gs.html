@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thử phông Google Sans – Luật Mật Viện Thắng Nghiêm</title>
+  <meta name="robots" content="noindex">
+  <!--
+    BẢN THỬ (28/11/2026): phông chữ nội dung Google Sans (phông chữ nhỏ của sonmani.vn, đo bằng CDP: đoạn văn 16 px / 28 px,
+    "Google Sans 18pt"; tiêu đề của họ là EB Garamond) thay cho Be Vietnam Pro. Google Sans có trên Google Fonts, giấy phép
+    SIL OFL, đủ tiếng Việt. Bản thử tải phông từ Google Fonts; nếu chọn sẽ tự lưu tệp phông trên trang. Không đưa lên mạng.
+  -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-48.png">
+  <link rel="stylesheet" href="../thang-nghiem-public-demo/assets/fonts.css">
+  <style>
+    :root { --gold: #c9a45c; --ink: #1c1410; --on-dark: #efe6d6; --sans: "Be Vietnam Pro", system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; background: #110b09; }
+    .thanh {
+      position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: 52px;
+      display: flex; align-items: center; gap: 10px; padding: 0 12px; overflow-x: auto;
+      background: #110b09; border-bottom: 1px solid rgba(228, 201, 143, .3);
+      font: 600 13px/1 var(--sans); color: rgba(239, 230, 214, .7);
+    }
+    .thanh b { color: var(--on-dark); font-weight: 600; white-space: nowrap; }
+    .nhom { display: flex; gap: 3px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
+    .nhom button {
+      padding: 8px 12px; border: 0; border-radius: 999px; background: none; color: var(--on-dark);
+      font: inherit; white-space: nowrap; cursor: pointer;
+    }
+    .nhom button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+    .gach { width: 1px; height: 22px; background: rgba(228, 201, 143, .3); flex: none; }
+    .khung { position: fixed; left: 0; right: 0; top: 52px; bottom: 0; display: flex; justify-content: center; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .dt iframe { width: 390px; max-width: 100%; box-shadow: 0 0 0 1px rgba(228, 201, 143, .3); }
+  </style>
+</head>
+<body>
+  <div class="thanh" role="toolbar" aria-label="Bản thử bớt kiểu chữ">
+    <b>Phông nội dung</b>
+    <div class="nhom" data-nhom="kieu">
+      <button type="button" data-v="cu" aria-pressed="false">Be Vietnam Pro (hiện tại)</button>
+      <button type="button" data-v="gon" aria-pressed="true">Google Sans</button>
+    </div>
+    <span class="gach"></span>
+    <div class="nhom" data-nhom="trang">
+      <button type="button" data-v="index.html" aria-pressed="true">Trang chủ</button>
+      <button type="button" data-v="gioi-thieu.html" aria-pressed="false">Giới thiệu</button>
+      <button type="button" data-v="kien-truc.html" aria-pressed="false">Kiến trúc</button>
+      <button type="button" data-v="ban-ton.html?slug=duoc-su" aria-pressed="false">Dược Sư</button>
+      <button type="button" data-v="duc-thich-ca.html" aria-pressed="false">Đức Thích Ca</button>
+      <button type="button" data-v="thu-vien.html" aria-pressed="false">Thư viện</button>
+    </div>
+    <span class="gach"></span>
+    <div class="nhom" data-nhom="kho">
+      <button type="button" data-v="may" aria-pressed="true">Máy tính</button>
+      <button type="button" data-v="dt" aria-pressed="false">Điện thoại</button>
+    </div>
+  </div>
+  <div class="khung"><iframe title="Trang xem thử" data-khung></iframe></div>
+
+  <script>
+    (function () {
+      var trangThai = { kieu: 'gon', trang: 'index.html', kho: 'may' };
+      var q = new URLSearchParams(location.search);
+      ['kieu', 'trang', 'kho'].forEach(function (k) { if (q.get(k)) trangThai[k] = q.get(k); });
+      var khung = document.querySelector('[data-khung]');
+
+      var CSS = 'html.gon-on { --sans: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }';
+      var FONT = 'https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400;0,17..18,500;0,17..18,600;0,17..18,700;1,17..18,400&display=swap';
+
+      function apDung() {
+        var doc = khung.contentDocument;
+        if (!doc || !doc.body) return;
+        if (!doc.getElementById('thu-gon')) {
+          var lk = doc.createElement('link'); lk.rel = 'stylesheet'; lk.href = FONT; doc.head.appendChild(lk);
+          var st = doc.createElement('style'); st.id = 'thu-gon'; st.textContent = CSS; doc.head.appendChild(st);
+        }
+        doc.documentElement.classList.toggle('gon-on', trangThai.kieu === 'gon');
+      }
+
+      function veThanh() {
+        document.querySelectorAll('[data-nhom]').forEach(function (g) {
+          g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === trangThai[g.dataset.nhom])); });
+        });
+        document.body.classList.toggle('dt', trangThai.kho === 'dt');
+        history.replaceState(null, '', '?kieu=' + trangThai.kieu + '&trang=' + encodeURIComponent(trangThai.trang) + '&kho=' + trangThai.kho);
+      }
+
+      function moTrang() { khung.src = trangThai.trang; }
+      khung.addEventListener('load', function () { setTimeout(apDung, 300); });
+
+      document.querySelectorAll('[data-nhom] button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var nhom = b.closest('[data-nhom]').dataset.nhom;
+          var cu = trangThai[nhom];
+          trangThai[nhom] = b.dataset.v;
+          veThanh();
+          if (nhom === 'kieu') apDung();
+          else if (nhom === 'trang' || (nhom === 'kho' && cu !== b.dataset.v)) moTrang();
+        });
+      });
+      veThanh();
+      moTrang();
+    })();
+  </script>
+</body>
+</html>
