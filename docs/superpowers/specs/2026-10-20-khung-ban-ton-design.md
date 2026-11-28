@@ -455,3 +455,7 @@ Mỗi chương (trừ Hóa thân phẫn nộ) nay có ít nhất một ảnh; t�
 | Chân ngôn | Kinh luân ở Swayambhunath | Commons, ảnh Jorge Láscar CC BY 2.0 |
 
 Không dùng: tranh "Songtsen Gampo hóa thân Quán Âm" của Met (thực ra là tranh dấu chân Phật, có thanh màu hiệu chuẩn), tranh Quán Âm đỏ Bunga Dya của Art Institute of Chicago (có hình nhỏ dạng phẫn nộ ở dưới), tranh Kannon trong bộ ba nghênh tiếp của Art Institute of Chicago (quá phai), Batō Kannon của Cleveland và Đại Hắc Thiên của Met (hình tướng phẫn nộ).
+
+## 18. Vị thứ tư: Đức Phật Dược Sư và kiểu trang chư Phật (25/11/2026)
+
+Thêm bản ghi `duoc-su` (nhóm `phat`, bản nháp) cùng trường mới `tuyTong` (hai Bồ Tát hầu, tranh hội chúng có điểm đánh số, Mười hai Dược Xoa Đại Tướng), `coiNuoc`, `daiNguyen.nhan`, ảnh `nhomRieng: 'dai-tuong'`. `kiem-tra-ban-ton.mjs` kiểm tra `tuyTong` (đủ 12 vị, ảnh trỏ đúng, điểm trong 0 – 100). Giao diện mới có kiểu trình bày riêng cho chư Phật. Chi tiết: `docs/superpowers/specs/2026-11-25-duoc-su-va-kieu-trang-phat-design.md`.
