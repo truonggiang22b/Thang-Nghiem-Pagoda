@@ -1,0 +1,29 @@
+/* Trang Giới thiệu: phần riêng. Thành phần chung ở assets/style.css. */
+
+.hdr-nav .submenu a[aria-current="page"] { color: var(--gold-hi); }
+
+/* ---------- Danh xưng và vị trí ---------- */
+
+.gt-name .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.gt-statement { max-width: 22em; margin-bottom: clamp(56px, 8vw, 112px); }
+.gt-name-grid { align-items: end; }
+.gt-facts dd { font-family: var(--serif); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.35; color: var(--ink); }
+.gt-facts dt { padding-top: 4px; }
+.gt-door .ph img { aspect-ratio: 4 / 3; }
+.gt-door figcaption strong { display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--ink); }
+
+/* ---------- Không gian kiến trúc ---------- */
+
+.gt-card { box-shadow: 0 40px 70px -46px rgba(0, 0, 0, .9); }
+.gt-card .card-img { aspect-ratio: 4 / 3.3; }
+.gt-card .card-img img { transition: transform 1.4s var(--ease); }
+.gt-card:hover .card-img img { transform: scale(1.05); }
+.gt-card .card-title { margin: 0; }
+.gt-card .card-text { margin: 0; }
+.gt-arch-more { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(36px, 5vw, 56px); }
+
+@media (max-width: 900px) {
+  .gt-statement { max-width: none; }
+  .gt-cards { grid-template-columns: minmax(0, 1fr); }
+  .gt-cards .card-img { aspect-ratio: 16 / 10; }
+}

@@ -1,0 +1,14 @@
+/* Trang 404: ảnh đèn cúng, số 404 viền vàng chìm phía sau. */
+
+.nf-hero { min-height: 100svh; }
+.nf-num {
+  position: absolute; z-index: -1; right: var(--gutter); top: 50%;
+  transform: translateY(-58%);
+  font-family: var(--serif); font-weight: 500; font-size: clamp(9rem, 30vw, 30rem); line-height: .8; letter-spacing: -.03em;
+  color: transparent; -webkit-text-stroke: 1px rgba(228, 201, 143, .42);
+  pointer-events: none; user-select: none;
+}
+
+@media (max-width: 640px) {
+  .nf-num { top: 120px; right: 12px; transform: none; font-size: 9rem; }
+}

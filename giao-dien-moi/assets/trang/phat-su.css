@@ -1,0 +1,306 @@
+/*
+  Lịch Phật sự (phat-su.html). Trang chi tiết lich-phat-su.html có CSS riêng (lich-phat-su.css).
+  Danh sách Phật sự dùng lại hàng .ev của trang chủ; ở đây chỉ thêm phần riêng:
+  dải thẻ ngày lễ, khung Hôm nay, lịch tháng, Lưu ý khi đến lễ, chuyên mục thông báo.
+*/
+
+/* ---------- Phật sự tại chùa (hàng .ev như trang chủ) ---------- */
+
+.ps-temple { position: relative; }
+.ps-temple .ev-name { font-weight: 500; }
+.ev-sub { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.35; color: var(--ink-2); }
+.ps-temple .ev-meta { margin-top: 6px; }
+.ev-fallback a { color: var(--cinnabar); text-underline-offset: 3px; }
+
+/* Pháp hội chính: một dịp gần nhất, to rõ. Trái: ảnh, số ngày còn lại, tên, một dòng ngày chuẩn, đăng ký.
+   Phải: khung chương trình theo từng ngày (hoặc nghi lễ thường có khi nhà chùa chưa đăng lịch). */
+.ps-feature {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  margin-bottom: clamp(56px, 7vw, 96px); overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  /* var(--grain) tính đường dẫn theo tệp này (assets/trang/), nên ghi thẳng đường dẫn ảnh hạt giấy. */
+  background: url("../hat-giay.png"), var(--paper);
+  box-shadow: 0 40px 80px -56px rgba(40, 20, 8, .5);
+}
+.psf-main { display: flex; flex-direction: column; min-width: 0; }
+/* Máy tính: chữ (ngày chuẩn) lên đầu, ảnh nằm dưới lấp phần còn lại của cột. Màn hẹp: ảnh trước như các trang khác. */
+.psf-img { position: relative; order: 2; flex: 1 1 auto; min-height: 240px; margin: 0; overflow: hidden; background: var(--paper-3); }
+.psf-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.psf-body { display: grid; gap: 18px; align-content: start; padding: clamp(24px, 3vw, 40px); }
+.psf-count { display: flex; align-items: baseline; gap: 10px; color: var(--cinnabar); }
+.psf-count b { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 5vw, 4.2rem); line-height: .9; font-variant-numeric: lining-nums; }
+.psf-count span { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.psf-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.3vw, 2.9rem); line-height: 1.08; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.psf-dip { margin-top: -8px; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink-2); }
+.psf-when { display: grid; gap: 4px; padding: 16px 0; border-block: 1px solid var(--line); }
+.psf-when b { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); font-variant-numeric: lining-nums; }
+.psf-when span { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; color: var(--gold-lo); font-variant-numeric: lining-nums; }
+.psf-desc { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); }
+.psf-reg { display: grid; gap: 6px; }
+.psf-reg p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; font-weight: 600; }
+.psf-reg-what { font-size: 15px; color: var(--ink-2); }
+.psf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+.psf-link { font-size: 14.5px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(28, 20, 16, .3); text-underline-offset: 4px; }
+.psf-link:hover { color: var(--cinnabar); text-decoration-color: currentColor; }
+
+.psf-prog { min-width: 0; padding: clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); background: rgba(255, 252, 246, .5); }
+.psf-prog-title { margin-bottom: 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.1; }
+.psf-prog-title em { font-style: italic; color: var(--gold-lo); }
+.psf-days { margin: 0; padding: 0; list-style: none; }
+.psf-day { padding: 16px 0 12px; border-top: 1px solid var(--line); }
+.psf-day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px; }
+.psf-day-head b { font-size: 16px; font-weight: 600; color: var(--ink); }
+.psf-day-head span { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--gold-lo); }
+.psf-rows { margin: 0; padding: 0; list-style: none; }
+.psf-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 6px 0; font-size: 15.5px; line-height: 1.55; }
+.psf-time { font-weight: 600; color: var(--cinnabar); font-variant-numeric: tabular-nums lining-nums; }
+.psf-what { color: var(--ink-2); }
+.psf-what small { display: block; font-size: 13.5px; color: var(--muted); }
+.psf-thongle { margin: 0; padding: 0; list-style: none; }
+.psf-thongle li { position: relative; padding: 12px 0 12px 22px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.psf-thongle li::before { content: ""; position: absolute; left: 2px; top: 21px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.psf-prog-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.psf-note { margin-top: 20px; padding: 16px 18px; border-radius: 12px; background: rgba(201, 164, 92, .13); }
+.psf-note-h { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.psf-note ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.ps-rest-title { margin-bottom: 6px; }
+
+/* ---------- Các ngày lễ trong năm: dải thẻ kéo ngang ---------- */
+
+.ps-holy { overflow: hidden; padding-bottom: clamp(72px, 8vw, 120px); }
+.hd-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  margin: calc(-1 * clamp(12px, 2vw, 32px)) 0 clamp(24px, 3vw, 36px);
+}
+.hd-nav { display: flex; gap: 10px; margin-left: auto; }
+.hd-nav button {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgba(239, 230, 214, .3); background: transparent; color: var(--on-dark);
+  font-size: 18px; cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s, opacity .3s;
+}
+.hd-nav button:hover:not(:disabled) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.hd-nav button:disabled { opacity: .3; cursor: default; }
+
+.hd-viewport {
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+  scrollbar-width: none; cursor: grab;
+}
+.hd-viewport::-webkit-scrollbar { display: none; }
+.hd-viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.hd-viewport.is-dragging a { pointer-events: none; }
+.hd-viewport:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 0; }
+.hd-track {
+  display: flex; gap: clamp(14px, 1.6vw, 22px);
+  width: max-content; margin: 0;
+  padding: 8px max(var(--gutter), calc((100% - var(--maxw)) / 2)) 12px;
+  list-style: none;
+}
+.hd-card { flex: none; width: clamp(272px, 25vw, 352px); scroll-snap-align: start; }
+.hd-card a {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; height: 100%; min-height: 420px;
+  border: 1px solid var(--line-dark); border-radius: 20px;
+  background: rgba(255, 248, 235, .03); color: var(--on-dark); text-decoration: none;
+  transition: border-color .5s, transform .7s var(--ease), background-color .5s;
+  -webkit-user-drag: none; user-select: none;
+}
+.hd-card a:hover, .hd-card a:focus-visible { border-color: rgba(201, 164, 92, .6); background: rgba(255, 248, 235, .06); transform: translateY(-4px); }
+.hd-seal {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: end; column-gap: 16px;
+  padding: 26px 26px 20px; border-bottom: 1px solid var(--line-dark);
+}
+.hd-seal b {
+  grid-row: 1 / 3;
+  font-family: var(--serif); font-weight: 500; font-size: 84px; line-height: .82; letter-spacing: -.02em;
+  font-variant-numeric: lining-nums;
+  color: transparent; -webkit-text-stroke: 1px rgba(201, 164, 92, .85);
+}
+.hd-seal span { font-family: var(--serif); font-style: italic; font-size: 23px; line-height: 1.1; color: var(--gold-hi); }
+.hd-seal small { font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark-muted); }
+.hd-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 22px 26px 24px; }
+.hd-title { font-family: var(--serif); font-weight: 500; font-size: 1.62rem; line-height: 1.15; }
+.hd-text {
+  display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
+  font-size: 14.5px; line-height: 1.65; color: var(--on-dark-muted);
+}
+.hd-solar { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-dark); font-size: 13.5px; color: var(--on-dark); }
+.hd-solar b { font-weight: 600; color: var(--gold-hi); }
+.hd-card.is-next a { border-color: rgba(201, 164, 92, .7); background: rgba(201, 164, 92, .08); }
+.hd-card.is-next .hd-seal b { color: var(--gold-hi); -webkit-text-stroke: 0; }
+.hd-progress { height: 1px; margin-top: 26px; background: var(--line-dark); overflow: hidden; }
+.hd-progress i { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+
+/* ---------- Lịch âm dương ---------- */
+
+.cal { display: grid; grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+
+.cal-today {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(28px, 3vw, 42px);
+  border-radius: 22px; background: url("../hat-giay.png"), var(--lacquer); color: var(--on-dark);
+  box-shadow: 0 40px 70px -44px rgba(40, 20, 8, .75);
+}
+.cal-today::before {
+  content: ""; position: absolute; inset: 9px; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(201, 164, 92, .22); border-radius: 15px;
+}
+.ct-label { font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--gold); }
+.ct-day {
+  margin-top: 8px;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(108px, 11vw, 160px); line-height: .84; letter-spacing: -.03em;
+  font-variant-numeric: lining-nums; color: var(--gold-hi);
+}
+.ct-date { margin-top: 16px; font-size: 16px; font-weight: 500; }
+.ct-lunar { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 14.5px; color: var(--on-dark-muted); }
+.ct-lunar strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 31px; line-height: 1.15; color: var(--on-dark); }
+.ct-next { display: grid; gap: 4px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-dark); font-size: 14px; color: var(--on-dark-muted); }
+.ct-next-label { font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.ct-next a { font-family: var(--serif); font-size: 23px; line-height: 1.2; color: var(--on-dark); text-decoration: none; transition: color .3s; }
+.ct-next a:hover { color: var(--gold-hi); }
+
+.cal-month {
+  padding: clamp(18px, 2.6vw, 36px);
+  border: 1px solid var(--line); border-radius: 22px;
+  background: rgba(255, 252, 246, .5);
+}
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.cal-head h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; text-align: center; }
+.cal-btn {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(28, 20, 16, .22); background: transparent; color: var(--ink);
+  font-size: 17px; cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.cal-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-weekdays { margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-align: center; color: var(--muted); }
+.cal-weekdays span:last-child { color: var(--cinnabar); }
+.cal-grid.is-swap { animation: cal-in .5s var(--ease); }
+@keyframes cal-in { from { opacity: 0; transform: translateY(8px); } }
+.cal-day {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 70px; padding: 8px 10px 12px;
+  border: 1px solid transparent; border-radius: 12px;
+  background: rgba(255, 252, 246, .85);
+}
+.cal-day b { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 2vw, 27px); line-height: 1; font-variant-numeric: lining-nums; }
+.cal-day small { align-self: flex-end; font-size: 11.5px; line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cal-day.is-empty { background: transparent; }
+.cal-day.is-sunday b { color: var(--cinnabar); }
+.cal-day.is-lunar-key small { font-weight: 700; color: var(--cinnabar); }
+.cal-day.has-holy::after {
+  content: ""; position: absolute; top: 10px; right: 10px;
+  width: 7px; height: 7px; background: var(--gold-lo); transform: rotate(45deg);
+}
+.cal-day.has-chua { background: rgba(180, 105, 47, .13); }
+.cal-day.has-chua::before {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px;
+  height: 3px; border-radius: 2px; background: var(--laterite);
+}
+.cal-day.is-today { border-color: var(--lacquer); background: var(--lacquer); color: var(--on-dark); }
+.cal-day.is-today b { color: var(--gold-hi); }
+.cal-day.is-today small { color: var(--on-dark-muted); }
+.cal-day.is-today.has-holy::after { background: var(--gold-hi); }
+.cal-day.is-today.has-chua::before { background: var(--gold); }
+
+.cal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 20px; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--muted); }
+.lg { display: inline-flex; align-items: center; gap: 8px; }
+.lg::before { content: ""; width: 14px; height: 14px; border-radius: 4px; }
+.lg-today::before { background: var(--lacquer); }
+.lg-lunar::before { content: "15"; width: auto; height: auto; font-size: 11.5px; font-weight: 700; line-height: 1; color: var(--cinnabar); }
+.lg-holy::before { width: 8px; height: 8px; margin: 0 3px; border-radius: 0; background: var(--gold-lo); transform: rotate(45deg); }
+.lg-chua::before { height: 3px; border-radius: 2px; background: var(--laterite); }
+.cal-back {
+  min-height: 38px; padding: 0 16px; border: 1px solid rgba(28, 20, 16, .25); border-radius: 999px;
+  background: transparent; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.cal-back:hover { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.cal-back[hidden], .cal-events[hidden] { display: none; }
+.cal-events { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.cal-ev {
+  display: grid; grid-template-columns: 16px minmax(96px, auto) minmax(112px, auto) minmax(0, 1fr); align-items: baseline;
+  gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+}
+.cal-ev::before { content: ""; align-self: center; width: 8px; height: 8px; margin-left: 3px; background: var(--gold-lo); transform: rotate(45deg); }
+.cal-ev-chua::before { width: 14px; height: 3px; margin-left: 0; border-radius: 2px; background: var(--laterite); transform: none; }
+.cal-ev-date { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cal-ev-lunar { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cal-ev a { font-family: var(--serif); font-size: 1.18rem; line-height: 1.25; text-decoration: none; transition: color .3s; }
+.cal-ev a:hover { color: var(--cinnabar); }
+
+/* ---------- Lưu ý khi đến lễ ---------- */
+
+.ps-visit .split { align-items: center; }
+.ps-visit .fig img { aspect-ratio: 4 / 3; }
+.ps-visit-copy .h-display { margin-bottom: clamp(24px, 3vw, 36px); font-size: clamp(2.7rem, 5.2vw, 4.8rem); text-wrap: balance; }
+.ps-visit .facts dd a { color: var(--gold-hi); text-underline-offset: 3px; }
+.ps-visit .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* ---------- Thông báo Phật sự ---------- */
+
+.ps-news a { grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.3fr) auto; }
+.ps-news .news-name { font-weight: 500; }
+.ps-news-more {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  transition: background-color .4s, border-color .4s, color .4s;
+}
+.ps-news a:hover .ps-news-more, .ps-news a:focus-visible .ps-news-more { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+/* ---------- Màn hình hẹp ---------- */
+
+@media (max-width: 1100px) {
+  .cal { grid-template-columns: minmax(0, 1fr); }
+  .cal-today { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: end; }
+  .cal-today > :nth-child(n + 4) { grid-column: 1 / -1; }
+  .ct-label { grid-column: 1 / -1; }
+  .ct-day { grid-row: 2; }
+  .ct-date { grid-row: 2; align-self: end; margin: 0 0 6px; }
+}
+@media (max-width: 980px) {
+  .ps-feature { grid-template-columns: minmax(0, 1fr); }
+  .psf-img { order: 0; flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+  .psf-prog { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .psf-img { aspect-ratio: 4 / 3; }
+  .psf-row { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+}
+@media (max-width: 900px) {
+  .ps-news a { grid-template-columns: 36px minmax(0, 1fr); }
+  .ps-news .news-text { grid-column: 2; grid-row: 2; }
+  .ps-news-more { grid-column: 2; grid-row: 3; justify-self: start; min-height: 38px; margin-top: 6px; }
+  .ev-sub { font-size: 1.05rem; }
+}
+@media (max-width: 640px) {
+  .hd-toolbar { margin-top: -8px; }
+  .hd-nav button { width: 44px; height: 44px; font-size: 16px; }
+  .hd-card { width: min(82vw, 320px); }
+  .hd-card a { min-height: 380px; }
+  .hd-seal { padding: 22px 22px 16px; }
+  .hd-seal b { font-size: 70px; }
+  .hd-body { padding: 18px 22px 20px; }
+  .cal-today { column-gap: 20px; padding: 26px 24px; }
+  .ct-day { font-size: 96px; }
+  .ct-lunar strong { font-size: 27px; }
+  .cal-month { padding: 16px 12px 18px; border-radius: 18px; }
+  .cal-head { margin-bottom: 16px; }
+  .cal-btn { width: 42px; height: 42px; }
+  .cal-weekdays, .cal-grid { gap: 4px; }
+  .cal-weekdays { font-size: 10px; letter-spacing: .06em; }
+  .cal-day { min-height: 52px; padding: 5px 5px 9px; border-radius: 9px; }
+  .cal-day b { font-size: 18px; }
+  .cal-day small { font-size: 10px; }
+  .cal-day.has-holy::after { top: 6px; right: 6px; width: 5px; height: 5px; }
+  .cal-day.has-chua::before { left: 6px; right: 6px; bottom: 3px; height: 2px; }
+  .cal-legend { gap: 6px 16px; font-size: 13px; }
+  .cal-ev { grid-template-columns: 16px auto minmax(0, 1fr); padding: 12px 4px; }
+  .cal-ev a { grid-column: 2 / -1; }
+}

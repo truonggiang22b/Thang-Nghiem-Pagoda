@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị Phật sự – Luật Mật Viện Thắng Nghiêm (bản mẫu)</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/logo/favicon-48.png">
+  <!-- Phương án B "Gọn, rõ" (25/11/2026): cùng màu, logo, phông chữ với trang chính; phần làm việc như một công cụ.
+       Không nạp assets/style.css; quan-tri.css tự đứng. -->
+  <link rel="stylesheet" href="../../thang-nghiem-public-demo/assets/fonts.css">
+  <link rel="stylesheet" href="quan-tri.css">
+</head>
+<body>
+  <!--
+    Bản mẫu trang quản trị Phật sự để bàn nghiệp vụ với nhà chùa (25/11/2026).
+    Dùng dữ liệu thật của bản cũ (8 dịp Phật sự, album, lời dặn khi đến lễ). Lịch lưu, đăng thử chỉ nằm trong
+    trình duyệt của máy này (localStorage); trang xem thử trên cùng máy đọc lại để hiện. Không liên kết từ trang chính.
+  -->
+  <a class="skip-link" href="#noi-dung">Bỏ qua menu</a>
+  <div class="qt-app">
+    <aside class="qt-side">
+      <a class="qt-brand" href="#/tong-quan" aria-label="Quản trị Phật sự – Tổng quan">
+        <img src="../assets/logo/logo-chua-96.webp" width="44" height="44" alt="">
+        <span class="qt-brand-name">Luật Mật Viện Thắng Nghiêm</span>
+      </a>
+      <span class="qt-side-tag">Quản trị</span>
+      <nav class="qt-nav" data-nav aria-label="Mục quản trị"></nav>
+      <div class="qt-side-foot">
+        <p class="qt-note">Bản mẫu · chỉ lưu trên máy này</p>
+        <a class="btn btn-line qt-view-site" href="../phat-su.html#phat-su-chua" target="_blank" rel="noopener">Xem trang <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+    <div class="qt-body">
+      <main class="qt-main" id="noi-dung" tabindex="-1" data-view></main>
+      <footer class="qt-foot">
+        <button type="button" class="qt-link-quiet" data-act="xoa-thu">Xóa dữ liệu thử</button>
+      </footer>
+    </div>
+  </div>
+  <div class="qt-modal" data-modal hidden></div>
+  <div class="qt-toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="../../thang-nghiem-public-demo/assets/lunar-calendar.js"></script>
+  <script src="../../thang-nghiem-public-demo/assets/phat-su-data.js"></script>
+  <script src="../../thang-nghiem-public-demo/assets/phap-hoi-chua-data.js"></script>
+  <script src="../../thang-nghiem-public-demo/assets/thu-vien-data.js"></script>
+  <script src="../../thang-nghiem-public-demo/assets/ban-ton-data.js"></script>
+  <script src="quan-tri.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* Trang Lịch sử của chùa: phần riêng. Thành phần chung ở assets/style.css. */
+
+.hdr-nav .submenu a[aria-current="page"] { color: var(--gold-hi); }
+
+/* Tiêu đề dài: nhỏ hơn h-display của trang chủ để không quá năm dòng */
+.ls-h { font-size: clamp(2.3rem, 4.6vw, 4.3rem); line-height: 1.08; max-width: 22ch; }
+.ls-h em { display: block; }
+.ls-h, .ls-h em { text-wrap: balance; }
+.ls-title { max-width: 20ch; }
+.ls-title em { display: block; }
+.ls-head > div { flex: 1 1 560px; }
+.ls-head .section-note { flex: 0 1 400px; max-width: 400px; }
+
+/* Câu thơ, câu ca: mỗi dòng một hàng */
+.verse span { display: block; }
+.prose blockquote.verse { font-size: clamp(1.3rem, 1.9vw, 1.55rem); }
+
+/* ---------- 1. Mở đầu ---------- */
+
+.ls-open { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); align-items: start; }
+.ls-open-main { grid-column: 1 / 8; }
+.ls-open-text { margin-top: clamp(32px, 4vw, 48px); }
+.ls-open-text .lead { color: var(--ink); }
+.ls-archive { max-width: 620px; margin-top: clamp(40px, 5vw, 64px); }
+.ls-archive img { aspect-ratio: 3 / 2; }
+.ls-names { grid-column: 9 / 13; position: sticky; top: 110px; padding-top: 8px; }
+.ls-names-title { margin-bottom: 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 2.4vw, 2.3rem); line-height: 1.1; }
+.ls-names-title em { font-style: italic; color: var(--gold-lo); }
+.ls-names-list div { display: grid; gap: 2px; padding: 14px 0 14px 16px; border-top: 1px solid var(--line); position: relative; }
+.ls-names-list div::before { content: ""; position: absolute; left: 0; top: 22px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.ls-names-list div:last-child { border-bottom: 1px solid var(--line); }
+.ls-names-list dt { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-lo); }
+.ls-names-list dd { font-family: var(--serif); font-size: clamp(1.3rem, 1.7vw, 1.55rem); line-height: 1.2; color: var(--ink); }
+.ls-names-list div:last-child dd { font-style: italic; color: var(--cinnabar); }
+
+/* ---------- 2. Vùng đất địa linh ---------- */
+
+.ls-land { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 40px); row-gap: clamp(40px, 5vw, 72px); align-items: start; }
+.ls-land-head { grid-column: 1 / 11; }
+.ls-land-text { grid-column: 1 / 7; }
+.ls-land-photo { grid-column: 7 / 13; margin-top: 8px; }
+.ls-land-photo img { aspect-ratio: 3 / 2; }
+.ls-land-end { grid-column: 1 / 7; }
+.ls-pull {
+  grid-column: 7 / 13; align-self: center;
+  padding: 28px 0 28px 32px; border-left: 1px solid rgba(201, 164, 92, .5);
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.18; color: var(--gold-hi);
+}
+.ls-pull span {
+  display: block; margin-bottom: 14px;
+  font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold);
+}
+
+/* ---------- 3. Tiến trình lịch sử ---------- */
+
+.ls-read { margin-top: clamp(8px, 2vw, 24px); }
+.ls-aside .kicker { margin-bottom: 16px; }
+.ls-toc { counter-reset: muc; }
+.ls-toc a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 14px 0; }
+.ls-toc a::before {
+  content: counter(muc, upper-roman); grid-row: 1 / 3;
+  font-family: var(--serif); font-size: 1.25rem; font-style: italic; letter-spacing: 0; color: var(--gold-lo);
+}
+.ls-toc span { font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+.ls-toc small { grid-column: 2; font-family: var(--sans); font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ls-toc a.is-active { color: var(--cinnabar); padding-left: 8px; }
+.ls-toc a.is-active::before { color: var(--cinnabar); }
+
+.ls-periods { max-width: 760px; }
+.ls-period { max-width: none; scroll-margin-top: 100px; }
+.ls-period + .ls-period { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--line); }
+.ls-mark { display: flex; align-items: baseline; gap: 18px; }
+.ls-mark b {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(3.6rem, 6vw, 5.6rem); line-height: .9; letter-spacing: -.01em;
+  color: transparent; -webkit-text-stroke: 1px rgba(138, 102, 41, .75);
+}
+.ls-mark span { font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-lo); }
+.prose .ls-period-kicker { margin-top: 20px; font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.5; color: var(--gold-lo); }
+.prose .ls-period-kicker + h3 { margin-top: 8px; }
+.ls-period h3 { font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.05; }
+.ls-period .fig { margin-top: 2.2em; }
+.ls-period .fig img { aspect-ratio: 3 / 2; border-radius: 0; }
+
+/* ---------- 4. Quần thể ---------- */
+
+.ls-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); margin: 0; padding: 0; list-style: none; counter-reset: di-tich; }
+.ls-sites li {
+  counter-increment: di-tich;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px;
+  padding: 30px 0 34px; border-top: 1px solid var(--line-dark);
+}
+.ls-sites li::before { content: counter(di-tich, decimal-leading-zero); grid-row: 1 / 3; padding-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--gold); }
+.ls-sites h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.15; color: var(--on-dark); }
+.ls-sites p { font-size: 15.5px; color: var(--on-dark-muted); }
+.ls-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); margin-top: clamp(48px, 6vw, 88px); }
+.ls-pair img { aspect-ratio: 3 / 2; }
+
+/* ---------- 5. Trùng hưng ---------- */
+
+.ls-revival-aside .ls-h { font-size: clamp(2.1rem, 3.2vw, 3rem); }
+.ls-revival-photo { margin-top: clamp(28px, 3vw, 40px); }
+.ls-revival-photo img { aspect-ratio: 3 / 2; }
+.ls-chronicle { margin-top: 2.2em; border-left: 1px solid rgba(138, 102, 41, .35); }
+.ls-chronicle div { position: relative; padding: 0 0 30px 34px; }
+.ls-chronicle div:last-child { padding-bottom: 0; }
+.ls-chronicle div::before {
+  content: ""; position: absolute; left: -4px; top: 14px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(201, 164, 92, .16);
+}
+.ls-chronicle dt { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; color: var(--ink); }
+.ls-chronicle dd { margin-top: 6px; font-size: 16.5px; line-height: 1.75; }
+
+/* ---------- 6. Hôm nay ---------- */
+
+.ls-wide img { aspect-ratio: 16 / 9; }
+.fig figcaption strong { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+:is(.sec-dark, .sec-dark2) .fig figcaption strong { color: var(--on-dark); }
+.ls-trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 36px); align-items: end; margin-top: clamp(40px, 5vw, 72px); }
+.ls-trio img { aspect-ratio: 4 / 3; }
+.ls-trio-tall img { aspect-ratio: 3 / 4; }
+
+/* ---------- 7. Đại nguyện ---------- */
+
+.ls-vow-head { max-width: 1000px; }
+.ls-vow-intro { max-width: 760px; margin-top: clamp(24px, 3vw, 36px); font-size: 17.5px; line-height: 1.8; color: var(--ink-2); }
+.ls-vow { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 6vw, 80px); }
+.ls-plan { margin: 0; padding: 0; list-style: none; counter-reset: hang-muc; }
+.ls-plan li { counter-increment: hang-muc; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; padding: 30px 0; border-top: 1px solid var(--line); }
+.ls-plan li:last-child { border-bottom: 1px solid var(--line); }
+.ls-plan li::before {
+  content: counter(hang-muc, decimal-leading-zero); grid-row: 1 / 3;
+  font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(138, 102, 41, .7);
+}
+.ls-plan h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.3vw, 2.05rem); line-height: 1.15; }
+.ls-plan p { font-size: 15.5px; color: var(--muted); }
+.ls-plan li:first-child h3 { color: var(--cinnabar); }
+.ls-vow-photo { position: sticky; top: 110px; }
+.ls-vow-photo img { aspect-ratio: 4 / 5; object-position: 38% 50%; }
+
+/* ---------- 8. Thay lời kết (đá ong) ---------- */
+
+.ls-close { max-width: 980px; }
+.sec-laterite .kicker { color: #f3dcae; }
+.sec-laterite .h-display em { color: #f6e0b4; }
+.ls-close .h-display { margin-bottom: clamp(24px, 3vw, 40px); }
+.sec-laterite .prose { max-width: 760px; color: rgba(255, 242, 224, .9); }
+.ls-couplet {
+  margin: clamp(36px, 5vw, 64px) 0; padding: clamp(28px, 4vw, 48px) 0;
+  border-block: 1px solid rgba(255, 236, 205, .35);
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.45rem, 2.5vw, 2.35rem); line-height: 1.3; color: #fff4de; text-align: center;
+}
+.ls-couplet p + p { margin-top: .5em; }
+.ls-source { display: grid; gap: 4px; margin-top: 36px; padding-left: 18px; border-left: 1px solid rgba(255, 236, 205, .45); font-size: 13.5px; color: rgba(255, 240, 220, .8); }
+.ls-close-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+/* ---------- Màn hình ---------- */
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .ls-names, .ls-revival-aside, .ls-vow-photo { position: static; }
+}
+
+@media (max-width: 900px) {
+  .ls-open, .ls-land { grid-template-columns: minmax(0, 1fr); }
+  .ls-open > *, .ls-land > * { grid-column: 1 / -1 !important; }
+  .ls-names { position: static; margin-top: 56px; }
+  .ls-pull { padding-left: 22px; }
+  .ls-sites { grid-template-columns: minmax(0, 1fr); }
+  .ls-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ls-trio .fig:first-child { grid-column: 1 / -1; }
+  .ls-vow { grid-template-columns: minmax(0, 1fr); }
+  .ls-vow-photo { position: static; }
+  .ls-vow-photo img { aspect-ratio: 3 / 2; }
+  .ls-revival-photo { max-width: 620px; }
+}
+
+@media (max-width: 640px) {
+  .ls-title { font-size: clamp(2.3rem, 10.4vw, 2.9rem); }
+  .ls-pair { grid-template-columns: minmax(0, 1fr); }
+  .ls-trio { grid-template-columns: minmax(0, 1fr); }
+  .ls-trio-tall img { aspect-ratio: 4 / 5; }
+  .ls-sites li, .ls-plan li { grid-template-columns: minmax(0, 1fr); }
+  .ls-sites li::before, .ls-plan li::before { grid-row: auto; padding-top: 0; }
+  .ls-plan li::before { font-size: 1.9rem; }
+}

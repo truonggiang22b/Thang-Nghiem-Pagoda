@@ -1,0 +1,16 @@
+/*
+  Phông Hán trang Thần chú Lăng Nghiêm. TỆP SINH TỰ ĐỘNG bởi giao-dien-moi/tools/xuat-phong-lang-nghiem.py, không sửa tay.
+  Dùng:  font-family: "LN Han", "Noto Serif TC", "Songti TC", "PMingLiU", serif;  font-weight 500 hoặc 700.
+  - noto-serif-tc-lang-nghiem-500|700.woff2: Noto Serif TC (SIL Open Font License 1.1), cắt theo chữ trên trang.
+  - noto-serif-cjk-lang-nghiem-500|700.woff2: Noto Serif CJK TC (SIL OFL 1.1), cùng nét, cho các chữ Noto Serif TC không có: 㘑 㘕 㢡 儞 汼 経 蔵 隷.
+  - lang-nghiem-han-mo-rong.woff2: Jigmo (字雲, Kamichi Koichi, CC0 1.0) cho các chữ Ext B hai phông Noto không có: 𠼐 𤙖 𧹞; một độ đậm, khai báo cho cả 500 và 700.
+  Các phông phụ có unicode-range đúng chữ của chúng và đứng sau, nên trình duyệt xét chúng trước cho các chữ ấy.
+  - lang-nghiem-tat-dam.woff2: Noto Sans Siddham (SIL OFL 1.1), chữ Tất Đàm của các câu chú; họ 'LN Tat Dam'.
+*/
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 500; font-display: swap; src: url("../phong/noto-serif-tc-lang-nghiem-500.woff2") format("woff2"); }
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 700; font-display: swap; src: url("../phong/noto-serif-tc-lang-nghiem-700.woff2") format("woff2"); }
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 500; font-display: swap; src: url("../phong/noto-serif-cjk-lang-nghiem-500.woff2") format("woff2"); unicode-range: U+3611, U+3615, U+38A1, U+511E, U+6C7C, U+7D4C, U+8535, U+96B7; }
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 700; font-display: swap; src: url("../phong/noto-serif-cjk-lang-nghiem-700.woff2") format("woff2"); unicode-range: U+3611, U+3615, U+38A1, U+511E, U+6C7C, U+7D4C, U+8535, U+96B7; }
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 500; font-display: swap; src: url("../phong/lang-nghiem-han-mo-rong.woff2") format("woff2"); unicode-range: U+20F10, U+24656, U+27E5E; }
+@font-face { font-family: "LN Han"; font-style: normal; font-weight: 700; font-display: swap; src: url("../phong/lang-nghiem-han-mo-rong.woff2") format("woff2"); unicode-range: U+20F10, U+24656, U+27E5E; }
+@font-face { font-family: "LN Tat Dam"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../phong/lang-nghiem-tat-dam.woff2") format("woff2"); unicode-range: U+11580-115FF; }

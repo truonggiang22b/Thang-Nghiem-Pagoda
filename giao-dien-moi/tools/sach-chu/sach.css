@@ -1,0 +1,56 @@
+/* Sách chữ khổ A5: chữ có chân của trang (Cormorant Garamond), mực nâu đen, đề mục son. */
+@page {
+  size: 148mm 210mm;
+  margin: 20mm 17mm 22mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 10.5pt; color: #6a5647;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif; font-weight: 500;
+  font-size: 13pt; line-height: 1.5; color: #1c1410;
+  hyphens: none; text-rendering: optimizeLegibility;
+}
+
+/* Trang bìa trong */
+.bia {
+  break-after: page;
+  height: 210mm; padding: 34mm 18mm 22mm;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #f4ecdc;
+  border: 6mm solid #f4ecdc; outline: 0.6pt solid #b08a45; outline-offset: -10mm;
+}
+.bia-banh-xe { width: 30mm; height: auto; opacity: .9; }
+.bia-ten {
+  margin: 16mm 0 0; font-weight: 600; font-size: 25pt; line-height: 1.15; color: #a3311f;
+  text-wrap: balance;
+}
+.bia-phu { margin: 6mm 0 0; font-style: italic; font-size: 13pt; color: #3d2f26; }
+.bia-phu:empty { display: none; }
+.bia-chua { margin-top: auto; font-family: "Be Vietnam Pro", sans-serif; font-weight: 500; font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: #8a6629; }
+
+/* Nội dung */
+.noi-dung p { margin: 0 0 .55em; text-align: justify; orphans: 2; widows: 2; }
+.noi-dung h2 {
+  margin: 1.4em 0 .7em; break-after: avoid;
+  font-weight: 600; font-size: 12pt; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #a3311f;
+}
+.noi-dung h2:first-child { margin-top: 0; }
+.noi-dung h3 { margin: 1.2em 0 .5em; break-after: avoid; font-weight: 700; font-size: 14pt; line-height: 1.25; color: #a3311f; }
+.noi-dung strong { font-weight: 700; }
+
+/* Kinh, kệ: mỗi câu một dòng, canh giữa */
+.noi-dung.kieu-ke p { text-align: center; margin-bottom: .2em; }
+.noi-dung.kieu-ke p.van { text-align: justify; margin-bottom: .55em; }
+.noi-dung.kieu-ke h2 { margin-top: 1.6em; }
+.noi-dung .loi-ket { margin-top: 1.2em; font-style: italic; text-align: center; }
+.noi-dung .chu-thich { margin-top: 1.4em; font-size: 12pt; text-align: justify; }

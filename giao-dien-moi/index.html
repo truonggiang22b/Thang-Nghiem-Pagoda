@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luật Mật Viện Thắng Nghiêm</title>
+  <meta name="description" content="Bản thử giao diện mới cho website Luật Mật Viện Thắng Nghiêm (Phật Quang Đại Tùng Lâm), 38 Khúc Thủy, xã Bình Minh, TP. Hà Nội.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#120c0a">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/anh/dang-cung-dien-tho-2026-1600.webp" imagesrcset="assets/anh/dang-cung-dien-tho-2026-1600.webp 1600w, assets/anh/dang-cung-dien-tho-2026-2560.webp 2560w" imagesizes="140vh">
+  <link rel="stylesheet" href="../thang-nghiem-public-demo/assets/fonts.css">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('tn-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('skip-intro');
+      }
+    } catch (e) { /* trình duyệt chặn sessionStorage: vẫn hiện màn mở đầu */ }
+  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <img class="loader-logo" src="assets/logo/logo-chua-192.webp" width="120" height="120" alt="">
+    <p class="loader-name">Luật Mật Viện Thắng Nghiêm</p>
+  </div>
+
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <header class="hdr" data-hdr data-theme="dark">
+    <a class="brand" href="#dau-trang" aria-label="Luật Mật Viện Thắng Nghiêm, về đầu trang">
+      <img class="brand-logo" src="assets/logo/logo-chua-96.webp" srcset="assets/logo/logo-chua-96.webp 96w, assets/logo/logo-chua-192.webp 192w" sizes="48px" width="48" height="48" alt="">
+      <span class="brand-text">Luật Mật Viện Thắng Nghiêm</span>
+    </a>
+    <nav class="hdr-nav" aria-label="Điều hướng chính">
+      <div class="nav-item">
+        <a class="nav-parent" href="gioi-thieu.html">Giới thiệu<span class="caret" aria-hidden="true"></span></a>
+        <div class="submenu" aria-label="Trang con giới thiệu">
+          <a href="lich-su-chua.html">Lịch sử của chùa</a>
+          <a href="ban-tu-tru-tri.html">Bản tự trụ trì</a>
+          <a href="tang-doan.html">Tăng đoàn</a>
+          <a href="chu-phat-ban-ton.html">Chư Phật, Bồ Tát</a>
+          <a href="kien-truc.html">Không gian kiến trúc</a>
+          <a href="tri-an-cong-duc.html">Tri ân công đức</a>
+        </div>
+      </div>
+      <a href="phat-su.html">Lịch Phật sự</a>
+      <a href="nghi-le.html">Nghi lễ</a>
+      <a href="thu-vien.html">Thư viện</a>
+      <a href="https://thangnghiem.vn/tin-tuc" target="_blank" rel="noopener">Tin tức</a>
+      <a href="lien-he.html">Liên hệ</a>
+    </nav>
+    <a class="btn btn-gold hdr-cta" href="lien-he.html#form">Gửi thông tin</a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="sr-only">Mở menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Menu">
+      <ol>
+        <li><a href="gioi-thieu.html"><span>01</span>Giới thiệu</a>
+          <ul class="menu-sub">
+            <li><a href="lich-su-chua.html">Lịch sử của chùa</a></li>
+            <li><a href="ban-tu-tru-tri.html">Bản tự trụ trì</a></li>
+            <li><a href="tang-doan.html">Tăng đoàn</a></li>
+            <li><a href="chu-phat-ban-ton.html">Chư Phật, Bồ Tát</a></li>
+            <li><a href="kien-truc.html">Không gian kiến trúc</a></li>
+            <li><a href="tri-an-cong-duc.html">Tri ân công đức</a></li>
+          </ul>
+        </li>
+        <li><a href="phat-su.html"><span>02</span>Lịch Phật sự</a></li>
+        <li><a href="nghi-le.html"><span>03</span>Nghi lễ</a></li>
+        <li><a href="thu-vien.html"><span>04</span>Thư viện</a></li>
+        <li><a href="https://thangnghiem.vn/tin-tuc" target="_blank" rel="noopener"><span>05</span>Tin tức</a></li>
+        <li><a href="lien-he.html"><span>06</span>Liên hệ</a></li>
+      </ol>
+    </nav>
+    <p class="menu-foot"><span>38 Khúc Thủy, xã Bình Minh, TP.&nbsp;Hà&nbsp;Nội</span><a href="tel:0344477777">0344 477 777</a></p>
+  </div>
+
+  <nav class="rail" aria-label="Các phần của trang" data-rail>
+    <a href="#dau-trang" data-rail-link="dau-trang"><span>Đầu trang</span></a>
+    <a href="#phat-su" data-rail-link="phat-su"><span>Sắp diễn ra</span></a>
+    <a href="#khoi-nguyen" data-rail-link="khoi-nguyen"><span>Chốn Tổ</span></a>
+    <a href="#dong-thoi-gian" data-rail-link="dong-thoi-gian"><span>Dòng thời gian</span></a>
+    <a href="#den-voi-nha-chua" data-rail-link="den-voi-nha-chua"><span>Đến với nhà chùa</span></a>
+    <a href="#nghi-le" data-rail-link="nghi-le"><span>Nghi lễ</span></a>
+    <a href="#tin-tuc" data-rail-link="tin-tuc"><span>Tin tức</span></a>
+    <a href="#khong-gian" data-rail-link="khong-gian"><span>Không gian chùa</span></a>
+    <a href="#ban-ton" data-rail-link="ban-ton"><span>Chư Phật, Bồ Tát</span></a>
+    <a href="#vieng-chua" data-rail-link="vieng-chua"><span>Liên hệ</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 1. Đầu trang: máy tính chia hai khối (trái tên chùa, phải ảnh trình chiếu bằng WebGL, chuyển cảnh như mực loang) -->
+    <section class="hero" id="dau-trang" data-theme="dark" data-hero aria-labelledby="hero-title">
+      <div class="hero-media" data-hero-media>
+        <img data-tieu-diem="0.3" style="--tdx: 30%" class="is-active" src="assets/anh/dang-cung-dien-tho-2026-1600.webp" srcset="assets/anh/dang-cung-dien-tho-2026-1600.webp 1600w, assets/anh/dang-cung-dien-tho-2026-2560.webp 2560w" sizes="140vh" width="2560" height="1703" alt="Một vị sư mặc y vàng đứng dâng cúng trước ban thờ có tượng thếp vàng; quanh ban thờ là hoa lan, hoa ly và lục bình men lam." data-caption="Dâng cúng trước ban thờ" fetchpriority="high" decoding="async">
+        <img data-tieu-diem="0.56" style="--tdx: 56%" data-src="assets/anh/ruoc-long-lang-nghiem-2026-1600.webp" data-srcset="assets/anh/ruoc-long-lang-nghiem-2026-1600.webp 1600w, assets/anh/ruoc-long-lang-nghiem-2026-2048.webp 2048w" sizes="140vh" width="2048" height="1542" alt="Đoàn chư Tăng đi dưới hai lọng nhiều tầng trên lối lát đá giữa vườn cây, vị đi đầu nâng pháp khí." data-caption="Rước lọng, Pháp hội Lăng Nghiêm 2026" fetchpriority="low" decoding="async">
+        <img data-src="assets/anh/nha-to-ban-tho-quan-dinh-2026-1600.webp" data-srcset="assets/anh/nha-to-ban-tho-quan-dinh-2026-1600.webp 1600w, assets/anh/nha-to-ban-tho-quan-dinh-2026-2048.webp 2048w" sizes="140vh" width="2048" height="1367" alt="Ban thờ Nhà Tổ nhìn chính diện: tượng thờ thếp vàng ngự trên tòa sen giữa vòng hào quang chạm, hai bên là lục bình men lam, mâm quả bưởi vàng, đèn lồng treo và hai chân đèn đồng lớn; phía trước là bình hoa trắng." data-caption="Ban thờ Nhà Tổ" fetchpriority="low" decoding="async">
+        <img data-tieu-diem="0.48" style="--tdx: 48%" data-src="assets/anh/ruoc-phan-vuon-canh-2026-1600.webp" data-srcset="assets/anh/ruoc-phan-vuon-canh-2026-1600.webp 1600w, assets/anh/ruoc-phan-vuon-canh-2026-2560.webp 2560w" sizes="140vh" width="2560" height="1703" alt="Một vị sư mặc y vàng nâng pháp khí đi giữa hai hàng người cầm phan vàng trên lối lát đá; bên trái là cây cảnh tỉa tầng và mái cong đầu đao, bên phải là vách gỗ chạm thếp vàng." data-caption="Rước phan qua vườn cảnh, 2026" fetchpriority="low" decoding="async">
+        <img data-tieu-diem="0.46" style="--tdx: 46%" data-src="assets/anh/hoa-dan-kim-cuong-tat-doa-2026-1600.webp" data-srcset="assets/anh/hoa-dan-kim-cuong-tat-doa-2026-1600.webp 1600w, assets/anh/hoa-dan-kim-cuong-tat-doa-2026-2048.webp 2048w" sizes="140vh" width="2048" height="1536" alt="Đàn tràng hình mạn đà la kết bằng hoa nhiều màu giữa hội trường, ngọn lửa bốc cao ở chính giữa, quanh đàn là các tháp trắng nhiều tầng; cuối hội trường là ban thờ có tượng Phật vàng." data-caption="Đàn tràng Pháp hội Kim Cương Tát Đỏa 2026" fetchpriority="low" decoding="async">
+        <img data-tieu-diem="0.45" style="--tdx: 45%" data-src="assets/anh/chinh-dien-hang-thuan-2026-1600.webp" data-srcset="assets/anh/chinh-dien-hang-thuan-2026-1600.webp 1600w, assets/anh/chinh-dien-hang-thuan-2026-2560.webp 2560w" sizes="140vh" width="2560" height="1706" alt="Trong chính điện, một vị sư mặc y vàng quỳ trước ban thờ thếp vàng, tượng Bồ Tát trên cao; hai bên là cột gỗ lim sẫm màu và vì kèo chạm rồng; tiền cảnh là đôi uyên ương mặc áo dài đỏ, cô dâu đội nón quai thao." data-caption="Lễ Hằng thuận trước Tam bảo, 2026" fetchpriority="low" decoding="async">
+      </div>
+      <canvas class="hero-gl" data-hero-gl aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <img class="hero-logo" src="assets/logo/logo-chua-192.webp" srcset="assets/logo/logo-chua-192.webp 192w, assets/logo/logo-chua-349.webp 349w" sizes="132px" width="132" height="132" alt="">
+        <p class="kicker kicker-light hero-kicker">Phật Quang Đại Tùng Lâm<span class="kicker-extra"><span class="kicker-cham"> · </span>Khúc Thủy, Hà Nội</span></p>
+        <h1 class="hero-title" id="hero-title"><span class="hero-line">Luật Mật Viện</span> <span class="hero-line hero-line-gold">Thắng Nghiêm</span></h1>
+        <p class="hero-lede">Ngôi đại cổ tự bên dòng Nhuệ Giang, hơn nghìn năm kể từ buổi đầu Phật giáo du nhập; nơi lưu dấu Hưng Đạo Đại Vương Trần Quốc Tuấn và Linh Thông Hòa Thượng Đại Vương.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#phat-su">Lịch Phật sự<span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-glass" href="#vieng-chua">Đường đến chùa</a>
+        </div>
+      </div>
+
+      <aside class="glass hero-event" aria-label="Sắp diễn ra tại chùa" data-hero-event>
+        <div class="hero-event-head">
+          <span class="kicker kicker-light">Sắp diễn ra</span>
+          <span class="hero-event-count" data-hero-event-count>01 / 03</span>
+        </div>
+        <div class="hero-event-body" data-hero-event-body>
+          <p class="hero-event-name">Pháp hội, khóa tu và các lễ lớn trong năm</p>
+          <p class="hero-event-date">Xem Lịch Phật sự</p>
+        </div>
+        <div class="hero-event-nav">
+          <button type="button" data-hero-event-prev aria-label="Dịp trước">←</button>
+          <button type="button" data-hero-event-next aria-label="Dịp sau">→</button>
+        </div>
+      </aside>
+
+      <dl class="glass hero-stats">
+        <div><dt>Khởi nguồn</dt><dd>Thế kỷ II – III</dd></div>
+        <div><dt>Quốc tự</dt><dd>Năm 1010</dd></div>
+        <div><dt>Trùng hưng</dt><dd>Từ 1997</dd></div>
+      </dl>
+
+      <div class="hero-slides" data-hero-slides>
+        <button class="hero-pause" type="button" aria-pressed="false" data-hero-pause><span class="sr-only">Tạm dừng ảnh trình chiếu</span><i aria-hidden="true"></i></button>
+        <p class="hero-caption" aria-live="polite"><span data-hero-index>01</span><span class="hero-caption-sep" aria-hidden="true">/06</span><span data-hero-caption>Dâng cúng trước ban thờ</span></p>
+        <div class="hero-bars" data-hero-bars>
+          <button type="button" aria-label="Ảnh 1"><i></i></button>
+          <button type="button" aria-label="Ảnh 2"><i></i></button>
+          <button type="button" aria-label="Ảnh 3"><i></i></button>
+          <button type="button" aria-label="Ảnh 4"><i></i></button>
+          <button type="button" aria-label="Ảnh 5"><i></i></button>
+          <button type="button" aria-label="Ảnh 6"><i></i></button>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#khoi-nguyen" aria-label="Xem tiếp nội dung"><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- 2. Phật sự tại chùa: dữ liệu thật, tự tính theo âm lịch -->
+    <section class="events" id="phat-su" data-theme="light" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Phật sự tại chùa</p>
+            <h2 class="h-display" id="events-title" data-reveal="words">Sắp diễn ra <em>tại chùa</em></h2>
+          </div>
+          <p class="section-note">Theo thông lệ hằng năm của nhà chùa, tính theo âm lịch. Ngày giờ cụ thể xin theo thông báo chính thức của nhà chùa.</p>
+        </div>
+        <div class="ev-home" data-events>
+          <p class="ev-fallback">Pháp hội, khóa tu và các lễ lớn trong năm có trên <a href="phat-su.html">Lịch Phật sự</a>.</p>
+        </div>
+        <a class="link-arrow" href="phat-su.html#phat-su-chua">Xem lịch Phật sự cả năm<span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 3. Chốn Tổ: đoạn mở đầu sáng dần theo nhịp cuộn -->
+    <section class="intro" id="khoi-nguyen" data-theme="light" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <div class="intro-head">
+          <p class="kicker">Giới thiệu</p>
+          <h2 class="h-display" id="intro-title" data-reveal="words">Chốn Tổ nghìn năm <em>bên dòng Nhuệ Giang</em></h2>
+        </div>
+        <p class="statement" data-scrub>Từ buổi đầu Phật giáo du nhập, ngôi chùa bên dòng Nhuệ Giang đã đi qua nhiều triều đại, mang nhiều tên gọi, từng hoang lạnh sau chiến tranh, rồi được trùng hưng từ năm 1997. Năm 2010, nhân kỷ niệm 1000 năm Thăng Long – Hà Nội, chùa khôi phục hiệu gốc Thắng Nghiêm Quốc Tự.</p>
+        <div class="intro-names" aria-label="Các tên gọi của chùa qua các triều đại">
+          <p class="kicker">Các tên gọi qua các triều đại</p>
+          <ol>
+            <li>Chùa Bụt</li>
+            <li>Pháp Vương Tự</li>
+            <li>Thắng Nghiêm Quốc Tự</li>
+            <li>Trì Long Quốc Tự</li>
+            <li>Liên Trì</li>
+            <li>Phúc Đống Sắc Tứ Tự</li>
+          </ol>
+        </div>
+        <figure class="intro-photo intro-photo-a" data-clip>
+          <div class="ph"><img src="assets/anh/gt-kinh-hanh-tuong-phu-dieu-2026-1600.webp" srcset="assets/anh/gt-kinh-hanh-tuong-phu-dieu-2026-1600.webp 1600w, assets/anh/gt-kinh-hanh-tuong-phu-dieu-2026-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 60vw" width="2048" height="1370" loading="lazy" decoding="async" alt="Đoàn chư Tăng và Phật tử đi trên lối lát đá dọc bức tường phù điêu Phật, phía trước là hai vị sư nâng lễ phẩm, sau cùng là lọng nhiều màu."></div>
+        </figure>
+        <figure class="intro-photo intro-photo-b" data-clip>
+          <div class="ph"><img src="assets/anh/chu-dan-lang-nghiem-2026-1200.webp" width="1200" height="904" loading="lazy" decoding="async" alt="Vị chủ đàn đội mũ Ngũ Phật, đắp y đỏ, ngồi trên pháp tòa chạm rồng thếp vàng; phía trước là tượng Phật nhỏ và hàng pháp khí."></div>
+        </figure>
+        <dl class="intro-facts">
+          <div><dt>Khởi nguồn</dt><dd>Thế kỷ II – III, với tên gọi Chùa Bụt</dd></div>
+          <div><dt>Quốc tự</dt><dd>Năm 1010, vua Lý Thái Tổ ban hiệu Thắng Nghiêm Quốc Tự</dd></div>
+          <div><dt>Trùng hưng</dt><dd>Từ năm 1997 đến nay</dd></div>
+        </dl>
+        <a class="link-arrow intro-link" href="lich-su-chua.html">Đọc lịch sử của chùa<span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 4. Dòng thời gian: ghim lại, cuộn dọc thì các mốc trượt ngang -->
+    <section class="chron" id="dong-thoi-gian" data-theme="dark" data-hscroll aria-labelledby="chron-title">
+      <div class="chron-pin">
+        <div class="wrap chron-head">
+          <p class="kicker kicker-light">Dòng thời gian</p>
+          <h2 class="h-display" id="chron-title" data-reveal="words">Mười tám <em>thế kỷ</em></h2>
+          <div class="chron-progress" aria-hidden="true"><i data-hscroll-progress></i></div>
+        </div>
+        <div class="chron-frame" tabindex="0" role="region" aria-label="Các mốc lịch sử, kéo ngang để xem tiếp">
+          <ol class="chron-track" data-hscroll-track>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img src="assets/anh/dtg-the-ky-2-3-800.webp" srcset="assets/anh/dtg-the-ky-2-3-800.webp 800w, assets/anh/dtg-the-ky-2-3-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: ngôi chùa nhỏ mái ngói và tháp gạch thờ xá lợi bên dòng sông giữa ruộng lúa, rặng tre, mấy vị sư áo nâu đi trong sương sớm."></div><figcaption>Tranh minh họa buổi đầu Phật giáo</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">II – III</p>
+                <p class="chron-era">Thế kỷ</p>
+                <h3>Chùa Bụt</h3>
+                <p>Buổi sơ khai, chùa mang tên Chùa Bụt. Gần đó có bảo tháp thờ xá lợi Phật do Sĩ Vương xây dựng, nay chỉ còn trong ký ức về khu “Mả Bụt”.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img src="assets/anh/dtg-the-ky-10-800.webp" srcset="assets/anh/dtg-the-ky-10-800.webp 800w, assets/anh/dtg-the-ky-10-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: thuyền rồng cập bến, đoàn rước với lọng vàng và cờ phướn đi lên ngôi chùa mái ngói bên sông."></div><figcaption>Tranh minh họa thời chùa Vua</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">X</p>
+                <p class="chron-era">Thế kỷ</p>
+                <h3>Hàng quốc tự</h3>
+                <p>Ngôi cổ tự bước vào hàng quốc tự với tên gọi thường kiến là “chùa Vua”. Hoàng đế Đinh Tiên Hoàng từng lập dinh ngự lại nơi đây.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img src="assets/anh/dtg-1010-800.webp" srcset="assets/anh/dtg-1010-800.webp 800w, assets/anh/dtg-1010-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: trong chính điện, chư Tăng quỳ hai hàng, vị trụ trì đón sắc phong từ tay quan triều đình; ngoài cửa là thuyền rồng trên sông."></div><figcaption>Tranh minh họa vua Lý Thái Tổ ban sắc Thắng Nghiêm Quốc Tự</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">1010</p>
+                <h3>Thắng Nghiêm Quốc Tự</h3>
+                <p>Sau khi dời đô về Thăng Long, vua Lý Thái Tổ chọn trang Khúc Thủy làm “Thang mộc ấp” và ban sắc đổi hiệu chùa thành Thắng Nghiêm Quốc Tự.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img src="assets/anh/dtg-1237-800.webp" srcset="assets/anh/dtg-1237-800.webp 800w, assets/anh/dtg-1237-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: vị Thiền sư áo nâu chỉ dạy cậu bé đọc kinh bên chiếc án thấp trong ngôi điện gỗ, ánh đèn dầu và tượng Phật vàng phía sau."></div><figcaption>Tranh minh họa Thiền sư Đạo Huyền dạy Trần Quốc Tuấn</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">1237</p>
+                <h3>Trần Quốc Tuấn</h3>
+                <p>Cậu bé Trần Quốc Tuấn khi ấy mới 7 tuổi được gửi vào chùa lánh nạn, được Thiền sư Đạo Huyền nuôi dưỡng, truyền dạy cho đến năm 21 tuổi mới hồi cung.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-1902-569.webp" data-anh-srcset="assets/anh/dtg-1902-569.webp 569w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Cổng chùa cũ có biển Phật Quang Đại Tùng Lâm bên đường làng." data-anh-cap="Cổng chùa cũ, ảnh tư liệu" src="assets/anh/dtg-1902-tranh-800.webp" srcset="assets/anh/dtg-1902-tranh-800.webp 800w, assets/anh/dtg-1902-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: thợ làng dựng giàn tre, kéo xà gỗ chạm rồng để đại trùng tu ngôi điện mái ngói; một vị sư đứng nhìn ở sân."></div><figcaption>Tranh minh họa cuộc đại trùng tu</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">1902</p>
+                <h3>Đại trùng tu</h3>
+                <p>Chùa được đại trùng tu với quy mô lớn, góp phần định hình diện mạo kiến trúc của ngôi cổ tự; năm 1910 xây mới tòa điện đường 9 gian.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-1997-800.webp" data-anh-srcset="assets/anh/dtg-1997-800.webp 800w, assets/anh/dtg-1997-1200.webp 1200w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Sân chùa với lối đi lát đá dẫn tới đài tượng Phật, hai bên là dãy nhà nhiều tầng mái cong." data-anh-cap="Sân chùa năm 2021" src="assets/anh/dtg-1997-tranh-800.webp" srcset="assets/anh/dtg-1997-tranh-800.webp 800w, assets/anh/dtg-1997-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: vị sư trẻ áo nâu đứng trước cổng tam quan cũ đổ nát phủ rêu, ngôi điện nhỏ phía sau trong sương sớm."></div><figcaption>Tranh minh họa buổi đầu trùng hưng</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">1997</p>
+                <h3>Trùng hưng</h3>
+                <p>Hòa Thượng Thích Viên Thành cử đệ tử là Tỷ khiêu Thích Minh Thanh về trụ trì. Cảnh chùa khi ấy chỉ còn ngôi chính điện và Tam quan rách nát.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-2010-800.webp" data-anh-srcset="assets/anh/dtg-2010-800.webp 800w, assets/anh/dtg-2010-1200.webp 1200w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Tượng Phật đá trắng đội mũ báu ngồi trên đài đá giữa vườn, bên cạnh là đèn đá." data-anh-cap="Tượng Phật đá trong khuôn viên, năm 2021" src="assets/anh/dtg-2010-tranh-800.webp" srcset="assets/anh/dtg-2010-tranh-800.webp 800w, assets/anh/dtg-2010-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: những hàng tượng Đại Nhật Như Lai đội mũ báu bằng đá trắng và đồng dọc lối đi trong vườn chùa, chư Tăng đi chậm giữa hàng tượng."></div><figcaption>Tranh minh họa 100 pho tượng Đại Nhật Như Lai</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">2010</p>
+                <h3>Khôi phục hiệu gốc</h3>
+                <p>Nhân kỷ niệm 1000 năm Thăng Long – Hà Nội, chùa khôi phục hiệu Thắng Nghiêm Quốc Tự và đúc 100 pho tượng Đại Nhật Như Lai bài trí quanh khuôn viên.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-2011-800.webp" data-anh-srcset="assets/anh/dtg-2011-800.webp 800w, assets/anh/dtg-2011-1200.webp 1200w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Vườn tháp Tổ với hàng trăm ngôi tháp đá xám, giữa có tháp lớn chạm khắc." data-anh-cap="Vườn tháp Tổ, năm 2019" src="assets/anh/dtg-2011-tranh-800.webp" srcset="assets/anh/dtg-2011-tranh-800.webp 800w, assets/anh/dtg-2011-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: vườn tháp đá chạm hoa sen trong sương, bên cạnh hành lang kinh luân đồng, một vị sư vừa đi vừa quay kinh luân."></div><figcaption>Tranh minh họa vườn tháp Tổ và hành lang kinh luân</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">2011</p>
+                <p class="chron-era">đến 2021</p>
+                <h3>Vườn tháp, kinh luân</h3>
+                <p>Quy hoạch, mở rộng khuôn viên; phục dựng vườn tháp Tổ với 55 ngôi tháp đá xanh; xây Đại pháp đường; đúc Kinh luân.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-2022-800.webp" data-anh-srcset="assets/anh/dtg-2022-800.webp 800w, assets/anh/dtg-2022-1200.webp 1200w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Chính điện Tam Bảo với những cột gỗ lớn, ban thờ chạm vàng ở giữa." data-anh-cap="Chính điện Tam Bảo, năm 2026" src="assets/anh/dtg-2022-tranh-800.webp" srcset="assets/anh/dtg-2022-tranh-800.webp 800w, assets/anh/dtg-2022-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: cổng tam quan đá ong mái ngói, phía sau là chính điện, đỉnh đồng giữa sân và lầu chuông treo Đại Hồng Chung."></div><figcaption>Tranh minh họa chính điện và Tam quan đá ong</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">2022</p>
+                <p class="chron-era">đến 2024</p>
+                <h3>Chính điện và Tam quan</h3>
+                <p>Xây dựng lại chính điện Tam Bảo và cổng Tam quan bằng đá ong; đúc chín đỉnh đồng và Đại Hồng Chung nặng 3 tấn.</p>
+              </div>
+            </li>
+            <li class="chron-item">
+              <figure class="chron-fig"><div class="chron-img"><img data-anh="assets/anh/dtg-2025-800.webp" data-anh-srcset="assets/anh/dtg-2025-800.webp 800w, assets/anh/dtg-2025-1200.webp 1200w" data-anh-w="1200" data-anh-h="900" data-anh-alt="Toàn cảnh khuôn viên chùa nhìn từ trên cao, các nếp nhà mái ngói đỏ giữa khu dân cư." data-anh-cap="Toàn cảnh tự viện, năm 2026" src="assets/anh/dtg-2025-tranh-800.webp" srcset="assets/anh/dtg-2025-tranh-800.webp 800w, assets/anh/dtg-2025-tranh-1200.webp 1200w" sizes="(max-width: 900px) 80vw, min(31vw, 50vh, 480px)" width="1200" height="900" loading="lazy" decoding="async" alt="Tranh minh họa phong cách sơn mài: toàn cảnh tự viện nhìn từ trên cao với các điện mái ngói đỏ, vườn tháp, tháp cao nhiều tầng và đoàn rước lọng giữa ruộng lúa bên sông."></div><figcaption>Tranh minh họa khánh thành các công trình mới</figcaption></figure>
+              <div class="chron-text">
+                <p class="chron-year">2025</p>
+                <h3>Những công trình mới</h3>
+                <p>Khánh thành Văn Thù viện, Di Lặc viện, nhà Tứ Ân, vườn tháp Tổ Ni và tháp Văn Xương.</p>
+              </div>
+            </li>
+            <li class="chron-item chron-end">
+              <a class="link-arrow link-arrow-light" href="lich-su-chua.html">Đọc trọn lịch sử của chùa<span aria-hidden="true">→</span></a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Những con số -->
+    <section class="numbers" id="con-so" data-theme="dark" aria-labelledby="numbers-title">
+      <div class="marquee" aria-hidden="true" data-marquee>
+        <div class="marquee-inner">
+          <span>Phật Quang Đại Tùng Lâm ✦ Thắng Nghiêm Quốc Tự ✦ Luật Mật Viện ✦&nbsp;</span>
+          <span>Phật Quang Đại Tùng Lâm ✦ Thắng Nghiêm Quốc Tự ✦ Luật Mật Viện ✦&nbsp;</span>
+        </div>
+      </div>
+      <div class="wrap">
+        <h2 class="sr-only" id="numbers-title">Những con số</h2>
+        <dl class="num-grid">
+          <div><dt>Năm vua Lý Thái Tổ ban hiệu Thắng Nghiêm Quốc Tự</dt><dd><span class="sr-only">1010</span><span aria-hidden="true" data-count="1010">1010</span></dd></div>
+          <div><dt>Ngôi tháp đá xanh trong vườn tháp Tổ</dt><dd><span class="sr-only">55</span><span aria-hidden="true" data-count="55">55</span></dd></div>
+          <div><dt>Pho tượng Đại Nhật Như Lai đúc năm 2010</dt><dd><span class="sr-only">100</span><span aria-hidden="true" data-count="100">100</span></dd></div>
+          <div><dt>Trọng lượng Đại Hồng Chung, đúc giai đoạn 2022 – 2024</dt><dd><span class="sr-only">3 tấn</span><span aria-hidden="true"><span data-count="3">3</span><small> tấn</small></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 6. Đến với nhà chùa: sáu lối vào như trang chủ cũ -->
+    <section class="entry" id="den-voi-nha-chua" data-theme="light" aria-labelledby="entry-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Sáu lối vào</p>
+            <h2 class="h-display" id="entry-title" data-reveal="words">Đến với <em>nhà chùa</em></h2>
+          </div>
+          <p class="section-note">Pháp hội, nghi lễ, khóa tu, tin tức, thư viện ảnh và các kênh liên hệ của nhà chùa.</p>
+        </div>
+        <ul class="entry-grid">
+          <li><a class="entry-card" href="phat-su.html"><span class="entry-img"><img src="assets/anh/dao-trang-lang-nghiem-2026-1600.webp" srcset="assets/anh/vong/dao-trang-lang-nghiem-2026-800.webp 800w, assets/anh/dao-trang-lang-nghiem-2026-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1200" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">01</span><span class="entry-name">Lịch Phật sự</span><span class="entry-text">Pháp hội, khóa tu và các ngày lễ lớn trong năm.</span><span class="entry-more">Xem lịch<span aria-hidden="true">→</span></span></span></a></li>
+          <li><a class="entry-card" href="nghi-le.html"><span class="entry-img"><img src="../thang-nghiem-public-demo/assets/images/album/trai-dan-chan-te-vu-lan-2026/001.webp" srcset="assets/anh/vong/trai-dan-chan-te-vu-lan-2026-001-800.webp 800w, ../thang-nghiem-public-demo/assets/images/album/trai-dan-chan-te-vu-lan-2026/001.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1200" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">02</span><span class="entry-name">Nghi lễ</span><span class="entry-text">Gửi thông tin cầu an, cầu siêu và các nghi lễ khác để nhà chùa hướng dẫn.</span><span class="entry-more">Các nghi lễ<span aria-hidden="true">→</span></span></span></a></li>
+          <li><a class="entry-card" href="https://thangnghiem.vn/tin-tuc?cat=su-kien" target="_blank" rel="noopener"><span class="entry-img"><img src="../thang-nghiem-public-demo/assets/images/album/khoa-tu-mua-he-2026/010.webp" srcset="assets/anh/vong/khoa-tu-mua-he-2026-010-800.webp 800w, ../thang-nghiem-public-demo/assets/images/album/khoa-tu-mua-he-2026/010.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1065" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">03</span><span class="entry-name">Khóa tu</span><span class="entry-text">Thông báo mở khóa tu và nội quy do nhà chùa đăng trên trang tin.</span><span class="entry-more">Xem thông báo<span aria-hidden="true">↗</span></span></span></a></li>
+          <li><a class="entry-card" href="#tin-tuc"><span class="entry-img"><img src="../thang-nghiem-public-demo/assets/images/album/the-phat-huy-ky-kim-cuong-thuong-su-2026/056.webp" srcset="assets/anh/vong/the-phat-huy-ky-kim-cuong-thuong-su-2026-056-800.webp 800w, ../thang-nghiem-public-demo/assets/images/album/the-phat-huy-ky-kim-cuong-thuong-su-2026/056.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1200" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">04</span><span class="entry-name">Tin tức và pháp thoại</span><span class="entry-text">Bài viết, thông báo Phật sự và pháp thoại được cập nhật hằng ngày.</span><span class="entry-more">Đọc tin<span aria-hidden="true">→</span></span></span></a></li>
+          <li><a class="entry-card" href="thu-vien.html"><span class="entry-img"><img src="assets/anh/tung-kinh-2026-1600.webp" srcset="assets/anh/vong/tung-kinh-2026-800.webp 800w, assets/anh/tung-kinh-2026-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1205" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">05</span><span class="entry-name">Thư viện ảnh</span><span class="entry-text">Kiến trúc, nội điện và các biểu tượng của chùa.</span><span class="entry-more">Xem ảnh<span aria-hidden="true">→</span></span></span></a></li>
+          <li><a class="entry-card" href="lien-he.html"><span class="entry-img"><img src="assets/anh/tang-ni-san-chua-2026-1600.webp" srcset="assets/anh/vong/tang-ni-san-chua-2026-800.webp 800w, assets/anh/tang-ni-san-chua-2026-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw" width="1600" height="1200" loading="lazy" decoding="async" alt=""></span><span class="entry-body"><span class="entry-no">06</span><span class="entry-name">Liên hệ</span><span class="entry-text">Điện thoại 0344 477 777 và các kênh chính thức của nhà chùa.</span><span class="entry-more">Liên hệ<span aria-hidden="true">→</span></span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Nghi lễ -->
+    <section class="rituals" id="nghi-le" data-theme="dark" aria-labelledby="rituals-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker-light">Nghi lễ</p>
+            <h2 class="h-display" id="rituals-title" data-reveal="words">Tiếp nhận <em>nghi lễ</em></h2>
+          </div>
+          <p class="section-note section-note-light">Quý Phật tử gửi thông tin để nhà chùa tiếp nhận, sắp xếp và hướng dẫn chuẩn bị.</p>
+        </div>
+        <div class="rit">
+          <div class="rit-tabs" role="tablist" aria-label="Loại nghi lễ" aria-orientation="vertical" data-rit-tabs></div>
+          <article class="rit-panel" role="tabpanel" data-rit-panel>
+            <div class="rit-media" data-rit-media></div>
+            <div class="rit-copy">
+              <h3 data-rit-name>Quy y Tam Bảo</h3>
+              <p data-rit-text>Phật tử phát tâm quy y gửi họ tên và số điện thoại, nhà chùa sẽ liên hệ lại để hướng dẫn chuẩn bị.</p>
+              <div class="rit-actions">
+                <a class="btn btn-gold" href="lien-he.html?nghi-le=quy-y#form" data-rit-cta>Gửi thông tin<span class="btn-arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-glass" href="nghi-le.html">Các nghi lễ</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Tin tức: dẫn sang trang tin thangnghiem.vn -->
+    <section class="news" id="tin-tuc" data-theme="light" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Trang tin thangnghiem.vn</p>
+            <h2 class="h-display" id="news-title" data-reveal="words">Tin tức <em>và pháp thoại</em></h2>
+          </div>
+          <p class="section-note">Thông báo Phật sự, bài viết Phật pháp và pháp thoại được nhà chùa cập nhật hằng ngày trên trang tin chính thức.</p>
+        </div>
+        <ul class="news-list">
+          <li><a href="https://thangnghiem.vn/tin-tuc?cat=tin-tuc" target="_blank" rel="noopener"><span class="news-no">01</span><span class="news-name">Tin tức nhà chùa</span><span class="news-text">Hoạt động Phật sự và sinh hoạt của chư Tăng, Phật tử.</span><span class="news-go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://thangnghiem.vn/tin-tuc?cat=su-kien" target="_blank" rel="noopener"><span class="news-no">02</span><span class="news-name">Sự kiện và lễ hội</span><span class="news-text">Thông báo pháp hội, khóa tu và các ngày lễ lớn.</span><span class="news-go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://thangnghiem.vn/tin-tuc?cat=phat-phap" target="_blank" rel="noopener"><span class="news-no">03</span><span class="news-name">Phật pháp</span><span class="news-text">Bài viết giáo lý và Phật pháp ứng dụng trong đời sống.</span><span class="news-go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://thangnghiem.vn/tin-tuc?cat=phap-thoai" target="_blank" rel="noopener"><span class="news-no">04</span><span class="news-name">Pháp thoại</span><span class="news-text">Bài giảng và lời khai thị của chư Tôn đức.</span><span class="news-go" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <div class="news-actions">
+          <a class="btn btn-dark" href="https://thangnghiem.vn/" target="_blank" rel="noopener">Mở trang tin thangnghiem.vn<span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer">Kênh YouTube<span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Không gian tự viện: vòng ảnh 3D -->
+    <section class="space" id="khong-gian" data-theme="dark" data-ring aria-labelledby="space-title">
+      <div class="wrap section-head">
+        <div>
+          <p class="kicker kicker-light">Điện thờ, tôn tượng và vườn tháp</p>
+          <h2 class="h-display" id="space-title" data-reveal="words">Không gian <em>chùa</em></h2>
+        </div>
+      </div>
+      <div class="ring-stage">
+        <canvas class="ring-gl" data-ring-gl aria-hidden="true"></canvas>
+        <ul class="ring-list" data-ring-list></ul>
+      </div>
+      <div class="wrap ring-bar">
+        <div class="ring-nav">
+          <button type="button" data-ring-prev aria-label="Ảnh trước">←</button>
+          <button type="button" data-ring-next aria-label="Ảnh sau">→</button>
+        </div>
+        <p class="ring-caption" data-ring-caption></p>
+        <a class="link-arrow link-arrow-light" href="thu-vien.html">Thư viện ảnh<span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 10. Chư Phật, Bồ Tát -->
+    <section class="deities" id="ban-ton" data-theme="light" aria-labelledby="deities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Phụng thờ tại chùa</p>
+            <h2 class="h-display" id="deities-title" data-reveal="words">Chư Phật, <em>Bồ Tát</em></h2>
+          </div>
+          <p class="section-note">Tranh thangka đương đại. Mỗi trang giới thiệu ý nghĩa, hình tướng và các dịp pháp hội của từng vị tại chùa.</p>
+        </div>
+        <ul class="deity-grid">
+          <li class="deity-li-phat">
+            <a class="deity deity--phat" href="ban-ton.html?slug=duoc-su" data-tilt>
+              <img class="deity-phat-nen" src="assets/anh/phat-nen-dau-trang-900.webp" srcset="assets/anh/phat-nen-dau-trang-900.webp 900w, assets/anh/phat-nen-dau-trang-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 1300px" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+              <span class="deity-img">
+                <img class="deity-halo" src="assets/anh/phat-hao-quang-700.webp" width="700" height="700" loading="lazy" decoding="async" alt="">
+                <img class="deity-tranh" src="../thang-nghiem-public-demo/assets/images/ban-ton/duoc-su/thangka-duong-dai-640.webp" srcset="../thang-nghiem-public-demo/assets/images/ban-ton/duoc-su/thangka-duong-dai-640.webp 449w, ../thang-nghiem-public-demo/assets/images/ban-ton/duoc-su/thangka-duong-dai.webp 674w" sizes="(max-width: 900px) 62vw, 330px" width="674" height="960" loading="lazy" decoding="async" alt="Tranh thangka Đức Dược Sư thân xanh lam ngồi kiết già trên tòa sen, tay trái nâng bình bát, tay phải cầm cành a-lê-lặc, sau đầu là vầng hào quang tròn.">
+              </span>
+              <span class="deity-body" data-tilt-depth>
+                <span class="deity-skt">Bhaiṣajyaguru</span>
+                <span class="deity-name">Dược Sư Lưu Ly Quang Vương Phật</span>
+                <span class="deity-coi">Đông phương Giáo chủ, cõi Tịnh Lưu Ly</span>
+                <span class="deity-text">Vị Phật của cõi Tịnh Lưu Ly phương Đông, khi còn hành đạo Bồ Tát đã phát mười hai đại nguyện cứu chữa bệnh khổ nơi thân và tâm chúng sinh.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="deity" href="ban-ton.html?slug=kim-cuong-tat-doa" data-tilt>
+              <span class="deity-img"><img src="../thang-nghiem-public-demo/assets/images/ban-ton/kim-cuong-tat-doa/thangka-duong-dai.webp" loading="lazy" decoding="async" alt="Tranh thangka Kim Cương Tát Đỏa thân trắng, ngồi kiết già trên tòa sen, tay phải cầm chày kim cương trước ngực."></span>
+              <span class="deity-body" data-tilt-depth>
+                <span class="deity-skt">Vajrasattva</span>
+                <span class="deity-name">Kim Cương Tát Đỏa</span>
+                <span class="deity-text">Vị bản tôn của sự thanh tịnh hóa trong Mật tông; tên Phạn Vajrasattva nghĩa là “hữu tình kim cương”.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="deity" href="ban-ton.html?slug=van-thu-su-loi" data-tilt>
+              <span class="deity-img"><img src="../thang-nghiem-public-demo/assets/images/ban-ton/van-thu-su-loi/thangka-duong-dai.webp" loading="lazy" decoding="async" alt="Tranh thangka Văn Thù Sư Lợi thân vàng cam, tay phải giơ cao thanh kiếm lửa, tay trái cầm cành sen."></span>
+              <span class="deity-body" data-tilt-depth>
+                <span class="deity-skt">Mañjuśrī</span>
+                <span class="deity-name">Văn Thù Sư Lợi Bồ Tát</span>
+                <span class="deity-text">Vị Bồ Tát tiêu biểu cho trí tuệ; tên Phạn Mañjuśrī được dịch nghĩa là Diệu Đức, Diệu Cát Tường.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="deity" href="ban-ton.html?slug=quan-the-am" data-tilt>
+              <span class="deity-img"><img src="../thang-nghiem-public-demo/assets/images/ban-ton/quan-the-am/thangka-duong-dai.webp" loading="lazy" decoding="async" alt="Tranh thangka Quán Thế Âm bốn tay thân trắng, hai tay chính chắp trước ngực."></span>
+              <span class="deity-body" data-tilt-depth>
+                <span class="deity-skt">Avalokiteśvara</span>
+                <span class="deity-name">Quán Thế Âm Bồ Tát</span>
+                <span class="deity-text">Vị Bồ Tát Đại Bi, quán xét tiếng kêu cầu của chúng sinh mà cứu khổ; tên Phạn được dịch là Quán Tự Tại.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. Viếng chùa -->
+    <section class="visit" id="vieng-chua" data-theme="light" aria-labelledby="visit-title">
+      <div class="visit-map">
+        <!-- Bản đồ nạp khi người xem dừng lại ở phần này (home.js, initMap): bản đồ Google tự chạy WebGL riêng,
+             nạp giữa lúc đang cuộn làm trang khựng nửa giây. Không có JavaScript thì dùng bản trong noscript. -->
+        <iframe data-src="https://www.google.com/maps?q=Ch%C3%B9a+Th%E1%BA%AFng+Nghi%C3%AAm+Kh%C3%BAc+Th%E1%BB%A7y+C%E1%BB%B1+Kh%C3%AA+Thanh+Oai&amp;hl=vi&amp;z=16&amp;output=embed" title="Bản đồ đường đến Luật Mật Viện Thắng Nghiêm, 38 Khúc Thủy, xã Bình Minh, Hà Nội" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-map></iframe>
+        <noscript><iframe src="https://www.google.com/maps?q=Ch%C3%B9a+Th%E1%BA%AFng+Nghi%C3%AAm+Kh%C3%BAc+Th%E1%BB%A7y+C%E1%BB%B1+Kh%C3%AA+Thanh+Oai&amp;hl=vi&amp;z=16&amp;output=embed" title="Bản đồ đường đến Luật Mật Viện Thắng Nghiêm, 38 Khúc Thủy, xã Bình Minh, Hà Nội" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></noscript>
+      </div>
+      <div class="visit-copy">
+        <p class="kicker">Thông tin liên hệ</p>
+        <h2 class="h-display" id="visit-title" data-reveal="words">Đường <em>đến chùa</em></h2>
+        <dl class="visit-facts">
+          <div><dt>Địa chỉ</dt><dd>38 Khúc Thủy, xã Bình Minh, TP.&nbsp;Hà&nbsp;Nội</dd></div>
+          <div><dt>Điện thoại</dt><dd><a href="tel:0344477777">0344 477 777</a></dd></div>
+          <div><dt>Xe buýt</dt><dd>Tuyến 85 tới Khu đô thị Thanh Hà, đi bộ thêm khoảng 800&nbsp;m</dd></div>
+          <div><dt>Xe máy, ô tô</dt><dd>Theo đường Nguyễn Trãi, Xa La (Hà Đông) hoặc đường Hữu Hòa</dd></div>
+        </dl>
+        <div class="visit-actions">
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%B9a%20Th%E1%BA%AFng%20Nghi%C3%AAm%20Kh%C3%BAc%20Th%E1%BB%A7y%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener noreferrer">Mở bản đồ<span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="lien-he.html#form">Gửi lời nhắn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ftr" data-theme="dark">
+    <div class="wrap ftr-crown">
+      <img class="ftr-wheel" src="assets/anh/banh-xe-phap-180.webp" srcset="assets/anh/banh-xe-phap-180.webp 180w, assets/anh/banh-xe-phap-360.webp 360w" sizes="58px" width="360" height="361" loading="lazy" decoding="async" alt="">
+      <p class="ftr-prayer">Nguyện đem công đức này<br> hướng về tất cả pháp giới chúng sinh.</p>
+    </div>
+    <div class="wrap ftr-grid">
+      <div class="ftr-brand">
+        <img class="ftr-logo" src="assets/logo/logo-chua-192.webp" width="72" height="72" loading="lazy" decoding="async" alt="Logo Luật Mật Viện Thắng Nghiêm">
+        <div>
+          <p class="ftr-title">Luật Mật Viện Thắng Nghiêm</p>
+          <p class="ftr-sub">Phật Quang Đại Tùng Lâm</p>
+        </div>
+      </div>
+      <div class="ftr-col">
+        <p class="ftr-head">Liên hệ</p>
+        <p class="ftr-addr">38 Khúc Thủy, xã Bình Minh,<br>TP.&nbsp;Hà&nbsp;Nội</p>
+        <a class="ftr-phone" href="tel:0344477777">0344 477 777</a>
+        <a class="ftr-more" href="#vieng-chua">Đường đến chùa<span aria-hidden="true">→</span></a>
+      </div>
+      <nav class="ftr-col" aria-label="Các trang">
+        <p class="ftr-head">Các trang</p>
+        <ul>
+          <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+          <li><a href="phat-su.html">Lịch Phật sự</a></li>
+          <li><a href="nghi-le.html">Nghi lễ</a></li>
+          <li><a href="thu-vien.html">Thư viện</a></li>
+          <li><a href="lien-he.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <nav class="ftr-col" aria-label="Kênh chính thức">
+        <p class="ftr-head">Kênh chính thức</p>
+        <ul class="ftr-channels">
+          <li><a href="https://thangnghiem.vn/" target="_blank" rel="noopener"><img src="assets/icons/news-site.svg" width="18" height="18" alt="" loading="lazy" decoding="async"><span>Trang tin thangnghiem.vn</span></a></li>
+          <li><a href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer"><img src="assets/icons/youtube-social.svg" width="18" height="18" alt="" loading="lazy" decoding="async"><span>YouTube Chùa Thắng Nghiêm</span></a></li>
+          <li><a href="https://www.facebook.com/thangnghiemquoctu" target="_blank" rel="noopener noreferrer"><img src="assets/icons/facebook-social.svg" width="18" height="18" alt="" loading="lazy" decoding="async"><span>Facebook Thắng Nghiêm Quốc Tự</span></a></li>
+          <li><a href="https://www.facebook.com/groups/126430964217720" target="_blank" rel="noopener noreferrer"><img src="assets/icons/phat-tu-group.svg" width="18" height="18" alt="" loading="lazy" decoding="async"><span>Nhóm Phật tử chùa Thắng Nghiêm</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap ftr-bottom">
+      <span>© 2026 Luật Mật Viện Thắng Nghiêm</span>
+      <span>Bản thử giao diện</span>
+    </div>
+  </footer>
+
+  <!-- Dữ liệu và bộ đổi lịch dùng chung với bản demo hiện tại -->
+  <script src="../thang-nghiem-public-demo/assets/lunar-calendar.js"></script>
+  <script src="../thang-nghiem-public-demo/assets/phap-hoi-chua-data.js"></script>
+  <script src="assets/ban-mau-quan-tri.js"></script>
+  <script src="../thang-nghiem-public-demo/assets/phat-su-chua-core.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="module" src="assets/home.js"></script>
+</body>
+</html>

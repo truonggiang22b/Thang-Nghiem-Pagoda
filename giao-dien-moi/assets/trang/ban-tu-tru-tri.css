@@ -1,0 +1,155 @@
+/* Trang Bản tự trụ trì: phần riêng. Thành phần chung ở assets/style.css. */
+
+.hdr-nav .submenu a[aria-current="page"] { color: var(--gold-hi); }
+.bt-title em { display: block; }
+
+/* Tiêu đề phần có số La Mã: số viết nét viền nằm trên một dòng riêng */
+.bt-h { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.06; text-wrap: balance; }
+.bt-num {
+  display: block; margin-bottom: .08em;
+  font-size: 1.25em; line-height: 1; letter-spacing: -.01em;
+  color: transparent; -webkit-text-stroke: 1px rgba(138, 102, 41, .75);
+}
+[data-theme="dark"] .bt-num { -webkit-text-stroke-color: rgba(201, 164, 92, .8); }
+
+.verse span { display: block; }
+.prose blockquote.verse { font-size: clamp(1.3rem, 1.9vw, 1.5rem); }
+
+/* ---------- I. Thân thế ---------- */
+
+.bt-identity { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.bt-portrait { position: sticky; top: 110px; max-width: 520px; }
+.bt-portrait img { aspect-ratio: 652 / 922; }
+.bt-identity-text { margin: clamp(24px, 3vw, 36px) 0 clamp(32px, 4vw, 48px); }
+.bt-facts dd { font-size: 16px; color: var(--ink); }
+
+/* ---------- Chức vụ (đá ong) ---------- */
+
+.sec-laterite .h-display em { color: #f6e0b4; }
+.sec-laterite .fig figcaption { color: rgba(255, 240, 220, .78); }
+.bt-duty { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.bt-duty-photo { margin-top: clamp(28px, 4vw, 48px); }
+.bt-duty-photo img { aspect-ratio: 4 / 3; }
+.bt-duty-list { margin: 0; padding: 0; list-style: none; counter-reset: chuc-vu; border-top: 1px solid rgba(255, 236, 205, .3); }
+.bt-duty-list li {
+  counter-increment: chuc-vu;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline;
+  padding: 20px 0; border-bottom: 1px solid rgba(255, 236, 205, .22);
+  font-family: var(--serif); font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.3; color: #fff4de;
+}
+.bt-duty-list li::before { content: counter(chuc-vu, decimal-leading-zero); font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #f3dcae; }
+
+/* ---------- Dòng công hạnh (dòng thời gian ngang dùng chung) ---------- */
+
+.bt-chron-head { grid-template-columns: minmax(0, 1fr) auto; }
+.bt-progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin-top: 18px; font-family: var(--serif); font-size: 1.1rem; color: var(--gold); }
+.bt-progress .chron-progress { flex: 1; margin-top: 0; }
+.bt-chron .chron-track { gap: clamp(24px, 3vw, 56px); }
+.bt-chron .chron-item { width: clamp(260px, 24vw, 360px); }
+.bt-chron .chron-year { font-size: clamp(3.6rem, 6.6vw, 6.8rem); }
+.bt-chron .chron-item > p:not([class]) {
+  margin-top: 18px;
+  font-family: var(--serif); font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.38; color: rgba(239, 230, 214, .88);
+}
+.bt-chron .chron-era + p:not([class]) { margin-top: 12px; }
+.bt-chron .bt-key .chron-year { color: var(--gold); -webkit-text-stroke: 0; }
+
+/* ---------- Các phần đọc dài (II, III, IV) ---------- */
+
+.bt-read { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.bt-aside .bt-h { margin-bottom: clamp(20px, 2.4vw, 32px); }
+.bt-toc { max-width: 360px; margin-bottom: 28px; }
+.bt-aside-photo { max-width: 320px; }
+.bt-aside-photo img { aspect-ratio: 4 / 5; }
+.bt-aside-wide { max-width: 420px; }
+.bt-aside-wide img { aspect-ratio: 4 / 3; }
+.bt-prose h3 { font-weight: 500; font-size: clamp(1.8rem, 2.6vw, 2.3rem); scroll-margin-top: 110px; }
+.bt-prose h3 + p { margin-top: .7em; }
+.bt-prose .lead { color: var(--ink); }
+
+/* Bài thơ dài: chia hai cột trên màn hình rộng, đọc từ trên xuống cột trái rồi cột phải */
+.prose blockquote.verse-cols { columns: 2; column-gap: 40px; }
+.verse-cols span { break-inside: avoid; }
+
+/* Danh mục tác phẩm, dịch thuật */
+.prose .bt-works {
+  columns: 2; column-gap: 36px;
+  margin: 1.6em 0; padding: 22px 0 0; list-style: none; counter-reset: tac-pham;
+  border-top: 1px solid var(--line);
+}
+.bt-works li {
+  counter-increment: tac-pham; break-inside: avoid;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
+  margin: 0 0 10px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; color: var(--ink);
+}
+.prose .bt-works li + li { margin-top: 0; }
+.bt-works li::before { content: counter(tac-pham, decimal-leading-zero); font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--gold-lo); }
+
+/* Câu đối, lời xưng tán, nguồn */
+.bt-couplet {
+  margin: 2.2em 0; padding: 30px 0; border-block: 1px solid rgba(138, 102, 41, .35);
+  font-family: var(--serif); font-style: italic; font-weight: 500; text-align: center;
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem); line-height: 1.35; color: var(--ink);
+}
+.bt-couplet p + p { margin-top: .45em; }
+.bt-invocation {
+  padding: 26px 28px; border-radius: var(--radius); background: rgba(201, 164, 92, .12);
+  font-family: var(--serif); font-size: 1.25rem; line-height: 1.6; color: var(--ink);
+}
+/* Ảnh thờ căn giữa khối chữ (quy tắc .prose figure đặt lề ngang 0 nên cần cụ thể hơn) */
+.prose .bt-altar { max-width: 520px; margin: 2.2em auto; }
+.prose .bt-altar figcaption { text-align: center; }
+.bt-source { display: grid; gap: 2px; justify-items: end; text-align: right; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink); }
+.bt-source span:last-child { font-style: normal; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
+.bt-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 1em; }
+
+/* ---------- Tư liệu hình ảnh ---------- */
+
+.bt-prints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); align-items: start; }
+.bt-print-frame {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; padding: clamp(14px, 1.6vw, 22px);
+  border-radius: var(--radius); background: var(--lacquer-3);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, .22);
+}
+.bt-print-frame img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .8); }
+.bt-print figcaption { margin-top: 12px; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; color: var(--on-dark); }
+
+/* ---------- Màn hình ---------- */
+
+@media (max-height: 880px) and (min-width: 901px) {
+  .bt-read .read-aside, .bt-portrait { position: static; }
+}
+
+@media (max-width: 900px) {
+  .bt-identity, .bt-duty { grid-template-columns: minmax(0, 1fr); }
+  .bt-portrait { position: static; max-width: 460px; }
+  .bt-read { grid-template-columns: minmax(0, 1fr); }
+  .bt-aside-photo, .bt-aside-wide { max-width: 480px; }
+  .bt-aside-photo img { aspect-ratio: 4 / 3; }
+  .bt-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .bt-chron-head { grid-template-columns: minmax(0, 1fr); }
+  .prose blockquote.verse-cols { columns: 1; }
+  .prose .bt-works { columns: 1; }
+  .bt-duty-list li { grid-template-columns: 40px minmax(0, 1fr); }
+  .bt-invocation { padding: 20px; font-size: 1.15rem; }
+}
+
+/* Nút nằm trong .prose: giữ màu của nút, không lấy màu liên kết của khối đọc */
+.prose .bt-actions .btn-dark { color: var(--on-dark); }
+.prose .bt-actions .btn-line { color: var(--ink); }
+
+/* Màn hình hẹp: dòng thời gian kéo ngang, không cần cao bằng cả màn hình */
+@media (max-width: 899px) {
+  .bt-chron .chron-pin { min-height: 0; padding-block: clamp(72px, 12vw, 110px) clamp(48px, 8vw, 80px); }
+}
+
+/* Mốc không có ảnh: giữ đường kẻ và chấm vàng trên đầu mỗi mốc (kiểu chung nay đặt ở .chron-text) */
+.bt-chron .chron-item:not(.chron-end) { padding-top: 30px; border-top: 1px solid var(--line-dark); }
+.bt-chron .chron-item:not(.chron-end)::before {
+  content: ""; position: absolute; left: 0; top: -4px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(201, 164, 92, .12);
+}

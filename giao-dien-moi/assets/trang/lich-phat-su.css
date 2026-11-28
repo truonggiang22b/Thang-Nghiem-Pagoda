@@ -1,0 +1,137 @@
+/*
+  Trang chi tiết Lịch Phật sự (lich-phat-su.html?dip=… và ?slug=…).
+  Thứ tự như bản cũ: thông tin (âm lịch, năm, pháp hội, thường có), ghi chú thông lệ, đăng ký,
+  lịch trình, các lần cử hành, hình ảnh, các nút.
+*/
+
+/* Đầu trang không có ảnh (trang "Không tìm thấy") */
+.ph-hero.is-plain { background: radial-gradient(ellipse 70% 90% at 85% 10%, #2e1d13 0%, var(--lacquer) 68%); }
+
+.ld-h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+
+/* ---------- Thông tin và đăng ký ---------- */
+
+.ld-info-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.ld-info-grid.is-single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.ld-facts dt { align-self: baseline; }
+.ld-facts dd { font-size: 16px; line-height: 1.7; }
+.ld-facts .chip { margin-left: 6px; vertical-align: 1px; }
+.ld-dd-note { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.ld-list { margin: 0; padding: 0; list-style: none; }
+.ld-list li { position: relative; padding-left: 20px; }
+.ld-list li + li { margin-top: 6px; }
+.ld-list li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; background: var(--gold-lo); transform: rotate(45deg); }
+.ld-note {
+  margin-top: 26px; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold);
+  font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--ink-2);
+}
+
+.ld-register {
+  position: relative; isolation: isolate;
+  padding: clamp(26px, 3vw, 38px);
+  border: 1px solid var(--line); border-radius: 22px;
+  background: rgba(255, 252, 246, .55);
+}
+.ld-register .kicker { margin-bottom: 14px; }
+.ld-register p:not(.kicker) + p { margin-top: 10px; }
+.ld-register p:not(.kicker) { color: var(--ink-2); }
+.ld-register.is-open {
+  border-color: transparent;
+  background: url("../hat-giay.png"), var(--lacquer); color: var(--on-dark);
+  box-shadow: 0 40px 70px -44px rgba(40, 20, 8, .75);
+}
+.ld-register.is-open::before {
+  content: ""; position: absolute; inset: 9px; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(201, 164, 92, .24); border-radius: 15px;
+}
+.ld-register.is-open p:not(.kicker) { color: var(--on-dark-muted); }
+.ld-register.is-open p.ld-register-title { font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.2; color: var(--on-dark); }
+.ld-register p.ld-register-note { font-size: 14px; }
+.ld-register .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* ---------- Lịch trình ---------- */
+
+.ld-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
+.ld-steps li {
+  display: grid; grid-template-columns: minmax(200px, 3fr) 76px minmax(0, 7fr); align-items: baseline; gap: 6px 24px;
+  padding: 18px 4px; border-bottom: 1px solid var(--line-dark);
+}
+.ld-day { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.3; color: var(--gold-hi); }
+.ld-steps li.is-same-day .ld-day { opacity: .38; }
+.ld-time { font-size: 15px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ld-what { font-size: 16px; line-height: 1.6; color: var(--on-dark); }
+
+/* ---------- Các lần cử hành, hình ảnh, các nút ---------- */
+
+.ld-hist-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.ld-hist-grid.is-single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.ld-col .ld-h2 { margin-bottom: clamp(20px, 3vw, 34px); }
+.ld-years { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ld-years li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ld-year { font-family: var(--serif); font-weight: 500; font-size: 2.1rem; line-height: 1; color: var(--gold-lo); font-variant-numeric: lining-nums; }
+.ld-year-text { font-size: 16px; line-height: 1.6; }
+.ld-ext { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: color .3s; }
+.ld-ext:hover { color: var(--cinnabar); }
+.ld-album-link {
+  display: inline-block; margin-left: 8px; padding: 2px 12px; vertical-align: 1px;
+  border: 1px solid rgba(138, 102, 41, .55); border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; color: var(--gold-lo); text-decoration: none; white-space: nowrap;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.ld-album-link:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.ld-albums { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ld-albums a {
+  display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.ld-album-name { grid-column: 1; font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; transition: color .3s; }
+.ld-album-count { grid-column: 1; font-size: 14px; color: var(--muted); }
+.ld-album-go {
+  grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--line); border-radius: 50%;
+  transition: background-color .4s, border-color .4s, color .4s, transform .6s var(--ease);
+}
+.ld-albums a:hover .ld-album-name { color: var(--cinnabar); }
+.ld-albums a:hover .ld-album-go { background: var(--gold); border-color: var(--gold); color: var(--ink); transform: rotate(-45deg); }
+.ld-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.ld-hist-grid + .ld-actions { padding-top: 8px; }
+
+/* Phần cuối trên nền tối (khi Phật sự không có lịch trình) */
+:is(.sec-dark, .sec-dark2) :is(.ld-years, .ld-years li, .ld-albums, .ld-albums a, .ld-album-go) { border-color: var(--line-dark); }
+:is(.sec-dark, .sec-dark2) .ld-year { color: var(--gold); }
+:is(.sec-dark, .sec-dark2) .ld-year-text { color: var(--on-dark-muted); }
+:is(.sec-dark, .sec-dark2) .ld-ext { color: var(--on-dark); }
+:is(.sec-dark, .sec-dark2) .ld-ext:hover, :is(.sec-dark, .sec-dark2) .ld-albums a:hover .ld-album-name { color: var(--gold-hi); }
+:is(.sec-dark, .sec-dark2) .ld-album-link { border-color: rgba(201, 164, 92, .5); color: var(--gold-hi); }
+:is(.sec-dark, .sec-dark2) .ld-album-count { color: var(--on-dark-muted); }
+
+/* ---------- Ngày lễ Phật giáo ---------- */
+
+.ld-holy-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; max-width: 1100px; }
+.ld-seal { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.ld-seal b {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(9rem, 16vw, 14rem); line-height: .8; letter-spacing: -.03em;
+  font-variant-numeric: lining-nums; color: transparent; -webkit-text-stroke: 1.2px var(--gold-lo);
+}
+.ld-seal span { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--gold-lo); }
+.ld-seal small { font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.ld-holy .ld-facts dt { width: auto; }
+
+/* ---------- Màn hình hẹp ---------- */
+
+@media (max-width: 900px) {
+  .ld-info-grid, .ld-hist-grid { grid-template-columns: minmax(0, 1fr); }
+  .ld-steps li { grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; }
+  .ld-what { grid-column: 1 / -1; }
+  .ld-steps li.is-same-day .ld-day { opacity: .5; }
+}
+@media (max-width: 640px) {
+  .ld-holy-grid { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 28px; }
+  .ld-seal { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-items: start; align-items: end; column-gap: 16px; text-align: left; }
+  .ld-seal b { grid-row: 1 / 3; font-size: 7rem; }
+  .ld-years li { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .ld-year { font-size: 1.65rem; }
+  .ld-album-link { margin: 6px 0 0; }
+  .ld-note { font-size: 1.15rem; }
+  .ld-register .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+}

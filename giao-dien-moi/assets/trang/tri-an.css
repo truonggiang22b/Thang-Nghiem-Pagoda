@@ -1,0 +1,161 @@
+/* Trang Tri ân công đức: phần riêng. Thành phần chung ở assets/style.css; phần chờ duyệt ở duyet-noi-dung.css. */
+
+.hdr-nav .submenu a[aria-current="page"] { color: var(--gold-hi); }
+.ta-title em { display: block; }
+
+/* ---------- Lời tri ân ---------- */
+
+.ta-loi-wrap { max-width: 860px; text-align: center; }
+.ta-loi-wrap .kicker { justify-content: center; }
+.ta-loi-than p { font-family: var(--serif); font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.5; color: var(--ink); }
+.ta-loi-than p + p { margin-top: .8em; }
+.ta-loi-ky { margin-top: clamp(28px, 3vw, 40px); font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--gold-lo); }
+
+/* ---------- Gương đàn na thời Đức Phật ---------- */
+
+.ta-tich-ds { list-style: none; margin: 0; padding: 0; }
+.ta-tich {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px); align-items: center;
+  padding-block: clamp(56px, 7vw, 104px);
+  border-top: 1px solid var(--line);
+}
+.ta-tich:first-child { border-top: 0; padding-top: 0; }
+.ta-tich-dao .ta-tich-hinh { order: 2; }
+.ta-tich-dao { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+
+.ta-tich-so { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-lo); }
+.ta-tich-ten { margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.08; text-wrap: balance; }
+.ta-tich-ten em { font-style: italic; color: var(--gold-lo); }
+.ta-tich-noi { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; color: var(--muted); }
+.ta-tich-chu > p:not([class]) { margin-top: 1.1em; max-width: 640px; font-size: 17px; line-height: 1.8; color: var(--ink-2); }
+.ta-tich-chu strong { color: var(--ink); font-weight: 600; }
+
+.ta-tich-hinh .ph img { width: 100%; }
+.ta-giay-phep { display: block; margin-top: 4px; font-size: 12px; opacity: .85; }
+.ta-giay-phep a { color: inherit; text-underline-offset: 2px; }
+
+/* Tích chỉ có chữ: khung như tấm bia */
+.ta-tich-chi-chu { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.ta-tich-chi-chu .ta-tich-chu {
+  max-width: 760px; padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 72px);
+  border: 1px solid rgba(138, 102, 41, .35); border-radius: 999px 999px 22px 22px / 160px 160px 22px 22px;
+  background: rgba(255, 252, 245, .45);
+}
+.ta-tich-chi-chu .ta-tich-chu > p:not([class]) { margin-inline: auto; }
+
+/* Tích chính: Kỳ Viên */
+.ta-tich-chinh { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ta-tich-chinh .ta-tich-chu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 80px); }
+.ta-tich-chinh .ta-tich-ten { font-size: clamp(2.5rem, 4.6vw, 4.3rem); }
+.ta-tich-than > p { max-width: 680px; font-size: 17px; line-height: 1.8; color: var(--ink-2); }
+.ta-tich-than > p + p { margin-top: 1.1em; }
+
+/* Dải đồng vàng lót đất: các ô vuông như tiền trên phù điêu Bharhut */
+.ta-vang { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 6px; }
+.ta-vang i {
+  display: block; aspect-ratio: 1; border-radius: 3px;
+  background: linear-gradient(145deg, #f3dfa6 0%, var(--gold) 45%, var(--gold-lo) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 222, .35);
+}
+.ta-tich-hai-hinh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 3vw, 44px); align-items: end; }
+
+/* Tám điều nguyện */
+.ta-tam-nguyen {
+  list-style: none; counter-reset: nguyen;
+  margin: 1.2em 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px;
+  max-width: 640px; border-top: 1px solid var(--line);
+}
+.ta-tam-nguyen li {
+  counter-increment: nguyen;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; color: var(--ink);
+}
+.ta-tam-nguyen li::before { content: counter(nguyen); font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--gold-lo); }
+
+/* ---------- Ngọn đèn của người nữ nghèo ---------- */
+
+.ta-den-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.ta-den-chu .h-display { font-size: clamp(2.5rem, 5vw, 4.6rem); }
+.ta-den .ta-tich-noi { color: var(--on-dark-muted); margin-top: 18px; }
+.ta-den-chu > p:not([class]) { margin-top: 1.1em; max-width: 640px; font-size: 17px; line-height: 1.8; color: rgba(239, 230, 214, .86); }
+.ta-den-ket {
+  margin-top: clamp(28px, 3vw, 40px); padding-top: 22px; max-width: 600px;
+  border-top: 1px solid rgba(201, 164, 92, .4);
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.45; color: var(--gold-hi);
+}
+.ta-den-hinh img { aspect-ratio: 4 / 5; }
+.ta-den-hinh figcaption { color: var(--on-dark-muted); }
+
+/* ---------- Công đức qua các thời (đá ong) ---------- */
+
+.sec-laterite .h-display em { color: #f6e0b4; }
+.ta-thoi-ds {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 48px);
+}
+.ta-thoi-ds li { padding-top: 22px; border-top: 1px solid rgba(255, 236, 205, .35); }
+.ta-thoi-nam { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1; color: #f6e0b4; }
+.ta-thoi-ds h3 { margin-top: 14px; font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.25; color: #fff4de; }
+.ta-thoi-ds p:not([class]) { margin-top: 10px; font-size: 15.5px; line-height: 1.7; color: rgba(255, 244, 222, .88); }
+.ta-thoi-ghi { margin-top: 10px; font-size: 13px; font-style: italic; color: rgba(255, 236, 205, .72); }
+.ta-thoi .link-arrow { color: #fff4de; }
+
+/* ---------- Công đức hưng công ---------- */
+
+.ta-ct-hang {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start;
+  padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line);
+}
+.ta-ct-hang:first-child { border-top: 0; padding-top: 0; }
+.ta-ct-hinh .ph { aspect-ratio: 3 / 2; }
+.ta-ct-hinh .ph img { height: 100%; object-fit: cover; }
+.ta-ct-hinh .ph .tn-giu-cho { min-height: 100%; }
+.ta-ct-chu h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.1; }
+.ta-ct-nam { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.ta-ct-cac-nhom { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 36px; margin-top: 22px; }
+.ta-ct-nhom h4 { padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
+.ta-ct-nhom ul { list-style: none; margin: 0; padding: 0; }
+.ta-ct-nhom li { padding: 10px 0; border-bottom: 1px dotted var(--line); }
+.ta-ct-ten { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; color: var(--ink); }
+.ta-ct-phu { display: block; font-size: 13.5px; color: var(--muted); }
+
+/* ---------- Hồi hướng ---------- */
+
+.ta-hoi-wrap { max-width: 900px; text-align: center; }
+.ta-hoi-banh-xe { width: 72px; height: auto; margin: 0 auto 28px; opacity: .9; }
+.ta-hoi-chu { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1.12; text-wrap: balance; }
+.ta-hoi-chu em { font-style: italic; color: var(--gold); }
+.ta-hoi-wrap > p { max-width: 620px; margin: 24px auto 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.5; color: var(--on-dark-muted); }
+
+/* ---------- Nguồn ---------- */
+
+.ta-nguon { padding-block: clamp(56px, 7vw, 96px); }
+.ta-nguon-ds { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 56px; }
+.ta-nguon-ds div { padding-top: 14px; border-top: 1px solid var(--line); }
+.ta-nguon-ds dt { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+.ta-nguon-ds dd { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.ta-nguon-ds a { color: var(--cinnabar); text-underline-offset: 2px; }
+
+/* ---------- Khổ nhỏ ---------- */
+
+@media (max-width: 1100px) {
+  .ta-thoi-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ta-tich, .ta-tich-dao, .ta-den-grid, .ta-ct-hang { grid-template-columns: minmax(0, 1fr); }
+  .ta-tich-dao .ta-tich-hinh { order: 0; }
+  .ta-tich-chinh .ta-tich-chu { grid-template-columns: minmax(0, 1fr); }
+  .ta-tich-than { margin-top: 1.1em; }
+  .ta-tich-hai-hinh { grid-template-columns: minmax(0, 1fr); }
+  .ta-vang { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ta-nguon-ds { grid-template-columns: minmax(0, 1fr); }
+  .ta-den-hinh img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 640px) {
+  .ta-thoi-ds { grid-template-columns: minmax(0, 1fr); }
+  .ta-tam-nguyen { grid-template-columns: minmax(0, 1fr); }
+  .ta-tich-chi-chu .ta-tich-chu { border-radius: 120px 120px 18px 18px / 80px 80px 18px 18px; }
+}

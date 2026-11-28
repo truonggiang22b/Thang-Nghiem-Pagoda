@@ -1,0 +1,148 @@
+/*
+  Thư viện ảnh: lưới ảnh và hộp xem ảnh lớn (dùng ở album.html và kien-truc.html),
+  cùng phần riêng của trang album. Nội dung do assets/trang/album.js dựng từ thu-vien-data.js.
+*/
+
+/* ---------- Lưới ảnh: các hàng cao bằng nhau, mỗi ảnh giữ tỉ lệ gốc ---------- */
+/* Mỗi ô có --r = rộng / cao. Ô giãn theo tỉ lệ của mình nên cả hàng cao bằng nhau;
+   phần tử ::after giữ hàng cuối không bị kéo giãn. */
+
+.ag-grid {
+  --row-h: 230px;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 0; padding: 0; list-style: none;
+}
+.ag-grid::after { content: ""; flex: 1000 1 0; }
+.ag-grid > li { flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; }
+.ag-thumb {
+  position: relative; display: block; width: 100%;
+  padding: 0; border: 0; border-radius: 12px; overflow: hidden;
+  background: var(--paper-3); cursor: zoom-in;
+}
+.ag-thumb img { width: 100%; height: auto; transition: transform 1.2s var(--ease), opacity .8s ease-out; }
+.js .ag-thumb img { opacity: 0; }
+.js .ag-thumb.is-loaded img { opacity: 1; }
+.ag-thumb::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(228, 201, 143, 0); transition: box-shadow .4s;
+}
+/* Khi album.js đã xếp hàng vừa khít: mỗi ô có width/height riêng, ảnh lấp đầy ô. */
+.ag-grid.is-justified::after { display: none; }
+.ag-grid.is-justified .ag-thumb, .ag-grid.is-justified .ag-thumb img { height: 100%; }
+.ag-grid.is-justified .ag-thumb img { object-fit: cover; }
+@media (hover: hover) {
+  .ag-thumb:hover img { transform: scale(1.045); }
+  .ag-thumb:hover::after { box-shadow: inset 0 0 0 1px rgba(228, 201, 143, .6); }
+}
+.ag-thumb:focus-visible { outline-offset: 3px; }
+:is(.sec-dark, .sec-dark2) .ag-thumb { background: var(--lacquer-3); }
+.ag-fallback { color: var(--muted); }
+.ag-fallback a { color: var(--cinnabar); text-underline-offset: 3px; }
+:is(.sec-dark, .sec-dark2) .ag-fallback { color: var(--on-dark-muted); }
+:is(.sec-dark, .sec-dark2) .ag-fallback a { color: var(--gold-hi); }
+
+/* ---------- Trang album ---------- */
+
+.ag-hero .ph-title { max-width: 22ch; font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 1.06; }
+.ag-hero .ph-meta { margin-top: 18px; font-size: 14px; font-weight: 500; letter-spacing: .03em; color: var(--gold-hi); }
+.ag-hero .ph-lede { margin-top: 12px; }
+/* Hạt giấy: ghi đường dẫn trực tiếp vì url() trong biến --grain được tính theo tệp CSS dùng nó. */
+.ag-hero.ag-missing { min-height: clamp(460px, 64svh, 640px); background: url("../hat-giay.png"), var(--lacquer); }
+
+.ag-section { padding-block: clamp(56px, 7vw, 104px) var(--section); }
+.ag-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+  margin-bottom: clamp(24px, 3vw, 36px); padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.ag-head .kicker { margin: 0; }
+
+/* ---------- Hộp xem ảnh lớn ---------- */
+
+.lb {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #0b0705; color: var(--on-dark);
+  overflow: hidden;
+}
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: lb-in .45s var(--ease); }
+.lb::backdrop { background: rgba(8, 5, 4, .94); }
+.lb-open { overflow: hidden; }
+@keyframes lb-in { from { opacity: 0; } }
+
+.lb-bar { display: flex; align-items: center; gap: 20px; padding: 16px var(--gutter); }
+.lb-count { flex: none; font-family: var(--serif); font-size: 22px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--on-dark-muted); }
+.lb-count b { font-weight: 500; color: var(--gold-hi); }
+.lb-title {
+  flex: 1; min-width: 0; text-align: center;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(239, 230, 214, .5);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lb-btn {
+  display: grid; place-items: center; flex: none;
+  width: 52px; height: 52px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(239, 230, 214, .26); background: rgba(255, 248, 235, .04);
+  color: var(--on-dark); font-size: 18px; line-height: 1; cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+@media (hover: hover) {
+  .lb-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+}
+.lb-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lb-close { margin-left: auto; }
+
+.lb-stage {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: clamp(12px, 2vw, 28px);
+  min-height: 0; padding: 0 var(--gutter);
+}
+.lb-figure { position: relative; height: 100%; min-height: 0; margin: 0; touch-action: pan-y; }
+.lb-figure img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: contain;
+  user-select: none; -webkit-user-drag: none;
+}
+
+.lb-foot { padding: 14px var(--gutter) 22px; text-align: center; }
+.lb-caption {
+  max-width: 70ch; min-height: 1.4em; margin: 0 auto;
+  font-family: var(--serif); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.4;
+  color: rgba(239, 230, 214, .88);
+}
+.lb-credit { margin-top: 6px; font-size: 12px; letter-spacing: .04em; color: rgba(239, 230, 214, .5); }
+
+.lb-progress {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; overflow: hidden; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+}
+.lb-progress::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+  transform: translateX(-100%);
+}
+.lb.is-loading .lb-progress { opacity: 1; }
+.lb.is-loading .lb-progress::after { animation: lb-load 1.1s linear infinite; }
+@keyframes lb-load { to { transform: translateX(100%); } }
+
+/* ---------- Màn hình hẹp ---------- */
+
+@media (max-width: 900px) {
+  .ag-grid { --row-h: 170px; gap: 8px; }
+}
+@media (max-width: 700px) {
+  .lb-title { display: none; }
+  .lb-bar { justify-content: space-between; padding: 12px 14px; }
+  .lb-stage { display: block; position: relative; padding: 0; }
+  .lb-nav {
+    position: absolute; z-index: 1; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; background: rgba(12, 8, 6, .55); border-color: rgba(239, 230, 214, .22);
+  }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .lb-foot { padding: 12px 18px 18px; }
+}
+@media (max-width: 640px) {
+  .ag-grid { --row-h: 118px; gap: 6px; }
+  .ag-thumb { border-radius: 8px; }
+}

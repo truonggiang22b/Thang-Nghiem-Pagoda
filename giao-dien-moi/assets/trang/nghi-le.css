@@ -1,0 +1,117 @@
+/*
+  Nghi lễ (nghi-le.html): nghi lễ theo đợt Phật sự (thẻ có dòng "Lần tới"), nghi lễ theo yêu cầu
+  của gia đình (danh sách bên trái, ảnh đổi theo bên phải như khối "Tiếp nhận nghi lễ" ở trang chủ),
+  cách gửi thông tin.
+*/
+
+/* ---------- Nghi lễ theo đợt Phật sự ---------- */
+
+.nl-rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }
+.nl-round {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border-radius: 20px; background: var(--paper);
+  box-shadow: 0 30px 60px -44px rgba(40, 20, 8, .55);
+}
+.nl-round-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-3); }
+.nl-round-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.nl-round:hover .nl-round-img img { transform: scale(1.05); }
+.nl-round-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 24px 26px 26px; }
+.nl-no { font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--gold-lo); }
+.nl-round h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 2.3vw, 2.1rem); line-height: 1.12; }
+.nl-round-body > p { font-size: 15px; color: var(--muted); }
+.nl-round-body > .nl-next {
+  margin-top: 6px; padding: 14px 16px;
+  border-left: 2px solid var(--gold); border-radius: 4px 14px 14px 4px;
+  background: var(--paper-2); font-size: 14px; line-height: 1.6; color: var(--ink-2);
+}
+.nl-next-label { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-lo); }
+.nl-next a {
+  font-family: var(--serif); font-size: 1.22rem; line-height: 1.3; color: var(--ink); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: color .3s;
+}
+.nl-next a:hover { color: var(--cinnabar); }
+.nl-next .chip { margin-top: 8px; }
+.nl-round-body > .nl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: auto; padding-top: 12px; }
+.nl-links .link-arrow { margin-top: 0; color: var(--ink); }
+
+/* ---------- Nghi lễ theo yêu cầu của gia đình ---------- */
+
+.nl-req { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.nl-req-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
+.nl-req-list li {
+  position: relative;
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: baseline; gap: 6px 20px;
+  padding: 22px 0; border-bottom: 1px solid var(--line-dark);
+}
+.nl-req-list li::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform .7s var(--ease);
+}
+.nl-req-list li.is-active::after { transform: scaleX(1); }
+.nl-req-no { grid-row: 1; font-size: 11px; letter-spacing: .1em; color: var(--gold); }
+.nl-req-list h3 {
+  grid-column: 2; font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.95rem); line-height: 1.15;
+  color: var(--on-dark-muted); transition: color .4s, transform .6s var(--ease);
+}
+.nl-req-list li.is-active h3 { color: var(--on-dark); transform: translateX(8px); }
+.nl-req-list p { grid-column: 2; max-width: 560px; font-size: 15px; color: var(--on-dark-muted); }
+.nl-req-cta {
+  grid-column: 3; grid-row: 1 / 3; align-self: center;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(239, 230, 214, .3); border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; color: var(--on-dark); text-decoration: none; white-space: nowrap;
+  transition: background-color .4s, border-color .4s, color .4s;
+}
+.nl-req-cta:hover, .nl-req-cta:focus-visible, .nl-req-list li.is-active .nl-req-cta { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+.nl-req-media { position: sticky; top: 110px; margin: 0; }
+.nl-req-frame { position: relative; overflow: hidden; aspect-ratio: 1 / 1.05; border-radius: var(--radius); background: var(--lacquer-3); }
+.nl-req-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .8s var(--ease), transform 1.6s var(--ease);
+}
+.nl-req-frame img.is-on { opacity: 1; transform: none; }
+.nl-req-media figcaption { margin-top: 12px; font-size: 13px; color: rgba(239, 230, 214, .55); }
+
+/* ---------- Cách gửi thông tin ---------- */
+
+.nl-how .split { align-items: center; }
+.nl-how-copy .h-display { margin-bottom: clamp(24px, 3vw, 36px); font-size: clamp(2.7rem, 5.2vw, 4.8rem); text-wrap: balance; }
+.nl-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.nl-steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.nl-step-no {
+  font-family: var(--serif); font-weight: 500; font-size: 3rem; line-height: .9; font-variant-numeric: lining-nums;
+  color: transparent; -webkit-text-stroke: 1px var(--gold-lo);
+}
+.nl-step-text { font-size: 15.5px; color: var(--muted); }
+.nl-step-text strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; color: var(--ink); }
+.nl-how .hero-actions { margin-top: 32px; }
+.nl-how .fig img { aspect-ratio: 4 / 3; }
+
+/* ---------- Màn hình hẹp ---------- */
+
+@media (max-width: 1100px) {
+  .nl-round-body { padding: 22px 22px 24px; }
+}
+@media (max-width: 900px) {
+  .nl-rounds { grid-template-columns: minmax(0, 1fr); }
+  .nl-round { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .nl-round-img { aspect-ratio: auto; min-height: 100%; }
+  .nl-req { grid-template-columns: minmax(0, 1fr); }
+  .nl-req-media { display: none; }
+  .nl-req-list li.is-active h3 { transform: none; }
+  .nl-req-list li.is-active::after { transform: scaleX(0); }
+  .nl-req-list h3 { color: var(--on-dark); }
+  .nl-req-list li.is-active .nl-req-cta { background: transparent; border-color: rgba(239, 230, 214, .3); color: var(--on-dark); }
+}
+@media (max-width: 640px) {
+  .nl-round { display: flex; }
+  .nl-round-img { aspect-ratio: 16 / 10; min-height: 0; }
+  .nl-req-list li { grid-template-columns: 30px minmax(0, 1fr); gap: 6px 12px; padding: 20px 0; }
+  .nl-req-cta { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 8px; min-height: 40px; }
+  .nl-steps li { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+  .nl-step-no { font-size: 2.4rem; }
+  .nl-step-text strong { font-size: 1.4rem; }
+}

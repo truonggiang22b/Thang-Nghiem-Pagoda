@@ -1,0 +1,155 @@
+/*
+  BẢN THỬ (spike) cho thu-dau-trang.html — không dùng cho trang thật.
+  Máy tính (> 900px): đầu trang chia hai khối, trái là logo + tên chùa, phải là ảnh trình chiếu (ảnh nhỏ lại nên không bị kéo to).
+  html[data-cach]: 1 = ảnh lan sang trái (WebGL), 2 = nền sơn mài, ảnh mờ dần vào nền, 3 = nền giấy ngà, mép ảnh nét bút lông.
+  html[data-chu]:  a = bia ký (NVN Morning Calm), b = có chân (Cormorant Garamond), c = bút lông.
+  Điện thoại và máy tính bảng giữ nguyên đầu trang hiện tại.
+*/
+
+/* Bảng chọn bản thử */
+.thu-chon {
+  position: fixed; z-index: 90; left: calc(clamp(400px, 37vw, 660px) / 2); top: 96px; transform: translateX(-50%);
+  display: grid; grid-template-columns: auto repeat(3, auto); align-items: center; gap: 4px;
+  padding: 6px 8px; border-radius: 16px;
+  background: rgba(17, 11, 9, .82); border: 1px solid rgba(228, 201, 143, .35);
+  font: 600 12px/1 var(--sans); color: var(--on-dark-muted);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.thu-chon span { padding: 0 4px; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; }
+.thu-chon .thu-chon-gach { display: none; }
+.thu-chon a { padding: 7px 10px; border-radius: 999px; color: var(--on-dark); text-decoration: none; white-space: nowrap; }
+.thu-chon a:hover { background: rgba(228, 201, 143, .14); }
+.thu-chon a[aria-current] { background: var(--gold); color: var(--ink); }
+@media (max-width: 900px) {
+  .thu-chon { left: 8px; right: 8px; top: auto; bottom: 8px; transform: none; justify-content: center; }
+}
+
+.hero-logo { display: none; }
+
+@media (min-width: 901px) {
+  .hero {
+    --trai: clamp(400px, 37vw, 660px);
+    --trai-pad: clamp(28px, 3vw, 56px);
+    min-height: 680px;
+  }
+
+  /* Khối trái: logo, tên chùa, dòng Phật Quang Đại Tùng Lâm, đoạn dẫn, hai nút */
+  .hero-inner {
+    left: 0; top: 0; bottom: 0; width: var(--trai);
+    padding: 108px var(--trai-pad) 112px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .hero-logo {
+    display: block; order: 0;
+    width: clamp(92px, 7.4vw, 132px); height: auto; margin-bottom: clamp(18px, 2.2vh, 30px);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 250, 238, .9), 0 0 0 9px rgba(201, 164, 92, .18), 0 18px 40px -18px rgba(0, 0, 0, .7);
+  }
+  .hero-title { order: 1; font-size: clamp(3rem, 4.9vw, 5.9rem); line-height: 1.02; letter-spacing: 0; }
+  .hero-title::after {
+    content: ""; display: block; width: 74px; height: 1px; margin: clamp(18px, 2.4vh, 28px) auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-kicker { order: 2; display: block; margin: clamp(14px, 1.8vh, 22px) 0 0; letter-spacing: .22em; }
+  .hero-kicker::before { display: none; }
+  .hero-lede { order: 3; margin: clamp(16px, 2.2vh, 26px) auto clamp(22px, 3vh, 32px); max-width: 30em; font-size: 15.5px; line-height: 1.7; }
+  .hero-actions { order: 4; justify-content: center; }
+
+  /* Dải số năm: đáy khối trái, không khung kính */
+  .hero-stats {
+    left: 0; right: auto; bottom: 26px; width: var(--trai);
+    justify-content: center; padding: 0;
+    background: none; border: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .hero-stats div { padding: 0 18px; }
+  .hero-stats dd { font-size: 21px; }
+
+  /* Thanh ảnh và thẻ "Sắp diễn ra" nằm trong khối ảnh */
+  .hero-slides { left: calc(var(--trai) + 36px); bottom: 28px; }
+  .hero-event { bottom: 28px; }
+  .scroll-cue { left: calc(var(--trai) + (100% - var(--trai)) / 2); }
+
+  /* Ảnh thường (trước khi WebGL sẵn sàng, hoặc máy không có WebGL) chỉ ở khối phải */
+  .hero-media { position: absolute; inset: 0 0 0 var(--trai); }
+
+  /* Lớp tối chỉ còn ở mép trên (cho thanh menu) và đáy khối ảnh (cho thanh ảnh, thẻ sự kiện) */
+  .hero-shade {
+    left: var(--trai);
+    background:
+      linear-gradient(0deg, rgba(10, 6, 4, .78) 0%, rgba(10, 6, 4, 0) 32%),
+      linear-gradient(180deg, rgba(10, 6, 4, .55) 0%, rgba(10, 6, 4, 0) 18%);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-stats { display: grid; }
+  .hero-event { bottom: 28px; }
+}
+
+/* ---------- Chữ ---------- */
+@media (min-width: 901px) {
+  html[data-chu="a"] .hero-title { font-family: "NVN Morning Calm", var(--serif); font-weight: 400; font-size: clamp(2.9rem, 4.5vw, 5.4rem); line-height: 1.12; }
+  html[data-chu="a"] .hero-line-gold { font-style: normal; }
+
+  html[data-chu="b"] .hero-title { font-family: var(--serif); font-weight: 500; }
+
+  html[data-chu="c"] .hero-title { font-family: "Water Brush", var(--serif); font-weight: 400; font-size: clamp(3rem, 4.8vw, 5.9rem); line-height: 1.12; }
+  html[data-chu="c"] .hero-line-gold { font-style: normal; }
+}
+
+/* ---------- Cách 1: ảnh lan sang trái (WebGL vẽ cả khối trái) ---------- */
+@media (min-width: 901px) {
+  html[data-cach="1"] .hero-media { -webkit-mask-image: linear-gradient(90deg, transparent, #000 200px); mask-image: linear-gradient(90deg, transparent, #000 200px); }
+  html[data-cach="1"] .hero-shade { left: 0; }
+  html[data-cach="1"] .hero-shade::before {
+    /* khối chữ thêm một lớp tối mềm, đậm ở giữa cột trái */
+    content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--trai) * 1.1);
+    background: radial-gradient(70% 55% at 50% 50%, rgba(10, 6, 4, .45), rgba(10, 6, 4, 0) 75%);
+  }
+}
+
+/* ---------- Cách 2: nền sơn mài, ảnh mờ dần vào nền ---------- */
+@media (min-width: 901px) {
+  html[data-cach="2"] .hero { background: var(--grain), radial-gradient(90% 70% at 20% 40%, #22160f 0%, var(--lacquer) 70%); }
+  html[data-cach="2"] :is(.hero-gl, .hero-media) {
+    left: calc(var(--trai) - 140px); width: auto; right: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 90px, #000 260px);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 90px, #000 260px);
+  }
+  html[data-cach="2"] .hero-gl { position: absolute; inset: 0 0 0 calc(var(--trai) - 140px); width: calc(100% - var(--trai) + 140px); }
+  html[data-cach="2"] .hero-shade { left: calc(var(--trai) - 140px); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 260px); mask-image: linear-gradient(90deg, transparent 0, #000 260px); }
+}
+
+/* ---------- Cách 3: nền giấy ngà, mép ảnh nét bút lông ---------- */
+@media (min-width: 901px) {
+  html[data-cach="3"] .hero { background: var(--grain), radial-gradient(100% 80% at 30% 45%, #f8f2e7 0%, var(--paper) 60%, var(--paper-2) 100%); }
+  html[data-cach="3"] :is(.hero-gl, .hero-media) {
+    -webkit-mask-image: url("thu-mep-but.png"), linear-gradient(#000, #000);
+    -webkit-mask-size: 280px 100%, calc(100% - 270px) 100%;
+    -webkit-mask-position: 0 0, 100% 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url("thu-mep-but.png"), linear-gradient(#000, #000);
+    mask-size: 280px 100%, calc(100% - 270px) 100%;
+    mask-position: 0 0, 100% 0;
+    mask-repeat: no-repeat;
+  }
+  html[data-cach="3"] .hero-media { left: calc(var(--trai) - 110px); }
+  html[data-cach="3"] .hero-gl { position: absolute; inset: 0 0 0 calc(var(--trai) - 110px); width: calc(100% - var(--trai) + 110px); }
+  html[data-cach="3"] .hero-shade { left: calc(var(--trai) - 110px); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 200px); mask-image: linear-gradient(90deg, transparent 0, #000 200px); }
+
+  html[data-cach="3"] .hero-inner { color: var(--ink); }
+  html[data-cach="3"] .hero-line-gold { color: var(--cinnabar); }
+  html[data-cach="3"] .hero-kicker { color: var(--gold-lo); }
+  html[data-cach="3"] .hero-lede { color: var(--ink-2); }
+  html[data-cach="3"] .hero-title::after { background: linear-gradient(90deg, transparent, var(--gold-lo), transparent); }
+  html[data-cach="3"] .hero-logo { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(138, 102, 41, .14), 0 18px 40px -20px rgba(60, 40, 20, .5); }
+  html[data-cach="3"] .hero-actions .btn-glass { color: var(--ink); background: transparent; border-color: rgba(28, 20, 16, .3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-cach="3"] .hero-stats { color: var(--ink); }
+  html[data-cach="3"] .hero-stats dt { color: var(--muted); }
+  html[data-cach="3"] .hero-stats div { border-left-color: var(--line); }
+  /* Tên chùa trên thanh menu nằm trên nền giấy: đổi sang mực khi thanh menu chưa thu gọn */
+  html[data-cach="3"] .hdr:not(.is-compact) .brand-text { color: var(--ink); }
+  html[data-cach="3"] .hdr:not(.is-compact) .brand-logo { box-shadow: 0 0 0 2px #fff, 0 6px 18px -10px rgba(60, 40, 20, .5); }
+}

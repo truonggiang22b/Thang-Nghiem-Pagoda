@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi" data-pa="a" data-man="danh-sach">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>So sánh giao diện quản trị</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/logo/favicon-48.png">
+  <link rel="stylesheet" href="../../../thang-nghiem-public-demo/assets/fonts.css">
+  <link rel="stylesheet" href="so-sanh.css">
+</head>
+<body>
+  <!-- Thanh so sánh: không thuộc trang quản trị, chỉ để đổi phương án và màn hình. -->
+  <div class="so-sanh" role="group" aria-label="So sánh phương án">
+    <span class="ss-nhan">Phương án</span>
+    <button type="button" data-chon-pa="a" aria-pressed="true"><b>A</b> Gần trang chính</button>
+    <button type="button" data-chon-pa="b" aria-pressed="false"><b>B</b> Gọn, rõ</button>
+    <span class="ss-gach" aria-hidden="true"></span>
+    <span class="ss-nhan">Màn hình</span>
+    <button type="button" data-chon-man="danh-sach" aria-pressed="true">Danh sách</button>
+    <button type="button" data-chon-man="soan" aria-pressed="false">Soạn lịch</button>
+  </div>
+
+  <div class="app">
+    <header class="khung">
+      <a class="hieu" href="#" data-chon-man="danh-sach">
+        <img src="../../assets/logo/logo-chua-96.webp" width="40" height="40" alt="">
+        <span class="hieu-ten">Luật Mật Viện Thắng Nghiêm</span>
+      </a>
+      <span class="hieu-tag">Quản trị</span>
+      <nav class="dieu-huong" aria-label="Quản trị">
+        <a href="#" data-chua-lam>Tổng quan</a>
+        <a href="#" data-chon-man="danh-sach" aria-current="page">Lịch pháp hội</a>
+        <a href="#" data-chua-lam>Mẫu dùng lại</a>
+        <a href="#" data-chua-lam>Ảnh</a>
+        <a href="#" data-chua-lam>Lời dặn</a>
+      </nav>
+      <a class="xem-trang" href="../../phat-su.html#phat-su-chua" target="_blank" rel="noopener">Xem trang <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="noi-dung" id="noi-dung">
+      <!-- ============ DANH SÁCH ============ -->
+      <section class="man" data-man="danh-sach" aria-labelledby="td-ds">
+        <div class="dau">
+          <h1 class="tieu-de" id="td-ds">Lịch <em>pháp hội</em></h1>
+          <button type="button" class="nut nut-chinh" data-chon-man="soan">+ Thêm lịch</button>
+        </div>
+        <div class="loc">
+          <div class="phan-doan" role="group" aria-label="Lọc lịch">
+            <button type="button" data-loc="sap-toi" aria-pressed="true">Sắp tới <span class="so" data-dem="sap-toi"></span></button>
+            <button type="button" data-loc="da-qua" aria-pressed="false">Đã qua <span class="so" data-dem="da-qua"></span></button>
+          </div>
+          <label class="tim"><span class="sr-only">Tìm theo tên</span><input type="search" class="nhap" placeholder="Tìm theo tên" data-tim></label>
+        </div>
+        <div class="to to-bang">
+          <table class="bang">
+            <thead>
+              <tr><th scope="col">Âm lịch</th><th scope="col">Pháp hội</th><th scope="col">Dương lịch</th><th scope="col" data-cot-con>Còn</th><th scope="col">Trạng thái</th><th scope="col"><span class="sr-only">Thao tác</span></th></tr>
+            </thead>
+            <tbody data-bang></tbody>
+          </table>
+          <p class="trong" data-trong hidden>Không có lịch nào khớp.</p>
+        </div>
+      </section>
+
+      <!-- ============ SOẠN LỊCH ============ -->
+      <section class="man" data-man="soan" aria-labelledby="td-soan" hidden>
+        <a class="ve" href="#" data-chon-man="danh-sach"><span aria-hidden="true">←</span> Lịch pháp hội</a>
+        <h1 class="tieu-de tieu-de-soan" id="td-soan" data-xt-ten>Lễ húy kỵ Tổ sư – Khóa tu A Di Đà năm Bính Ngọ</h1>
+        <p class="soan-meta">
+          <span class="tt tt-nhap" data-tt-soan>Bản nháp</span>
+          <b>22/12/2026 – 2/1/2027</b>
+          <span>14 – 25 tháng Mười một âm lịch</span>
+          <span>còn 27 ngày</span>
+        </p>
+
+        <div class="thanh">
+          <div class="the-buoc" role="tablist" aria-label="Các phần của lịch">
+            <button type="button" role="tab" aria-selected="true" data-buoc="thong-tin">Thông tin</button>
+            <button type="button" role="tab" aria-selected="false" data-buoc="lich-trinh">Lịch trình <span class="so" data-dem-gio></span></button>
+            <button type="button" role="tab" aria-selected="false" data-buoc="dang-ky">Đăng ký</button>
+            <button type="button" role="tab" aria-selected="false" data-buoc="anh">Ảnh</button>
+            <button type="button" role="tab" aria-selected="false" data-buoc="loi-dan">Lời dặn</button>
+          </div>
+          <div class="thanh-nut">
+            <span class="luu-tt" data-luu-tt>Chưa lưu</span>
+            <button type="button" class="nut nut-vien" data-act="luu">Lưu nháp</button>
+            <button type="button" class="nut nut-vang" data-act="dang">Đăng</button>
+          </div>
+        </div>
+
+        <div class="soan-than">
+          <div class="soan-chinh">
+            <!-- Thông tin -->
+            <div class="to buoc" role="tabpanel" data-panel="thong-tin" aria-label="Thông tin">
+              <div class="hang-2">
+                <label class="o"><span class="nhan">Dịp</span>
+                  <select class="nhap">
+                    <option>Đại lễ Cầu an – Pháp hội Dược Sư</option>
+                    <option>Húy kỵ Đức Thánh Tổ – Hội làng – Khánh đản Quán Thế Âm</option>
+                    <option>Tuần lễ Phật Đản tháng Tư</option>
+                    <option>Khóa tu mùa hè cho thanh thiếu niên</option>
+                    <option>Mùa Vu Lan – Cầu siêu, Đại lễ Vu Lan và Trai đàn chẩn tế</option>
+                    <option>Khóa tu Lăng Nghiêm</option>
+                    <option>Lễ húy kỵ Tổ sư mùa thu</option>
+                    <option selected>Lễ húy kỵ Tổ sư – Khóa tu A Di Đà</option>
+                  </select>
+                </label>
+                <label class="o"><span class="nhan">Năm</span>
+                  <select class="nhap"><option selected>Bính Ngọ 2026</option><option>Đinh Mùi 2027</option></select>
+                </label>
+              </div>
+              <label class="o"><span class="nhan">Tên pháp hội</span>
+                <input class="nhap" data-f="ten" value="Lễ húy kỵ Tổ sư – Khóa tu A Di Đà năm Bính Ngọ">
+              </label>
+              <fieldset class="o">
+                <legend class="nhan">Ngày âm lịch</legend>
+                <div class="ngay-am">
+                  <span class="cap"><span class="tu">Từ</span>
+                  <select class="nhap ngay" aria-label="Từ ngày" data-ngay></select>
+                  <select class="nhap thang" aria-label="Từ tháng" data-thang></select></span>
+                  <span class="cap"><span class="tu">đến</span>
+                  <select class="nhap ngay" aria-label="Đến ngày" data-ngay="25"></select>
+                  <select class="nhap thang" aria-label="Đến tháng" data-thang></select></span>
+                </div>
+                <p class="goi-y">Dương lịch: <b>Thứ Ba 22/12/2026 – Thứ Bảy 2/1/2027</b> · 12 ngày</p>
+              </fieldset>
+              <label class="o"><span class="nhan">Mô tả ngắn</span>
+                <textarea class="nhap" rows="3" data-f="moTa">Lễ húy kỵ Tổ sư cùng Khóa tu Amitabha – A Di Đà Phật ba ngày, thường kèm lễ Quy y Tam Bảo và truyền thụ Bồ Tát giới.</textarea>
+              </label>
+              <details class="them">
+                <summary>Thêm chi tiết</summary>
+                <div class="hang-2">
+                  <label class="o"><span class="nhan">Bản tôn</span>
+                    <select class="nhap"><option>Không gắn</option><option>Kim Cương Tát Đỏa</option><option>Văn Thù</option><option>Quán Thế Âm</option><option>Dược Sư</option></select>
+                  </label>
+                  <label class="o"><span class="nhan">Bài thông báo</span>
+                    <input class="nhap" type="url" placeholder="https://thangnghiem.vn/tin-tuc/…">
+                  </label>
+                </div>
+                <label class="chon"><input type="checkbox"> Năm nay tổ chức khác ngày thông lệ</label>
+              </details>
+            </div>
+
+            <!-- Lịch trình -->
+            <div class="to buoc" role="tabpanel" data-panel="lich-trinh" aria-label="Lịch trình" hidden>
+              <div class="cong-cu">
+                <button type="button" class="nut nut-vien nut-nho" data-chua-lam>Chép từ năm trước</button>
+                <button type="button" class="nut nut-vien nut-nho" data-chua-lam>Chèn khối nghi lễ</button>
+              </div>
+              <div data-lich-trinh></div>
+              <button type="button" class="nut nut-vien" data-act="them-ngay">+ Thêm ngày</button>
+            </div>
+
+            <!-- Đăng ký -->
+            <div class="to buoc" role="tabpanel" data-panel="dang-ky" aria-label="Đăng ký" hidden>
+              <label class="cong-tac"><input type="checkbox" role="switch" checked data-f="dangKy"> Nhận đăng ký</label>
+              <label class="o"><span class="nhan">Nhận đăng ký gì</span>
+                <input class="nhap" value="Quy y Tam Bảo, thụ Bồ Tát giới">
+              </label>
+              <div class="hang-2">
+                <label class="o"><span class="nhan">Mở từ ngày</span><input class="nhap" type="date" value="2026-11-25"></label>
+                <label class="o"><span class="nhan">Hạn chót</span><input class="nhap" type="date" value="2026-12-20"></label>
+              </div>
+              <fieldset class="o">
+                <legend class="nhan">Kênh đăng ký</legend>
+                <div class="chon-nhieu">
+                  <label><input type="checkbox" checked> Điện thoại</label>
+                  <label><input type="checkbox" checked> Lời nhắn trên trang</label>
+                  <label><input type="checkbox"> Văn phòng chùa</label>
+                  <label><input type="checkbox"> Google Form</label>
+                  <label><input type="checkbox"> Zalo</label>
+                </div>
+              </fieldset>
+              <label class="o"><span class="nhan">Ghi chú</span>
+                <textarea class="nhap" rows="3">Quy y cần họ tên, ngày sinh, địa chỉ, số điện thoại; Bồ Tát giới cần họ tên, pháp danh, số điện thoại.</textarea>
+              </label>
+            </div>
+
+            <!-- Ảnh -->
+            <div class="to buoc" role="tabpanel" data-panel="anh" aria-label="Ảnh" hidden>
+              <div class="o">
+                <span class="nhan">Ảnh đại diện</span>
+                <div class="anh-bia">
+                  <img src="../../assets/anh/den-cung-2019-480.webp" width="480" height="320" alt="Hàng đèn bơ cúng dường">
+                  <div class="anh-bia-nut">
+                    <button type="button" class="nut nut-vien nut-nho" data-chua-lam>Chọn ảnh khác</button>
+                    <button type="button" class="nut nut-vien nut-nho" data-chua-lam>Tải ảnh lên</button>
+                  </div>
+                </div>
+              </div>
+              <label class="o"><span class="nhan">Album</span>
+                <select class="nhap">
+                  <option>Chưa gắn album</option>
+                  <option>Lễ Quán đỉnh – Truyền pháp – Quy y Tam Bảo 2026</option>
+                  <option>Trai đàn chẩn tế – Lễ cầu siêu bách gia trăm họ mùa Vu Lan 2026</option>
+                  <option>Khóa tu mùa hè “Phật trong ta” 2026</option>
+                  <option>Không gian chùa</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Lời dặn -->
+            <div class="to buoc" role="tabpanel" data-panel="loi-dan" aria-label="Lời dặn" hidden>
+              <label class="cong-tac"><input type="checkbox" role="switch" checked> Hiện lời dặn chung</label>
+              <ul class="loi-chung">
+                <li><b>Y phục và tâm thế</b> Y phục kín đáo, lịch sự; giữ tâm thanh tịnh, cung kính khi vào khuôn viên tự viện.</li>
+                <li><b>Thời gian có mặt</b> Xin có mặt trước giờ hành lễ để ổn định chỗ ngồi và được hướng dẫn.</li>
+                <li><b>Hướng dẫn tại chùa</b> Ban Tiếp lễ của nhà chùa sẽ hướng dẫn quý Phật tử.</li>
+                <li><b>Liên hệ trước</b> Điện thoại 0344 477 777</li>
+              </ul>
+              <fieldset class="o">
+                <legend class="nhan">Lưu ý riêng lần này</legend>
+                <div data-luu-y></div>
+                <div class="cong-cu cong-cu-sau">
+                  <button type="button" class="lk" data-act="them-luu-y">+ Thêm lưu ý</button>
+                  <button type="button" class="lk" data-chua-lam>Chèn lời dặn mẫu</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <aside class="xem-truoc" aria-labelledby="xt-nhan">
+            <p class="xt-nhan" id="xt-nhan">Xem trước</p>
+            <article class="xt-the">
+              <img src="../../assets/anh/den-cung-2019-480.webp" width="480" height="320" alt="">
+              <div class="xt-than">
+                <p class="xt-dem"><b>27</b> ngày nữa</p>
+                <h2 class="xt-ten" data-xt-ten>Lễ húy kỵ Tổ sư – Khóa tu A Di Đà năm Bính Ngọ</h2>
+                <p class="xt-ngay">22/12/2026 – 2/1/2027</p>
+                <p class="xt-am">14 – 25 tháng Mười một âm lịch</p>
+                <p class="xt-mo-ta" data-xt-mota>Lễ húy kỵ Tổ sư cùng Khóa tu Amitabha – A Di Đà Phật ba ngày, thường kèm lễ Quy y Tam Bảo và truyền thụ Bồ Tát giới.</p>
+                <span class="xt-dk" data-xt-dk>Đang nhận đăng ký</span>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="thong-bao" role="status" aria-live="polite" hidden></div>
+  <script src="so-sanh.js"></script>
+</body>
+</html>
