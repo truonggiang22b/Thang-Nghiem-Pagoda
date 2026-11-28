@@ -438,7 +438,8 @@ test('Quán Thế Âm: mọi chương Tìm hiểu sâu đều có ảnh minh h�
 test('dữ liệu thật đã duyệt: danh sách và trang chi tiết công khai hiện đủ ba vị, ảnh, phần Tìm hiểu sâu, không có nhãn nháp', () => {
   const list = view.renderList(records, ctx(false));
   ['Kim Cương Tát Đỏa', 'Văn Thù Sư Lợi Bồ Tát', 'Quán Thế Âm Bồ Tát'].forEach((ten) => assert.ok(list.includes(ten), ten));
-  records.forEach((r) => {
+  // Vị còn là bản nháp (Đức Dược Sư, 25/11/2026) không hiện công khai nên không xét ở đây.
+  records.filter((r) => r.phoThong.trangThai === 'da-duyet').forEach((r) => {
     const out = view.renderDetail(r, ctx(false));
     ['id="bt-chuyen-sau"', 'id="bt-nhan-biet"', 'id="bt-bo-suu-tap"', '.webp'].forEach((part) => assert.ok(out.includes(part), `${r.id}: ${part}`));
     assert.ok(!out.includes('Bản nháp') && !out.includes('Ảnh chờ nhà chùa xác nhận'), `${r.id} còn nhãn nháp`);

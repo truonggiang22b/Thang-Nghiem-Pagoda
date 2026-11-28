@@ -160,3 +160,50 @@ test('báo lỗi ảnh của chương hình tướng hoặc chân ngôn trỏ t�
   const ok = { ...good(), chuyenSau: { trangThai: 'nhap', hinhTuong: { mauThan: 'Trắng', anh: [{ anh: 'anh-a' }] } } };
   assert.deepEqual(run([ok]).errors, []);
 });
+
+// Tùy tòng của một vị Phật (Dược Sư tam tôn, Mười hai Dược Xoa Đại Tướng): spec 2026-11-25, §4.
+const withTuyTong = (tuyTong) => ({ ...good(), nhom: 'phat', tuyTong });
+const daiTuong = (n) => Array.from({ length: n }, (_, i) => ({ id: `vi-${i + 1}`, ten: `Vị ${i + 1}`, han: '宮毘羅' }));
+const tuyTongOk = () => ({
+  tieuDe: 'Tam tôn và mười hai vị',
+  hoiChung: { anh: 'anh-a', chuThich: 'Cả hội', diem: [{ x: 50, y: 50, ten: 'Đức Phật' }] },
+  boTat: [{ id: 'nhat-quang', ten: 'Nhật Quang', viTri: 'trai', anh: 'anh-a' }, { id: 'nguyet-quang', ten: 'Nguyệt Quang', viTri: 'phai' }],
+  daiTuong: { tieuDe: 'Mười hai vị', nguon: 'T450', cacVi: daiTuong(12) }
+});
+
+test('tùy tòng hợp lệ không báo lỗi', () => {
+  assert.deepEqual(run([withTuyTong(tuyTongOk())]).errors, []);
+});
+
+test('báo lỗi khi Dược Xoa Đại Tướng không đủ 12 vị hoặc thiếu tên, chữ Hán', () => {
+  const tt = tuyTongOk();
+  assert.ok(hasError(run([withTuyTong({ ...tt, daiTuong: { ...tt.daiTuong, cacVi: daiTuong(11) } })]), 'đủ 12 vị'));
+  const thieu = daiTuong(12).map((vi, i) => (i === 3 ? { ...vi, han: '' } : vi));
+  assert.ok(hasError(run([withTuyTong({ ...tt, daiTuong: { ...tt.daiTuong, cacVi: thieu } })]), 'cacVi[3]'));
+});
+
+test('báo lỗi ảnh tùy tòng trỏ sai và điểm hội chúng ngoài khung', () => {
+  const tt = tuyTongOk();
+  assert.ok(hasError(run([withTuyTong({ ...tt, boTat: [{ ...tt.boTat[0], anh: 'khong-co' }, tt.boTat[1]] })]), 'khong-co'));
+  const cacVi = daiTuong(12).map((vi, i) => (i === 0 ? { ...vi, anh: 'mat-anh' } : vi));
+  assert.ok(hasError(run([withTuyTong({ ...tt, daiTuong: { ...tt.daiTuong, cacVi } })]), 'mat-anh'));
+  assert.ok(hasError(run([withTuyTong({ ...tt, hoiChung: { ...tt.hoiChung, anh: 'khong-co-hoi' } })]), 'khong-co-hoi'));
+  assert.ok(hasError(run([withTuyTong({ ...tt, hoiChung: { ...tt.hoiChung, diem: [{ x: 120, y: 5, ten: 'Lệch' }] } })]), 'hoiChung.diem'));
+  assert.ok(hasError(run([withTuyTong({ ...tt, boTat: [{ id: 'x', ten: '' }] })]), 'boTat[0]'));
+});
+
+test('ảnh chờ xin phép được tạm thiếu nguồn (chỉ cảnh báo); ảnh được phép thì vẫn bắt buộc có nguồn', () => {
+  const img = good().anh[0];
+  const cho = run([{ ...good(), anh: [{ ...img, nguon: '', quyenDung: 'cho-xin-phep' }] }]);
+  assert.deepEqual(cho.errors, []);
+  assert.ok(cho.warnings.some((w) => w.includes('chưa có nguồn')));
+  assert.ok(hasError(run([{ ...good(), anh: [{ ...img, nguon: '', quyenDung: 'duoc-phep' }] }]), 'nguon'));
+});
+
+test('ảnh do người quản trị trang cung cấp (tuCungCap) được công khai khi chưa có nguồn, giấy phép; luôn có cảnh báo nhắc bổ sung', () => {
+  const img = good().anh[0];
+  const r = run([{ ...good(), anh: [{ ...img, nguon: '', giayPhep: '', tuCungCap: true }] }]);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => w.includes('người quản trị trang cung cấp')));
+  assert.ok(hasError(run([{ ...good(), anh: [{ ...img, nguon: '', giayPhep: '' }] }]), 'giayPhep'));
+});

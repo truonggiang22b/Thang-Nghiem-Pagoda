@@ -119,10 +119,16 @@ function checkRecord(record, index, ctx) {
     ['src', 'srcNho'].forEach((key) => {
       if (!filled(image[key]) || !existsSync(path.join(demoRoot, image[key]))) error(`${at} không tìm thấy file ${key} ${image[key]}`);
     });
-    ['alt', 'chuThich', 'giayPhep'].forEach((key) => {
+    // tuCungCap: ảnh do người quản trị trang tự cung cấp và chịu trách nhiệm về quyền dùng (vd. tranh đầu trang Đức Dược Sư,
+    // 25/11/2026): được công khai khi chưa có nguồn, giấy phép, nhưng luôn có cảnh báo để bổ sung.
+    const tuCungCap = image.tuCungCap === true;
+    ['alt', 'chuThich', ...(tuCungCap ? [] : ['giayPhep'])].forEach((key) => {
       if (!filled(image[key])) error(`${at} thiếu ${key}`);
     });
-    if (!/^https?:\/\//.test(image.nguon || '')) error(`${at} nguon phải là liên kết trang gốc của ảnh`);
+    if (tuCungCap && !filled(image.nguon)) warnings.push(`${who}: ${at} (${image.id}) là ảnh người quản trị trang cung cấp, chưa ghi nguồn`);
+    // Ảnh còn chờ xin phép (chỉ hiện khi xem nháp) được tạm thiếu nguồn, nhưng phải bổ sung trước khi công khai.
+    else if (!filled(image.nguon) && image.quyenDung === 'cho-xin-phep') warnings.push(`${who}: ${at} (${image.id}) chưa có nguồn ảnh, cần bổ sung trước khi xin phép, công khai`);
+    else if (!/^https?:\/\//.test(image.nguon || '')) error(`${at} nguon phải là liên kết trang gốc của ảnh`);
     if (!QUYEN.includes(image.quyenDung)) error(`${at} quyenDung không hợp lệ`);
     if (typeof image.daXacNhan !== 'boolean') error(`${at} thiếu daXacNhan`);
   });
@@ -149,6 +155,37 @@ function checkRecord(record, index, ctx) {
     (nhanBiet.chiTiet || []).forEach((item, i) => {
       if (!imageIds.has(item.anh)) error(`phoThong.nhanBiet.chiTiet[${i}] trỏ tới ảnh không có trong anh`);
     });
+  }
+
+  // Tùy tòng của một vị Phật: hai Bồ Tát hầu hai bên, bức tranh cả hội chúng, Mười hai Dược Xoa Đại Tướng.
+  const tuyTong = record.tuyTong;
+  if (tuyTong) {
+    const anhCo = (id, where) => {
+      if (id !== undefined && !imageIds.has(id)) error(`${where} trỏ tới ảnh "${id}" không có trong anh`);
+    };
+    const hoiChung = tuyTong.hoiChung;
+    if (hoiChung) {
+      anhCo(hoiChung.anh, 'tuyTong.hoiChung.anh');
+      (hoiChung.diem || []).forEach((diem, i) => {
+        const inRange = (v) => typeof v === 'number' && v >= 0 && v <= 100;
+        if (!inRange(diem.x) || !inRange(diem.y) || !filled(diem.ten)) {
+          error(`tuyTong.hoiChung.diem[${i}] cần x, y trong khoảng 0 – 100 và có ten`);
+        }
+      });
+    }
+    (tuyTong.boTat || []).forEach((vi, i) => {
+      if (!filled(vi.ten)) error(`tuyTong.boTat[${i}] thiếu ten`);
+      anhCo(vi.anh, `tuyTong.boTat[${i}].anh`);
+    });
+    const daiTuong = tuyTong.daiTuong;
+    if (daiTuong) {
+      const cacVi = Array.isArray(daiTuong.cacVi) ? daiTuong.cacVi : [];
+      if (cacVi.length !== 12) error(`tuyTong.daiTuong.cacVi phải đủ 12 vị (đang có ${cacVi.length})`);
+      cacVi.forEach((vi, i) => {
+        if (!filled(vi.ten) || !filled(vi.han)) error(`tuyTong.daiTuong.cacVi[${i}] cần ten và han`);
+        anhCo(vi.anh, `tuyTong.daiTuong.cacVi[${i}].anh`);
+      });
+    }
   }
 
   [['hinhTuong', sau && sau.hinhTuong], ['thanChu', sau && sau.thanChu]].forEach(([key, value]) => {
