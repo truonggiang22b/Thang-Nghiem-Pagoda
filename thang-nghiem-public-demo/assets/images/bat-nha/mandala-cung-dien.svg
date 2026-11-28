@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="1000" height="1000">
+  <!--
+    Mandala Bát Nhã – cung điện và trung tâm (đứng yên), nằm bên trong mandala-vong.svg.
+    Tường năm sắc (s 198–230), diềm đỏ rủ chuỗi ngọc (s 168–190), sân trong bốn phương,
+    bốn cổng có pháp luân và đôi nai, trung tâm là sen tám cánh trên nguyệt luân.
+    Phương vị: trên = Tây (đỏ), phải = Bắc (lục), dưới = Đông (lam), trái = Nam (vàng).
+  -->
+  <defs>
+    <radialGradient id="field" r=".5">
+      <stop offset="0" stop-color="#1b2050"/>
+      <stop offset="1" stop-color="#0d1029"/>
+    </radialGradient>
+    <pattern id="garland" patternUnits="userSpaceOnUse" x="0" y="-190" width="16" height="22">
+      <circle cx="8" cy="3" r="1.4" fill="#f2d488"/>
+      <path d="M0 4Q8 14 16 4" fill="none" stroke="#ece6d8" stroke-width="1.3"/>
+      <path d="M8 9V14" stroke="#d9b45a" stroke-width="1"/>
+      <circle cx="8" cy="16.5" r="2" fill="#f2d488"/>
+    </pattern>
+    <path id="petal-center" d="M0-58C30-66 34-100 0-118C-34-100-30-66 0-58Z"/>
+  </defs>
+
+  <circle r="332" fill="url(#field)" stroke="#d9b45a" stroke-width="1.6"/>
+
+  <!-- Mây lành ở khoảng trống giữa các cổng -->
+  <g stroke="#d9b45a" stroke-width="1.2" stroke-opacity=".8">
+    <g transform="rotate(0)"><g transform="translate(-140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g><g transform="translate(140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g></g>
+    <g transform="rotate(90)"><g transform="translate(-140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g><g transform="translate(140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g></g>
+    <g transform="rotate(180)"><g transform="translate(-140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g><g transform="translate(140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g></g>
+    <g transform="rotate(270)"><g transform="translate(-140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g><g transform="translate(140 -268)"><path d="M-16 4C-20-4-10-10-4-5C-2-12 8-12 10-5C16-8 22-2 16 4Z" fill="#1a1f4a"/><path d="M-4-1C-2-5 3-5 4-1M6 0C8-3 12-3 13 0" fill="none"/></g></g>
+  </g>
+
+  <!-- Tường năm sắc: trắng, vàng, đỏ, lục, lam (từ ngoài vào) -->
+  <g stroke="#0b0a17" stroke-opacity=".45" stroke-width=".8">
+    <rect x="-230" y="-230" width="460" height="460" fill="#ece6d8"/>
+    <rect x="-222" y="-222" width="444" height="444" fill="#e0aa3e"/>
+    <rect x="-214" y="-214" width="428" height="428" fill="#b8352b"/>
+    <rect x="-206" y="-206" width="412" height="412" fill="#2f8a5c"/>
+    <rect x="-198" y="-198" width="396" height="396" fill="#3d6bb3"/>
+  </g>
+  <rect x="-230" y="-230" width="460" height="460" fill="none" stroke="#d9b45a" stroke-width="1.6"/>
+
+  <!-- Diềm đỏ rủ chuỗi ngọc -->
+  <rect x="-190" y="-190" width="380" height="380" fill="#9c2a20" stroke="#d9b45a" stroke-width="1.4"/>
+  <polygon transform="rotate(0)" points="-190,-190 190,-190 168,-168 -168,-168" fill="url(#garland)"/>
+  <polygon transform="rotate(90)" points="-190,-190 190,-190 168,-168 -168,-168" fill="url(#garland)"/>
+  <polygon transform="rotate(180)" points="-190,-190 190,-190 168,-168 -168,-168" fill="url(#garland)"/>
+  <polygon transform="rotate(270)" points="-190,-190 190,-190 168,-168 -168,-168" fill="url(#garland)"/>
+  <path d="M-190-190L-168-168M190-190L168-168M190 190L168 168M-190 190L-168 168" stroke="#d9b45a" stroke-width="1"/>
+
+  <!-- Sân trong bốn phương -->
+  <polygon transform="rotate(0)" points="0,0 -168,-168 168,-168" fill="#8e2b24"/>
+  <polygon transform="rotate(90)" points="0,0 -168,-168 168,-168" fill="#24684a"/>
+  <polygon transform="rotate(180)" points="0,0 -168,-168 168,-168" fill="#284c8c"/>
+  <polygon transform="rotate(270)" points="0,0 -168,-168 168,-168" fill="#b4862b"/>
+  <rect x="-168" y="-168" width="336" height="336" fill="none" stroke="#d9b45a" stroke-width="2"/>
+  <path d="M-168-168L168 168M168-168L-168 168" stroke="#d9b45a" stroke-width="1.2" stroke-opacity=".7"/>
+
+  <!-- Bốn cổng -->
+  <g transform="rotate(0)">
+      <!-- Cổng phương Tây -->
+      <rect x="-30" y="-231" width="60" height="65" fill="#8e2b24"/>
+      <path d="M-30-166V-231M30-166V-231" stroke="#d9b45a" stroke-width="1.6"/>
+      <g stroke="#0b0a17" stroke-opacity=".5" stroke-width=".8">
+        <rect x="-62" y="-240" width="124" height="9" fill="#d9b45a"/>
+        <rect x="-62" y="-249" width="124" height="9" fill="#b8352b"/>
+        <rect x="-62" y="-258" width="124" height="9" fill="#3d6bb3"/>
+        <rect x="-62" y="-267" width="124" height="9" fill="#2f8a5c"/>
+        <rect x="-62" y="-276" width="124" height="9" fill="#ece6d8"/>
+        <rect x="-62" y="-285" width="124" height="9" fill="#b8352b"/>
+        <rect x="-70" y="-292" width="140" height="7" fill="#d9b45a"/>
+      </g>
+      <g fill="#b8352b"><circle cx="-48" cy="-271.5" r="1.8"/>
+    <circle cx="-36" cy="-271.5" r="1.8"/>
+    <circle cx="-24" cy="-271.5" r="1.8"/>
+    <circle cx="-12" cy="-271.5" r="1.8"/>
+    <circle cx="0" cy="-271.5" r="1.8"/>
+    <circle cx="12" cy="-271.5" r="1.8"/>
+    <circle cx="24" cy="-271.5" r="1.8"/>
+    <circle cx="36" cy="-271.5" r="1.8"/>
+    <circle cx="48" cy="-271.5" r="1.8"/></g>
+      <!-- Pháp luân trên tòa sen, đôi nai quỳ hai bên, phướn chiến thắng ở hai góc -->
+      <path d="M-14-292Q0-286 14-292" fill="none" stroke="#f2d488" stroke-width="1.4"/>
+      <circle cy="-306" r="13" fill="#141838" stroke="#d9b45a" stroke-width="2"/>
+      <g stroke="#d9b45a" stroke-width="1.2"><line x1="0" y1="-309" x2="0" y2="-318"/>
+    <line x1="2.12" y1="-308.12" x2="8.49" y2="-314.49"/>
+    <line x1="3" y1="-306" x2="12" y2="-306"/>
+    <line x1="2.12" y1="-303.88" x2="8.49" y2="-297.51"/>
+    <line x1="0" y1="-303" x2="0" y2="-294"/>
+    <line x1="-2.12" y1="-303.88" x2="-8.49" y2="-297.51"/>
+    <line x1="-3" y1="-306" x2="-12" y2="-306"/>
+    <line x1="-2.12" y1="-308.12" x2="-8.49" y2="-314.49"/></g>
+      <circle cy="-306" r="3" fill="#f2d488"/>
+      <g fill="#f2d488"><circle cx="0" cy="-321.5" r="1.6"/>
+    <circle cx="10.96" cy="-316.96" r="1.6"/>
+    <circle cx="15.5" cy="-306" r="1.6"/>
+    <circle cx="10.96" cy="-295.04" r="1.6"/>
+    <circle cx="0" cy="-290.5" r="1.6"/>
+    <circle cx="-10.96" cy="-295.04" r="1.6"/>
+    <circle cx="-15.5" cy="-306" r="1.6"/>
+    <circle cx="-10.96" cy="-316.96" r="1.6"/></g>
+      <g id="deer-0">
+        <ellipse cx="-31" cy="-297" rx="9" ry="4.5" fill="#f2d488"/>
+        <path d="M-24-299L-20-307L-15-306L-19-301Z" fill="#f2d488"/>
+        <path d="M-19-307L-21-313M-19-307L-16-312" stroke="#f2d488" stroke-width="1" fill="none"/>
+      </g>
+      <use href="#deer-0" transform="scale(-1 1)"/>
+      <g stroke="#d9b45a" stroke-width="1">
+        <path d="M-66-292V-316M66-292V-316"/>
+        <rect x="-70" y="-313" width="8" height="13" fill="#e0aa3e"/>
+        <rect x="62" y="-313" width="8" height="13" fill="#e0aa3e"/>
+      </g>
+      <path d="M-70-306H-62M62-306H70" stroke="#b8352b" stroke-width="2"/>
+    </g>
+  <g transform="rotate(90)">
+      <!-- Cổng phương Bắc -->
+      <rect x="-30" y="-231" width="60" height="65" fill="#24684a"/>
+      <path d="M-30-166V-231M30-166V-231" stroke="#d9b45a" stroke-width="1.6"/>
+      <g stroke="#0b0a17" stroke-opacity=".5" stroke-width=".8">
+        <rect x="-62" y="-240" width="124" height="9" fill="#d9b45a"/>
+        <rect x="-62" y="-249" width="124" height="9" fill="#b8352b"/>
+        <rect x="-62" y="-258" width="124" height="9" fill="#3d6bb3"/>
+        <rect x="-62" y="-267" width="124" height="9" fill="#2f8a5c"/>
+        <rect x="-62" y="-276" width="124" height="9" fill="#ece6d8"/>
+        <rect x="-62" y="-285" width="124" height="9" fill="#b8352b"/>
+        <rect x="-70" y="-292" width="140" height="7" fill="#d9b45a"/>
+      </g>
+      <g fill="#b8352b"><circle cx="-48" cy="-271.5" r="1.8"/>
+    <circle cx="-36" cy="-271.5" r="1.8"/>
+    <circle cx="-24" cy="-271.5" r="1.8"/>
+    <circle cx="-12" cy="-271.5" r="1.8"/>
+    <circle cx="0" cy="-271.5" r="1.8"/>
+    <circle cx="12" cy="-271.5" r="1.8"/>
+    <circle cx="24" cy="-271.5" r="1.8"/>
+    <circle cx="36" cy="-271.5" r="1.8"/>
+    <circle cx="48" cy="-271.5" r="1.8"/></g>
+      <!-- Pháp luân trên tòa sen, đôi nai quỳ hai bên, phướn chiến thắng ở hai góc -->
+      <path d="M-14-292Q0-286 14-292" fill="none" stroke="#f2d488" stroke-width="1.4"/>
+      <circle cy="-306" r="13" fill="#141838" stroke="#d9b45a" stroke-width="2"/>
+      <g stroke="#d9b45a" stroke-width="1.2"><line x1="0" y1="-309" x2="0" y2="-318"/>
+    <line x1="2.12" y1="-308.12" x2="8.49" y2="-314.49"/>
+    <line x1="3" y1="-306" x2="12" y2="-306"/>
+    <line x1="2.12" y1="-303.88" x2="8.49" y2="-297.51"/>
+    <line x1="0" y1="-303" x2="0" y2="-294"/>
+    <line x1="-2.12" y1="-303.88" x2="-8.49" y2="-297.51"/>
+    <line x1="-3" y1="-306" x2="-12" y2="-306"/>
+    <line x1="-2.12" y1="-308.12" x2="-8.49" y2="-314.49"/></g>
+      <circle cy="-306" r="3" fill="#f2d488"/>
+      <g fill="#f2d488"><circle cx="0" cy="-321.5" r="1.6"/>
+    <circle cx="10.96" cy="-316.96" r="1.6"/>
+    <circle cx="15.5" cy="-306" r="1.6"/>
+    <circle cx="10.96" cy="-295.04" r="1.6"/>
+    <circle cx="0" cy="-290.5" r="1.6"/>
+    <circle cx="-10.96" cy="-295.04" r="1.6"/>
+    <circle cx="-15.5" cy="-306" r="1.6"/>
+    <circle cx="-10.96" cy="-316.96" r="1.6"/></g>
+      <g id="deer-90">
+        <ellipse cx="-31" cy="-297" rx="9" ry="4.5" fill="#f2d488"/>
+        <path d="M-24-299L-20-307L-15-306L-19-301Z" fill="#f2d488"/>
+        <path d="M-19-307L-21-313M-19-307L-16-312" stroke="#f2d488" stroke-width="1" fill="none"/>
+      </g>
+      <use href="#deer-90" transform="scale(-1 1)"/>
+      <g stroke="#d9b45a" stroke-width="1">
+        <path d="M-66-292V-316M66-292V-316"/>
+        <rect x="-70" y="-313" width="8" height="13" fill="#e0aa3e"/>
+        <rect x="62" y="-313" width="8" height="13" fill="#e0aa3e"/>
+      </g>
+      <path d="M-70-306H-62M62-306H70" stroke="#b8352b" stroke-width="2"/>
+    </g>
+  <g transform="rotate(180)">
+      <!-- Cổng phương Đông -->
+      <rect x="-30" y="-231" width="60" height="65" fill="#284c8c"/>
+      <path d="M-30-166V-231M30-166V-231" stroke="#d9b45a" stroke-width="1.6"/>
+      <g stroke="#0b0a17" stroke-opacity=".5" stroke-width=".8">
+        <rect x="-62" y="-240" width="124" height="9" fill="#d9b45a"/>
+        <rect x="-62" y="-249" width="124" height="9" fill="#b8352b"/>
+        <rect x="-62" y="-258" width="124" height="9" fill="#3d6bb3"/>
+        <rect x="-62" y="-267" width="124" height="9" fill="#2f8a5c"/>
+        <rect x="-62" y="-276" width="124" height="9" fill="#ece6d8"/>
+        <rect x="-62" y="-285" width="124" height="9" fill="#b8352b"/>
+        <rect x="-70" y="-292" width="140" height="7" fill="#d9b45a"/>
+      </g>
+      <g fill="#b8352b"><circle cx="-48" cy="-271.5" r="1.8"/>
+    <circle cx="-36" cy="-271.5" r="1.8"/>
+    <circle cx="-24" cy="-271.5" r="1.8"/>
+    <circle cx="-12" cy="-271.5" r="1.8"/>
+    <circle cx="0" cy="-271.5" r="1.8"/>
+    <circle cx="12" cy="-271.5" r="1.8"/>
+    <circle cx="24" cy="-271.5" r="1.8"/>
+    <circle cx="36" cy="-271.5" r="1.8"/>
+    <circle cx="48" cy="-271.5" r="1.8"/></g>
+      <!-- Pháp luân trên tòa sen, đôi nai quỳ hai bên, phướn chiến thắng ở hai góc -->
+      <path d="M-14-292Q0-286 14-292" fill="none" stroke="#f2d488" stroke-width="1.4"/>
+      <circle cy="-306" r="13" fill="#141838" stroke="#d9b45a" stroke-width="2"/>
+      <g stroke="#d9b45a" stroke-width="1.2"><line x1="0" y1="-309" x2="0" y2="-318"/>
+    <line x1="2.12" y1="-308.12" x2="8.49" y2="-314.49"/>
+    <line x1="3" y1="-306" x2="12" y2="-306"/>
+    <line x1="2.12" y1="-303.88" x2="8.49" y2="-297.51"/>
+    <line x1="0" y1="-303" x2="0" y2="-294"/>
+    <line x1="-2.12" y1="-303.88" x2="-8.49" y2="-297.51"/>
+    <line x1="-3" y1="-306" x2="-12" y2="-306"/>
+    <line x1="-2.12" y1="-308.12" x2="-8.49" y2="-314.49"/></g>
+      <circle cy="-306" r="3" fill="#f2d488"/>
+      <g fill="#f2d488"><circle cx="0" cy="-321.5" r="1.6"/>
+    <circle cx="10.96" cy="-316.96" r="1.6"/>
+    <circle cx="15.5" cy="-306" r="1.6"/>
+    <circle cx="10.96" cy="-295.04" r="1.6"/>
+    <circle cx="0" cy="-290.5" r="1.6"/>
+    <circle cx="-10.96" cy="-295.04" r="1.6"/>
+    <circle cx="-15.5" cy="-306" r="1.6"/>
+    <circle cx="-10.96" cy="-316.96" r="1.6"/></g>
+      <g id="deer-180">
+        <ellipse cx="-31" cy="-297" rx="9" ry="4.5" fill="#f2d488"/>
+        <path d="M-24-299L-20-307L-15-306L-19-301Z" fill="#f2d488"/>
+        <path d="M-19-307L-21-313M-19-307L-16-312" stroke="#f2d488" stroke-width="1" fill="none"/>
+      </g>
+      <use href="#deer-180" transform="scale(-1 1)"/>
+      <g stroke="#d9b45a" stroke-width="1">
+        <path d="M-66-292V-316M66-292V-316"/>
+        <rect x="-70" y="-313" width="8" height="13" fill="#e0aa3e"/>
+        <rect x="62" y="-313" width="8" height="13" fill="#e0aa3e"/>
+      </g>
+      <path d="M-70-306H-62M62-306H70" stroke="#b8352b" stroke-width="2"/>
+    </g>
+  <g transform="rotate(270)">
+      <!-- Cổng phương Nam -->
+      <rect x="-30" y="-231" width="60" height="65" fill="#b4862b"/>
+      <path d="M-30-166V-231M30-166V-231" stroke="#d9b45a" stroke-width="1.6"/>
+      <g stroke="#0b0a17" stroke-opacity=".5" stroke-width=".8">
+        <rect x="-62" y="-240" width="124" height="9" fill="#d9b45a"/>
+        <rect x="-62" y="-249" width="124" height="9" fill="#b8352b"/>
+        <rect x="-62" y="-258" width="124" height="9" fill="#3d6bb3"/>
+        <rect x="-62" y="-267" width="124" height="9" fill="#2f8a5c"/>
+        <rect x="-62" y="-276" width="124" height="9" fill="#ece6d8"/>
+        <rect x="-62" y="-285" width="124" height="9" fill="#b8352b"/>
+        <rect x="-70" y="-292" width="140" height="7" fill="#d9b45a"/>
+      </g>
+      <g fill="#b8352b"><circle cx="-48" cy="-271.5" r="1.8"/>
+    <circle cx="-36" cy="-271.5" r="1.8"/>
+    <circle cx="-24" cy="-271.5" r="1.8"/>
+    <circle cx="-12" cy="-271.5" r="1.8"/>
+    <circle cx="0" cy="-271.5" r="1.8"/>
+    <circle cx="12" cy="-271.5" r="1.8"/>
+    <circle cx="24" cy="-271.5" r="1.8"/>
+    <circle cx="36" cy="-271.5" r="1.8"/>
+    <circle cx="48" cy="-271.5" r="1.8"/></g>
+      <!-- Pháp luân trên tòa sen, đôi nai quỳ hai bên, phướn chiến thắng ở hai góc -->
+      <path d="M-14-292Q0-286 14-292" fill="none" stroke="#f2d488" stroke-width="1.4"/>
+      <circle cy="-306" r="13" fill="#141838" stroke="#d9b45a" stroke-width="2"/>
+      <g stroke="#d9b45a" stroke-width="1.2"><line x1="0" y1="-309" x2="0" y2="-318"/>
+    <line x1="2.12" y1="-308.12" x2="8.49" y2="-314.49"/>
+    <line x1="3" y1="-306" x2="12" y2="-306"/>
+    <line x1="2.12" y1="-303.88" x2="8.49" y2="-297.51"/>
+    <line x1="0" y1="-303" x2="0" y2="-294"/>
+    <line x1="-2.12" y1="-303.88" x2="-8.49" y2="-297.51"/>
+    <line x1="-3" y1="-306" x2="-12" y2="-306"/>
+    <line x1="-2.12" y1="-308.12" x2="-8.49" y2="-314.49"/></g>
+      <circle cy="-306" r="3" fill="#f2d488"/>
+      <g fill="#f2d488"><circle cx="0" cy="-321.5" r="1.6"/>
+    <circle cx="10.96" cy="-316.96" r="1.6"/>
+    <circle cx="15.5" cy="-306" r="1.6"/>
+    <circle cx="10.96" cy="-295.04" r="1.6"/>
+    <circle cx="0" cy="-290.5" r="1.6"/>
+    <circle cx="-10.96" cy="-295.04" r="1.6"/>
+    <circle cx="-15.5" cy="-306" r="1.6"/>
+    <circle cx="-10.96" cy="-316.96" r="1.6"/></g>
+      <g id="deer-270">
+        <ellipse cx="-31" cy="-297" rx="9" ry="4.5" fill="#f2d488"/>
+        <path d="M-24-299L-20-307L-15-306L-19-301Z" fill="#f2d488"/>
+        <path d="M-19-307L-21-313M-19-307L-16-312" stroke="#f2d488" stroke-width="1" fill="none"/>
+      </g>
+      <use href="#deer-270" transform="scale(-1 1)"/>
+      <g stroke="#d9b45a" stroke-width="1">
+        <path d="M-66-292V-316M66-292V-316"/>
+        <rect x="-70" y="-313" width="8" height="13" fill="#e0aa3e"/>
+        <rect x="62" y="-313" width="8" height="13" fill="#e0aa3e"/>
+      </g>
+      <path d="M-70-306H-62M62-306H70" stroke="#b8352b" stroke-width="2"/>
+    </g>
+
+  <!-- Ngọc báu ở bốn góc cung điện và bốn góc sân -->
+  <g fill="#f2d488" stroke="#0b0a17" stroke-width=".8">
+    <circle cx="-230" cy="-230" r="5"/><circle cx="230" cy="-230" r="5"/><circle cx="230" cy="230" r="5"/><circle cx="-230" cy="230" r="5"/>
+  </g>
+  <g fill="#f2d488">
+    <g transform="translate(-146 -146)"><circle cx="-5" cy="3" r="4"/><circle cx="5" cy="3" r="4"/><circle cy="-5" r="4"/></g>
+    <g transform="translate(146 -146)"><circle cx="-5" cy="3" r="4"/><circle cx="5" cy="3" r="4"/><circle cy="-5" r="4"/></g>
+    <g transform="translate(146 146)"><circle cx="-5" cy="3" r="4"/><circle cx="5" cy="3" r="4"/><circle cy="-5" r="4"/></g>
+    <g transform="translate(-146 146)"><circle cx="-5" cy="3" r="4"/><circle cx="5" cy="3" r="4"/><circle cy="-5" r="4"/></g>
+  </g>
+
+  <!-- Trung tâm: vòng kim cương nhỏ, sen tám cánh, nguyệt luân -->
+  <circle r="128" fill="none" stroke="#d9b45a" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 9"/>
+  <circle r="120" fill="#1a1d44" stroke="#d9b45a" stroke-width="1.6"/>
+  <g stroke="#d9b45a" stroke-width="1.2">
+    <g transform="rotate(0)"><use href="#petal-center" fill="#c4473b"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(45)"><use href="#petal-center" fill="#ece6d8"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(90)"><use href="#petal-center" fill="#3a9a68"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(135)"><use href="#petal-center" fill="#ece6d8"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(180)"><use href="#petal-center" fill="#4a78c4"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(225)"><use href="#petal-center" fill="#ece6d8"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(270)"><use href="#petal-center" fill="#e0aa3e"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+    <g transform="rotate(315)"><use href="#petal-center" fill="#ece6d8"/><path d="M0-64V-110" stroke-opacity=".7"/></g>
+  </g>
+  <circle r="56" fill="#f1e8d4" stroke="#d9b45a" stroke-width="2"/>
+  <circle r="50" fill="none" stroke="#d9b45a" stroke-width=".8" stroke-opacity=".6"/>
+</svg>
