@@ -36,7 +36,7 @@ DAU = ".dong-goi"  # tệp đánh dấu: chỉ xóa thư mục ra nếu do công
 BO_THU_MUC = {"tools", "__pycache__", ".git", "node_modules"}
 BO_TEP_DUOI = (".py", ".md", ".pyc")
 # Bản thử đầu trang chia đôi (thu-dau-trang.html và tệp riêng của nó), trang mẫu, tệp rác của hệ điều hành.
-BO_TEP = {"thu-dau-trang.html", "thu-anh-3.html", "thu-phong-chu.html", "thu-phong-tc.html", "thu-phong-chu.js", "thu-dau-trang.css", "thu-hero-gl.js", "thu-mep-but.png", "_mau-trang.html",
+BO_TEP = {"thu-dau-trang.html", "thu-anh-3.html", "thu-phong-chu.html", "thu-kt-dau.html", "thu-phong-tc.html", "thu-phong-chu.js", "thu-dau-trang.css", "thu-hero-gl.js", "thu-mep-but.png", "_mau-trang.html",
           "Thumbs.db", ".DS_Store", "desktop.ini"}
 # Trang đang làm dở: người dùng dặn (27/11/2026) chưa đưa lên cho tới khi họ báo xong. Bỏ trang, tệp riêng của trang,
 # và trong bản đưa lên bỏ các dòng menu trỏ tới trang (tệp gốc không đổi). Còn sót liên kết nào tới trang thì dừng.

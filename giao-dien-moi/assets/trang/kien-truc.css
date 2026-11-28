@@ -188,7 +188,7 @@
 }
 /* Điện thoại: dịch ảnh đầu trang sang phải một chút để dấu "Lộc Du Ký" in sẵn trong ảnh không dính vào đường dẫn */
 @media (max-width: 640px) {
-  .ph-hero-media img { object-position: 38% 30%; }
+  .ph-hero-media img { object-position: 22% 50%; } /* đầu trang nội điện (28/11): giữ ô cửa sáng trên điện thoại */
 }
 @media (prefers-reduced-motion: reduce) {
   .bd-lop, .bd-thanh { transition: none; }
