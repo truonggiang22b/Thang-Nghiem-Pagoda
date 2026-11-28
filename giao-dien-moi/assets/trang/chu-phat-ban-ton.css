@@ -97,7 +97,7 @@
 .tcc-kicker { order: -2; display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: #8a5f14; }
 .tcc-kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; }
 .deity--thich-ca .deity-name { font-weight: 500; font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: 1; color: #2b2118; text-shadow: none; }
-.deity--thich-ca .deity-name em { display: block; font-style: italic; color: #9a6a17; }
+.deity--thich-ca .deity-name em { display: block; font-style: normal; color: #9a6a17; }
 .tcc-dong { white-space: nowrap; }
 .deity--thich-ca .deity-skt { color: #6b5a46; }
 .deity--thich-ca .deity-coi { color: #8a5f14; }

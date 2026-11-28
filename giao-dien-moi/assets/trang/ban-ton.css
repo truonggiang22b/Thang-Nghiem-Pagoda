@@ -82,7 +82,7 @@
   max-width: 640px; margin-top: 36px; border-top: 1px solid var(--bt-hair);
 }
 .bt-names div { padding: 13px 0 12px; border-bottom: 1px solid var(--bt-hair-soft); }
-.bt-names dt { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--gold); }
+.bt-names dt { font-family: var(--sans); font-style: normal; font-size: min(16.5px, 15.5px); color: var(--gold); font-weight: 400;}
 .bt-names dd { margin-top: 2px; font-size: 17px; line-height: 1.45; color: var(--on-dark); }
 .bt-names dd[lang="zh-Hant"] { letter-spacing: .1em; }
 .bt-upcoming {
@@ -90,7 +90,7 @@
   border: 1px solid var(--bt-hair); border-radius: var(--radius);
   background: rgba(201, 164, 92, .07); font-size: 15px; line-height: 1.6; color: var(--on-dark);
 }
-.bt-upcoming span { display: block; margin-bottom: 3px; font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--gold-hi); }
+.bt-upcoming span { display: block; margin-bottom: 3px; font-family: var(--sans); font-style: normal; font-size: min(19px, 15.5px); color: var(--gold-hi); font-weight: 400;}
 
 /* Tranh đầu trang: không cắt; khung ôm đúng khổ tranh, chú thích rộng bằng tranh (bố cục bảng). */
 .bt-hero-figure { display: table; justify-self: center; margin: 0; }
@@ -111,7 +111,7 @@
 
 .bt-h2 { font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
 .bt-intro .prose > p:first-child { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.65rem); line-height: 1.5; color: var(--ink); }
-.prose .bt-vows-title { margin-top: 1.4em; font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.3; color: var(--gold-lo); }
+.prose .bt-vows-title { margin-top: 1.4em; font-family: var(--serif); font-style: normal; font-size: 1.5rem; line-height: 1.3; color: var(--gold-lo); }
 .prose .bt-vows {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px;
   margin-top: 14px; padding: 0; list-style: none; border-top: 1px solid var(--line);
@@ -125,7 +125,7 @@
 .bt-vows b { font-family: var(--serif); font-size: 1.28rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .bt-vow-han { display: inline-block; margin-left: 8px; font-size: 14px; letter-spacing: .08em; color: var(--gold-lo); white-space: nowrap; }
 .bt-vow-desc { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.prose .bt-vow-source { margin-top: 12px; font-size: 13px; font-style: italic; color: var(--muted); }
+.prose .bt-vow-source { margin-top: 12px; font-size: 13px; font-style: normal; color: var(--muted); }
 .prose .bt-h4 { margin-top: 1.7em; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .prose .bt-duty { padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .prose .bt-duty li { position: relative; margin: 0; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--line); }
@@ -275,7 +275,7 @@
 .bt-temple-body { max-width: 760px; }
 .bt-occasion + .bt-occasion { margin-top: 40px; padding-top: 36px; border-top: 1px solid rgba(255, 236, 205, .24); }
 .bt-occasion h3, .bt-sub { font-family: var(--serif); font-weight: 500; font-size: clamp(1.65rem, 2.5vw, 2.2rem); line-height: 1.15; color: var(--on-dark); }
-.bt-when { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 1.22rem; color: var(--gold-hi); }
+.bt-when { margin-top: 8px; font-family: var(--sans); font-style: normal; font-size: min(1.22rem, 15.5px); color: var(--gold-hi); font-weight: 400;}
 .bt-occasion > p:not([class]) { margin-top: 10px; color: rgba(255, 240, 220, .84); }
 .bt-timeline { position: relative; margin: 22px 0 0; padding: 0; list-style: none; }
 .bt-timeline::before { content: ""; position: absolute; left: 35px; top: 18px; bottom: 18px; width: 1px; background: rgba(255, 236, 205, .35); }
@@ -351,7 +351,7 @@
 }
 .bt-trich p + p { margin-top: 10px; }
 .bt-trich-han { font-size: 19px; letter-spacing: .06em; color: var(--ink); }
-.bt-trich-viet { font-family: var(--serif); font-style: italic; font-size: 1.32rem; line-height: 1.5; color: var(--ink); }
+.bt-trich-viet { font-family: var(--sans); font-style: normal; font-size: min(1.32rem, 15.5px); line-height: 1.5; color: var(--ink); font-weight: 400;}
 .bt-trich cite { display: block; margin-top: 12px; font-size: 13px; font-style: normal; color: var(--muted); }
 
 .prose .bt-muc-list { display: grid; gap: 20px; }
@@ -360,13 +360,13 @@
 .bt-muc-phu { margin-left: 10px; font-family: var(--sans); font-size: 14px; font-style: italic; font-weight: 400; color: var(--gold-lo); }
 .bt-muc p { margin-top: 6px; }
 
-.prose .bt-ds-title { font-family: var(--serif); font-style: italic; font-size: 1.38rem; line-height: 1.3; color: var(--gold-lo); }
+.prose .bt-ds-title { font-family: var(--serif); font-style: normal; font-size: 1.38rem; line-height: 1.3; color: var(--gold-lo); }
 .prose .bt-ds { margin-top: 10px; padding-left: 28px; columns: 2; column-gap: 40px; border-top: 1px solid var(--line); }
 .prose .bt-ds li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 16px; color: var(--ink); }
 .bt-ds li::marker { color: var(--gold-lo); font-size: 13px; font-weight: 600; }
 
 .bt-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
-.bt-table caption { margin-bottom: 10px; font-family: var(--serif); font-style: italic; font-size: 1.38rem; color: var(--gold-lo); text-align: left; }
+.bt-table caption { margin-bottom: 10px; font-family: var(--serif); font-style: normal; font-size: 1.38rem; color: var(--gold-lo); text-align: left; }
 .bt-table th { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--gold-lo); font-family: var(--serif); font-size: 1.12rem; font-weight: 600; text-align: left; color: var(--ink); }
 .bt-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .bt-table td:first-child { min-width: 7.5em; font-weight: 600; color: var(--ink); }
@@ -386,7 +386,7 @@
 }
 .prose .bt-doc-them { padding: 0; list-style: none; }
 .prose .bt-doc-them li { margin: 0; padding: 4px 0; }
-.prose .bt-ch-source { font-size: 13px; font-style: italic; color: var(--muted); }
+.prose .bt-ch-source { font-size: 13px; font-style: normal; color: var(--muted); }
 
 /* ---------- Nguồn tham khảo ---------- */
 
@@ -558,7 +558,7 @@
 .bt-phat-up small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--on-dark-muted); }
 .ph-after .bt-phat-up small { color: var(--muted); }
 .bt-ten-khac { margin-top: 22px; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.bt-ten-khac span { display: block; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--gold-lo); }
+.bt-ten-khac span { display: block; font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); color: var(--gold-lo); font-weight: 400;}
 
 /* ---------- Đầu trang "ban thờ" ---------- */
 
@@ -600,8 +600,7 @@
 .bt-phat-title .bt-ten-doan { display: block; }
 .bt-phat-coi {
   margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--bt-hair);
-  font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1.5vw, 1.42rem); line-height: 1.35; color: var(--gold-hi);
-}
+  font-family: var(--sans); font-style: normal; font-size: min(clamp(1.2rem, 1.5vw, 1.42rem), 15.5px); line-height: 1.35; color: var(--gold-hi); font-weight: 400;}
 .bt-hero--phat .ph-lede { max-width: 40ch; margin-top: 18px; font-size: 16.5px; }
 .bt-hero--phat .bt-names { grid-template-columns: minmax(0, 1fr); max-width: none; margin-top: 0; }
 .bt-hero--phat .bt-names dd { font-size: 16px; }
@@ -730,7 +729,7 @@
 .bt-nguyen-o h3 { margin-top: 6px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.2; color: var(--on-dark); }
 .bt-nguyen-han { margin-top: 10px; font-size: 15px; letter-spacing: .12em; line-height: 1.6; color: rgba(228, 201, 143, .82); }
 .bt-nguyen-viet { margin-top: 10px; font-size: 15.5px; line-height: 1.72; color: var(--on-dark-muted); }
-.bt-nguyen-nguon { max-width: 92ch; margin-top: clamp(28px, 4vw, 48px); font-size: 13px; font-style: italic; line-height: 1.6; color: var(--on-dark-muted); }
+.bt-nguyen-nguon { max-width: 92ch; margin-top: clamp(28px, 4vw, 48px); font-size: 13px; font-style: normal; line-height: 1.6; color: var(--on-dark-muted); }
 @media (max-width: 1100px) { .bt-nguyen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .bt-nguyen-grid { grid-template-columns: minmax(0, 1fr); }
@@ -818,7 +817,7 @@
   max-width: 46ch; margin: 16px auto 0; padding: 12px 16px; border: 1px solid var(--bt-hair-soft); border-radius: 14px;
   font-size: 14px; line-height: 1.6; color: var(--on-dark); text-align: left; background: rgba(13, 24, 48, .35);
 }
-.bt-tt-nhan span { display: block; margin-bottom: 2px; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--gold-hi); }
+.bt-tt-nhan span { display: block; margin-bottom: 2px; font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); color: var(--gold-hi); font-weight: 400;}
 
 .bt-hoi-chung .bt-nb-grid--ngang { grid-template-columns: minmax(0, 1fr); }
 .bt-hoi-chung .bt-nb-grid--ngang .bt-nb-figure { position: static; }
@@ -833,7 +832,7 @@
 .bt-dt-head > p + p { margin-top: .8em; }
 .bt-tuy-tong .bt-trich { margin: 24px 0 0; padding: 20px 24px; border-left: 2px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; background: rgba(201, 164, 92, .08); font-size: 16px; line-height: 1.75; }
 .bt-tuy-tong .bt-trich-han { font-size: 18px; letter-spacing: .06em; color: var(--gold-hi); }
-.bt-tuy-tong .bt-trich-viet { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: 1.28rem; line-height: 1.5; color: var(--on-dark); }
+.bt-tuy-tong .bt-trich-viet { margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: min(1.28rem, 15.5px); line-height: 1.5; color: var(--on-dark); font-weight: 400;}
 .bt-tuy-tong .bt-trich cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; color: var(--on-dark-muted); }
 
 .bt-dt-grid {
@@ -919,10 +918,10 @@
 .bt-dt-panel h4 span { display: block; margin-top: 6px; font-family: var(--sans); font-size: 18px; letter-spacing: .16em; color: var(--gold-hi); }
 .bt-dt-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 18px; border-top: 1px solid var(--bt-hair); }
 .bt-dt-facts div { padding: 10px 0; border-bottom: 1px solid var(--bt-hair-soft); }
-.bt-dt-facts dt { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: var(--gold); }
+.bt-dt-facts dt { font-family: var(--sans); font-style: normal; font-size: min(15.5px, 15.5px); color: var(--gold); font-weight: 400;}
 .bt-dt-facts dd { margin-top: 1px; font-size: 15.5px; color: var(--on-dark); }
 .bt-dt-chu > p:not([class]) { margin-top: 16px; font-size: 15.5px; line-height: 1.75; color: var(--on-dark-muted); }
-.bt-dt-note { max-width: 96ch; margin-top: clamp(30px, 4vw, 48px); font-size: 13px; font-style: italic; line-height: 1.6; color: var(--on-dark-muted); }
+.bt-dt-note { max-width: 96ch; margin-top: clamp(30px, 4vw, 48px); font-size: 13px; font-style: normal; line-height: 1.6; color: var(--on-dark-muted); }
 
 @media (max-width: 1100px) {
   .bt-nb-ds--cot { grid-template-columns: repeat(2, minmax(0, 1fr)); }

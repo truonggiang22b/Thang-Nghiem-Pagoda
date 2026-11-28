@@ -67,7 +67,7 @@
   background: var(--vang-la); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bn-hero .ph-title em { background: var(--vang-la); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bn-hero .ph-lede span { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--gold-hi); }
+.bn-hero .ph-lede span { font-family: var(--serif); font-style: normal; font-size: 1.12em; color: var(--gold-hi); }
 
 /* ---------- 2. Phật Mẫu Bát Nhã ---------- */
 .bn-pm {
@@ -128,8 +128,8 @@
 }
 .bn-xem-dong svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .bn-xem-dong:hover, .bn-xem-dong:focus-visible { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.bn-xem-ten { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--on-dark-muted); }
-.bn-pm-ten { margin-top: 16px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--on-dark-muted); }
+.bn-xem-ten { font-family: var(--sans); font-style: normal; font-size: min(1.05rem, 15.5px); color: var(--on-dark-muted); font-weight: 400;}
+.bn-pm-ten { margin-top: 16px; text-align: center; font-family: var(--sans); font-style: normal; font-size: min(1.05rem, 15.5px); color: var(--on-dark-muted); font-weight: 400;}
 .bn-dan { max-width: 58ch; margin-top: 18px; font-size: 16px; line-height: 1.75; color: var(--on-dark-muted); }
 .bn-ht-ds, .bn-lop-ds { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
 .bn-ht-muc, .bn-lop {
@@ -235,7 +235,7 @@
 .bn-om-sen .om-glow, .bn-om-sen .om-moon-halo { animation: bn-tho-buoc 8s steps(25, end) infinite; animation-play-state: paused; }
 /* Vòng lặp chỉ chạy khi phần kinh văn đang hiện (bat-nha-tuong-tac.js bật .dang-hien) */
 .bn-kv.dang-hien .bn-om-sen .om-glow, .bn-kv.dang-hien .bn-om-sen .om-moon-halo, .bn-kv.dang-hien .bn-tho-nhip span { animation-play-state: running; }
-.bn-tho-loi { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; color: var(--ink-2); }
+.bn-tho-loi { font-family: var(--serif); font-style: normal; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; color: var(--ink-2); }
 .bn-tho-nhip { position: relative; height: 1.6em; margin-top: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cinnabar); }
 .bn-tho-nhip span { position: absolute; left: 0; top: 0; animation: bn-nhip-hit 8s steps(14, end) infinite; animation-play-state: paused; }
 .bn-tho-nhip span + span { animation-name: bn-nhip-tho; }
@@ -316,13 +316,13 @@
   color: var(--cinnabar);
 }
 .bn-sk-ve { display: inline-block; white-space: nowrap; } /* mỗi vế giữ liền, chỉ xuống dòng sau dấu phẩy */
-.bn-sk-hv { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1.7vw, 1.5rem); color: var(--ink-2); }
+.bn-sk-hv { margin-top: 6px; font-family: var(--serif); font-style: normal; font-size: clamp(1.15rem, 1.7vw, 1.5rem); color: var(--ink-2); }
 .bn-sac-khong::before, .bn-sac-khong::after {
   content: ""; display: block; width: min(420px, 70%); height: 46px; margin: 0 auto;
   background: url("../anh/bat-nha-hv-may.webp") center / contain no-repeat;
 }
 .bn-sac-khong::after { transform: scaleY(-1); }
-.bn-ghi { max-width: 980px; margin: 18px auto 0; font-size: 13.5px; font-style: italic; color: var(--muted); text-align: right; }
+.bn-ghi { max-width: 980px; margin: 18px auto 0; font-size: 13.5px; font-style: normal; color: var(--muted); text-align: right; }
 
 /* ---------- 5. Qua bờ bên kia ----------
    Mặc định (điện thoại, giảm chuyển động, chưa có JS): các chặng xếp dọc, mỗi chặng một tranh.
@@ -357,7 +357,7 @@
   background: var(--vang-la); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bn-chang-hv { font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.1; }
-.bn-chang-phan { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.6rem); color: var(--gold-hi); }
+.bn-chang-phan { font-family: var(--serif); font-style: normal; font-size: clamp(1.15rem, 2vw, 1.6rem); color: var(--gold-hi); }
 .bn-chang-nghia { margin-top: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark-muted); }
 
 .bn-qua.is-ghim .bn-qua-ghim { position: relative; height: 100vh; overflow: hidden; }
@@ -395,7 +395,7 @@
 }
 .bn-cn-luoi { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
 .bn-cn-tang { margin-top: 26px; font-family: var(--tang); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.7; color: var(--gold-hi); }
-.bn-cn-phan { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: var(--on-dark); }
+.bn-cn-phan { margin-top: 10px; font-family: var(--serif); font-style: normal; font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: var(--on-dark); }
 .bn-cn-han { margin-top: 18px; font-family: var(--han); font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: .24em; color: var(--gold-hi); }
 .bn-cn-hv { margin-top: 8px; font-family: var(--serif); font-weight: 600; font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
 .bn-cn-nghia { margin-top: 14px; font-size: 15px; color: var(--on-dark-muted); }
@@ -470,7 +470,7 @@
   /* Dải lời dẫn và nút dưới ảnh (site.js dựng .ph-after): nền đêm nối liền ảnh */
   .bn .ph-after { background: var(--dem); color: var(--on-dark); border-bottom: 0; }
   .bn .ph-after .ph-lede { color: rgba(239, 230, 214, .86); }
-  .bn .ph-after .ph-lede span { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--gold-hi); }
+  .bn .ph-after .ph-lede span { font-family: var(--serif); font-style: normal; font-size: 1.12em; color: var(--gold-hi); }
   .bn .ph-after .btn-glass { color: var(--on-dark); border-color: rgba(239, 230, 214, .35); }
   .bn-giay { width: calc(100% - 20px); padding-inline: 10px; }
   .bn-giay { --truc-h: 52px; --ra: 6px; }

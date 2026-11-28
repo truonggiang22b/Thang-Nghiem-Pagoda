@@ -1,7 +1,7 @@
 /*
-  Trang danh sách Chư Phật, Bồ Tát trong giao diện mới.
+  Trang danh sách Chư Phật Bồ Tát trong giao diện mới.
   Cùng dữ liệu, cùng cách lọc theo trạng thái duyệt và cùng chữ như renderList / renderCard của ban-ton-view.js;
-  thẻ dựng theo mẫu thẻ thangka "Chư Phật, Bồ Tát" của trang chủ (.deity, data-tilt).
+  thẻ dựng theo mẫu thẻ thangka "Chư Phật Bồ Tát" của trang chủ (.deity, data-tilt).
 
   Không import site.js (xem ghi chú đầu ban-ton.js): danh sách phải có sẵn trước khi site.js gắn hiệu ứng.
 */

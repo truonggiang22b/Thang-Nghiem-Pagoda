@@ -36,7 +36,7 @@
 .ln-sec { position: relative; padding-block: clamp(72px, 9vw, 140px); }
 .ln :is(.ln-h2, .ln-h3, .ln-lead, .ln-van) { color: var(--nga); }
 .ln .ln-h2 { font-size: clamp(2.6rem, 5.4vw, 5rem); }
-.ln .ln-h2 em, .ln .ln-h3 em { font-style: italic; color: var(--vang); }
+.ln .ln-h2 em, .ln .ln-h3 em { font-style: normal; color: var(--vang); }
 .ln .kicker-light { color: var(--vang); }
 .ln-h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.18; }
 .ln-h3-lon { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08; }
@@ -58,7 +58,7 @@
 /* ---------- Đoạn kinh trích (Hán, Hán-Việt, nghĩa, mã dòng) ---------- */
 .ln-trich { margin: 0; }
 .ln-trich-han { margin: 0; font-family: var(--han); font-weight: 500; color: var(--vang); line-height: 1.75; letter-spacing: .06em; }
-.ln-trich-hv { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.55; color: var(--vang-hi); }
+.ln-trich-hv { margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: min(1.12rem, 15.5px); line-height: 1.55; color: var(--vang-hi); font-weight: 400;}
 .ln-trich-nghia { margin-top: 10px; font-family: var(--serif); font-size: 1.18rem; line-height: 1.6; color: var(--nga); }
 .ln-trich-ghi { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--phu); }
 .ln-trich-nguon { margin-top: 10px; font-size: 12.5px; letter-spacing: .02em; color: var(--phu); }
@@ -123,7 +123,7 @@
 }
 .ln-hero .ph-title { max-width: 12ch; }
 .ln-hero .ph-title em { color: var(--vang); }
-.ln-hero-namo { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.75vw, 1.6rem) !important; color: var(--vang-hi) !important; letter-spacing: .01em; }
+.ln-hero-namo { font-family: var(--serif); font-style: normal; font-size: clamp(1.25rem, 1.75vw, 1.6rem) !important; color: var(--vang-hi) !important; letter-spacing: .01em; }
 .ln-hero .ph-meta { letter-spacing: .04em; color: rgb(243 236 224 / .68); }
 .ln-nut-chuong svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .ln-nut-chuong.is-vang svg { animation: ln-rung .9s var(--ease); }
@@ -211,7 +211,7 @@
 .ln-pq-ten-giai { margin: 22px 0 0; }
 .ln-pq-ten-giai div { display: grid; grid-template-columns: 128px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid rgb(243 236 224 / .12); }
 .ln-pq-ten-giai div:last-child { border-bottom: 1px solid rgb(243 236 224 / .12); }
-.ln-pq-ten-giai dt { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--vang); }
+.ln-pq-ten-giai dt { font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); color: var(--vang); font-weight: 400;}
 .ln-pq-ten-giai dd { margin: 0; font-size: 16px; color: var(--nga); }
 .ln-pq-ten-than { display: grid; gap: 22px; }
 .ln-pq-tia-xuong {
@@ -444,7 +444,7 @@
 .ln-hc-sau { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
 .ln-namo { text-align: center; }
 .ln-namo-han { font-family: var(--han); font-weight: 700; font-size: clamp(1.5rem, 2.9vw, 2.8rem); line-height: 1.3; white-space: nowrap; letter-spacing: .12em; color: var(--vang); text-shadow: 0 0 36px rgb(226 189 115 / .3); }
-.ln-namo-hv { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2vw, 1.7rem); color: var(--vang-hi); }
+.ln-namo-hv { margin-top: 12px; font-family: var(--serif); font-style: normal; font-size: clamp(1.3rem, 2vw, 1.7rem); color: var(--vang-hi); }
 .ln-hc-ghi { position: relative; z-index: 1; margin-top: 40px; text-align: center; }
 
 /* Máy tính: ghim, "máy quay" lướt trên bản khắc */
@@ -523,12 +523,12 @@
 .ln-lop p:not(.ln-lop-nhan) { font-size: 15.5px; line-height: 1.75; color: rgb(243 236 224 / .84); }
 .ln-lop p + p { margin-top: .8em; }
 .ln-lop .ln-ghi { color: var(--phu); font-size: 14px; }
-.ln-lop-3 > p:not(.ln-lop-nhan):not(.ln-ghi) { font-family: var(--serif); font-style: italic; font-size: 1.16rem; line-height: 1.6; }
+.ln-lop-3 > p:not(.ln-lop-nhan):not(.ln-ghi) { font-family: var(--sans); font-style: normal; font-size: min(1.16rem, 15.5px); line-height: 1.6; font-weight: 400;}
 .ln-dk-vn { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(56px, 7vw, 104px); }
 .ln-moc-vn { margin: 0; padding: 0; list-style: none; border-left: 1px solid rgb(226 189 115 / .45); }
 .ln-moc-vn li { position: relative; padding: 0 0 26px 30px; }
 .ln-moc-vn li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--vang); box-shadow: 0 0 12px rgb(226 189 115 / .7); }
-.ln-moc-thoi { display: block; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--vang-hi); }
+.ln-moc-thoi { display: block; font-family: var(--sans); font-style: normal; font-size: min(1.35rem, 15.5px); color: var(--vang-hi); font-weight: 400;}
 .ln-moc-vn p { margin-top: 4px; font-size: 15.5px; line-height: 1.75; color: rgb(243 236 224 / .84); }
 .ln-dk-ban { grid-column: 2; margin-top: -4px; }
 
@@ -648,12 +648,12 @@
   border: 1.5px solid rgb(251 240 210 / .9); box-shadow: 0 0 22px rgb(243 217 160 / .5); opacity: 0; pointer-events: none;
 }
 .ln-tc-am { margin-top: 12px; font-family: var(--serif); font-size: 1.12rem; line-height: 1.3; color: var(--nga); }
-.ln-tc-pa { margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: .98rem; line-height: 1.3; color: var(--vang); }
+.ln-tc-pa { margin-top: 4px; font-family: var(--sans); font-style: normal; font-size: min(.98rem, 15.5px); line-height: 1.3; color: var(--vang); font-weight: 400;}
 .ln-tc.cho-danh .ln-tc-tu { opacity: .34; }
 .ln-tc-dong { position: relative; margin-top: clamp(34px, 4vw, 56px); text-align: center; }
 .ln-tc-tddong { margin-bottom: 10px; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.5; color: var(--vang-hi); text-shadow: 0 0 14px rgb(226 189 115 / .35); }
 .ln-tc-hv { font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.5; color: var(--nga); }
-.ln-tc-phan { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--vang); }
+.ln-tc-phan { margin-top: 8px; font-family: var(--sans); font-style: normal; font-size: min(clamp(1.05rem, 1.5vw, 1.3rem), 15.5px); color: var(--vang); font-weight: 400;}
 .ln-tc-giai { position: relative; z-index: 1; margin-top: clamp(64px, 8vw, 120px); }
 .ln-tc-giai-dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; margin-bottom: 22px; }
 .ln-tc-giai-dau .ln-nhan-duyet { margin: 0; }
@@ -662,12 +662,12 @@
 .ln-bang th { padding: 16px 18px; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--vang); border-bottom: 1px solid rgb(226 189 115 / .3); }
 .ln-bang td { padding: 15px 18px; vertical-align: top; border-bottom: 1px solid rgb(243 236 224 / .08); font-size: 15px; line-height: 1.55; color: rgb(243 236 224 / .9); }
 .ln-bang tr:last-child td { border-bottom: 0; }
-.ln-bang-so { font-family: var(--serif); font-style: italic; color: var(--phu) !important; }
+.ln-bang-so { font-family: var(--serif); font-style: normal; color: var(--phu) !important; }
 .ln-bang-han { white-space: nowrap; }
 .ln-bang-td { display: block; font-size: 1.6rem; line-height: 1.35; color: var(--vang-hi); }
 .ln-bang-han-nho { display: block; margin-top: 2px; font-size: 1rem; letter-spacing: .08em; color: rgb(226 189 115 / .78); }
 .ln-bang-hv { font-family: var(--serif); font-size: 1.12rem !important; color: var(--nga) !important; }
-.ln-bang-pa { font-family: var(--serif); font-style: italic; font-size: 1.08rem !important; color: var(--vang) !important; }
+.ln-bang-pa { font-family: var(--sans); font-style: normal; font-size: min(1.08rem, 15.5px) !important; color: var(--vang) !important; font-weight: 400;}
 .ln-bang-nghia small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--phu); }
 .ln-tc-nghia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 48px; margin-top: 28px; }
 .ln-tc-nghia p { font-size: 14.5px; line-height: 1.7; color: var(--phu); }
@@ -686,7 +686,7 @@
 .ln-ke-chuong { margin: 0; padding: clamp(26px, 3vw, 40px); border-radius: 22px; background: linear-gradient(165deg, rgb(58 36 64 / .55), rgb(27 23 48 / .4)); box-shadow: inset 0 0 0 1px rgb(226 189 115 / .22); }
 .ln-ke-chuong blockquote { margin: 0; }
 .ln-ke-dong { font-family: var(--serif); font-size: clamp(1.32rem, 1.9vw, 1.62rem); line-height: 1.6; color: var(--vang-hi); }
-.ln-ke-nghia { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.6; color: var(--nga); }
+.ln-ke-nghia { margin-top: 16px; font-family: var(--sans); font-style: normal; font-size: min(1.12rem, 15.5px); line-height: 1.6; color: var(--nga); font-weight: 400;}
 .ln-ke-chuong figcaption { margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: var(--phu); }
 .ln-ke-chuong figcaption a { color: var(--vang-hi); text-underline-offset: 3px; }
 .ln-rd-canh {
@@ -715,7 +715,7 @@
 }
 .ln-rd-ket { position: absolute; left: 52%; right: 4%; top: 13%; text-align: center; }
 .ln-rd-ket-han { font-family: var(--han); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.9rem); letter-spacing: .14em; line-height: 1.3; color: var(--vang-hi); text-shadow: 0 0 30px rgb(255 210 150 / .35), 0 2px 12px rgb(16 14 29 / .6); }
-.ln-rd-ket-hv { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1.9vw, 1.7rem); color: var(--nga); text-shadow: 0 2px 14px rgb(16 14 29 / .7); }
+.ln-rd-ket-hv { margin-top: 10px; font-family: var(--serif); font-style: normal; font-size: clamp(1.2rem, 1.9vw, 1.7rem); color: var(--nga); text-shadow: 0 2px 14px rgb(16 14 29 / .7); }
 .ln-rd-sang {
   height: clamp(220px, 30vw, 420px);
   background: url("../hat-giay.png"), linear-gradient(180deg, #b8714f 0%, #d4945f 24%, #ebc08a 52%, #f2dcb7 76%, #f4ede2 100%);

@@ -1,5 +1,5 @@
 /*
-  Chư Phật, Bồ Tát trong giao diện mới: trang chi tiết một vị (ban-ton.html?slug=…)
+  Chư Phật Bồ Tát trong giao diện mới: trang chi tiết một vị (ban-ton.html?slug=…)
   và các hàm dùng chung cho trang danh sách (chu-phat-ban-ton.js).
 
   Dữ liệu và logic lấy nguyên của bản cũ, nạp bằng thẻ <script> trước module này:
@@ -213,7 +213,7 @@ const caption = (image, title, withMeta = true) => `<figcaption class="bt-cap"><
 
 const crumbs = (current) => `<nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span class="sep" aria-hidden="true">/</span>`
   + `<a href="gioi-thieu.html">Giới thiệu</a><span class="sep" aria-hidden="true">/</span>`
-  + `<a href="${esc(listHref())}">Chư Phật, Bồ Tát</a><span class="sep" aria-hidden="true">/</span>`
+  + `<a href="${esc(listHref())}">Chư Phật Bồ Tát</a><span class="sep" aria-hidden="true">/</span>`
   + `<span aria-current="page">${esc(current)}</span></nav>`;
 
 // Danh hiệu chỉ ngắt dòng ở chỗ ghi trong tenNgat ("Kim Cương|Tát Đỏa"), không tách đôi tên.
@@ -655,7 +655,7 @@ function renderNotFound() {
       <div class="ph-hero-inner">
         ${previewBar()}
         ${crumbs('Không tìm thấy nội dung')}
-        <p class="kicker kicker-light">Chư Phật, Bồ Tát</p>
+        <p class="kicker kicker-light">Chư Phật Bồ Tát</p>
         <h1 class="ph-title" id="bt-title">Không tìm thấy <em class="bt-nowrap">nội dung</em></h1>
         <p class="ph-lede">Đường dẫn có thể đã thay đổi. Quý Phật tử vui lòng xem lại danh sách chư Phật và các vị bản tôn.</p>
         <div class="hero-actions"><a class="btn btn-gold" href="${esc(listHref())}">Xem danh sách<span class="btn-arrow" aria-hidden="true">→</span></a></div>

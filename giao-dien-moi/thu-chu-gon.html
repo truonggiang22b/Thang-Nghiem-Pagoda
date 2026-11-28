@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thử bớt kiểu chữ – Luật Mật Viện Thắng Nghiêm</title>
+  <meta name="robots" content="noindex">
+  <!--
+    BẢN THỬ (28/11/2026). Góp ý: "dùng nhiều phông chữ trong một khung hình gây khó đọc". Đo trên 14 trang: mỗi màn chỉ 3 họ
+    phông, nhưng gần 4 KIỂU chữ cùng lúc (bia ký trên thanh menu, tiêu đề có chân đứng + nửa sau nghiêng vàng, nhãn viết hoa
+    giãn chữ, chữ có chân nghiêng ở chú thích). Bản "Gọn" thử ngay trên trang thật, không sửa mã trang:
+      1. chữ nghiêng trong tiêu đề → chữ đứng (giữ màu vàng nhấn);
+      2. chữ có chân nghiêng cỡ nhỏ (chú thích, ghi chú, câu phụ) → chữ không chân thường;
+      3. chữ có chân nghiêng cỡ lớn (câu trích, tên Phạn) → chữ có chân đứng.
+    Phông bia ký chỉ còn ở tên chùa (như hiện tại). Không đưa lên mạng (tools/dong-goi.py bỏ qua thu-*).
+  -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-48.png">
+  <link rel="stylesheet" href="../thang-nghiem-public-demo/assets/fonts.css">
+  <style>
+    :root { --gold: #c9a45c; --ink: #1c1410; --on-dark: #efe6d6; --sans: "Be Vietnam Pro", system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; background: #110b09; }
+    .thanh {
+      position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: 52px;
+      display: flex; align-items: center; gap: 10px; padding: 0 12px; overflow-x: auto;
+      background: #110b09; border-bottom: 1px solid rgba(228, 201, 143, .3);
+      font: 600 13px/1 var(--sans); color: rgba(239, 230, 214, .7);
+    }
+    .thanh b { color: var(--on-dark); font-weight: 600; white-space: nowrap; }
+    .nhom { display: flex; gap: 3px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
+    .nhom button {
+      padding: 8px 12px; border: 0; border-radius: 999px; background: none; color: var(--on-dark);
+      font: inherit; white-space: nowrap; cursor: pointer;
+    }
+    .nhom button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+    .gach { width: 1px; height: 22px; background: rgba(228, 201, 143, .3); flex: none; }
+    .khung { position: fixed; left: 0; right: 0; top: 52px; bottom: 0; display: flex; justify-content: center; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .dt iframe { width: 390px; max-width: 100%; box-shadow: 0 0 0 1px rgba(228, 201, 143, .3); }
+  </style>
+</head>
+<body>
+  <div class="thanh" role="toolbar" aria-label="Bản thử bớt kiểu chữ">
+    <b>Kiểu chữ</b>
+    <div class="nhom" data-nhom="kieu">
+      <button type="button" data-v="cu" aria-pressed="false">Hiện tại</button>
+      <button type="button" data-v="gon" aria-pressed="true">Gọn</button>
+    </div>
+    <span class="gach"></span>
+    <div class="nhom" data-nhom="trang">
+      <button type="button" data-v="index.html" aria-pressed="true">Trang chủ</button>
+      <button type="button" data-v="gioi-thieu.html" aria-pressed="false">Giới thiệu</button>
+      <button type="button" data-v="kien-truc.html" aria-pressed="false">Kiến trúc</button>
+      <button type="button" data-v="ban-ton.html?slug=duoc-su" aria-pressed="false">Dược Sư</button>
+      <button type="button" data-v="duc-thich-ca.html" aria-pressed="false">Đức Thích Ca</button>
+      <button type="button" data-v="thu-vien.html" aria-pressed="false">Thư viện</button>
+    </div>
+    <span class="gach"></span>
+    <div class="nhom" data-nhom="kho">
+      <button type="button" data-v="may" aria-pressed="true">Máy tính</button>
+      <button type="button" data-v="dt" aria-pressed="false">Điện thoại</button>
+    </div>
+  </div>
+  <div class="khung"><iframe title="Trang xem thử" data-khung></iframe></div>
+
+  <script>
+    (function () {
+      var trangThai = { kieu: 'gon', trang: 'index.html', kho: 'may' };
+      var q = new URLSearchParams(location.search);
+      ['kieu', 'trang', 'kho'].forEach(function (k) { if (q.get(k)) trangThai[k] = q.get(k); });
+      var khung = document.querySelector('[data-khung]');
+
+      var CSS = [
+        /* 1. Chữ nghiêng trong tiêu đề thành chữ đứng, vẫn giữ màu nhấn */
+        'html.gon-on :is(h1, h2, h3, h4) em, html.gon-on :is(h1, h2, h3, h4) i,',
+        'html.gon-on .hero-line-gold, html.gon-on :is(.h-display, .ph-title, .tc-tieu) :is(em, i) { font-style: normal !important; }',
+        /* 2. Chữ có chân nghiêng cỡ nhỏ thành chữ không chân thường */
+        'html.gon-on .gon-nho { font-family: var(--sans) !important; font-style: normal !important; font-weight: 400 !important;',
+        '  letter-spacing: 0 !important; font-size: max(13px, min(1em, 15.5px)) !important; }',
+        /* 3. Chữ có chân nghiêng cỡ lớn thành chữ có chân đứng */
+        'html.gon-on .gon-lon { font-style: normal !important; }'
+      ].join('\n');
+
+      // Đánh dấu một lần theo kiểu chữ GỐC (trước khi bật Gọn): chữ có chân nghiêng ngoài tiêu đề.
+      function danhDau(doc) {
+        var win = doc.defaultView, html = doc.documentElement;
+        var dangBat = html.classList.contains('gon-on');
+        html.classList.remove('gon-on');
+        doc.querySelectorAll('body *').forEach(function (el) {
+          if (el.dataset.gonXet) return;
+          if (!el.firstChild || el.closest('h1, h2, h3, h4, script, style, svg')) return;
+          var coChu = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim().length > 1; });
+          if (!coChu) return;
+          el.dataset.gonXet = '1';
+          var cs = win.getComputedStyle(el);
+          if (cs.fontStyle !== 'italic') return;
+          if (!/Cormorant|serif/i.test(cs.fontFamily) || /Be Vietnam/i.test(cs.fontFamily.split(',')[0])) return;
+          el.classList.add(parseFloat(cs.fontSize) < 22 ? 'gon-nho' : 'gon-lon');
+        });
+        if (dangBat) html.classList.add('gon-on');
+      }
+
+      function apDung() {
+        var doc = khung.contentDocument;
+        if (!doc || !doc.body) return;
+        if (!doc.getElementById('thu-gon')) {
+          var st = doc.createElement('style'); st.id = 'thu-gon'; st.textContent = CSS; doc.head.appendChild(st);
+          danhDau(doc);
+          // Nội dung dựng bằng JavaScript hoặc mở thêm sau (thẻ details, hộp xem…)
+          new doc.defaultView.MutationObserver(function () { danhDau(doc); }).observe(doc.body, { childList: true, subtree: true });
+          setTimeout(function () { danhDau(doc); }, 1500);
+        }
+        doc.documentElement.classList.toggle('gon-on', trangThai.kieu === 'gon');
+      }
+
+      function veThanh() {
+        document.querySelectorAll('[data-nhom]').forEach(function (g) {
+          g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === trangThai[g.dataset.nhom])); });
+        });
+        document.body.classList.toggle('dt', trangThai.kho === 'dt');
+        history.replaceState(null, '', '?kieu=' + trangThai.kieu + '&trang=' + encodeURIComponent(trangThai.trang) + '&kho=' + trangThai.kho);
+      }
+
+      function moTrang() { khung.src = trangThai.trang; }
+      khung.addEventListener('load', function () { setTimeout(apDung, 300); });
+
+      document.querySelectorAll('[data-nhom] button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var nhom = b.closest('[data-nhom]').dataset.nhom;
+          var cu = trangThai[nhom];
+          trangThai[nhom] = b.dataset.v;
+          veThanh();
+          if (nhom === 'kieu') apDung();
+          else if (nhom === 'trang' || (nhom === 'kho' && cu !== b.dataset.v)) moTrang();
+        });
+      });
+      veThanh();
+      moTrang();
+    })();
+  </script>
+</body>
+</html>

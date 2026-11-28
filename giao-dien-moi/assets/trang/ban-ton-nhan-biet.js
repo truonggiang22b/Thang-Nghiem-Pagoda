@@ -1,5 +1,5 @@
 /*
-  Nhận biết hình tướng trên các trang Chư Phật, Bồ Tát (ban-ton.html?slug=…), giao diện mới. Script thường, nạp trước
+  Nhận biết hình tướng trên các trang Chư Phật Bồ Tát (ban-ton.html?slug=…), giao diện mới. Script thường, nạp trước
   assets/trang/ban-ton.js. Không sửa dữ liệu bản cũ (THIET-KE §4): chữ (tên, lời giải) vẫn lấy nguyên văn từ
   window.ThangNghiemBanTon (phoThong.nhanBiet.diem, tuyTong.hoiChung.diem); tệp này chỉ cho biết dùng bức tranh nào
   và đặt khung nhìn, con số ra sao trên bức tranh ấy.

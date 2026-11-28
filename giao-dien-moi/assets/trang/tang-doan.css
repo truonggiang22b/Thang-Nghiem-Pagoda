@@ -11,7 +11,7 @@
   border-left: 1px solid var(--gold);
   max-width: 600px;
 }
-.td-trich p { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.45; color: var(--ink); }
+.td-trich p { font-family: var(--serif); font-style: normal; font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.45; color: var(--ink); }
 .td-trich cite { display: block; margin-top: 12px; font-style: normal; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
 .td-bao-fig { max-width: 440px; justify-self: end; }
 .td-bao-fig img { aspect-ratio: 4 / 5; }
@@ -22,7 +22,7 @@
   border-top: 1px solid var(--line);
 }
 .td-luc-hoa-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; }
-.td-luc-hoa-head .h-sub em { font-style: italic; color: var(--gold-lo); }
+.td-luc-hoa-head .h-sub em { font-style: normal; color: var(--gold-lo); }
 .td-luc-hoa-head p { max-width: 560px; color: var(--muted); font-size: 16px; }
 .td-luc-hoa-ds {
   list-style: none; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0;
@@ -110,7 +110,7 @@
   margin: clamp(12px, 2vw, 32px) 0; text-align: center;
 }
 .td-tu-trich p {
-  font-family: var(--serif); font-style: italic;
+  font-family: var(--serif); font-style: normal;
   font-size: clamp(1.55rem, 2.6vw, 2.3rem); line-height: 1.4; color: var(--ink); text-wrap: balance;
 }
 .td-tu-trich p::before, .td-tu-trich p::after { color: var(--gold-lo); }

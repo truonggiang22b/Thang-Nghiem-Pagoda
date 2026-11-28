@@ -26,7 +26,7 @@
   font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 2.3vw, 2.15rem); line-height: 1.15;
   text-wrap: balance;
 }
-.ds-tac-gia { margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.2vw, 1.15rem); color: var(--on-dark-muted); }
+.ds-tac-gia { margin-top: 4px; font-family: var(--sans); font-style: normal; font-size: min(clamp(1rem, 1.2vw, 1.15rem), 15.5px); color: var(--on-dark-muted); font-weight: 400;}
 
 .ds-ban {
   --dem-ban: clamp(10px, 2vh, 22px);
@@ -87,7 +87,7 @@
   transition: background-color .3s, color .3s;
 }
 .dc-cot p { margin: 0 0 .75em; white-space: pre-line; }
-.dc-cot em { font-style: italic; }
+.dc-cot em { font-style: normal; }
 .dc-cot strong { font-weight: 700; color: var(--dc-dam); }
 .dc-cot .dc-h {
   margin: 1.7em 0 .75em;

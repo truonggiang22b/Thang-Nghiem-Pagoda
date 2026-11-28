@@ -9,7 +9,7 @@
 .ta-loi-wrap .kicker { justify-content: center; }
 .ta-loi-than p { font-family: var(--serif); font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.5; color: var(--ink); }
 .ta-loi-than p + p { margin-top: .8em; }
-.ta-loi-ky { margin-top: clamp(28px, 3vw, 40px); font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--gold-lo); }
+.ta-loi-ky { margin-top: clamp(28px, 3vw, 40px); font-family: var(--sans); font-style: normal; font-size: min(1.25rem, 15.5px); color: var(--gold-lo); font-weight: 400;}
 
 /* ---------- Gương đàn na thời Đức Phật ---------- */
 
@@ -26,8 +26,8 @@
 
 .ta-tich-so { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-lo); }
 .ta-tich-ten { margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.08; text-wrap: balance; }
-.ta-tich-ten em { font-style: italic; color: var(--gold-lo); }
-.ta-tich-noi { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; color: var(--muted); }
+.ta-tich-ten em { font-style: normal; color: var(--gold-lo); }
+.ta-tich-noi { margin-top: 12px; font-family: var(--sans); font-style: normal; font-size: min(1.15rem, 15.5px); line-height: 1.4; color: var(--muted); font-weight: 400;}
 .ta-tich-chu > p:not([class]) { margin-top: 1.1em; max-width: 640px; font-size: 17px; line-height: 1.8; color: var(--ink-2); }
 .ta-tich-chu strong { color: var(--ink); font-weight: 600; }
 
@@ -84,7 +84,7 @@
 .ta-den-ket {
   margin-top: clamp(28px, 3vw, 40px); padding-top: 22px; max-width: 600px;
   border-top: 1px solid rgba(201, 164, 92, .4);
-  font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.45; color: var(--gold-hi);
+  font-family: var(--serif); font-style: normal; font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.45; color: var(--gold-hi);
 }
 .ta-den-hinh img { aspect-ratio: 4 / 5; }
 .ta-den-hinh figcaption { color: var(--on-dark-muted); }
@@ -100,7 +100,7 @@
 .ta-thoi-nam { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1; color: #f6e0b4; }
 .ta-thoi-ds h3 { margin-top: 14px; font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.25; color: #fff4de; }
 .ta-thoi-ds p:not([class]) { margin-top: 10px; font-size: 15.5px; line-height: 1.7; color: rgba(255, 244, 222, .88); }
-.ta-thoi-ghi { margin-top: 10px; font-size: 13px; font-style: italic; color: rgba(255, 236, 205, .72); }
+.ta-thoi-ghi { margin-top: 10px; font-size: 13px; font-style: normal; color: rgba(255, 236, 205, .72); }
 .ta-thoi .link-arrow { color: #fff4de; }
 
 /* ---------- Công đức hưng công ---------- */
@@ -127,7 +127,7 @@
 .ta-hoi-wrap { max-width: 900px; text-align: center; }
 .ta-hoi-banh-xe { width: 72px; height: auto; margin: 0 auto 28px; opacity: .9; }
 .ta-hoi-chu { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1.12; text-wrap: balance; }
-.ta-hoi-chu em { font-style: italic; color: var(--gold); }
+.ta-hoi-chu em { font-style: normal; color: var(--gold); }
 .ta-hoi-wrap > p { max-width: 620px; margin: 24px auto 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.5; color: var(--on-dark-muted); }
 
 /* ---------- Nguồn ---------- */

@@ -64,7 +64,7 @@
 }
 .lh-route-title { max-width: 60%; font-family: var(--serif); font-weight: 500; font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.04; letter-spacing: -.01em; }
 .lh-route .lh-facts { margin-top: clamp(36px, 5vw, 64px); }
-.lh-route-title em { font-style: italic; color: var(--gold); }
+.lh-route-title em { font-style: normal; color: var(--gold); }
 .lh-route .facts div { border-color: var(--line-dark); }
 .lh-route .facts dt { color: var(--gold); }
 .lh-route .facts dd { color: var(--on-dark); }

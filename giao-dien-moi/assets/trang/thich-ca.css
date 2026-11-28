@@ -64,20 +64,20 @@
 
 /* ---------- Chữ ---------- */
 .tc-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 4.8vw, 4.3rem); line-height: 1.05; letter-spacing: -.01em; color: var(--muc); }
-.tc-h2 em, .tc-tieu em { font-style: italic; color: var(--vang-dam); }
+.tc-h2 em, .tc-tieu em { font-style: normal; color: var(--vang-dam); }
 .tc-h3 { margin: clamp(56px, 7vw, 96px) 0 20px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.3rem); line-height: 1.15; color: var(--muc); }
 .tc-lead { max-width: 64ch; font-family: var(--serif); font-size: clamp(1.2rem, 1.6vw, 1.4rem) !important; line-height: 1.6 !important; color: var(--muc); }
-.tc-noi { max-width: 52ch; margin-top: 22px; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.5rem) !important; line-height: 1.55 !important; color: var(--muc-2); }
+.tc-noi { max-width: 52ch; margin-top: 22px; font-family: var(--serif); font-style: normal; font-size: clamp(1.25rem, 1.8vw, 1.5rem) !important; line-height: 1.55 !important; color: var(--muc-2); }
 .tc-ghi { margin-top: 14px; font-size: 14px !important; line-height: 1.65 !important; color: var(--phu); }
 .tc-nguon-nho { margin-top: 10px; font-size: 13.5px !important; line-height: 1.6 !important; color: var(--phu); }
 .tc-nhan { display: inline-block; margin-right: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--vang-chu); }
 .tc-nhan-dong { font-size: 12px !important; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--vang-chu); }
-.tc-cau { font-family: var(--serif); font-style: italic; font-size: 1.3rem !important; line-height: 1.55 !important; color: var(--muc-2); }
+.tc-cau { font-family: var(--sans); font-style: normal; font-size: min(1.3rem, 15.5px) !important; line-height: 1.55 !important; color: var(--muc-2); font-weight: 400;}
 
 /* Câu kinh: một khối serif nghiêng, vạch sáu sắc bên trái */
 .tc-trich { position: relative; margin: 24px 0 0; padding: 4px 0 4px 22px; }
 .tc-trich::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--s-lam), var(--s-vang), var(--s-do), var(--s-cam), var(--s-anh)); }
-.tc-trich p { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1.5vw, 1.3rem) !important; line-height: 1.6 !important; color: var(--muc); }
+.tc-trich p { font-family: var(--sans); font-style: normal; font-size: min(clamp(1.15rem, 1.5vw, 1.3rem), 15.5px) !important; line-height: 1.6 !important; color: var(--muc); font-weight: 400;}
 .tc-trich footer { margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--phu); }
 
 /* Nút */
@@ -107,7 +107,7 @@
 .tc-boi-mong { padding: 8px; }
 .tc-vat { padding: 6px; background: #fffaf0; border: 1px solid rgb(138 95 20 / .28); border-radius: 3px; box-shadow: 0 26px 50px -34px rgb(70 40 15 / .5); }
 .tc-vat img { display: block; width: 100%; height: auto; }
-.tc-hinh figcaption { margin-top: 14px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.45; color: var(--phu); }
+.tc-hinh figcaption { margin-top: 14px; text-align: center; font-family: var(--sans); font-style: normal; font-size: min(1rem, 15.5px); line-height: 1.45; color: var(--phu); font-weight: 400;}
 
 /* ---------- Đầu trang "ban thờ" ---------- */
 .tc-hero {
@@ -147,7 +147,7 @@
   .tc-hero-chu { container-type: inline-size; }
   .tc-tieu { font-size: clamp(2.6rem, 17.5cqw, 5.2rem); }
 }
-.tc-hero-le { margin-top: 22px; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1.6vw, 1.4rem) !important; color: var(--muc-2); }
+.tc-hero-le { margin-top: 22px; font-family: var(--serif); font-style: normal; font-size: clamp(1.2rem, 1.6vw, 1.4rem) !important; color: var(--muc-2); }
 .tc-hero-nut { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .tc-hero-tranh { margin: 0; }
 /* Cả vòng tranh là nút mở hộp xem cả bức thangka (không còn nút chữ bên dưới): con trỏ kính lúp, rê chuột thì vòng
@@ -169,13 +169,13 @@
 .tc-hero-ten { margin: 0; }
 .tc-hero-ten > div { padding: 14px 0; border-top: 1px solid var(--duong); }
 .tc-hero-ten > div:last-child { border-bottom: 1px solid var(--duong); }
-.tc-hero-ten dt { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--phu); }
+.tc-hero-ten dt { font-family: var(--sans); font-style: normal; font-size: min(15px, 15.5px); color: var(--phu); font-weight: 400;}
 .tc-hero-ten dd { margin: 4px 0 0; font-size: 17px; color: var(--muc); }
 .tc-hero-ten dd[lang="zh-Hant"] { font-size: 21px; letter-spacing: .12em; }
 .tc-dong-tang { font-size: 22px; line-height: 1.6; color: var(--muc); }
 .tc-wylie { display: block; font-size: 14px; color: var(--phu); }
 .tc-sap-toi { margin-top: 22px; padding: 18px 20px; border: 1px solid rgb(138 95 20 / .32); border-radius: 14px; background: rgb(255 250 240 / .72); }
-.tc-sap-nhan { display: block; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--vang-chu); }
+.tc-sap-nhan { display: block; font-family: var(--sans); font-style: normal; font-size: min(15px, 15.5px); color: var(--vang-chu); font-weight: 400;}
 .tc-sap-ten { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; color: var(--muc); }
 .tc-sap-ngay { display: block; margin-top: 4px; font-size: 14px; color: var(--phu); }
 
@@ -275,7 +275,7 @@
 .tc-tq-khung img { width: auto; max-width: 100%; max-height: calc(100vh - 210px); margin-inline: auto; }
 .tc-tq-khung { position: relative; }
 .tc-tq-khung img { display: block; width: 100%; height: auto; }
-.tc-tq figcaption { margin-top: 14px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--phu); }
+.tc-tq figcaption { margin-top: 14px; text-align: center; font-family: var(--sans); font-style: normal; font-size: min(1rem, 15.5px); color: var(--phu); font-weight: 400;}
 .tc-tq-o {
   position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; opacity: 0; transition: opacity .45s;
   border: 3px solid transparent; border-image: linear-gradient(120deg, var(--s-lam), var(--s-vang), var(--s-do), var(--s-trang), var(--s-cam), var(--s-anh)) 1;
@@ -323,7 +323,7 @@
 /* Ảnh nét của cảnh: lớp riêng phủ kín khung (không bị phóng theo lớp tranh), hiện dần khi khung đã tới cảnh */
 .tc-dt-ro { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .tc-dt-ro.is-on { opacity: 1; }
-.tc-dt-chu { position: absolute; left: 0; right: 0; top: calc(100% + 12px); text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem !important; color: var(--phu); }
+.tc-dt-chu { position: absolute; left: 0; right: 0; top: calc(100% + 12px); text-align: center; font-family: var(--sans); font-style: normal; font-size: min(1.05rem, 15.5px) !important; color: var(--phu); font-weight: 400;}
 .tc-giam .tc-dt-lop { inset: 0; width: 100%; height: 100%; transform: none !important; }
 .tc-giam .tc-dt-nen { object-fit: contain; }
 .tc-giam .tc-dt-ro { object-fit: contain; background: var(--gam); }
@@ -335,7 +335,7 @@
 .tc-hanh-ten { margin-top: 10px; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.08; color: var(--muc); }
 .tc-hanh-goc { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-top: 10px; color: var(--vang-chu); }
 .tc-hanh-goc [lang="bo"] { font-size: 19px; line-height: 1.6; }
-.tc-hanh-phan { font-family: var(--serif); font-style: italic; font-size: 17px; }
+.tc-hanh-phan { font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); font-weight: 400;}
 .tc-bat-nhan { margin-top: 12px !important; font-size: 15px !important; color: var(--muc-2); }
 .tc-hanh-van { margin-top: 16px !important; }
 .tc-hanh-nhan { display: grid; gap: 6px; margin: 18px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--duong); font-size: 15px; line-height: 1.6; color: var(--muc-2); }
@@ -454,7 +454,7 @@
 .tc-dk-tam { position: absolute; left: 50%; top: 50%; width: 39%; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; background: #e9dcc0; box-shadow: 0 0 0 3px #fbe3a0, 0 0 0 5px rgb(184 128 40 / .6), 0 18px 40px -18px rgb(70 40 15 / .6); }
 .tc-dk-tam img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
 .tc-dk-tam img.is-hien { opacity: 1; }
-.tc-dk-hinh { margin-top: 2px !important; font-family: var(--serif); font-style: italic; font-size: 1.1rem !important; color: var(--vang-chu); }
+.tc-dk-hinh { margin-top: 2px !important; font-family: var(--sans); font-style: normal; font-size: min(1.1rem, 15.5px) !important; color: var(--vang-chu); font-weight: 400;}
 
 /* Ba pháp ấn: ba con ấn lớn đóng thẳng hàng giữa trang; đổi bản bằng hai chữ gạch chân */
 .tc-pa, .tc-ng { margin-top: clamp(64px, 8vw, 110px); text-align: center; }
@@ -468,7 +468,7 @@
 .tc-an-con { width: 190px; }
 .tc-an-con .tc-an-dau { width: 150px; margin-bottom: 18px; }
 .tc-an-con .tc-an-dau [lang="zh-Hant"] { writing-mode: vertical-rl; height: 2.08em; font-size: 46px; line-height: 1.04; letter-spacing: 0; }
-.tc-an-pali { position: relative; max-width: 74%; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.25; color: #fff4dc; }
+.tc-an-pali { position: relative; max-width: 74%; font-family: var(--sans); font-style: normal; font-size: min(18px, 15.5px); line-height: 1.25; color: #fff4dc; font-weight: 400;}
 .tc-an-con.is-khac .tc-an-dau::after {
   content: ""; position: absolute; inset: -9px; border-radius: 16px;
   background: conic-gradient(var(--s-lam), var(--s-vang), var(--s-do), var(--s-trang), var(--s-cam), var(--s-anh), var(--s-lam));
@@ -508,7 +508,7 @@
 .tc-dt10 li:hover .tc-dt10-hinh img { transform: scale(1.04); }
 .tc-dt10-ten { font-family: var(--serif); font-weight: 600; font-size: 1.25rem !important; line-height: 1.2 !important; color: var(--muc); }
 .tc-dt10-han { margin-top: 2px; font-size: 15px; color: var(--vang-chu); }
-.tc-dt10-nhat { margin-top: 4px !important; font-family: var(--serif); font-style: italic; font-size: 1.05rem !important; line-height: 1.4 !important; color: var(--muc-2); }
+.tc-dt10-nhat { margin-top: 4px !important; font-family: var(--sans); font-style: normal; font-size: min(1.05rem, 15.5px) !important; line-height: 1.4 !important; color: var(--muc-2); font-weight: 400;}
 .tc-dt10-ghi { margin-top: 26px !important; text-align: center; }
 .tc-gd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 0; padding: 0; list-style: none; }
 .tc-gd li { padding: 16px 18px; border-top: 1px solid var(--duong); }
@@ -570,15 +570,15 @@
 /* ---------- Chương tám: Tâm chú ---------- */
 .tc-tc-luoi { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .tc-chu-tang { font-size: clamp(2rem, 3.8vw, 3.2rem) !important; line-height: 1.5 !important; color: var(--vang-chu); }
-.tc-chu-iast { margin-top: 8px !important; font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 2.4vw, 2rem) !important; line-height: 1.35 !important; color: var(--muc); }
+.tc-chu-iast { margin-top: 8px !important; font-family: var(--serif); font-style: normal; font-size: clamp(1.45rem, 2.4vw, 2rem) !important; line-height: 1.35 !important; color: var(--muc); }
 .tc-chu-tang span, .tc-chu-iast span { transition: color .35s, text-shadow .35s; }
 .tc-chu-tang span.is-sang, .tc-chu-iast span.is-sang { color: var(--son); text-shadow: 0 0 14px rgb(232 178 58 / .65); }
 .tc-chu-tu { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .tc-chu-tu li { display: flex; flex-direction: column; align-items: center; padding: 8px 14px; border: 1px solid var(--duong); border-radius: 12px; background: rgb(255 250 240 / .7); transition: border-color .35s, box-shadow .35s; }
 .tc-chu-tu li.is-sang { border-color: var(--s-vang); box-shadow: 0 0 0 2px rgb(232 178 58 / .35); }
-.tc-tu-iast { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--muc); }
+.tc-tu-iast { font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); color: var(--muc); font-weight: 400;}
 .tc-tu-doc { font-size: 13px; color: var(--phu); }
-.tc-chu-nghia { margin-top: 20px !important; font-family: var(--serif); font-style: italic; font-size: 1.25rem !important; line-height: 1.55 !important; color: var(--muc-2); }
+.tc-chu-nghia { margin-top: 20px !important; font-family: var(--sans); font-style: normal; font-size: min(1.25rem, 15.5px) !important; line-height: 1.55 !important; color: var(--muc-2); font-weight: 400;}
 .tc-chu-thanh { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 26px 0 8px; }
 .tc-tung-dau { display: inline-block; width: 0; height: 0; margin-right: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
 .tc-tung[aria-pressed="true"] .tc-tung-dau { width: 10px; height: 12px; border: 0; border-left: 3.5px solid currentColor; border-right: 3.5px solid currentColor; }
@@ -615,20 +615,20 @@
 .tc-pl-sen { display: block; width: 66px; height: auto; margin: 0 auto 10px; }
 .tc-pl-nhan { font-size: 12.5px !important; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--vang-chu); }
 .tc-pl-so { margin-top: 4px !important; font-family: var(--serif); font-weight: 500; font-size: clamp(4rem, 6.4vw, 5.6rem) !important; line-height: 1 !important; color: var(--vang-dam); text-shadow: 0 1px 0 #fff6dc, 0 10px 30px rgb(226 173 69 / .35); }
-.tc-pl-ghi { max-width: 26ch; margin: 12px auto 0 !important; font-family: var(--serif); font-style: italic; font-size: 1.08rem !important; line-height: 1.5 !important; color: var(--muc-2); }
+.tc-pl-ghi { max-width: 26ch; margin: 12px auto 0 !important; font-family: var(--sans); font-style: normal; font-size: min(1.08rem, 15.5px) !important; line-height: 1.5 !important; color: var(--muc-2); font-weight: 400;}
 .tc-le-lk { margin-top: 22px !important; }
 .tc-le { position: relative; margin: 0; padding: 0; list-style: none; }
 .tc-le::before { content: ""; position: absolute; left: 131px; top: 12px; bottom: 12px; width: 1px; background: linear-gradient(180deg, transparent, rgb(184 128 40 / .7) 6%, rgb(184 128 40 / .7) 94%, transparent); }
 .tc-le-the { position: relative; display: grid; grid-template-columns: 112px 40px minmax(0, 1fr); gap: 0; padding: 18px 0 26px; }
 .tc-le-so { padding: 2px 10px 0 0; text-align: right; }
 .tc-le-so span { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.05; color: var(--vang-dam); }
-.tc-le-so small { display: block; margin-top: 2px; font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--muc-2); }
+.tc-le-so small { display: block; margin-top: 2px; font-family: var(--sans); font-style: normal; font-size: min(1.02rem, 15.5px); color: var(--muc-2); font-weight: 400;}
 .tc-le-nut { justify-self: center; width: 30px; height: 20px; margin-top: 6px; background: var(--giay) url("../anh/thich-ca-hv2-sen-220.webp") center / contain no-repeat; box-shadow: 0 0 0 6px var(--giay); border-radius: 50%; }
 .tc-le-the.is-chua .tc-le-so span, .tc-le-the.is-chua .tc-le-ten { color: var(--son); }
 .tc-le-ten { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-height: 1.1; color: var(--muc); }
 .tc-le-ngay { margin-top: 4px !important; font-size: 12.5px !important; font-weight: 600; letter-spacing: .08em; color: var(--vang-chu); }
 .tc-le-chu > p:not(.tc-le-ngay):not(.tc-le-chua) { margin-top: 8px !important; max-width: 56ch; font-size: 15.5px; line-height: 1.65; color: var(--muc-2); }
-.tc-le-chua { margin-top: 8px !important; font-family: var(--serif); font-style: italic; font-size: 1.05rem !important; color: var(--son); }
+.tc-le-chua { margin-top: 8px !important; font-family: var(--sans); font-style: normal; font-size: min(1.05rem, 15.5px) !important; color: var(--son); font-weight: 400;}
 .tc-le-nguon { margin: 18px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.65; color: var(--muc-2); }
 .tc-le-nguon li { padding: 8px 0; border-bottom: 1px solid var(--duong); }
 .tc-bang-cuon { margin-top: 22px; overflow-x: auto; }
@@ -652,7 +652,7 @@
 /* ---------- Chương mười: Tại chùa ---------- */
 .tc-chua-luoi { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .tc-tho { margin-top: 24px; padding-left: 22px; border-left: 3px solid; border-image: linear-gradient(180deg, var(--s-lam), var(--s-vang), var(--s-do), var(--s-cam), var(--s-anh)) 1; }
-.tc-tho p { margin: 0 !important; font-family: var(--serif); font-style: italic; font-size: 1.3rem !important; line-height: 1.75 !important; color: var(--muc); }
+.tc-tho p { margin: 0 !important; font-family: var(--sans); font-style: normal; font-size: min(1.3rem, 15.5px) !important; line-height: 1.75 !important; color: var(--muc); font-weight: 400;}
 .tc-chua-anh { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .tc-chua-anh .tc-chua-lon { grid-column: 1 / -1; }
 
@@ -669,7 +669,7 @@
 .tc-xem::backdrop { background: rgb(28 20 16 / .82); }
 .tc-xem-tranh { margin: 0; padding: 56px 20px 24px; text-align: center; }
 .tc-xem-tranh img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
-.tc-xem-tranh figcaption { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 1rem; color: rgb(245 238 223 / .8); }
+.tc-xem-tranh figcaption { margin-top: 14px; font-family: var(--sans); font-style: normal; font-size: min(1rem, 15.5px); color: rgb(245 238 223 / .8); font-weight: 400;}
 .tc-xem-dong { position: sticky; top: 12px; left: 100%; z-index: 2; margin: 12px 12px 0 auto; display: block; padding: 9px 18px; border: 1px solid rgb(245 238 223 / .5); border-radius: 999px; background: rgb(28 20 16 / .7); color: #f5eedf; font: 500 14px/1 var(--sans); cursor: pointer; }
 
 /* ---------- Màn hình vừa ---------- */

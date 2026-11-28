@@ -214,7 +214,7 @@
   color: var(--gold-lo); font-variant-numeric: lining-nums;
 }
 .kt-years dd { font-size: 16.5px; line-height: 1.75; color: var(--ink-2); }
-.kt-years-plan dt { font-style: italic; color: var(--cinnabar); }
+.kt-years-plan dt { font-style: normal; color: var(--cinnabar); }
 
 /* Nhãn năm chụp (ảnh trước 2022) và nhãn tranh minh họa (tranh GPT) đặt trên góc ảnh */
 .kt-year {
