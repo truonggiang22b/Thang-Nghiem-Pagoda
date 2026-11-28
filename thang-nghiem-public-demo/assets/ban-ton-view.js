@@ -38,7 +38,8 @@
   const listHref = (preview) => core.withPreview('chu-phat-ban-ton.html', preview);
   const metaText = (image) => [image.xuatXu, image.nienDai, image.chatLieu].filter(Boolean).join(' · ');
   const creditText = (image) => [image.noiLuuGiu, image.giayPhep].filter(Boolean).join(' · ');
-  const credit = (image) => `<span class="bt-license">${html(creditText(image))} · ${extLink(image.nguon, 'Nguồn ảnh')}</span>`;
+  // Ảnh người quản trị trang cung cấp có thể chưa có nguồn: không in liên kết rỗng.
+  const credit = (image) => `<span class="bt-license">${html(creditText(image))}${image.nguon ? `${creditText(image) ? ' · ' : ''}${extLink(image.nguon, 'Nguồn ảnh')}` : ''}</span>`;
 
   const imgFull = (image, loading = 'lazy') => (
     `<img src="${html(image.src)}" alt="${html(image.alt)}" loading="${loading}" decoding="async">`

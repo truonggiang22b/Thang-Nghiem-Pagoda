@@ -36,6 +36,7 @@
         {
           nam: 2022,
           phapHoi: 'Đại lễ Cầu an – Pháp hội Dược Sư năm Nhâm Dần',
+          banTon: ['duoc-su'],
           lienKet: `${TIN}thong-bao-dai-le-cau-an-phap-hoi-duoc-su-nam-nham-dan-2022-7klj`,
           lichTrinh: [
             { ngay: '2022-02-06', denNgay: '2022-02-14', noiDung: 'Khai đàn, tụng kinh Dược Sư, chúc sớ cầu an (8h00, 14h00); hành trì nghi quỹ Dược Sư, chúc sớ cầu an (19h00)' },

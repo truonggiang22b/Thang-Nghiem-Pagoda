@@ -85,6 +85,64 @@ toTop.addEventListener('click', () => {
   }
 });
 
+// Dòng thời gian ngang: ghim khối lại, cuộn dọc thì dải mốc trượt sang ngang theo đúng quãng đã cuộn.
+// Giảm chuyển động hoặc màn hình quá thấp không chứa nổi cả khối: để dải mốc cuộn ngang bình thường.
+document.querySelectorAll('[data-hz-timeline]').forEach((section) => {
+  const pin = section.querySelector('.hz-pin');
+  const frame = section.querySelector('.hz-frame');
+  const track = section.querySelector('.hz-track');
+  let distance = 0;
+  let headerHeight = 0;
+  let pending = 0;
+
+  const update = () => {
+    pending = 0;
+    let progress = 0;
+    if (section.classList.contains('is-pinned')) {
+      progress = Math.min(1, Math.max(0, (headerHeight - section.getBoundingClientRect().top) / distance));
+      track.style.transform = `translate3d(${(-progress * distance).toFixed(1)}px, 0, 0)`;
+    } else {
+      track.style.transform = '';
+      if (distance) progress = frame.scrollLeft / distance;
+    }
+    section.style.setProperty('--hz-progress', progress.toFixed(4));
+  };
+  const requestUpdate = () => {
+    if (!pending) pending = requestAnimationFrame(update);
+  };
+
+  const layout = () => {
+    headerHeight = siteHeader?.offsetHeight || 0;
+    section.style.setProperty('--hz-top', `${headerHeight}px`);
+    distance = Math.max(0, track.offsetWidth - frame.clientWidth);
+    section.classList.toggle('is-pinned', !prefersReducedMotion && distance > 0);
+    if (pin.scrollHeight > pin.clientHeight + 1) section.classList.remove('is-pinned');
+    const pinned = section.classList.contains('is-pinned');
+    // Chiều cao khối = một khung ghim + quãng trượt ngang (cộng viền trên dưới).
+    section.style.height = pinned ? `${pin.offsetHeight + distance + section.offsetHeight - section.clientHeight}px` : '';
+    if (pinned) {
+      frame.scrollLeft = 0;
+      frame.removeAttribute('tabindex');
+    } else {
+      frame.setAttribute('tabindex', '0');
+    }
+    update();
+  };
+
+  let lastSize = [window.innerWidth, window.innerHeight];
+  layout();
+  document.fonts?.ready.then(layout);
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  frame.addEventListener('scroll', requestUpdate, { passive: true });
+  // Thanh địa chỉ trên điện thoại ẩn hiện làm chiều cao đổi chút ít; khung ghim dùng 100svh nên bỏ qua.
+  window.addEventListener('resize', () => {
+    const [width, height] = lastSize;
+    if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 120) return;
+    lastSize = [window.innerWidth, window.innerHeight];
+    layout();
+  });
+});
+
 document.querySelectorAll('[data-filter-group]').forEach((group) => {
   const buttons = group.querySelectorAll('.filter-btn');
   const targetSelector = group.dataset.filterTarget;

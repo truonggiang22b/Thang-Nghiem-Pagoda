@@ -15,6 +15,7 @@
   const ANH = 'assets/images/ban-ton/kim-cuong-tat-doa/';
   const ANH_VT = 'assets/images/ban-ton/van-thu-su-loi/';
   const ANH_QA = 'assets/images/ban-ton/quan-the-am/';
+  const ANH_DS = 'assets/images/ban-ton/duoc-su/';
   const CBETA = 'https://cbetaonline.dila.edu.tw/zh/';
   const KHI_DU = 'Tại chùa Khúc Thủy, pháp hội Kim Cương Tát Đỏa thường gắn với lễ húy kỵ Tổ sư, gồm các thời trì tụng, đàn Hỏa thực và nghi quỹ Quán hạnh do chư Tăng chủ trì. Phật tử lần đầu tham dự chỉ cần giữ tâm thanh tịnh, theo hướng dẫn của Ban Chức sự, cùng đại chúng tụng niệm và hồi hướng công đức. Muốn tìm hiểu cách tu tập nghi quỹ, xin hỏi chư Tăng tại chùa.';
 
@@ -2304,6 +2305,1062 @@
           url: 'https://www.daladamaligawa.org/natha.htm',
           ghiChu: 'Thần Nātha ở Sri Lanka và Lokanat ở Myanmar.'
         }
+      ]
+    }
+    ,
+    // Đức Phật Dược Sư và tùy tòng (spec docs/superpowers/specs/2026-11-25-duoc-su-va-kieu-trang-phat-design.md).
+    // Người dùng duyệt và cho công khai ngày 25/11/2026 (bản B: hiện ảnh tượng 12 vị; chân ngôn công khai). Tư liệu và các chỗ chưa kiểm được: D:\Chua_Thang_Nghiem_Tu_Lieu\ban-ton\duoc-su\
+    // (nghien-cuu-duoc-su-phat.md, nghien-cuu-tuy-tong.md). Chữ Hán đối chiếu với CBETA XML.
+    // Lời Việt của kinh theo bản HT. Thích Huyền Dung (bản đánh máy trên niemphat.vn, đã sửa lỗi chính tả rõ ràng);
+    // nhà chùa nên đối chiếu với bản in đang tụng.
+    {
+      id: 'duoc-su',
+      ten: 'Dược Sư Lưu Ly Quang Vương Phật',
+      tenNgat: 'Dược Sư|Lưu Ly Quang|Vương Phật',
+      tenGoi: {
+        phan: 'Bhaiṣajyaguru Vaiḍūryaprabharāja',
+        han: '藥師琉璃光王如來',
+        tang: 'Sangye Menla',
+        khac: ['Dược Sư Lưu Ly Quang Như Lai', 'Dược Sư Như Lai', 'Đại Y Vương', 'Tiêu Tai Diên Thọ Dược Sư Phật']
+      },
+      coiNuoc: 'Đông phương Giáo chủ, cõi Tịnh Lưu Ly',
+      nhom: 'phat',
+      thuTu: 1,
+      phoThong: {
+        trangThai: 'da-duyet',
+        tomLuoc: 'Vị Phật của cõi Tịnh Lưu Ly phương Đông, khi còn hành đạo Bồ Tát đã phát mười hai đại nguyện cứu chữa bệnh khổ nơi thân và tâm chúng sinh.',
+        yNghia: 'Tên Phạn Bhaiṣajyaguru-vaiḍūrya-prabha-rāja nghĩa là bậc Thầy Thuốc, Vua Ánh Sáng Lưu Ly. Ngài Huyền Trang dịch là Dược Sư Lưu Ly Quang Như Lai; chữ “Vương” (rāja) có trong tên Phạn, tên Tạng và trong nghi thức lễ, nên người Việt quen xưng “Nam mô Đông phương Giáo chủ Dược Sư Lưu Ly Quang Vương Phật”. Lưu ly (vaiḍūrya) là một loại ngọc quý sắc xanh trong suốt, thường được hiểu là ngọc lam hay ngọc beryl xanh; sách âm nghĩa của ngài Tuệ Lâm nói rõ đó không phải thứ “lưu ly” do người nấu đá luyện lửa làm ra.\n\nKinh Dược Sư kể Đức Phật Thích Ca dạy Bồ Tát Văn Thù Sư Lợi: về phương Đông, cách cõi này hơn mười hằng hà sa cõi Phật, có thế giới tên Tịnh Lưu Ly; Đức Phật ở đó hiệu Dược Sư Lưu Ly Quang Như Lai. Cõi ấy đất bằng lưu ly, đường đi có dây vàng giăng làm ranh, cung điện lầu gác đều bằng bảy báu, công đức trang nghiêm không khác cõi Cực Lạc phương Tây. Hai vị Bồ Tát thượng thủ là Nhật Quang Biến Chiếu và Nguyệt Quang Biến Chiếu.\n\nKinh dạy người nghe danh hiệu Ngài mà chí tâm thọ trì thì bệnh khổ được tiêu trừ; khi có người bệnh nặng, thân quyến vì họ thọ tám phần trai giới, tụng kinh bốn mươi chín biến, thắp bốn mươi chín ngọn đèn và treo phan năm sắc, gọi là pháp đèn phan tục mạng. Vì vậy trong truyền thống Phật giáo Bắc truyền, kinh Dược Sư thường được trì tụng để cầu an, giải trừ tật bệnh, nhất là trong những ngày đầu năm.\n\nTrong truyền thống Tây Tạng và Bhutan, Ngài được gọi là Sangye Menla và được tôn là bậc khai thị y học: chương đầu của bộ y điển Bốn bộ mật điển (rGyud bzhi) mở ra cảnh Đức Dược Sư giảng y học giữa rừng cây thuốc. Theo lịch lễ phổ biến, ngày vía Đức Phật Dược Sư là 30 tháng 9 âm lịch.',
+        hanhNguyen: [
+          'Mười hai đại nguyện: khi còn hành đạo Bồ Tát, Ngài phát mười hai nguyện lớn để mọi loài hữu tình cầu gì đều được.',
+          'Nghe danh mà lành bệnh: danh hiệu Ngài lọt vào tai một lần thì mọi bệnh khổ được tiêu trừ, thân tâm an lạc (đại nguyện thứ bảy).',
+          'Ánh sáng soi cõi tối: thân Ngài như ngọc lưu ly trong ngoài sáng suốt; chúng sinh nơi tối tăm nhờ ánh sáng ấy mà tâm trí được mở, đi đâu làm gì cũng được (đại nguyện thứ hai).',
+          'Dẫn về chánh kiến: người theo tà đạo được đưa về đạo Bồ-đề, người lạc vào rừng ác kiến được nhiếp dẫn về chánh kiến (đại nguyện thứ tư, thứ chín).',
+          'Tám vị Bồ Tát dẫn đường: người nguyện sinh Cực Lạc mà chưa quyết định, nếu nghe danh hiệu Ngài thì lúc lâm chung có tám vị Bồ Tát dùng thần thông đến chỉ đường.'
+        ],
+        daiNguyen: {
+          tieuDe: 'Mười hai|đại nguyện',
+          nhan: 'Kinh Dược Sư',
+          dan: 'Đức Phật Thích Ca dạy Bồ Tát Văn Thù: khi còn hành đạo Bồ Tát, Đức Dược Sư phát mười hai đại nguyện, khiến các loài hữu tình cầu gì đều được. Kinh đánh số rõ từng nguyện; tên ngắn của mỗi nguyện do người soạn đặt.',
+          nguon: 'Kinh Dược Sư Lưu Ly Quang Như Lai Bổn Nguyện Công Đức, ngài Huyền Trang dịch năm 650; Đại Chánh tạng số 450, tr. 405a – b. Lời Việt theo bản dịch của HT. Thích Huyền Dung, chép từ bản đánh máy đã sửa lỗi chính tả; xin đối chiếu với bản kinh in mà chùa đang tụng.',
+          cacNguyen: [
+            { ten: 'Thân sáng chiếu khắp', han: '自身光明，熾然照曜無量無數無邊世界', moTa: 'Ta nguyện đời sau, khi chứng đặng đạo chánh đẳng chánh giác, thân ta có hào quang sáng suốt, rực rỡ chiếu khắp vô lượng, vô số, vô biên thế giới, khiến cho tất cả chúng hữu tình đều có đủ ba mươi hai tướng đại trượng phu, cùng tám chục món tùy hình trang nghiêm như thân của ta vậy.' },
+            { ten: 'Thân như ngọc lưu ly', han: '身如琉璃，內外明徹，淨無瑕穢', moTa: 'Ta nguyện đời sau, khi đặng đạo Bồ đề, thân ta như ngọc lưu ly, trong ngoài sáng suốt, tinh sạch hoàn toàn, không có chút nhơ bợn, ánh quang minh chói lọi khắp nơi, công đức cao vòi vọi và an trú giữa từng lưới dệt bằng tia sáng, tỏ hơn vừng nhựt nguyệt. Chúng sanh trong cõi u minh đều nhờ ánh sáng ấy mà tâm trí được mở mang và tùy ý muốn đi đến chỗ nào để làm các sự nghiệp gì cũng đều được cả.' },
+            { ten: 'Đủ đầy vật dụng', han: '皆得無盡所受用物，莫令眾生有所乏少', moTa: 'Ta nguyện đời sau, khi đặng đạo Bồ đề, dùng trí huệ phương tiện vô lượng vô biên độ cho chúng hữu tình, khiến ai nấy đều có đủ các vật dụng, chớ không cho ai phải chịu sự thiếu thốn.' },
+            { ten: 'Về đạo Bồ-đề, Đại thừa', han: '悉令安住菩提道中；皆以大乘而安立之', moTa: 'Ta nguyện đời sau, khi đặng đạo Bồ đề, nếu có chúng hữu tình tu theo tà đạo, thì ta khiến họ quay về an trụ trong đạo Bồ đề, hoặc có những người tu hành theo hạnh Thinh văn, Độc giác, thì ta cũng lấy phép đại thừa mà dạy bảo cho họ.' },
+            { ten: 'Giữ giới thanh tịnh', han: '一切皆令得不缺戒，具三聚戒', moTa: 'Ta nguyện đời sau, khi đặng đạo Bồ đề, nếu có chúng hữu tình nhiều vô lượng, vô biên ở trong giáo pháp của ta mà tu hành theo hạnh thanh tịnh thì ta khiến cho tất cả đều giữ được giới pháp hoàn toàn đầy đủ cả tam tụ tịnh giới. Giả sử có người nào bị tội hủy phạm giới pháp mà khi đã nghe được danh hiệu ta thì trở lại được thanh tịnh, khỏi sa vào đường ác.' },
+            { ten: 'Các căn đầy đủ', han: '一切皆得端正黠慧，諸根完具，無諸疾苦', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có chúng hữu tình nào thân hình hèn hạ, các căn không đủ, xấu xa, khờ khạo, tai điếc, mắt đui, nói năng ngọng liệu, tay chân tật nguyền, lát hủi, điên cuồng, chịu tất cả những bệnh khổ ấy mà khi đã nghe danh hiệu ta thì liền được thân hình đoan chánh, tâm tánh khôn ngoan, các căn đầy đủ, không còn những bịnh khổ ấy nữa.' },
+            { ten: 'Trừ bệnh, an lạc thân tâm', han: '我之名號，一經其耳，眾病悉得除，身心安樂', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có chúng hữu tình nào bị những chứng bịnh hiểm nghèo không ai cứu chữa, không ai để nương nhờ, không gặp thầy, không gặp thuốc, không bà con, không nhà cửa, chịu nhiều nỗi nghèo hèn khốn khổ, mà hễ danh hiệu ta đã nghe lọt vào tai một lần thì tất cả bệnh hoạn khổ não đều tiêu trừ, thân tâm an lạc, gia quyến sum vầy, của cải sung túc, cho đến chứng được đạo quả vô thượng Bồ đề.' },
+            { ten: 'Người nữ được như nguyện', han: '轉女成男，具丈夫相', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có những phụ nữ nào bị trăm điều hèn hạ khổ sở của thân gái làm cho buồn rầu, bực tức, sanh tâm nhàm chán, muốn bỏ thân ấy, mà hễ nghe danh hiệu ta rồi thì tất cả đều được chuyển thân gái thành thân trai, có đủ hình tướng trượng phu, cho đến chứng được đạo quả vô thượng Bồ đề.' },
+            { ten: 'Ra khỏi lưới ma, về chánh kiến', han: '出魔羂網，解脫一切外道纏縛', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, thì khiến cho chúng hữu tình ra khỏi vòng lưới ma nghiệp, được giải thoát tất cả sự ràng buộc của ngoại đạo. Nếu có những kẻ sa vào rừng ác kiến, ta nhiếp dẫn họ trở về với chánh kiến và dần dần họ tu tập theo các hạnh Bồ tát đặng mau chứng đạo chánh đẳng Bồ đề.' },
+            { ten: 'Thoát khỏi lao tù, tai nạn', han: '皆得解脫一切憂苦', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có chúng hữu tình nào mà pháp luật nhà Vua gia tội phải bị xiềng xích, đánh đập, hoặc bị giam giữ trong chốn lao tù, hoặc bị chém giết, hoặc bị nhiều tai nạn nhục nhã, thân tâm chịu những nỗi khổ, buồn rầu, bức rức, hễ nghe đến danh hiệu ta, thì nhờ sức oai thần phước đức của ta đều được giải thoát tất cả những nỗi ưu khổ ấy.' },
+            { ten: 'No đủ thức ăn và pháp vị', han: '先以上妙飲食，飽足其身；後以法味，畢竟安樂', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có chúng hữu tình nào bị sự đói khát hoành hành, đến nỗi vì miếng ăn phải tạo các nghiệp dữ, mà hễ nghe danh hiệu ta rồi chuyên niệm thọ trì thì trước hết ta dùng các món ăn uống ngon lạ ban bố cho thân họ được no đủ và sau ta mới đem pháp vị nhiệm mầu kiến lập cho họ cái cảnh giới an lạc hoàn toàn.' },
+            { ten: 'Đủ y phục, đồ trang nghiêm', han: '即得種種上妙衣服，亦得一切寶莊嚴具', moTa: 'Ta nguyện đời sau, khi chứng được đạo Bồ đề, nếu có chúng hữu tình nào nghèo đến nỗi không có áo che thân bị muỗi mòng cắn đốt, nóng lạnh dãi dầu, ngày đêm khổ bức, hễ nghe đến danh hiệu ta mà chuyên niệm thọ trì thì ta khiến cho được như ý muốn: nào các thứ y phục tốt đẹp, nào tất cả các bảo vật trang nghiêm, nào tràng hoa, phấn sáp bát ngát mùi thơm và trống nhạc cùng những điệu ca múa tùy tâm muốn thưởng thức món nào cũng được thỏa mãn cả.' }
+          ]
+        },
+        nhanBiet: {
+          anh: 'thangka-the-ky-14',
+          diem: [
+            { x: 50, y: 12, ten: 'Nhục kế', moTa: 'Búi tóc kết trên đỉnh đầu, một trong ba mươi hai tướng tốt của Phật.' },
+            { x: 38, y: 43, ten: 'Thân xanh lưu ly', moTa: 'Tranh Tây Tạng vẽ thân Ngài xanh như ngọc lưu ly; đại nguyện thứ hai: thân như lưu ly, trong ngoài sáng suốt.' },
+            { x: 50, y: 72, ten: 'Bát cam lồ', moTa: 'Tay trái đặt trong lòng, ấn thiền định, nâng bình bát đựng cam lồ.' },
+            { x: 12, y: 84, ten: 'Quả a-lê-lặc', moTa: 'Tay phải duỗi xuống gối, ấn thí nguyện, cầm quả a-lê-lặc (arura), vị thuốc được tin là chữa mọi bệnh.' },
+            { x: 66, y: 53, ten: 'Y ca-sa', moTa: 'Đắp y ca-sa của vị tỳ-kheo, vắt qua vai trái; tranh này điểm sao vàng trên nền y đỏ.' },
+            { x: 74, y: 77, ten: 'Thế ngồi kiết già', moTa: 'Hai chân xếp bằng, lòng bàn chân ngửa lên trong thế kiết già kim cang.' },
+            { x: 50, y: 93, ten: 'Tòa sen', moTa: 'Ngồi trên tòa sen, biểu trưng cho sự thanh tịnh.' }
+          ],
+          chiTiet: [
+            { anh: 'tam-ton-tan-la', chuThich: 'Tranh tượng Đông Á thường cho Ngài nâng bình thuốc; tấm đồng dát vàng thời Tân La (Hàn Quốc).' }
+          ]
+        },
+        khiDuPhapHoi: 'Hằng năm, từ mồng 6 đến 17 tháng Giêng âm lịch, chùa Khúc Thủy thiết lập đàn tràng Đại lễ Cầu an – Pháp hội Dược Sư: tụng kinh Dược Sư và chúc sớ cầu an mỗi ngày, hành trì nghi quỹ Dược Sư, khai quang Mandala Bản tôn, Đại đàn Hỏa thực, giảng pháp và lễ quán đỉnh cộng đồng. Phật tử đến dự xin ăn mặc trang nghiêm, giữ tâm thanh tịnh, theo hướng dẫn của Ban Chức sự cùng đại chúng tụng niệm; muốn cầu an cho gia đình, xin gửi danh sách để nhà chùa ghi sớ.\n\nKinh Dược Sư dạy người muốn cúng dường Đức Dược Sư nên giữ lòng không nhơ, không giận hại, khởi lòng từ, bi, hỷ, xả bình đẳng với mọi loài. Văn bản số 033/CV-HĐTS ngày 20/2/2019 của Ban Thường trực Hội đồng Trị sự Giáo hội Phật giáo Việt Nam nêu rõ: “Nghi lễ dâng sao giải hạn không phải là nghi lễ của Phật giáo”, và yêu cầu các chùa tổ chức cầu an đầu xuân “bằng các pháp hội Dược Sư cầu quốc thái dân an”.'
+      },
+      // Tùy tòng: tư liệu ở D:\Chua_Thang_Nghiem_Tu_Lieu\ban-ton\duoc-su\nghien-cuu-tuy-tong.md (đối chiếu CBETA XML).
+      // T450 bản Đại Chánh không có cụm 次補佛處 (bổ xứ): cụm này có ở kinh Quán Đảnh (T1331), bản Đôn Hoàng và bản lưu thông.
+      // Truyện tiền thân Điện Quang Như Lai chưa tìm được kinh gốc nên không đưa vào.
+      tuyTong: {
+        tieuDe: 'Hội chúng|Đông Phương',
+        dan: 'Kinh Dược Sư kể cõi Tịnh Lưu Ly có hai vị Bồ Tát thượng thủ là Nhật Quang Biến Chiếu và Nguyệt Quang Biến Chiếu, cùng giữ gìn kho báu chánh pháp của Đức Dược Sư. Trong pháp hội lại có mười hai vị Dược Xoa Đại Tướng phát nguyện hộ trì người thọ trì kinh và danh hiệu của Ngài.',
+        tieuDeTamTon: 'Dược Sư tam tôn',
+        anhPhat: 'tuong-duoc-su-go',
+        moTaPhat: 'Giáo chủ cõi Tịnh Lưu Ly. Tranh tượng gọi bộ ba Đức Dược Sư ngồi giữa, hai vị Bồ Tát đứng hầu hai bên là Dược Sư tam tôn.',
+        nhanBietPhat: 'Tranh tượng Đông Á: tay trái nâng bình thuốc. Tranh Tây Tạng: thân xanh lưu ly, tay trái nâng bình bát, tay phải cầm cành quả a-lặc-ca.',
+        boTat: [
+          {
+            id: 'nhat-quang',
+            ten: 'Nhật Quang Biến Chiếu Bồ Tát',
+            han: '日光遍照',
+            phan: 'Sūryavairocana',
+            viTri: 'trai',
+            bieuTuong: 'mat-troi',
+            anh: 'tuong-nhat-quang-go',
+            moTa: 'Vị thứ nhất trong hai Bồ Tát thượng thủ của cõi Tịnh Lưu Ly. Tên Phạn Sūryavairocana nghĩa là chiếu khắp như mặt trời; bản kinh của ngài Đạt Ma Cấp Đa gọi gọn là Nhật Quang.',
+            nhanBiet: 'Tranh tượng Đông Á: tay cầm vầng mặt trời màu đỏ. Nghi quỹ Tây Tạng: thân vàng đỏ, tay phải cầm hoa sen xanh, trên hoa có quyển kinh và vầng mặt trời.'
+          },
+          {
+            id: 'nguyet-quang',
+            ten: 'Nguyệt Quang Biến Chiếu Bồ Tát',
+            han: '月光遍照',
+            phan: 'Candravairocana',
+            viTri: 'phai',
+            bieuTuong: 'mat-trang',
+            anh: 'tranh-nguyet-quang',
+            moTa: 'Vị thứ hai trong hai Bồ Tát thượng thủ của cõi Tịnh Lưu Ly. Tên Phạn Candravairocana nghĩa là chiếu khắp như mặt trăng; bản kinh của ngài Đạt Ma Cấp Đa gọi gọn là Nguyệt Quang.',
+            nhanBiet: 'Tranh tượng Đông Á: tay cầm vầng trăng màu trắng. Nghi quỹ Tây Tạng: thân trắng, tay phải cầm hoa sen xanh, trên hoa có quyển kinh và vầng trăng non.'
+          }
+        ],
+        hoiChung: {
+          tieuDe: 'Cả hội chúng trong một bức tranh',
+          anh: 'tranh-hoi-chung-kamakura',
+          chuThich: 'Đức Dược Sư, Nhật Quang, Nguyệt Quang và mười hai thần tướng, tranh lụa Nhật Bản thế kỷ 13',
+          dan: 'Bức tranh lụa thời Kamakura vẽ trọn hội chúng: Đức Dược Sư ngự trên tòa cao, hai vị Bồ Tát đứng hầu bên tòa, các vị thần tướng mặc giáp đứng hộ vệ hai bên và phía dưới.',
+          diem: [
+            { x: 50, y: 30, ten: 'Đức Dược Sư', moTa: 'Ngự trên tòa cao, tay phải giơ lên, tay trái đặt trong lòng.' },
+            { x: 27, y: 55, ten: 'Nguyệt Quang Bồ Tát', moTa: 'Theo hình tướng: vị đứng bên trái tranh, nâng vầng trăng trắng.' },
+            { x: 72, y: 55, ten: 'Nhật Quang Bồ Tát', moTa: 'Theo hình tướng: vị đứng bên phải tranh, nâng vầng mặt trời đỏ.' },
+            { x: 14, y: 74, ten: 'Các thần tướng bên trái', moTa: 'Các vị Dược Xoa Đại Tướng mặc giáp, cầm binh khí, đứng hộ vệ.' },
+            { x: 84, y: 72, ten: 'Các thần tướng bên phải', moTa: 'Dáng uy dũng của các ngài là để nhiếp phục điều ác, hộ vệ người tu.' }
+          ]
+        },
+        daiTuong: {
+          tieuDe: 'Mười hai Dược Xoa Đại Tướng',
+          hienAnhTuong: true,
+          ghiChuAnh: 'Ảnh tượng: mười hai vị trong một bức thangka Tây Tạng cuối thế kỷ 18 (Newfields, Indianapolis). Mỗi hình được ứng với một danh hiệu theo màu thân và pháp khí; vị thứ nhất, thứ ba và thứ tám dựa thêm vào cách bức tranh xếp các vị số lẻ một bên, số chẵn một bên, nên chưa chắc chắn.',
+          hauTo: 'Đại Tướng',
+          hauToHan: '大將',
+          dan: 'Dược-xoa (yakṣa) là một loài quỷ thần trong tám bộ chúng. Mười hai vị Đại Tướng là những thủ lĩnh dược-xoa đã nghe danh hiệu Đức Dược Sư, phát nguyện trọn đời quy y Phật, Pháp, Tăng và hộ trì người thọ trì kinh; mỗi vị có bảy nghìn dược-xoa làm quyến thuộc. Vì đã thọ Tam quy, các nghi quỹ gọi các ngài là ưu-bà-tắc, tức cư sĩ hộ pháp, đứng sau chư Phật và Bồ Tát; các ngài không phải các vị bản tôn phẫn nộ của Mật thừa. Dáng mặc giáp, cầm binh khí trong tranh tượng là để nhiếp phục điều ác, hộ vệ người tu.',
+          trich: {
+            han: '我等相率，皆同一心，乃至盡形歸佛法僧，誓當荷負一切有情，為作義利饒益安樂……或有疾厄求度脫者，亦應讀誦此經，以五色縷，結我名字，得如願已，然後解結。',
+            viet: 'Chúng con cùng một lòng, trọn đời quy y Phật, Pháp, Tăng, nguyện gánh vác cho hết thảy hữu tình, làm điều lợi ích an vui… Người gặp bệnh khổ, cầu được thoát, cũng nên đọc tụng kinh này, lấy chỉ năm màu thắt tên chúng con; khi được như nguyện rồi thì mở nút. (Lược dịch)',
+            nguon: 'Kinh Dược Sư Lưu Ly Quang Như Lai Bổn Nguyện Công Đức, ngài Huyền Trang dịch; Đại Chánh tạng số 450, tr. 408a–b'
+          },
+          ghiChuConGiap: 'Kinh không nói mỗi vị ứng với một con giáp; đó là tục Đông Á về sau và có ít nhất bốn cách phối khác nhau. Ở đây ghi theo cách phổ biến ở Nhật Bản và Việt Nam (vị thứ nhất ứng với Hợi, ngược dần đến Tý). Tên Hán – Việt theo âm chuẩn; các bản kinh tụng có chỗ đọc khác như Mê Súy La, Ngạch Nễ La, Chơn Đạt La.',
+          nguon: 'tên Hán theo bản của ngài Huyền Trang (T450, tr. 408a); tên Phạn theo bản Gilgit (ấn bản P. L. Vaidya); tên Tạng theo Tu Dược Sư Nghi Quỹ Bố Đàn Pháp (Đại Chánh tạng số 928, tr. 65c); màu thân và pháp khí theo Himalayan Art Resources (mạn-đà-la Dược Sư, mục 58141), nghi quỹ số 928 ghi khác ở vị thứ hai (thân xanh) và thứ chín (thân vàng); theo cả hai, tay trái của mười hai vị đều cầm con chồn nhả ngọc.',
+          cacVi: [
+            { id: 'cung-ty-la', anh: 'dai-tuong-01', ten: 'Cung Tỳ La', han: '宮毘羅', phan: 'Kiṃbhīra', tang: 'Cực Úy 極畏 (ci ʼjigs)', nhat: 'Kubira', hinhTang: 'Thân vàng, cầm chày', conGiap: 'Hợi', moTa: 'Đứng đầu mười hai vị. Bản kinh Quán Đảnh ghi là Kim Tỳ La (金毘羅). Xin đừng lẫn với Câu Tỳ La (俱毘羅, Kubera), vị vua của loài dược-xoa.' },
+            { id: 'phat-chiet-la', anh: 'dai-tuong-02', ten: 'Phạt Chiết La', han: '伐折羅', phan: 'Vajra', tang: 'Kim Cương 金剛 (rdo rje)', nhat: 'Basara', hinhTang: 'Thân đỏ, cầm kiếm', conGiap: 'Tuất', moTa: 'Tên Phạn vajra nghĩa là kim cương. Bản của ngài Đạt Ma Cấp Đa và ngài Nghĩa Tịnh ghi là Bạt Chiết La (跋折羅).' },
+            { id: 'me-xi-la', anh: 'dai-tuong-03', ten: 'Mê Xí La', han: '迷企羅', phan: 'Mekhila', tang: 'Chấp Nghiêm 執嚴 (rgyan ʼdzin)', nhat: 'Mekira', hinhTang: 'Thân vàng, cầm gậy', conGiap: 'Dậu', moTa: 'Kinh tụng tiếng Việt quen đọc là Mê Súy La.' },
+            { id: 'an-de-la', anh: 'dai-tuong-04', ten: 'An Để La', han: '安底羅', phan: 'Antila', tang: 'Chấp Tinh 執星 (gzaʼ ʼdzin)', nhat: 'Anchira', hinhTang: 'Thân lam nhạt, cầm gậy', conGiap: 'Thân', moTa: 'Tên Tạng nghĩa là vị giữ các tinh tú.' },
+            { id: 'at-ne-la', anh: 'dai-tuong-05', ten: 'Át Nễ La', han: '頞儞羅', phan: 'Anila', tang: 'Chấp Phong 執風 (rlung ʼdzin)', nhat: 'Anira', hinhTang: 'Thân đỏ, cầm đinh ba', conGiap: 'Mùi', moTa: 'Tên Phạn anila nghĩa là gió. Kinh tụng tiếng Việt có bản đọc là Át Nể La hay Ngạch Nễ La.' },
+            { id: 'san-de-la', anh: 'dai-tuong-06', ten: 'San Để La', han: '珊底羅', phan: 'Saṇṭhila', tang: 'Cư Xứ 居處 (gnas bcas)', nhat: 'Sanchira', hinhTang: 'Thân màu khói, cầm kiếm', conGiap: 'Ngọ', moTa: 'Bản kinh Quán Đảnh ghi là Tống Lâm La (宋林羅).' },
+            { id: 'nhan-dat-la', anh: 'dai-tuong-07', ten: 'Nhân Đạt La', han: '因達羅', phan: 'Indala', tang: 'Chấp Lực 執力 (dbang ʼdzin)', nhat: 'Indara', hinhTang: 'Thân đỏ, cầm gậy', conGiap: 'Tỵ', moTa: 'Bản của ngài Đạt Ma Cấp Đa và ngài Nghĩa Tịnh ghi là Nhân Đà La (因陀羅).' },
+            { id: 'ba-di-la', anh: 'dai-tuong-08', ten: 'Ba Di La', han: '波夷羅', phan: 'Pāyila', tang: 'Chấp Ẩm 執飲 (btung ʼdzin)', nhat: 'Haira', hinhTang: 'Thân vàng, cầm gậy', conGiap: 'Thìn', moTa: 'Bản kinh Quán Đảnh ghi là Ba Da La (波耶羅).' },
+            { id: 'ma-ho-la', anh: 'dai-tuong-09', ten: 'Ma Hổ La', han: '摩虎羅', phan: 'Mahāla', tang: 'Chấp Ngôn 執言 (smra ʼdzin)', nhat: 'Makora', hinhTang: 'Thân hồng, cầm búa', conGiap: 'Mão', moTa: 'Bản kinh Quán Đảnh ghi là Ma Hưu La (摩休羅). Vị này khác với loài ma-hầu-la-già (mahoraga) trong tám bộ chúng.' },
+            { id: 'chan-dat-la', anh: 'dai-tuong-10', ten: 'Chân Đạt La', han: '真達羅', phan: 'Cidāla', tang: 'Chấp Tưởng 執想 (bsam ʼdzin)', nhat: 'Shindara', hinhTang: 'Thân vàng, cầm dây quyến sách', conGiap: 'Dần', moTa: 'Kinh tụng tiếng Việt quen đọc là Chơn Đạt La. Vị này khác với loài khẩn-na-la (kiṃnara) trong tám bộ chúng.' },
+            { id: 'chieu-do-la', anh: 'dai-tuong-11', ten: 'Chiêu Đỗ La', han: '招杜羅', phan: 'Caundhula', tang: 'Chấp Động 執動 (g.yo ba ʼdzin)', nhat: 'Shōtora', hinhTang: 'Thân lam, cầm gậy', conGiap: 'Sửu', moTa: 'Bản kinh Quán Đảnh ghi là Chiếu Đầu La (照頭羅).' },
+            { id: 'ty-yet-la', anh: 'dai-tuong-12', ten: 'Tỳ Yết La', han: '毘羯羅', phan: 'Vikala', tang: 'Viên Tác 圓作 (rdzogs byed)', nhat: 'Bikara', hinhTang: 'Thân đỏ, cầm bánh xe', conGiap: 'Tý', moTa: 'Vị cuối cùng trong mười hai vị. Bản kinh Quán Đảnh ghi là Tỳ Già La (毘伽羅).' }
+          ]
+        }
+      },
+      chuyenSau: {
+        trangThai: 'da-duyet',
+        hinhTuong: {
+          tieuDe: 'Hình tướng theo nghi quỹ',
+          tomTat: 'Kinh không tả hình tướng; các chi tiết dưới đây theo nghi quỹ và truyền thống tranh tượng Tây Tạng, Bhutan và Đông Á',
+          mauThan: 'Tranh Tây Tạng và Bhutan: thân màu xanh đậm như ngọc lưu ly, một mặt hai tay (Himalayan Art Resources; Khoa Y học Cổ truyền Bhutan).',
+          tuThe: 'Ngồi kiết già trên tòa sen; mặc y ca-sa vá mảnh của vị tỳ-kheo, che vai trái.',
+          an: 'Tay phải duỗi trên gối trong ấn thí nguyện, cầm cành hay quả a-lê-lặc (arura, Terminalia chebula), vị thuốc được tin là chữa được mọi bệnh; tay trái đặt trong lòng, ấn thiền định, nâng bình bát đựng cam lồ.',
+          phapKhi: 'Tranh tượng Đông Á: tay trái cầm đồ đựng thuốc, nghi quỹ Dược Sư Như Lai Niệm Tụng (số 924A) gọi là “dược khí, cũng gọi là ngọc vô giá”; tay phải kết ấn. Nghi quỹ ấy dạy đặt Nhật Quang, Nguyệt Quang trong ánh sáng của Như Lai và mười hai thần tướng dưới tòa sen.',
+          anh: [{ anh: 'tuong-tay-tang-the-ky-14', chuThich: 'Tượng đồng Tây Tạng thế kỷ 14: tay phải buông trên gối, tay trái đặt trong lòng' }]
+        },
+        chuong: [
+          {
+            id: 'kinh-dien',
+            tieuDe: 'Các bản kinh Dược Sư',
+            tomTat: 'Bốn bản Hán dịch, bản Phạn Gilgit và các bản Tạng, kèm số hiệu Đại Chánh tạng để tra nguyên văn',
+            noiDung: [
+              { doan: 'Kinh Dược Sư có gốc Ấn Độ: những bản chép tay chữ Phạn tìm thấy ở Gilgit (thế kỷ 5 – 6) và ở Bamiyan cho thấy điều đó. Hán tạng có bốn bản; bản người Việt tụng phổ biến nhất là bản của ngài Huyền Trang.' },
+              {
+                bang: {
+                  cot: ['Bản kinh', 'Người dịch, năm', 'Ghi chú'],
+                  hang: [
+                    ['Kinh Quán Đảnh, quyển 12 (Đại Chánh tạng số 1331)', 'Đề ngài Bạch Thi Lê Mật Đa La, đời Đông Tấn', 'Bản xưa nhất còn lại, xuất xứ còn tranh luận: Xuất Tam Tạng Ký Tập của ngài Tăng Hựu (đầu thế kỷ 6) xếp vào loại kinh đáng ngờ, ghi do tỳ-kheo Tuệ Giản soạn năm 457; Khai Nguyên Thích Giáo Lục (năm 730) bác lại. Hai vị Bồ Tát mang tên Nhật Diệu (日曜) và Nguyệt Tịnh (月淨).'],
+                    ['Phật Thuyết Dược Sư Như Lai Bổn Nguyện kinh (số 449)', 'Ngài Đạt Ma Cấp Đa, đời Tùy, đầu năm 616', 'Lời tựa cho biết phải dịch lại vì bản cũ chưa sát nguyên bản, văn từ lẫn lộn.'],
+                    ['Dược Sư Lưu Ly Quang Như Lai Bổn Nguyện Công Đức kinh (số 450)', 'Ngài Huyền Trang, đời Đường, năm 650', 'Bản tụng phổ biến nhất ở Trung Hoa và Việt Nam. Bản in trong Đại Chánh tạng không có bài chú Dược Sư; bài chú có trong bản tụng phổ thông.'],
+                    ['Dược Sư Lưu Ly Quang Thất Phật Bổn Nguyện Công Đức kinh (số 451), hai quyển', 'Ngài Nghĩa Tịnh, đời Đường, năm 707', 'Thêm sáu vị Phật Dược Sư cùng các nguyện, có bài chú Dược Sư và chú của bảy vị Như Lai. Vua Đường Trung Tông tự làm bút thọ.'],
+                    ['Bản Phạn Gilgit', 'Thế kỷ 5 – 6', 'Ít nhất năm bản chép, thuộc hai hệ văn bản; tên kinh là Bhaiṣajyaguruvaiḍūryaprabharāja-sūtra.'],
+                    ['Bản Tạng Toh 504 và Toh 503', 'Đầu thế kỷ 9', 'Toh 504 tương đương bản của ngài Huyền Trang; Toh 503 tương đương bản Thất Phật của ngài Nghĩa Tịnh.']
+                  ]
+                }
+              },
+              { doan: 'Ngay trong kinh, Đức Phật dạy kinh có ba tên:' },
+              {
+                trich: {
+                  han: '此法門名說藥師琉璃光如來本願功德；亦名說十二神將饒益有情結願神呪；亦名拔除一切業障；應如是持。',
+                  viet: 'Pháp môn này tên là “Nói về công đức bổn nguyện của Đức Dược Sư Lưu Ly Quang Như Lai”, cũng gọi là “Nói về thần chú kết nguyện của mười hai thần tướng làm lợi ích hữu tình”, cũng gọi là “Dứt trừ hết thảy nghiệp chướng”; nên thọ trì như vậy. (Lược dịch)',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 408b'
+                }
+              }
+            ],
+            docThem: [
+              { url: 'https://cbetaonline.dila.edu.tw/zh/T0450', tieuDe: 'Đọc nguyên văn bản Huyền Trang (số 450) trên CBETA' },
+              { url: 'https://cbetaonline.dila.edu.tw/zh/T0451', tieuDe: 'Đọc nguyên văn bản Nghĩa Tịnh (số 451) trên CBETA' },
+              { url: 'https://84000.co/translation/toh504', tieuDe: 'Bản dịch tiếng Anh của bản Tạng Toh 504 (84000)' }
+            ]
+          },
+          {
+            id: 'coi-tinh-luu-ly',
+            tieuDe: 'Cõi Tịnh Lưu Ly phương Đông',
+            tomTat: 'Vị trí, cảnh trang nghiêm và hai vị Bồ Tát thượng thủ theo lời kinh',
+            noiDung: [
+              {
+                trich: {
+                  han: '東方去此過十殑伽沙等佛土，有世界名淨琉璃，佛號藥師琉璃光如來、應、正等覺、明行圓滿、善逝、世間解、無上丈夫、調御士、天人師、佛、薄伽梵。',
+                  viet: 'Ở phương Đông, cách đây hơn mười căn dà sa cõi Phật có một thế giới tên là Tịnh Lưu Ly. Đức giáo chủ cõi ấy hiệu là Dược Sư Lưu Ly Quang Như Lai Ứng Chánh Đẳng Giác, Minh hạnh viên mãn, Thiện thệ, Thế gian giải, Vô thượng sĩ, Điều ngự trượng phu, Thiên nhơn sư, Phật Bạc Già Phạm.',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 405a; lời Việt theo HT. Thích Huyền Dung'
+                }
+              },
+              { anh: [{ anh: 'bich-hoa-mac-cao-322', chuThich: 'Đức Dược Sư và hai vị Bồ Tát, bích họa hang 322 Mạc Cao (Đôn Hoàng), đầu đời Đường' }] },
+              { doan: 'Căng-già (殑伽, bản dịch đọc là “căn dà”) là sông Hằng; “mười căng-già sa cõi Phật” là số cõi Phật nhiều như cát của mười con sông Hằng. Bản Phạn gọi cõi ấy là Vaiḍūryanirbhāsa, nghĩa là rực ánh lưu ly.' },
+              {
+                trich: {
+                  han: '然彼佛土，一向清淨，無有女人，亦無惡趣，及苦音聲。琉璃為地，金繩界道，城、闕、宮、閣、軒、窓、羅網，皆七寶成。亦如西方極樂世界，功德莊嚴，等無差別。',
+                  viet: 'Cõi Phật ấy một bề thanh tịnh, không có người nữ, không có đường ác, không có tiếng khổ. Đất bằng lưu ly, dây vàng giăng làm ranh đường; thành, cửa khuyết, cung, gác, hiên, cửa sổ, lưới giăng đều bằng bảy báu; công đức trang nghiêm ngang bằng cõi Cực Lạc phương Tây. (Lược dịch)',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 405b – c'
+                }
+              },
+              { doan: 'Kinh nói tiếp: cõi ấy có hai vị Bồ Tát thượng thủ là Nhật Quang Biến Chiếu và Nguyệt Quang Biến Chiếu, giữ gìn kho báu chánh pháp của Đức Dược Sư; vì thế người có lòng tin nên nguyện sinh về cõi Phật ấy. Bản kinh tụng tiếng Việt có thêm câu hai vị “là những bậc sắp bổ xứ làm Phật”. Ý này có trong kinh Quán Đảnh và một bản chép ở Đôn Hoàng; bản Huyền Trang in trong Đại Chánh tạng không có câu ấy.' }
+            ],
+            docThem: [{ url: 'https://cbetaonline.dila.edu.tw/zh/T14n0450_p0405a01', tieuDe: 'Đọc nguyên văn đoạn kinh trên CBETA' }]
+          },
+          {
+            id: 'nguyen-van-dai-nguyen',
+            tieuDe: 'Nguyên văn mười hai đại nguyện',
+            tomTat: 'Chữ Hán của từng nguyện theo bản Huyền Trang, và chỗ khác nhau giữa các bản dịch',
+            noiDung: [
+              { doan: 'Kinh đánh số rõ từ “đệ nhất đại nguyện” đến “đệ thập nhị đại nguyện”. Câu dẫn: “彼佛世尊藥師琉璃光如來，本行菩薩道時，發十二大願，令諸有情，所求皆得” (Đức Thế Tôn Dược Sư Lưu Ly Quang Như Lai khi xưa hành đạo Bồ Tát đã phát mười hai đại nguyện, khiến các loài hữu tình cầu gì đều được).' },
+              {
+                bang: {
+                  tieuDe: 'Đại Chánh tạng số 450, tr. 405a – b',
+                  cot: ['Nguyện', 'Nguyên văn'],
+                  hang: [
+                    ['Thứ nhất', '願我來世得阿耨多羅三藐三菩提時，自身光明，熾然照曜無量無數無邊世界，以三十二大丈夫相、八十隨好，莊嚴其身；令一切有情，如我無異。'],
+                    ['Thứ hai', '願我來世得菩提時，身如琉璃，內外明徹，淨無瑕穢，光明廣大，功德巍巍，身善安住，焰網莊嚴，過於日月；幽冥眾生，悉蒙開曉，隨意所趣，作諸事業。'],
+                    ['Thứ ba', '願我來世得菩提時，以無量無邊智慧方便，令諸有情，皆得無盡所受用物，莫令眾生有所乏少。'],
+                    ['Thứ tư', '願我來世得菩提時，若諸有情行邪道者，悉令安住菩提道中；若行聲聞獨覺乘者，皆以大乘而安立之。'],
+                    ['Thứ năm', '願我來世得菩提時，若有無量無邊有情，於我法中修行梵行，一切皆令得不缺戒，具三聚戒。設有毀犯，聞我名已，還得清淨，不墮惡趣。'],
+                    ['Thứ sáu', '願我來世得菩提時，若諸有情，其身下劣，諸根不具，醜陋、頑愚、盲、聾、瘖、瘂、攣、躄、背僂、白癩、癲狂、種種病苦；聞我名已，一切皆得端正黠慧，諸根完具，無諸疾苦。'],
+                    ['Thứ bảy', '願我來世得菩提時，若諸有情，眾病逼切，無救無歸，無醫無藥，無親無家，貧窮多苦，我之名號，一經其耳，眾病悉得除，身心安樂，家屬資具，悉皆豐足，乃至證得無上菩提。'],
+                    ['Thứ tám', '願我來世得菩提時，若有女人，為女百惡之所逼惱，極生厭離，願捨女身；聞我名已，一切皆得轉女成男，具丈夫相，乃至證得無上菩提。'],
+                    ['Thứ chín', '願我來世得菩提時，令諸有情，出魔羂網，解脫一切外道纏縛；若墮種種惡見稠林，皆當引攝置於正見，漸令修習諸菩薩行，速證無上正等菩提。'],
+                    ['Thứ mười', '願我來世得菩提時，若諸有情，王法所錄，縲縛鞭撻，繫閉牢獄，或當刑戮，及餘無量災難凌辱，悲愁煎迫，身心受苦；若聞我名，以我福德威神力故，皆得解脫一切憂苦。'],
+                    ['Thứ mười một', '願我來世得菩提時，若諸有情，飢渴所惱，為求食故造諸惡業；得聞我名，專念受持，我當先以上妙飲食，飽足其身；後以法味，畢竟安樂而建立之。'],
+                    ['Thứ mười hai', '願我來世得菩提時，若諸有情，貧無衣服，蚊虻寒熱，晝夜逼惱；若聞我名，專念受持，如其所好，即得種種上妙衣服，亦得一切寶莊嚴具，華鬘塗香，鼓樂眾伎，隨心所翫，皆令滿足。']
+                  ]
+                }
+              },
+              { anh: [{ anh: 'tranh-dai-ly-muoi-hai-nguyen', chuThich: 'Mười hai đại nguyện vẽ thành từng cảnh, mỗi cảnh chép kèm lời nguyện; cuộn tranh Phật nước Đại Lý, khoảng 1172 – 1176', ngang: true }] },
+              { doan: 'Bản của ngài Nghĩa Tịnh (số 451) giữ thứ tự và ý như trên, thêm nhiều chi tiết: nguyện thứ hai nói ánh sáng soi tới cả chốn tối tăm giữa các núi Thiết Vi để chúng sinh thấy nhau; nguyện thứ tám nói người nữ chí tâm xưng niệm thì “ngay thân hiện tại” được chuyển. Bản của ngài Đạt Ma Cấp Đa (số 449) không có câu “nghe danh hiệu ta thì trở lại thanh tịnh” ở nguyện thứ năm. Kinh Quán Đảnh (số 1331) gọi là “mười hai thượng nguyện”, chỉ sáu nguyện gần với bản Huyền Trang và không có nguyện chuyển thân nữ.\n\nTam tụ tịnh giới (三聚戒) ở nguyện thứ năm là ba nhóm giới của Bồ Tát: nhiếp luật nghi, nhiếp thiện pháp và nhiêu ích hữu tình.' }
+            ],
+            docThem: [{ url: 'https://cbetaonline.dila.edu.tw/zh/T14n0450_p0405a04', tieuDe: 'Đọc nguyên văn mười hai đại nguyện trên CBETA' }]
+          },
+          {
+            id: 'nghe-danh-hieu',
+            tieuDe: 'Công đức nghe danh hiệu',
+            tomTat: 'Lợi ích của việc nghe và nhớ danh hiệu Đức Dược Sư, tám vị Bồ Tát dẫn đường và phép cúng dường bảy ngày',
+            noiDung: [
+              { doan: 'Sau mười hai đại nguyện, Đức Phật nhiều lần gọi “Lại nữa, Văn Thù Sư Lợi” để kể lợi ích của việc nghe danh hiệu Đức Dược Sư. Kinh không đánh số các đoạn này; danh sách dưới đây theo thứ tự trong kinh.' },
+              {
+                danhSach: {
+                  items: [
+                    'Người keo kiệt tham lam, chết đọa ngạ quỷ hay bàng sinh, nhờ đời trước từng nghe danh hiệu mà nay nhớ lại, sinh làm người, nhớ đời trước, ưa bố thí.',
+                    'Người phá giới, kiêu mạn, chê pháp, nghe danh hiệu thì bỏ ác làm lành; nếu đã đọa thì nhờ bổn nguyện của Ngài mà sinh lại làm người, xuất gia giữ giới.',
+                    'Người ganh ghét, khen mình chê người, nhớ danh hiệu, chí tâm quy y thì thoát khổ, “dứt hẳn lưới ma, phá vỏ vô minh, cạn sông phiền não”.',
+                    'Người bị kẻ khác dùng bùa chú, cổ độc hãm hại, nghe danh hiệu thì các việc ác ấy không hại được, hai bên lại khởi lòng từ.',
+                    'Người giữ tám phần trai giới một năm hay ba tháng, nguyện sinh Cực Lạc mà chưa quyết định, nghe danh hiệu thì lúc lâm chung có tám vị Bồ Tát dùng thần thông đến chỉ đường.',
+                    'Người phạm giới sợ đọa, chuyên niệm danh hiệu thì không sinh vào ba đường ác; người nữ lúc sinh nở khó khăn mà niệm danh, lễ tán thì hết khổ.',
+                    'Đức Phật dạy A Nan: được thân người đã khó, được nghe danh hiệu Đức Dược Sư lại còn khó hơn.'
+                  ]
+                }
+              },
+              {
+                trich: {
+                  han: '若聞世尊藥師琉璃光如來名號，臨命終時，有八菩薩，乘神通來，示其道路，即於彼界種種雜色眾寶華中，自然化生。',
+                  viet: 'Nếu nghe danh hiệu Đức Thế Tôn Dược Sư Lưu Ly Quang Như Lai, lúc lâm chung sẽ có tám vị Bồ Tát dùng thần thông đến chỉ đường, liền ở cõi ấy tự nhiên hóa sinh trong hoa báu nhiều màu. (Lược dịch)',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 406b'
+                }
+              },
+              { doan: 'Danh hiệu tám vị là Văn Thù Sư Lợi, Quán Thế Âm, Đắc Đại Thế, Vô Tận Ý, Bảo Đàn Hoa, Dược Vương, Dược Thượng và Di Lặc. Danh sách này có trong kinh Quán Đảnh và một bản chép ở Đôn Hoàng, rồi được đưa vào bản kinh Dược Sư lưu thông mà các chùa đang tụng; bản Huyền Trang in trong Đại Chánh tạng, bản Phạn và bản Tạng chỉ nói “tám vị Bồ Tát”, không nêu tên.\n\nKinh cũng dạy cách cúng dường: tạo tượng Phật, đặt tòa sạch, rải hoa, đốt hương, treo phan; bảy ngày bảy đêm thọ tám phần trai giới, ăn đồ thanh tịnh, tắm gội, mặc áo sạch; giữ lòng không nhơ, không giận hại, khởi từ bi hỷ xả bình đẳng với mọi loài; trỗi nhạc ca tán, đi nhiễu quanh tượng; niệm bổn nguyện của Ngài, đọc tụng kinh, suy nghĩ nghĩa kinh và giảng cho người. Người làm như vậy cầu sống lâu được sống lâu, cầu giàu có được giàu có, cầu quan vị được quan vị, cầu con được con (T450, tr. 406c).' }
+            ]
+          },
+          {
+            id: 'den-phan-tuc-mang',
+            tieuDe: 'Đèn và phan tục mạng',
+            tomTat: 'Bồ Tát Cứu Thoát dạy thắp bốn mươi chín ngọn đèn, treo phan năm sắc cho người bệnh nặng; bảy nạn của quốc gia',
+            noiDung: [
+              { doan: 'Bồ Tát Cứu Thoát kể: người bệnh nặng sắp mất, thần thức bị dẫn đến trước vua Diêm Ma. Nếu thân quyến vì người ấy quy y Đức Dược Sư, thỉnh chư Tăng tụng kinh, thắp đèn bảy tầng, treo phan năm sắc tục mạng, thì có khi thần thức trở về như tỉnh giấc mộng, tự biết rõ quả báo lành dữ của mình. A Nan hỏi nên cúng dường và làm đèn phan thế nào; Bồ Tát đáp:' },
+              {
+                trich: {
+                  han: '若有病人，欲脫病苦，當為其人，七日七夜，受持八分齋戒，應以飲食及餘資具，隨力所辦，供養苾芻僧；晝夜六時，禮拜供養彼世尊藥師琉璃光如來；讀誦此經四十九遍；然四十九燈；造彼如來形像七軀，一一像前各置七燈，一一燈量大如車輪，乃至四十九日，光明不絕；造五色綵幡，長四十九搩手，應放雜類眾生至四十九；可得過度危厄之難，不為諸橫惡鬼所持。',
+                  viet: '…đọc tụng kinh nầy bốn mươi chín biến và thắp bốn mươi chín ngọn đèn, lại tạo bảy hình tượng đức Dược Sư trước mỗi hình tượng để bảy ngọn đèn, mỗi ngọn lớn như bánh xe, đốt luôn trong bốn mươi chín ngày đêm đừng cho tắt; còn cái thần phang thì làm bằng hàng ngũ sắc bề dài bốn mươi chín gang tay và phải phóng sanh bốn mươi chín thứ loài vật…',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 407c; lời Việt theo HT. Thích Huyền Dung'
+                }
+              },
+              {
+                danhSach: {
+                  tieuDe: 'Theo thứ tự trong kinh',
+                  items: [
+                    'Vì người bệnh, bảy ngày bảy đêm thọ tám phần trai giới',
+                    'Tùy sức cúng dường chư Tăng',
+                    'Ngày đêm sáu thời lễ bái cúng dường Đức Dược Sư',
+                    'Đọc tụng kinh bốn mươi chín biến',
+                    'Thắp bốn mươi chín ngọn đèn; tạo bảy tượng, trước mỗi tượng bảy ngọn đèn, sáng liền bốn mươi chín ngày',
+                    'Làm phan lụa năm sắc dài bốn mươi chín gang tay',
+                    'Phóng sinh đủ bốn mươi chín loài'
+                  ]
+                }
+              },
+              { doan: 'Đơn vị đo phan trong bản Huyền Trang là “gang tay” (搩手); bản của ngài Đạt Ma Cấp Đa, ngài Nghĩa Tịnh và kinh Quán Đảnh ghi “bốn mươi chín thước”; bản Phạn nói bốn mươi chín lá phan năm sắc.\n\nKhi đất nước gặp nạn dịch bệnh, giặc ngoài xâm lấn, phản loạn trong nước, tinh tú biến quái, nhật thực nguyệt thực, mưa gió trái mùa, hạn hán, kinh dạy nhà vua khởi lòng từ, ân xá tù nhân và cúng dường Đức Dược Sư như trên, thì “mưa gió thuận thời, lúa thóc được mùa, mọi loài không bệnh, an vui” (T450, tr. 407c).' }
+            ]
+          },
+          {
+            id: 'cuu-hoanh-tu',
+            tieuDe: 'Chín thứ chết oan',
+            tomTat: 'Chín cách chết không đúng thời (cửu hoạnh tử) mà kinh kể, và lời khuyên thắp đèn, làm phan, tu phước',
+            noiDung: [
+              { doan: 'A Nan hỏi Bồ Tát Cứu Thoát: mạng đã hết sao còn tăng thêm được? Bồ Tát đáp: Như Lai có dạy chín thứ chết oan (hoạnh tử), nên khuyên làm đèn phan tục mạng, tu các phước đức; nhờ tu phước mà sống trọn tuổi thọ, không gặp khổ nạn.' },
+              {
+                bang: {
+                  tieuDe: 'Đại Chánh tạng số 450, tr. 407c – 408a; lời Việt theo HT. Thích Huyền Dung',
+                  cot: ['Thứ', 'Nguyên văn', 'Lời Việt'],
+                  hang: [
+                    ['Thứ nhất', '得病雖輕，然無醫藥及看病者，設復遇醫，授以非藥，實不應死而便橫死……', 'Bị bịnh tuy nhẹ, nhưng không thầy, không thuốc, không người săn sóc, hay giá có gặp thầy lại cho uống lầm thuốc, nên bịnh không đáng chết mà lại chết ngang…'],
+                    ['Thứ hai', '橫被王法之所誅戮', 'Bị phép vua tru lục.'],
+                    ['Thứ ba', '畋獵嬉戲，耽婬嗜酒，放逸無度，橫為非人奪其精氣', 'Sa đắm sự chơi bời, săn bắn, đam mê tửu sắc, buông lung vô độ, bị loài quỷ đoạt mất tinh khí.'],
+                    ['Thứ tư', '橫為火焚', 'Bị chết thiêu.'],
+                    ['Thứ năm', '橫為水溺', 'Bị chết đắm.'],
+                    ['Thứ sáu', '橫為種種惡獸所噉', 'Bị các thú dữ ăn thịt.'],
+                    ['Thứ bảy', '橫墮山崖', 'Bị sa từ trên núi cao xuống.'],
+                    ['Thứ tám', '橫為毒藥、厭禱、呪詛、起屍鬼等之所中害', 'Bị chết vì thuốc độc, ếm đối, rủa nộp, trù ẻo và bị quỷ tử thi làm hại.'],
+                    ['Thứ chín', '飢渴所困，不得飲食而便橫死', 'Bị đói khát khốn khổ mà chết.']
+                  ]
+                }
+              },
+              { doan: 'Kinh kết: đó là Như Lai nói lược chín thứ chết oan, ngoài ra còn vô lượng thứ khác, khó nói hết. Bản của ngài Nghĩa Tịnh nói thêm vì thế mà Đức Thế Tôn dạy dùng chú và thuốc để cứu chữa; bản Phạn cũng nói như vậy. Bản của ngài Đạt Ma Cấp Đa xếp thứ tự khác; kinh Quán Đảnh kể một danh sách khác hẳn.' },
+              {
+                trich: {
+                  han: '彼琰魔王主領世間名籍之記……是故我今勸諸有情，然燈造幡，放生修福，令度苦厄，不遭眾難。',
+                  viet: 'Vua Diêm Ma giữ sổ sách ghi tên tuổi của thế gian… Vì thế nay tôi khuyên các hữu tình thắp đèn, làm phan, phóng sinh, tu phước, để qua khỏi khổ ách, không gặp các nạn. (Lược dịch)',
+                  nguon: 'Kinh Dược Sư, Đại Chánh tạng số 450, tr. 408a'
+                }
+              }
+            ]
+          },
+          {
+            id: 'bay-vi-duoc-su',
+            tieuDe: 'Bảy vị Phật Dược Sư',
+            tomTat: 'Kinh Thất Phật của ngài Nghĩa Tịnh, nhóm Tám vị Phật Dược Sư có thêm Đức Thích Ca trong truyền thống Tây Tạng',
+            noiDung: [
+              { doan: 'Trong bản của ngài Nghĩa Tịnh, Đức Phật Thích Ca giới thiệu lần lượt bảy vị Phật ở phương Đông, mỗi vị ở xa hơn vị trước một hằng hà sa cõi Phật; Đức Dược Sư Lưu Ly Quang là vị thứ bảy.' },
+              {
+                bang: {
+                  tieuDe: 'Theo Đại Chánh tạng số 451, tr. 409b – 413b',
+                  cot: ['Vị', 'Danh hiệu', 'Cõi nước', 'Số nguyện'],
+                  hang: [
+                    ['Thứ nhất', 'Thiện Danh Xưng Cát Tường Vương Như Lai (善名稱吉祥王如來)', 'Vô Thắng', '8'],
+                    ['Thứ hai', 'Bảo Nguyệt Trí Nghiêm Quang Âm Tự Tại Vương Như Lai (寶月智嚴光音自在王如來)', 'Diệu Bảo', '8'],
+                    ['Thứ ba', 'Kim Sắc Bảo Quang Diệu Hạnh Thành Tựu Như Lai (金色寶光妙行成就如來)', 'Viên Mãn Hương Tích', '4'],
+                    ['Thứ tư', 'Vô Ưu Tối Thắng Cát Tường Như Lai (無憂最勝吉祥如來)', 'Vô Ưu', '4'],
+                    ['Thứ năm', 'Pháp Hải Lôi Âm Như Lai (法海雷音如來)', 'Pháp Tràng', '4'],
+                    ['Thứ sáu', 'Pháp Hải Thắng Tuệ Du Hý Thần Thông Như Lai (法海勝慧遊戲神通如來)', 'Thiện Trụ Bảo Hải', '4'],
+                    ['Thứ bảy', 'Dược Sư Lưu Ly Quang Như Lai (藥師琉璃光如來)', 'Tịnh Lưu Ly', '12']
+                  ]
+                }
+              },
+              { doan: 'Kinh kể tiếp: chư thiên còn nghi, Đức Thích Ca nhập định, bảy vị Như Lai từ cõi mình đến cõi Ta-bà và cùng một tiếng nói bài chú “Như Lai định lực Lưu Ly Quang”. Sách Khai Nguyên Thích Giáo Lục chép rằng vua Đường Trung Tông khi bị đày ở Phòng Lăng đã cầu nguyện Đức Dược Sư và được phúc, nên về sau cho dịch kinh này và tự làm bút thọ.\n\nTruyền thống Tây Tạng thờ bảy vị cùng Đức Thích Ca thành nhóm Tám vị Phật Dược Sư. Theo 84000, những nghi quỹ Dược Sư sớm nhất ở Tây Tạng ghi là của “Bồ Tát”, thường được hiểu là ngài Tịch Hộ (Śāntarakṣita), soạn cho vua Trisong Detsen ở thế kỷ 8. Bản Hán dịch đời Nguyên của nghi quỹ này (số 925, đề “Thiện Hộ tôn giả tạo”) thỉnh bảy vị rồi thêm “Bổn sư Thích Ca Mâu Ni Như Lai”. Về sau có nghi quỹ của Panchen Lobsang Chökyi Gyaltsen và của Đức Đạt-lai Lạt-ma thứ năm; nghi quỹ của Đức Đạt-lai Lạt-ma thứ năm được dịch ra Hán văn đời Thanh (số 927). Tên Phạn của năm trong bảy vị là tên phục nguyên từ bản Tạng, chỉ có hai tên có chứng cứ trong văn bản Phạn.' }
+            ],
+            docThem: [{ url: 'https://84000.co/translation/toh503', tieuDe: 'Bản dịch tiếng Anh kinh Bảy vị Như Lai, Toh 503 (84000)' }]
+          },
+          {
+            id: 'y-hoc-tay-tang-bhutan',
+            tieuDe: 'Dược Sư trong y học Tây Tạng và Bhutan',
+            tomTat: 'Bốn bộ mật điển y học, bộ tranh y học Lam Lưu Ly và nghi lễ cúng Dược Sư hằng tháng ở Bhutan',
+            noiDung: [
+              { doan: 'Y học truyền thống Tây Tạng (Sowa Rigpa) xem bộ Bốn bộ mật điển y học (rGyud bzhi) là lời Đức Dược Sư dạy. Chương đầu của Căn bản mật điển mở ra cảnh Đức Dược Sư ngự giữa một cung điện hóa hiện, chung quanh là rừng cây thuốc, giảng y học cho chúng đệ tử. Thế kỷ 17, nhiếp chính Desi Sangye Gyatso soạn bộ luận giải Lam Lưu Ly (Vaiḍūrya sngon po) và cho vẽ bộ tranh y học minh họa; bức thứ nhất của bộ tranh chính là cảnh này.' },
+              { anh: [{ anh: 'tranh-thanh-tanaduk', chuThich: 'Đức Dược Sư giữa thành thuốc Tanaduk, bức thứ nhất bộ tranh y học Lam Lưu Ly (bản sao)' }] },
+              { doan: 'Ở Bhutan, y học truyền thống gắn chặt với Đức Dược Sư (Sangye Menlha). Theo tài liệu của Khoa Y học Cổ truyền Bhutan (2015), khi ngài Zhabdrung Ngawang Namgyal đến Bhutan năm 1616, vị đại thần tôn giáo của ngài là Tenzing Drukda, một thầy thuốc, đã truyền dạy y học. Khoa cử hành nghi lễ cúng Dược Sư (Menlha Choga) vào ngày mồng 8 âm lịch hằng tháng, toàn thể nhân viên và học viên cùng tham dự; điện Dược Sư (Menlha Lhakhang) của khoa do Đức Je Khenpo thứ 70 an vị. Tài liệu ấy tả Đức Dược Sư thân xanh, tay phải đưa ra cầm quả a-lê-lặc (aru) “được tin là chữa mọi bệnh”, tay trái nâng bát cam lồ.' }
+            ],
+            docThem: [
+              { url: 'https://rubinmuseum.org/medicine-buddha-palace/', tieuDe: 'Tranh “Cung điện của Đức Dược Sư”, bức thứ nhất của bộ tranh y học (Bảo tàng Rubin)' },
+              { url: 'https://www.ftm.edu.bt/wp-content/uploads/docs/An%20Introduction%20to%20TM.pdf', tieuDe: 'An Introduction to Traditional Medicine Services in Bhutan (Khoa Y học Cổ truyền Bhutan, 2015)' }
+            ]
+          },
+          {
+            id: 'tuy-tong-cac-ban-kinh',
+            tieuDe: 'Tùy tòng qua các bản kinh',
+            tomTat: 'Tên hai vị Bồ Tát và mười hai Đại Tướng trong các bản Hán, Phạn; phép thắt chỉ năm màu; các cách phối con giáp',
+            noiDung: [
+              {
+                bang: {
+                  tieuDe: 'Hai vị Bồ Tát thượng thủ',
+                  cot: ['Bản kinh', 'Vị thứ nhất', 'Vị thứ hai'],
+                  hang: [
+                    ['Huyền Trang (số 450), Nghĩa Tịnh (số 451)', 'Nhật Quang Biến Chiếu (日光遍照)', 'Nguyệt Quang Biến Chiếu (月光遍照)'],
+                    ['Đạt Ma Cấp Đa (số 449)', 'Nhật Quang (日光)', 'Nguyệt Quang (月光)'],
+                    ['Kinh Quán Đảnh (số 1331)', 'Nhật Diệu (日曜)', 'Nguyệt Tịnh (月淨)'],
+                    ['Bản Phạn Gilgit', 'Sūryavairocana', 'Candravairocana']
+                  ]
+                }
+              },
+              { doan: 'Nghi quỹ Tịnh Lưu Ly Tịnh Độ Tiêu (số 929, bản chép năm 1105 ở Nhật Bản) tả Nhật Quang thân đỏ, tay trái nâng mặt trời; Nguyệt Quang thân trắng hồng, tay trái nâng vầng trăng. Nghi quỹ bố đàn đời Thanh (số 928), dịch theo truyền thống Tạng, lại tả hai vị cầm hoa sen xanh có quyển kinh, trên hoa là mặt trời hay vầng trăng non; trong mạn-đà-la Dược Sư năm mươi mốt vị của Tây Tạng, hai vị thuộc nhóm mười sáu Bồ Tát. Xin đừng nhầm hai vị với Nhật thiên, Nguyệt thiên (các vị trời hộ thế) hay Nguyệt Quang đồng tử trong kinh Nguyệt Đăng Tam-muội.\n\nMột số sách kể tiền thân của Đức Dược Sư và hai vị Bồ Tát là ba cha con thời Đức Phật Điện Quang. Truyện này chưa tìm thấy trong kinh và nghi quỹ của Hán tạng; các nguồn thứ cấp cho rằng truyện chép trong sách Giác Thiền Sao của Nhật Bản (thế kỷ 12 – 13), nên trang không thuật lại.' },
+              { anh: [{ anh: 'anh-nhat-nguyet-quang-shojoji', chuThich: 'Tượng gỗ Nhật Quang và Nguyệt Quang chùa Shōjō-ji, thế kỷ 9 (ảnh in năm 1931)' }] },
+              {
+                bang: {
+                  tieuDe: 'Mười hai Đại Tướng qua bốn bản Hán',
+                  cot: ['Vị', 'Huyền Trang (số 450)', 'Nghĩa Tịnh (số 451)', 'Đạt Ma Cấp Đa (số 449)', 'Kinh Quán Đảnh (số 1331)'],
+                  hang: [
+                    ['1. Cung Tỳ La', '宮毘羅', '宮毘羅', '宮毘羅', '金毘羅'],
+                    ['2. Phạt Chiết La', '伐折羅', '跋折羅', '跋折羅', '和耆羅'],
+                    ['3. Mê Xí La', '迷企羅', '迷企羅', '迷佉羅', '彌佉羅'],
+                    ['4. An Để La', '安底羅', '頞儞羅', '安捺羅', '安陀羅'],
+                    ['5. Át Nễ La', '頞儞羅', '末儞羅', '安怛羅', '摩尼羅'],
+                    ['6. San Để La', '珊底羅', '娑儞羅', '摩涅羅', '宋林羅'],
+                    ['7. Nhân Đạt La', '因達羅', '因陀羅', '因陀羅', '因持羅'],
+                    ['8. Ba Di La', '波夷羅', '波夷羅', '波異羅', '波耶羅'],
+                    ['9. Ma Hổ La', '摩虎羅', '薄呼羅', '摩呼羅', '摩休羅'],
+                    ['10. Chân Đạt La', '真達羅', '真達羅', '真達羅', '真陀羅'],
+                    ['11. Chiêu Đỗ La', '招杜羅', '朱杜羅', '招度羅', '照頭羅'],
+                    ['12. Tỳ Yết La', '毘羯羅', '毘羯羅', '鼻羯羅', '毘伽羅']
+                  ]
+                }
+              },
+              { doan: 'Thứ tự các vị thứ tư đến thứ sáu ở bản Nghĩa Tịnh không khớp từng vị với bản Huyền Trang; bảng xếp theo vị trí trong danh sách. Kinh Quán Đảnh gọi các vị là “mười hai thần vương”, nói nhờ nghe kinh mà các vị bỏ thân quỷ thần, được thân người.\n\nPhép “lấy chỉ năm màu thắt tên” các vị Đại Tướng có trong kinh Quán Đảnh, bản Huyền Trang và bản Nghĩa Tịnh, nhưng không có trong bản Đạt Ma Cấp Đa, bản Phạn và bản Tạng. Nghi quỹ Tiêu Tai Trừ Nạn (số 922) dạy thêm se chỉ năm màu, trì chú, thắt bốn mươi chín nút buộc cho người bệnh. Ở Việt Nam, ý này còn trong bài “Giải kết” của khóa tụng Dược Sư: “Mười hai đại tướng Dược Xoa giúp Phật tuyên dương, chỉ ngũ sắc gút tên kia, tùy nguyện đều được viên thành”.\n\nViệc phối mỗi vị với một con giáp không có trong kinh nào. Ở Nhật Bản, tượng các vị đội thú con giáp trên đầu phổ biến từ thời Kamakura; có ít nhất bốn cách phối: phổ biến ở Nhật và Việt là vị thứ nhất ứng với Hợi, ngược dần đến Tý; có cách xuôi từ Tý đến Hợi; có cách từ Dần đến Sửu, khớp với thú cưỡi trong nghi quỹ số 929 (Cung Tỳ La cưỡi hổ). Một số sách còn coi mỗi vị là thị hiện của một vị Phật, Bồ Tát theo tín ngưỡng bản địa của Nhật Bản; các bảng ấy khác nhau nên trang không nêu.' }
+            ],
+            docThem: [{ url: 'https://cbetaonline.dila.edu.tw/zh/T14n0450_p0408a24', tieuDe: 'Đọc nguyên văn đoạn mười hai Dược Xoa Đại Tướng trên CBETA' }]
+          },
+          {
+            id: 'lich-su',
+            tieuDe: 'Lịch sử tín ngưỡng Dược Sư',
+            tomTat: 'Từ bản chép Gilgit, bích họa Đôn Hoàng năm 642 đến các chùa Dược Sư ở Nhật Bản, Hàn Quốc và Tây Tạng',
+            noiDung: [
+              {
+                muc: [
+                  { ten: 'Ấn Độ và Trung Á', moTa: 'Những bản chép tay chữ Phạn ở Gilgit (thế kỷ 5 – 6) và ở Bamiyan (thế kỷ 6) cho thấy kinh lưu hành ở tây bắc Ấn Độ và Trung Á; còn có những mảnh kinh tiếng Khotan và tiếng Sogdia. Thế kỷ 8, ngài Tịch Thiên (Śāntideva) trích nhiều đoạn kinh Dược Sư trong bộ Tập Bồ Tát Học. Theo 84000, câu chú ngắn của Đức Dược Sư còn được đưa vào sách y học Āyurveda của Vāgbhaṭa (khoảng năm 600) để trì vào thuốc trước khi cho người bệnh uống.' },
+                  { ten: 'Trung Hoa', moTa: 'Đầu thế kỷ 6, ngài Tăng Hựu đã ghi kinh “thịnh hành ở đời vì có pháp tục mạng”. Hang 220 ở Mạc Cao, Đôn Hoàng có bức tranh biến tướng kinh Dược Sư trên vách bắc, vẽ bảy vị Dược Sư, Nhật Quang, Nguyệt Quang, mười hai thần tướng và tháp đèn, luân đèn bảy tầng; dưới chân tháp đèn có dòng đề năm Trinh Quán 16 (642), được xem là niên đại sớm nhất của bích họa Sơ Đường ở Đôn Hoàng. Đời Nguyên dịch nghi quỹ Dược Sư từ tiếng Tạng; đời Minh, Thanh có các bộ sám Dược Sư.' },
+                  { ten: 'Nhật Bản', moTa: 'Năm 697, Thiên hoàng Jitō dâng bộ Dược Sư tam tôn bằng đồng, nặng khoảng 20 tấn, xưa thếp vàng, ở chùa Yakushi-ji (Nara); tượng Dược Sư cao 2,55 m, nay là Quốc bảo. Chùa Shin-Yakushi-ji còn giữ bộ tượng đất mười hai thần tướng thời Nara, bộ tượng thần tướng xưa nhất còn lại ở Nhật Bản. Ở điện Tōkondō chùa Kōfuku-ji có bộ mười hai thần tướng bằng gỗ làm khoảng năm 1207, mỗi vị đội thú con giáp trên đầu.' },
+                  { ten: 'Hàn Quốc', moTa: 'Thời Tân La thống nhất và Cao Ly, tượng Dược Sư thường cầm bình thuốc. Tượng Dược Sư đứng bằng đồng thếp vàng của chùa Baengnyulsa (Gyeongju), cuối thế kỷ 8, là Quốc bảo của Hàn Quốc.' },
+                  { ten: 'Tây Tạng', moTa: 'Hai bản kinh Toh 503 và Toh 504 được dịch đầu thế kỷ 9; mục lục hoàng gia Denkarma và Phangthangma đã có các bài nguyện Dược Sư. Nghi quỹ Bảy vị, Tám vị Phật Dược Sư truyền từ ngài Tịch Hộ, cùng bộ y điển Bốn bộ mật điển, khiến Đức Dược Sư gắn liền với y học Tây Tạng.' }
+                ]
+              },
+              { anh: [
+                { anh: 'bich-hoa-quang-thang', chuThich: 'Hội Dược Sư, bích họa đời Nguyên từ chùa Quảng Thắng Hạ, nay ở Bảo tàng Metropolitan', ngang: true },
+                { anh: 'tam-ton-yakushi-ji-1910', chuThich: 'Dược Sư tam tôn chùa Yakushi-ji, Nara (ảnh in năm 1910)', ngang: true },
+                { anh: 'tuong-tan-la-dung', chuThich: 'Phật Dược Sư đứng nâng bình thuốc, tượng đồng thời Tân La, thế kỷ 8' }
+              ] }
+            ],
+            docThem: [{ url: 'https://e-dunhuang.com/cave/10.0001/0001.0001.0220', tieuDe: 'Hang 220 Mạc Cao trên trang số hóa của Viện Nghiên cứu Đôn Hoàng' }]
+          },
+          {
+            id: 'viet-nam',
+            tieuDe: 'Dược Sư ở Việt Nam',
+            tomTat: 'Kinh Dược Sư trong lễ cầu an đầu năm, nghi thức tụng, ngày vía và lời dạy của Giáo hội về dâng sao giải hạn',
+            noiDung: [
+              { doan: 'Báo Giác Ngộ viết: “Trong truyền thống Phật giáo Bắc truyền, Dược Sư là một bản kinh thường được trì tụng nhằm mục đích giải trừ tật bệnh, cầu nguyện bình an cho cá nhân, gia đình, dân tộc và xứ sở. Đặc biệt, trong những ngày đầu năm, đàn tràng Dược Sư được các chùa tổ chức với nhiều thể thức, quy mô khác nhau.”\n\nNghi thức tụng phổ thông mở đầu bằng lời đảnh lễ “Nam mô Đông phương Giáo chủ Dược Sư Lưu Ly Quang Vương Phật, Nhật Quang Biến Chiếu Bồ Tát, Nguyệt Quang Biến Chiếu Bồ Tát, Cứu Thoát Bồ Tát, Dược Sư hội thượng Phật Bồ Tát”; cuối khóa xưng “Dược Sư Phật, Dược Sư Phật, Tiêu tai diên thọ Dược Sư Phật, Tùy tâm mãn nguyện Dược Sư Phật”. Danh hiệu “Tiêu Tai Diên Thọ Dược Sư Phật” có trong bộ Tiêu Tai Diên Thọ Dược Sư Sám Pháp đời Thanh; lời dẫn của sám nói soạn ra vì người ít sức không làm nổi bốn mươi chín ngọn đèn lớn như kinh dạy, để ai cũng có thể sám hối, cúng dường ở chùa hay tại nhà.' },
+              {
+                trich: {
+                  viet: 'Nghi lễ dâng sao giải hạn không phải là nghi lễ của Phật giáo, mà là tư tưởng triết học của lão giáo đã hòa nhập với Phật giáo trong truyền thống Tam giáo đồng nguyên. Do đó, Ban Thường trực Hội đồng Trị sự Giáo hội Phật giáo Việt Nam yêu cầu Tăng Ni, nhất là chư vị lãnh đạo Giáo hội cần gương mẫu trong việc tổ chức nghi thức cầu an đầu Xuân tại các chùa bằng các pháp hội Dược Sư cầu quốc thái dân an.',
+                  nguon: 'Văn bản số 033/CV-HĐTS ngày 20/2/2019 của Ban Thường trực Hội đồng Trị sự Giáo hội Phật giáo Việt Nam'
+                }
+              },
+              { doan: 'Tại chùa Khúc Thủy, Đại lễ Cầu an – Pháp hội Dược Sư được cử hành hằng năm từ mồng 6 đến 17 tháng Giêng. Năm Nhâm Dần 2022, các ngày 15 đến 17 tháng Giêng là “Pháp hội Bhaisajya Guru – Dược Sư Phật” với khai quang Mandala Bản tôn, Đại đàn Hỏa thực và lễ quán đỉnh cộng đồng; trong thời công phu khuya, đại chúng tụng trì muôn vạn biến chân ngôn “Om hulu hulu candali matangi svaha”. Chân ngôn này có trong Dược Sư Như Lai Quán Hạnh Nghi Quỹ Pháp (Đại Chánh tạng số 923, tr. 25b), tương truyền do ngài Kim Cương Trí dịch, là chú của ấn Dược Sư Lưu Ly Quang Phật dùng khi nghinh thỉnh.\n\nTheo lịch lễ phổ biến, ngày vía Đức Phật Dược Sư là 30 tháng 9 âm lịch; giới Phật giáo Hoa ngữ gọi ngày này là ngày thánh đản của Đức Dược Sư. Kinh không nói về ngày sinh hay ngày thành đạo của Ngài; các ngày vía là lịch lễ của đời sau.' },
+              { anh: [{ anh: 'tuong-chua-long-thanh', chuThich: 'Tượng gỗ Phật Dược Sư tay nâng bình thuốc ở chùa Long Thạnh (ảnh năm 2022)' }] }
+            ],
+            docThem: [
+              { url: 'https://giacngo.vn/khao-bien-ve-kinh-duoc-su-post38425.html', tieuDe: 'Chúc Phú, “Khảo biện về kinh Dược Sư”, báo Giác Ngộ, 2017' },
+              { url: 'https://giaoduc.net.vn/gdvn-post195837.gd', tieuDe: 'Văn bản 033/CV-HĐTS về lễ cầu an đầu xuân (Giáo dục Việt Nam, 2019)' }
+            ]
+          }
+        ],
+        thanChu: {
+          noiDung: 'Nam mô bạt già phạt đế, bệ sát xã, lũ lô thích lưu ly bác lặc bà, hắc ra xà giả. Đát tha yết đa da, a ra hắc đế. Tam miệu tam bột đà da, đát điệt tha. Án, bệ sát thệ, bệ sát thệ, bệ sát xã, tam một yết đế tóa ha.',
+          duocCongKhai: true,
+          ghiChu: 'Dược Sư Quán Đảnh chân ngôn, chép theo bài “Hướng dẫn tụng Chú Dược Sư tại nhà” của chùa trên thangnghiem.vn (16/9/2020). Bài chú có trong kinh của ngài Nghĩa Tịnh (Đại Chánh tạng số 451, tr. 414b); bản Huyền Trang in trong Đại Chánh tạng không có. Dạng Phạn: Namo bhagavate bhaiṣajyaguru vaiḍūryaprabharājāya tathāgatāya arhate samyaksaṃbuddhāya tadyathā oṃ bhaiṣajye bhaiṣajye bhaiṣajya-samudgate svāhā. Chú ngắn thường tụng trong truyền thống Tạng: tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye (rāja) samudgate svāhā.'
+        }
+      },
+      ngayVia: ['ngay-via-duc-phat-duoc-su-luu-ly-thanh-dao'],
+      nghiLe: [],
+      anh: [
+        // Tranh đầu trang do người quản trị trang gửi ngày 25/11/2026 (674 x 960 px) và cho dùng công khai cùng ngày;
+        // chưa ghi được nguồn (tuCungCap: kiem-tra-ban-ton.mjs luôn nhắc bổ sung). Bản gốc: D:/Chua_Thang_Nghiem_Tu_Lieu/ban-ton/duoc-su/nguoi-dung/.
+        {
+          id: 'thangka-duong-dai',
+          loai: 'thangka',
+          src: `${ANH_DS}thangka-duong-dai.webp`,
+          srcNho: `${ANH_DS}thangka-duong-dai-640.webp`,
+          alt: 'Tranh thangka đương đại: Đức Dược Sư thân xanh lam ngồi kiết già trên tòa sen nhiều màu, tay trái nâng bình bát xanh đựng quả thuốc, tay phải buông trên gối cầm cành a-lê-lặc; sau đầu là vầng hào quang tròn màu cam; hàng trên có năm vị Phật nhỏ, hai góc dưới có hai vị tăng ngồi; nền đen với mây tím, núi tuyết, hoa lá.',
+          chuThich: 'Đức Dược Sư, tranh thangka đương đại',
+          nienDai: 'Đương đại',
+          xuatXu: 'Theo truyền thống thangka Tây Tạng',
+          noiLuuGiu: '',
+          nguon: '',
+          giayPhep: '',
+          tuCungCap: true,
+          tieuDiem: '50% 35%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'thangka-the-ky-18',
+          loai: 'thangka',
+          src: `${ANH_DS}thangka-the-ky-18.webp`,
+          srcNho: `${ANH_DS}thangka-the-ky-18-640.webp`,
+          alt: 'Đức Dược Sư thân xanh ngồi giữa vầng hào quang tròn, tay trái nâng bình bát trắng trong lòng, tay phải duỗi trên gối cầm cành quả màu đỏ; chung quanh là lầu gác, cây lá và hoa; hai góc dưới có hai vị Phật thân đỏ.',
+          chuThich: 'Đức Dược Sư, thangka Tây Tạng 1750 – 1800 (phần giữa)',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 40%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'thangka-the-ky-14',
+          loai: 'thangka',
+          src: `${ANH_DS}thangka-the-ky-14.webp`,
+          srcNho: `${ANH_DS}thangka-the-ky-14-640.webp`,
+          alt: 'Phần giữa một bức thangka: Đức Dược Sư thân xanh lam đậm, ngồi kiết già trên tòa sen nhiều màu, đắp y đỏ điểm sao vàng; tay phải duỗi trên gối cầm quả thuốc màu đỏ, tay trái đặt trong lòng; sau lưng là vầng hào quang và lưng tựa màu đỏ.',
+          chuThich: 'Đức Dược Sư, thangka Tây Tạng thế kỷ 14 (phần giữa)',
+          nienDai: 'Thế kỷ 14',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Màu và vàng trên vải bông',
+          noiLuuGiu: 'Art Institute of Chicago, số hiệu 1996.29',
+          nguon: 'https://www.artic.edu/artworks/144397',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-nhat-quang-go',
+          loai: 'tuong',
+          src: `${ANH_DS}tuong-nhat-quang-go.webp`,
+          srcNho: `${ANH_DS}tuong-nhat-quang-go-640.webp`,
+          alt: 'Tượng gỗ sẫm màu một vị Bồ Tát ngồi, búi tóc cao, gương mặt trầm tĩnh; tay phải buông trên gối, tay trái giơ lên trước ngực; nếp y mềm phủ hai chân.',
+          chuThich: 'Nhật Quang Bồ Tát, tượng gỗ Nhật Bản khoảng năm 800',
+          nienDai: 'Khoảng năm 800',
+          xuatXu: 'Nhật Bản, đầu thời Heian',
+          chatLieu: 'Gỗ thủy tùng, tạc từ một khối',
+          noiLuuGiu: 'Cleveland Museum of Art, số hiệu 1961.48',
+          nguon: 'https://clevelandart.org/art/1961.48',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-duoc-su-go',
+          loai: 'tuong',
+          src: `${ANH_DS}tuong-duoc-su-go.webp`,
+          srcNho: `${ANH_DS}tuong-duoc-su-go-640.webp`,
+          alt: 'Tượng gỗ Phật ngồi kiết già trên tòa sen nhiều tầng, tay phải giơ lên ngang vai, lòng bàn tay hướng ra trước, tay trái đặt trong lòng; còn dấu màu cũ.',
+          chuThich: 'Dược Sư Như Lai, tượng gỗ Nhật Bản thế kỷ 10 – 11',
+          nienDai: 'Thế kỷ 10 – 11',
+          xuatXu: 'Nhật Bản, thời Heian',
+          chatLieu: 'Gỗ, còn dấu màu',
+          noiLuuGiu: 'Art Institute of Chicago, số hiệu 1921.388',
+          nguon: 'https://www.artic.edu/artworks/80886',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-nguyet-quang',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}tranh-nguyet-quang.webp`,
+          srcNho: `${ANH_DS}tranh-nguyet-quang-640.webp`,
+          alt: 'Tranh vẽ một vị Bồ Tát ngồi trên tòa sen, đội mũ báu, sau đầu có vầng hào quang tròn; bên dưới là hoa sen đỡ vầng trăng khuyết; hai bên có chữ Hán và chữ Phạn.',
+          chuThich: 'Nguyệt Quang Bồ Tát, trang tập họa mạn-đà-la Nhật Bản giữa thế kỷ 12',
+          nienDai: 'Giữa thế kỷ 12',
+          xuatXu: 'Nhật Bản, thời Heian; tương truyền của Takuma Tametō',
+          chatLieu: 'Mực, màu và vàng trên giấy',
+          noiLuuGiu: 'The Metropolitan Museum of Art, số hiệu 1975.268.8',
+          nguon: 'https://www.metmuseum.org/art/collection/search/45618',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 35%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-hoi-chung-kamakura',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}tranh-hoi-chung-kamakura.webp`,
+          srcNho: `${ANH_DS}tranh-hoi-chung-kamakura-640.webp`,
+          alt: 'Tranh lụa màu sẫm: Đức Phật ngồi trên tòa cao, tay phải giơ lên; hai bên tòa có hai vị Bồ Tát nhỏ, một vị nâng vầng tròn trắng, một vị nâng vầng tròn đỏ; phía dưới và hai bên là các vị thần tướng mặc giáp; hai góc trên có bảng chữ Hán.',
+          chuThich: 'Đức Dược Sư và mười hai thần tướng, tranh lụa Nhật Bản thế kỷ 13',
+          nienDai: 'Thế kỷ 13',
+          xuatXu: 'Nhật Bản, thời Kamakura',
+          chatLieu: 'Mực, màu, vàng và bạc trên lụa',
+          noiLuuGiu: 'Cleveland Museum of Art, số hiệu 1938.422',
+          nguon: 'https://clevelandart.org/art/1938.422',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tam-ton-tan-la',
+          loai: 'tuong',
+          src: `${ANH_DS}tam-ton-tan-la.webp`,
+          srcNho: `${ANH_DS}tam-ton-tan-la-640.webp`,
+          alt: 'Tấm đồng dát vàng chạm nổi: một vị Phật ngồi trên tòa sen dưới vòm mây cuộn, hai bên là hai vị Bồ Tát đứng.',
+          chuThich: 'Dược Sư tam tôn, tấm đồng dát vàng thời Tân La thống nhất',
+          nienDai: '676 – 935',
+          xuatXu: 'Hàn Quốc, Tân La thống nhất',
+          chatLieu: 'Đồng chạm nổi, dát vàng; cao 11,5 cm',
+          noiLuuGiu: 'Cleveland Museum of Art, số hiệu 1987.59',
+          nguon: 'https://clevelandart.org/art/1987.59',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 40%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-tam-ton-edo',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}tranh-tam-ton-edo.webp`,
+          srcNho: `${ANH_DS}tranh-tam-ton-edo-640.webp`,
+          alt: 'Tranh lụa màu nhạt: Đức Phật ngồi trên tòa sen cao, sau lưng có vầng hào quang, phía trên là lọng; hai vị Bồ Tát đứng hai bên dưới tòa.',
+          chuThich: 'Dược Sư tam tôn, tranh Nhật Bản thế kỷ 17 – 18',
+          nienDai: 'Thế kỷ 17 – 18',
+          xuatXu: 'Nhật Bản, thời Edo',
+          chatLieu: 'Mực, màu, kim loại và vàng cắt sợi trên lụa',
+          noiLuuGiu: 'The Metropolitan Museum of Art, số hiệu 2021.396.3',
+          nguon: 'https://www.metmuseum.org/art/collection/search/853239',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-tay-tang-the-ky-14',
+          loai: 'tuong',
+          src: `${ANH_DS}tuong-tay-tang-the-ky-14.webp`,
+          srcNho: `${ANH_DS}tuong-tay-tang-the-ky-14-640.webp`,
+          alt: 'Tượng đồng mạ vàng Phật Dược Sư ngồi kiết già, tóc xanh, tay phải buông trên gối, tay trái đặt trong lòng; đắp y vắt vai trái.',
+          chuThich: 'Phật Dược Sư, tượng đồng mạ vàng Tây Tạng thế kỷ 14',
+          nienDai: 'Thế kỷ 14',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Đồng mạ vàng',
+          noiLuuGiu: 'Berkeley Art Museum and Pacific Film Archive; ảnh Daderot',
+          nguon: 'https://commons.wikimedia.org/wiki/File:Bhaishajyaguru_or_Medicine_Buddha,_Tibet,_14th_century,_gilt_bronze_-_Berkeley_Art_Museum_and_Pacific_Film_Archive_-_DSC04032.JPG',
+          giayPhep: 'Phạm vi công cộng (ảnh CC0)',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-tan-la-dung',
+          loai: 'tuong',
+          src: `${ANH_DS}tuong-tan-la-dung.webp`,
+          srcNho: `${ANH_DS}tuong-tan-la-dung-640.webp`,
+          alt: 'Tượng đồng mạ vàng Phật Dược Sư đứng, tay trái nâng bình thuốc trước bụng, y phủ hai vai rủ nhiều nếp; nền xám.',
+          chuThich: 'Phật Dược Sư đứng, tượng đồng mạ vàng thời Tân La thống nhất (Bảo vật số 328)',
+          nienDai: 'Thế kỷ 8',
+          xuatXu: 'Hàn Quốc, Tân La thống nhất',
+          chatLieu: 'Đồng mạ vàng',
+          noiLuuGiu: 'Bảo tàng Quốc gia Hàn Quốc, Bảo vật số 328',
+          nguon: 'https://commons.wikimedia.org/wiki/File:금동약사불입상.jpg',
+          giayPhep: 'Giấy phép KOGL loại 1 (ghi nguồn: Bảo tàng Quốc gia Hàn Quốc)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-nara-the-ky-8',
+          loai: 'tuong',
+          src: `${ANH_DS}tuong-nara-the-ky-8.webp`,
+          srcNho: `${ANH_DS}tuong-nara-the-ky-8-640.webp`,
+          alt: 'Tượng Phật Dược Sư ngồi kiết già trên bệ phủ y, tay phải giơ lên, tay trái đặt trên gối; còn vết thếp vàng; nền tối.',
+          chuThich: 'Dược Sư Như Lai ngồi, tượng sơn khô lõi gỗ thếp vàng thời Nara',
+          nienDai: 'Thế kỷ 8',
+          xuatXu: 'Nhật Bản, thời Nara',
+          chatLieu: 'Sơn khô lõi gỗ, thếp vàng',
+          noiLuuGiu: 'Bảo tàng Quốc gia Tokyo; ảnh Daderot',
+          nguon: 'https://commons.wikimedia.org/wiki/File:Seated_Yakushi_Nyorai_(Bhaisajyaguru),_Nara_period,_8th_century,_wood-core_lacquer_with_gold_leaf_-_Tokyo_National_Museum_-_DSC05091.JPG',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-tam-ton-hoeamsa',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}tranh-tam-ton-hoeamsa.webp`,
+          srcNho: `${ANH_DS}tranh-tam-ton-hoeamsa-640.webp`,
+          alt: 'Tranh vẽ kim tuyến vàng trên nền lụa đỏ: Đức Phật Dược Sư ngồi trên tòa cao, hai vị Bồ Tát đứng hai bên dưới tòa.',
+          chuThich: 'Dược Sư tam tôn chùa Hoeamsa, tranh Triều Tiên năm 1565 (Bảo vật số 2012)',
+          nienDai: '1565',
+          xuatXu: 'Hàn Quốc, nhà Triều Tiên; do Văn Định Vương hậu đặt vẽ',
+          chatLieu: 'Vàng trên lụa đỏ',
+          noiLuuGiu: 'Bảo tàng Quốc gia Hàn Quốc, Bảo vật số 2012',
+          nguon: 'https://commons.wikimedia.org/wiki/File:회암사_명_약사여래삼존도.jpg',
+          giayPhep: 'Giấy phép KOGL loại 1 (ghi nguồn: Cục Di sản văn hóa Hàn Quốc)',
+          tieuDiem: '50% 25%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'bich-hoa-mac-cao-322',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}bich-hoa-mac-cao-322.webp`,
+          srcNho: `${ANH_DS}bich-hoa-mac-cao-322-640.webp`,
+          alt: 'Bích họa: Đức Phật đứng giữa, đắp y đỏ, hai vị Bồ Tát đội mũ báu đứng hai bên; phía trên là lọng và tràng phan.',
+          chuThich: 'Đức Dược Sư và hai vị Bồ Tát, bích họa hang 322 Mạc Cao, Đôn Hoàng, Sơ Đường',
+          nienDai: '618 – 649',
+          xuatXu: 'Trung Hoa, Sơ Đường',
+          chatLieu: 'Bích họa',
+          noiLuuGiu: 'Hang 322, Mạc Cao, Đôn Hoàng',
+          nguon: 'https://commons.wikimedia.org/wiki/File:Bhaisajyaguru_mural_from_Mogao_Cave_322,_Dunhuang.jpg',
+          giayPhep: 'Phạm vi công cộng (PD-Art)',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'anh-nhat-nguyet-quang-shojoji',
+          loai: 'tuong',
+          src: `${ANH_DS}anh-nhat-nguyet-quang-shojoji.webp`,
+          srcNho: `${ANH_DS}anh-nhat-nguyet-quang-shojoji-640.webp`,
+          alt: 'Ảnh đen trắng hai tượng Bồ Tát đứng trên tòa sen, búi tóc cao, thân hơi nghiêng, y rủ nhiều nếp.',
+          chuThich: 'Nhật Quang và Nguyệt Quang Bồ Tát chùa Shōjō-ji (Fukushima), ảnh in năm 1931',
+          nienDai: 'Tượng thế kỷ 9; ảnh in năm 1931',
+          xuatXu: 'Nhật Bản, đầu thời Heian',
+          chatLieu: 'Gỗ',
+          noiLuuGiu: 'Chùa Shōjō-ji, Yugawa, Fukushima',
+          nguon: 'https://commons.wikimedia.org/wiki/File:Statues_of_nikko_bosatsu_and_gakko_bosatsu_of_Shojo-ji,_Fukushima.jpg',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-dai-ly-muoi-hai-nguyen',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}tranh-dai-ly-muoi-hai-nguyen.webp`,
+          srcNho: `${ANH_DS}tranh-dai-ly-muoi-hai-nguyen-640.webp`,
+          alt: 'Bốn trang cuộn tranh: nhiều ô tranh nhỏ vẽ cảnh người và Phật giữa cây cỏ, xen các ô chữ Hán chép từng đại nguyện.',
+          chuThich: 'Đức Dược Sư và mười hai đại nguyện, tờ 73 – 76 cuộn tranh Phật của Trương Thắng Ôn, nước Đại Lý',
+          nienDai: 'Khoảng 1172 – 1176',
+          xuatXu: 'Nước Đại Lý (Vân Nam)',
+          chatLieu: 'Màu và vàng trên giấy',
+          noiLuuGiu: 'Bảo tàng Cố Cung Quốc gia, Đài Bắc',
+          nguon: 'https://commons.wikimedia.org/wiki/File:大理國描工張勝溫畫梵像-第073-076開-药师琉璃光佛其十二大愿.png',
+          giayPhep: 'Phạm vi công cộng (PD-Art)',
+          tieuDiem: '50% 50%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'bich-hoa-quang-thang',
+          loai: 'tranh-dong-a',
+          src: `${ANH_DS}bich-hoa-quang-thang.webp`,
+          srcNho: `${ANH_DS}bich-hoa-quang-thang-640.webp`,
+          alt: 'Bức bích họa lớn treo trong phòng trưng bày: Đức Phật ngồi giữa, hai vị Bồ Tát ngồi hai bên, chung quanh là đông đảo Bồ Tát và thần tướng.',
+          chuThich: 'Hội Dược Sư, bích họa từ chùa Quảng Thắng Hạ (Sơn Tây), đời Nguyên',
+          nienDai: 'Khoảng 1319',
+          xuatXu: 'Trung Hoa, đời Nguyên',
+          chatLieu: 'Màu trên nền đất trộn rơm',
+          noiLuuGiu: 'The Metropolitan Museum of Art, số hiệu 65.29.2',
+          nguon: 'https://www.metmuseum.org/art/collection/search/42716',
+          giayPhep: 'Phạm vi công cộng (CC0)',
+          tieuDiem: '50% 50%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tam-ton-yakushi-ji-1910',
+          loai: 'tuong',
+          src: `${ANH_DS}tam-ton-yakushi-ji-1910.webp`,
+          srcNho: `${ANH_DS}tam-ton-yakushi-ji-1910-640.webp`,
+          alt: 'Ảnh đen trắng bộ ba tượng đồng: Đức Phật ngồi giữa, tay phải giơ lên, hai vị Bồ Tát đứng hai bên, sau lưng có quang bối lớn.',
+          chuThich: 'Dược Sư tam tôn ở Kim Đường chùa Yakushi-ji (Nara), ảnh in năm 1910',
+          nienDai: 'Tượng cuối thế kỷ 7 – đầu thế kỷ 8; ảnh in năm 1910',
+          xuatXu: 'Nhật Bản',
+          chatLieu: 'Đồng',
+          noiLuuGiu: 'Chùa Yakushi-ji, Nara (Quốc bảo)',
+          nguon: 'https://commons.wikimedia.org/wiki/File:『Japanese_Temples_and_Their_Treasures』《薬師如来および両脇侍（薬師三尊像）》8世紀、奈良時代、薬師寺（金堂所在）、奈良.jpg',
+          giayPhep: 'Phạm vi công cộng (ảnh in năm 1910)',
+          tieuDiem: '50% 40%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tranh-thanh-tanaduk',
+          loai: 'thangka',
+          src: `${ANH_DS}tranh-thanh-tanaduk.webp`,
+          srcNho: `${ANH_DS}tranh-thanh-tanaduk-640.webp`,
+          alt: 'Tranh y học Tây Tạng: Đức Dược Sư thân xanh ngồi giữa cung điện vuông nhiều lớp tường, chung quanh là vườn cây thuốc và các vị thánh, trên cùng là hàng chư Phật, dưới có dòng chữ Tạng.',
+          chuThich: 'Đức Dược Sư ở thành thuốc Tanaduk, bức thứ nhất bộ tranh y học Lam Lưu Ly',
+          nienDai: 'Bộ tranh 1687 – 1703 (bản sao)',
+          xuatXu: 'Tây Tạng, do nhiếp chính Desi Sangye Gyatso cho vẽ',
+          chatLieu: 'Màu trên vải (ảnh chụp bản sao)',
+          noiLuuGiu: 'Bộ tranh y học Lhasa',
+          nguon: 'https://commons.wikimedia.org/wiki/File:The_Blue_Beryl-Medicine_Buddha.jpg',
+          giayPhep: 'Phạm vi công cộng (PD-Art)',
+          tieuDiem: '50% 50%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'tuong-chua-long-thanh',
+          loai: 'minh-hoa',
+          src: `${ANH_DS}tuong-chua-long-thanh.webp`,
+          srcNho: `${ANH_DS}tuong-chua-long-thanh-640.webp`,
+          alt: 'Tượng gỗ Phật Dược Sư sơn đỏ viền vàng, tay phải giơ lên trước ngực, tay trái nâng bình thuốc; sau lưng là khám thờ chạm rồng.',
+          chuThich: 'Tượng gỗ Phật Dược Sư ở chùa Long Thạnh, năm 2022',
+          nienDai: 'Ảnh năm 2022',
+          xuatXu: 'Việt Nam',
+          chatLieu: 'Gỗ sơn',
+          noiLuuGiu: 'Chùa Long Thạnh; ảnh Phương Huy',
+          nguon: 'https://commons.wikimedia.org/wiki/File:Chùa_Long_Thạnh_năm_2022_(tượng_gỗ_Phật_Dược_sư)_(1).jpg',
+          giayPhep: 'CC BY-SA 4.0, ảnh của Phương Huy',
+          tieuDiem: '50% 30%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-01',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-01.webp`,
+          srcNho: `${ANH_DS}dai-tuong-01-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân vàng, tay phải đưa lên trước ngực, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Cung Tỳ La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-02',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-02.webp`,
+          srcNho: `${ANH_DS}dai-tuong-02-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân đỏ, tay phải giơ cao cầm kiếm, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Phạt Chiết La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-03',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-03.webp`,
+          srcNho: `${ANH_DS}dai-tuong-03-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân vàng, tay phải cầm gậy, tay trái nâng con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Mê Xí La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-04',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-04.webp`,
+          srcNho: `${ANH_DS}dai-tuong-04-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân xanh lam nhạt, tay phải cầm gậy dài, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'An Để La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-05',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-05.webp`,
+          srcNho: `${ANH_DS}dai-tuong-05-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân đỏ, tay phải cầm cây đinh ba, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Át Nễ La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-06',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-06.webp`,
+          srcNho: `${ANH_DS}dai-tuong-06-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân màu khói, tay phải cầm kiếm, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'San Để La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-07',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-07.webp`,
+          srcNho: `${ANH_DS}dai-tuong-07-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân đỏ, tay phải cầm cây gậy đỏ, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Nhân Đạt La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-08',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-08.webp`,
+          srcNho: `${ANH_DS}dai-tuong-08-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân vàng, tay phải cầm gậy, tay trái nâng con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Ba Di La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-09',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-09.webp`,
+          srcNho: `${ANH_DS}dai-tuong-09-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân vàng hồng, tay phải cầm búa, tay trái nâng con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Ma Hổ La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-10',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-10.webp`,
+          srcNho: `${ANH_DS}dai-tuong-10-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân vàng, tay phải giơ dây quyến sách, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Chân Đạt La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-11',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-11.webp`,
+          srcNho: `${ANH_DS}dai-tuong-11-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân xanh lam, tay phải cầm gậy, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Chiêu Đỗ La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        },
+        {
+          id: 'dai-tuong-12',
+          loai: 'thangka',
+          nhomRieng: 'dai-tuong',
+          src: `${ANH_DS}dai-tuong-12.webp`,
+          srcNho: `${ANH_DS}dai-tuong-12-640.webp`,
+          alt: 'Chi tiết thangka: vị thần tướng thân đỏ, tay phải giơ bánh xe, tay trái ôm con chồn, đội mũ báu, ngồi trong vầng hào quang tròn.',
+          chuThich: 'Tỳ Yết La Đại Tướng, chi tiết thangka Tây Tạng 1750 – 1800',
+          nienDai: '1750 – 1800',
+          xuatXu: 'Tây Tạng',
+          chatLieu: 'Mực và màu trên vải',
+          noiLuuGiu: 'Newfields (Bảo tàng Nghệ thuật Indianapolis), số hiệu 2016.364, chi tiết',
+          nguon: 'https://collections.discovernewfields.org/art/artwork/32014',
+          giayPhep: 'Phạm vi công cộng',
+          tieuDiem: '50% 32%',
+          quyenDung: 'duoc-phep',
+          daXacNhan: true
+        }
+      ],
+      lienKetNgoai: [
+        { loai: 'bai', tieuDe: 'Thông báo Đại lễ Cầu an – Pháp hội Dược Sư năm Nhâm Dần', url: 'https://thangnghiem.vn/tin-tuc/thong-bao-dai-le-cau-an-phap-hoi-duoc-su-nam-nham-dan-2022-7klj', nam: 2022 },
+        { loai: 'bai', tieuDe: 'Hướng dẫn tụng Chú Dược Sư tại nhà', url: 'https://thangnghiem.vn/tin-tuc/huong-dan-tung-chu-duoc-su-tai-nha-jou8', nam: 2020 }
+      ],
+      nguonThamKhao: [
+        { ten: 'Kinh Dược Sư Lưu Ly Quang Như Lai Bổn Nguyện Công Đức, ngài Huyền Trang dịch (Đại Chánh tạng số 450), CBETA', url: 'https://cbetaonline.dila.edu.tw/zh/T0450', ghiChu: 'Mười hai đại nguyện (tr. 405a – b), cõi Tịnh Lưu Ly (tr. 405a – c), đèn phan tục mạng (tr. 407c), chín thứ chết oan (tr. 407c – 408a), mười hai Dược Xoa Đại Tướng (tr. 408a – b).' },
+        { ten: 'Kinh Dược Sư Lưu Ly Quang Thất Phật Bổn Nguyện Công Đức, ngài Nghĩa Tịnh dịch (Đại Chánh tạng số 451), CBETA', url: 'https://cbetaonline.dila.edu.tw/zh/T0451', ghiChu: 'Bảy vị Phật Dược Sư, bài chú Dược Sư (tr. 414b).' },
+        { ten: 'Phật Thuyết Dược Sư Như Lai Bổn Nguyện kinh, ngài Đạt Ma Cấp Đa dịch (Đại Chánh tạng số 449), CBETA', url: 'https://cbetaonline.dila.edu.tw/zh/T0449' },
+        { ten: 'Phật Thuyết Quán Đảnh kinh, quyển 12 (Đại Chánh tạng số 1331), CBETA', url: 'https://cbetaonline.dila.edu.tw/zh/T1331', ghiChu: 'Tên Nhật Diệu, Nguyệt Tịnh; câu “thứ bổ Phật xứ”; tám vị Bồ Tát; mười hai thần vương.' },
+        { ten: 'Các nghi quỹ Dược Sư trong Đại Chánh tạng, tập 19 (số 922 – 929), CBETA', url: 'https://cbetaonline.dila.edu.tw/zh/T0923', ghiChu: 'Hình tướng Đông Á (số 924A), chân ngôn Om hulu hulu (số 923, tr. 25b), nghi quỹ Tám vị (số 925), mạn-đà-la và mười hai Đại Tướng theo truyền thống Tạng (số 926, 928), thú cưỡi (số 929).' },
+        { ten: 'Tăng Hựu, Xuất Tam Tạng Ký Tập (Đại Chánh tạng số 2145); Trí Thăng, Khai Nguyên Thích Giáo Lục (số 2154)', url: 'https://cbetaonline.dila.edu.tw/zh/T2145', ghiChu: 'Tranh luận về kinh Quán Đảnh quyển 12; niên đại các bản dịch.' },
+        { ten: 'Bhaiṣajyaguruvaiḍūryaprabharāja-sūtra, bản Phạn Gilgit (ấn bản P. L. Vaidya, 1961), Digital Sanskrit Buddhist Canon', url: 'https://dsbcproject.org/canon-text/content/36/283' },
+        { ten: '84000, bản dịch Toh 503, Toh 504 và Toh 505a', url: 'https://84000.co/translation/toh504', ghiChu: 'Lời dẫn về lịch sử kinh ở Ấn Độ, Tây Tạng; nghĩa của vaiḍūrya; nghi quỹ của ngài Tịch Hộ.' },
+        { ten: 'Himalayan Art Resources: Medicine Buddha; mạn-đà-la Dược Sư (mục 58141); Mười hai Đại Tướng Dạ-xoa (set 2701)', url: 'https://www.himalayanart.org/news/post.cfm?postID=249', ghiChu: 'Hình tướng Tây Tạng, nhóm Tám vị Phật Dược Sư, mạn-đà-la năm mươi mốt vị.' },
+        { ten: 'Bảo tàng Rubin, “Medicine Buddha Palace”', url: 'https://rubinmuseum.org/medicine-buddha-palace/' },
+        { ten: 'Dorji Wangchuk, An Introduction to Traditional Medicine Services in Bhutan, Khoa Y học Cổ truyền Bhutan, 2015', url: 'https://www.ftm.edu.bt/wp-content/uploads/docs/An%20Introduction%20to%20TM.pdf', ghiChu: 'Menlha Choga ngày mồng 8 hằng tháng; điện Menlha do Đức Je Khenpo thứ 70 an vị; hình tướng Sangye Menlha.' },
+        { ten: 'JAANUS (Từ điển thuật ngữ mỹ thuật và kiến trúc Nhật Bản): Nikkō Gakkō; Juuni shinshou', url: 'https://aisf.or.jp/~jaanus/deta/j/juunishinshou.htm' },
+        { ten: 'Cục Du lịch Nhật Bản, cơ sở dữ liệu thuyết minh đa ngữ: Yakushi-ji, Kōfuku-ji', url: 'https://www.mlit.go.jp/tagengo-db/common/001553288.pdf' },
+        { ten: 'Viện Nghiên cứu Đôn Hoàng, e-Dunhuang: hang Mạc Cao 220', url: 'https://e-dunhuang.com/cave/10.0001/0001.0001.0220' },
+        { ten: 'HT. Thích Huyền Dung dịch, Kinh Dược Sư Lưu Ly Quang Như Lai Bổn Nguyện Công Đức (nghi thức tụng)', url: 'https://cdn.niemphat.vn/wp-content/uploads/2013/11/kinhduocsu-thichtrithoat.pdf', ghiChu: 'Lời Việt của mười hai đại nguyện, đèn phan tục mạng, chín thứ chết oan; tên tám vị Bồ Tát và mười hai Đại Tướng theo bản tụng.' },
+        { ten: 'Chúc Phú, “Khảo biện về kinh Dược Sư”, báo Giác Ngộ, 02/03/2017', url: 'https://giacngo.vn/khao-bien-ve-kinh-duoc-su-post38425.html' },
+        { ten: 'Ban Thường trực Hội đồng Trị sự GHPGVN, văn bản 033/CV-HĐTS ngày 20/2/2019', url: 'https://giaoduc.net.vn/gdvn-post195837.gd' },
+        { ten: 'Chùa Thắng Nghiêm, “Hướng dẫn tụng Chú Dược Sư tại nhà” (2020) và thông báo Pháp hội Dược Sư năm Nhâm Dần (2022)', url: 'https://thangnghiem.vn/tin-tuc/huong-dan-tung-chu-duoc-su-tai-nha-jou8' }
       ]
     }
   ];
