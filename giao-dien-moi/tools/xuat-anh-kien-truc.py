@@ -30,8 +30,10 @@ def mo(ma, tranh_gpt):
             return Image.open(duong).convert("RGB"), True
     return Image.open(tranh_gpt).convert("RGB"), False
 
-KHU = ["tam-quan", "quan-am-cac", "dia-tang-cac", "tay-duong", "dong-duong", "nha-tho-mau", "lau-kinh-luan",
-       "van-thu-vien", "di-lac-vien", "tang-xa", "giang-duong", "phap-duong", "gia-son", "cong-phu"]
+# 29/11/2026: Tam quan, Giảng đường, Giả sơn và hai biểu tượng Tứ đại Thiên vương, Lá bồ đề đã có ảnh chụp
+# (người dùng gửi), xuất bằng tools/xuat-anh-kien-truc-chi-tiet.py; công cụ này không tạo lại tranh của các mục ấy.
+KHU = ["quan-am-cac", "dia-tang-cac", "tay-duong", "dong-duong", "nha-tho-mau", "lau-kinh-luan",
+       "van-thu-vien", "di-lac-vien", "tang-xa", "phap-duong", "cong-phu"]
 
 
 def luu(im, ten, rongs, lam_net=False):
@@ -63,11 +65,11 @@ def main():
         luu(im, f"kien-truc-khu-{k}", [1200, 640], lam_net=that)
     # Nhà tượng: ảnh 116 (Facebook Thắng Nghiêm Quốc Tự)
     luu(Image.open(f"{MOI}/facebook-thangnghiemquoctu/116.jpg").convert("RGB"), "kien-truc-khu-nha-tuong", [1600, 800], lam_net=True)
-    # Biểu tượng: hai tranh hàng ngang (Ngũ trí Như Lai, Tứ đại Thiên vương) cắt theo nội dung, còn lại vuông
-    for k in ["ngu-tri", "thien-vuong"]:
+    # Biểu tượng: tranh hàng ngang (Ngũ trí Như Lai) cắt theo nội dung, còn lại vuông
+    for k in ["ngu-tri"]:
         im, that = mo(f"bt-{k}", f"{GEN}/gpt-{k}.png")
         luu(im if that else cat_theo_noi_dung(im), f"kien-truc-bt-{k}", [1200, 720], lam_net=that)
-    for k in ["bat-bao", "la-bo-de"]:
+    for k in ["bat-bao"]:
         im, that = mo(f"bt-{k}", f"{GEN}/gpt-{k}.png")
         luu(vuong(im), f"kien-truc-bt-{k}", [800, 480], lam_net=that)
     # Pháp khí

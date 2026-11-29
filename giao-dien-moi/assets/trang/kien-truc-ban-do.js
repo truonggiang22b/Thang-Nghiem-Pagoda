@@ -39,7 +39,12 @@
           { href: 'https://en.wikipedia.org/wiki/Tam_quan', text: 'Wikipedia (tiếng Anh): Tam quan' },
           { href: 'https://vi.wikipedia.org/wiki/%C4%90%C3%A1_ong', text: 'Wikipedia: Đá ong' }
         ],
-        anh: tranh('tam-quan', 'cổng Tam quan hai tầng mái cong viền vàng giữa bức tường bao, bậc đá dẫn tới ba lối cửa gỗ.'),
+        anh: {
+          src: `${A}kien-truc-anh-tam-quan-1080.webp`,
+          srcset: `${A}kien-truc-anh-tam-quan-640.webp 640w, ${A}kien-truc-anh-tam-quan-1080.webp 1080w`,
+          w: 1080, h: 720, tranh: false,
+          alt: 'Cổng Tam quan nhìn chính diện: cánh cửa lớn ở giữa uốn vòm, hai cửa nhỏ hai bên, cửa gỗ sơn son chạm rồng thếp vàng, khung cửa viền hoa văn vàng, tường đá ong.'
+        },
         hinh: [[[775, 718], [895, 718], [905, 770], [950, 800], [965, 880], [945, 935], [715, 935], [700, 880], [712, 800], [765, 770]]],
         diem: [[835, 805]]
       },
@@ -179,7 +184,12 @@
         so: 14, id: 'giang-duong', ten: 'Giảng đường',
         congNang: 'Nơi giảng dạy và học tập Phật pháp',
         moTa: ['Tòa nhà ba tầng có hành lang gỗ chạy quanh mỗi tầng, nằm phía sau Lầu Ngũ Trí Kinh Luân.'],
-        anh: tranh('giang-duong', 'tòa nhà ba tầng dài, hành lang lan can gỗ quanh mỗi tầng, nhiều lớp mái ngói cong viền vàng.'),
+        anh: {
+          src: `${A}kien-truc-anh-giang-duong-1200.webp`,
+          srcset: `${A}kien-truc-anh-giang-duong-640.webp 640w, ${A}kien-truc-anh-giang-duong-1200.webp 1200w, ${A}kien-truc-anh-giang-duong-1440.webp 1440w`,
+          w: 1440, h: 960, tranh: false,
+          alt: 'Mặt tòa Giảng đường: các tầng hành lang chạy dài, lan can sơn vàng đỏ, diềm gỗ chạm và mái ngói đỏ giữa mỗi tầng; góc phải là lan can đá xanh.'
+        },
         hinh: [[[445, 100], [595, 100], [612, 150], [600, 272], [515, 272], [505, 215], [425, 210], [420, 160]]],
         diem: [[515, 165]]
       },
@@ -209,7 +219,12 @@
       {
         so: 17, id: 'gia-son', ten: 'Giả sơn',
         moTa: ['Ngọn núi đá giả sơn ở góc đông khuôn viên: những khối đá vôi xám xếp thành núi nhỏ, xen cây thế, dương xỉ và rêu.'],
-        anh: tranh('gia-son', 'núi đá giả sơn bằng đá vôi xám lởm chởm, cây thế và dương xỉ mọc xen, bên lối đi lát đá.'),
+        anh: {
+          src: `${A}kien-truc-anh-gia-son-1200.webp`,
+          srcset: `${A}kien-truc-anh-gia-son-640.webp 640w, ${A}kien-truc-anh-gia-son-1200.webp 1200w, ${A}kien-truc-anh-gia-son-1440.webp 1440w`,
+          w: 1440, h: 960, tranh: false,
+          alt: 'Non bộ đá xám xen cây thế; phía sau là bức tường đá ong đắp nổi cánh tay khoác áo vàng nâng bánh xe pháp, quanh là mây ngũ sắc.'
+        },
         hinh: [[[1160, 615], [1195, 610], [1240, 640], [1265, 700], [1270, 760], [1230, 775], [1170, 770], [1150, 720], [1135, 660]]],
         diem: [[1200, 690]]
       },

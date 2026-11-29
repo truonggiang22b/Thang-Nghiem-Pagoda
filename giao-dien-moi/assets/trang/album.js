@@ -2,6 +2,8 @@
   Thư viện ảnh – giao diện mới: lưới ảnh và hộp xem ảnh lớn.
   - Trang album (album.html?album=<id>): dựng đầu trang, lưới ảnh và hộp xem ảnh từ thu-vien-data.js.
   - Lưới ảnh [data-album-grid="<id>"] đặt trong trang khác (vd. Không gian kiến trúc).
+  - Bộ ảnh viết sẵn trong trang [data-hop-anh="<tên bộ>"]: mỗi ảnh là <a data-xem href="<ảnh lớn>"><img …></a>,
+    lời chú là <figcaption> cùng <figure>; bấm thì mở cùng hộp xem ảnh lớn (không có JS thì liên kết mở ảnh lớn).
   Dùng lại dữ liệu và logic của bản cũ (thu-vien-data.js, thu-vien-core.js; ngày âm lịch và dịp Phật sự
   nếu trang có nạp lunar-calendar.js, phap-hoi-chua-data.js).
 
@@ -119,6 +121,14 @@
 
   /* ---------- Hộp xem ảnh lớn (một hộp cho cả trang) ---------- */
 
+  // Hộp xem nhận một "bộ ảnh": { ten, soAnh, anh(i) → { nho, lon, goc, w, h, moTa }, alt(i) }.
+  const boTuAlbum = (album) => ({
+    ten: album.ten,
+    soAnh: album.anh.length,
+    anh: (i) => core.image(album, i),
+    alt: (i) => core.altText(album, i)
+  });
+
   let box = null;
 
   function buildLightbox() {
@@ -155,7 +165,7 @@
       index: field('index'), total: field('total'), title: field('title'),
       caption: field('caption'), credit: field('credit')
     };
-    const state = { album: null, index: 0, opener: null };
+    const state = { bo: null, index: 0, opener: null };
 
     // Bề rộng ảnh sẽ chiếm trong hộp, để chọn bản đủ nét: bản 1600 px, hoặc bản gốc 2048 px khi màn hình cần.
     const frameWidth = (img) => {
@@ -165,20 +175,20 @@
     };
     const source = (img) => core.sharpSource(img, frameWidth(img), window.devicePixelRatio || 1);
     const preload = (i) => {
-      const total = state.album.anh.length;
-      new Image().src = source(core.image(state.album, (i + total) % total));
+      const total = state.bo.soAnh;
+      new Image().src = source(state.bo.anh((i + total) % total));
     };
 
     // Hiện ngay ảnh nhỏ (đã có trong bộ nhớ đệm), rồi thay bằng ảnh lớn khi tải xong.
     function show(next, direction) {
-      const album = state.album;
-      const total = album.anh.length;
+      const bo = state.bo;
+      const total = bo.soAnh;
       state.index = (next + total) % total;
       const current = state.index;
-      const img = core.image(album, current);
+      const img = bo.anh(current);
       const src = source(img);
       els.image.src = img.nho;
-      els.image.alt = core.altText(album, current);
+      els.image.alt = bo.alt(current);
       els.image.width = img.w;
       els.image.height = img.h;
       dialog.classList.add('is-loading');
@@ -192,7 +202,7 @@
       big.src = src;
       els.index.textContent = String(current + 1);
       els.total.textContent = ` / ${total}`;
-      els.caption.textContent = img.moTa || album.ten;
+      els.caption.textContent = img.moTa || bo.ten;
       if (direction && !reduceMotion && els.image.animate) {
         els.image.animate(
           [{ opacity: 0, transform: `translateX(${direction * 28}px)` }, { opacity: 1, transform: 'none' }],
@@ -203,11 +213,11 @@
       preload(current - 1);
     }
 
-    function open(album, index, opener) {
-      state.album = album;
+    function open(bo, index, opener) {
+      state.bo = bo;
       state.opener = opener || null;
-      els.title.textContent = album.ten;
-      const credit = creditText(album);
+      els.title.textContent = bo.ten;
+      const credit = creditText();
       els.credit.textContent = credit;
       els.credit.hidden = !credit;
       document.documentElement.classList.add('lb-open');
@@ -258,9 +268,39 @@
         return;
       }
       box = box || buildLightbox();
-      box.open(album, index, button);
+      box.open(boTuAlbum(album), index, button);
     }));
   }
+
+  /* ---------- Bộ ảnh viết sẵn trong trang ---------- */
+
+  document.querySelectorAll('[data-hop-anh]').forEach((holder) => {
+    const links = Array.from(holder.querySelectorAll('a[data-xem]'));
+    if (!links.length || typeof document.createElement('dialog').showModal !== 'function') return;
+    const thongTin = (a) => {
+      const img = a.querySelector('img');
+      const chu = a.closest('figure')?.querySelector('figcaption');
+      return { img, moTa: chu ? chu.textContent.trim() : '' };
+    };
+    const bo = {
+      ten: holder.dataset.hopAnh,
+      soAnh: links.length,
+      anh: (i) => {
+        const { img, moTa } = thongTin(links[i]);
+        return {
+          nho: img.currentSrc || img.src, lon: links[i].href, goc: '',
+          w: Number(img.getAttribute('width')) || 4, h: Number(img.getAttribute('height')) || 5, moTa
+        };
+      },
+      alt: (i) => thongTin(links[i]).img.alt
+    };
+    links.forEach((a, i) => a.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      box = box || buildLightbox();
+      box.open(bo, i, a);
+    }));
+  });
 
   /* ---------- Lưới ảnh đặt trong trang khác ---------- */
 
