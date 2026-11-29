@@ -347,7 +347,15 @@
       })
       .catch(() => { canvas.remove(); tuong.classList.remove('gl-on'); });
   }
-  const khiRanh = () => (window.requestIdleCallback ? requestIdleCallback(napGL, { timeout: 2000 }) : setTimeout(napGL, 600));
+  // Chỉ dựng tường 3D (nạp three.js, dịch shader, vẽ tấm chữ) khi người xem không đang cuộn, để cú khựng ấy không rơi
+  // vào lúc cuộn (như trang Lăng Nghiêm)
+  let cuonLuc = 0;
+  addEventListener('scroll', () => { cuonLuc = performance.now(); }, { passive: true });
+  const khiYen = () => {
+    if (performance.now() - cuonLuc < 900) { setTimeout(khiYen, 700); return; }
+    napGL();
+  };
+  const khiRanh = () => (window.requestIdleCallback ? requestIdleCallback(khiYen, { timeout: 2000 }) : setTimeout(khiYen, 600));
   const sauTai = () => Promise.resolve(window.tnCheDoNhe).then(khiRanh, khiRanh);
   if (document.readyState === 'complete') sauTai();
   else addEventListener('load', sauTai, { once: true });

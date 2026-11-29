@@ -163,16 +163,24 @@ export async function taoTuongGL({ canvas, tuong, boCuc, gsap }) {
     u.uCo.value = parseFloat(coO);
     u.uDaCo.value = o.width * CO_VIEN;
 
+    // 1. Gom toạ độ mọi chữ (đọc bố cục một lượt, không xen lẫn vẽ); số đo phông nhớ theo cỡ chữ
     const range = document.createRange();
-    const ve = (el, so) => {
+    const doCo = new Map();
+    const nhom = []; // [{co, chu: [[k, x, y]]}]
+    const oSo = []; // [x, y, w, h, so] khung ô theo câu (kênh G)
+    const gom = (el, so) => {
       const cs = getComputedStyle(el);
       const co = parseFloat(cs.fontSize);
       const gian = parseFloat(cs.letterSpacing) || 0;
-      g.font = `700 ${co * s}px "DB Khai"`;
-      const asc = g.measureText('大').fontBoundingBoxAscent / s;
-      const nut = [...el.childNodes].filter((n) => n.nodeType === 3);
-      const chuVe = [];
-      for (const n of nut) {
+      if (!doCo.has(co)) {
+        g.font = `700 ${co * s}px "DB Khai"`;
+        doCo.set(co, g.measureText('大').fontBoundingBoxAscent / s);
+      }
+      const asc = doCo.get(co);
+      let nh = nhom.find((x) => x.co === co);
+      if (!nh) { nh = { co, chu: [] }; nhom.push(nh); }
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3) continue;
         let i = 0;
         for (const k of n.data) {
           range.setStart(n, i);
@@ -180,27 +188,46 @@ export async function taoTuongGL({ canvas, tuong, boCuc, gsap }) {
           const r = range.getBoundingClientRect();
           i += k.length;
           if (!k.trim()) continue;
-          chuVe.push([k, (r.left - goc.left + (r.width - gian) / 2) * s, (r.top - goc.top + asc) * s]);
+          nh.chu.push([k, (r.left - goc.left + (r.width - gian) / 2) * s, (r.top - goc.top + asc) * s]);
         }
       }
-      g.filter = 'none';
-      g.fillStyle = '#ff0000';
-      g.strokeStyle = '#ff0000';
-      g.lineWidth = co * s * 0.035;
-      g.lineJoin = 'round';
-      for (const [k, x, y] of chuVe) { g.fillText(k, x, y); g.strokeText(k, x, y); }
-      g.filter = `blur(${Math.max(1, co * s * 0.05)}px)`;
-      g.fillStyle = '#0000ff';
-      for (const [k, x, y] of chuVe) g.fillText(k, x, y);
-      g.filter = 'none';
       if (so) {
         const r = el.getBoundingClientRect();
-        g.fillStyle = `rgb(0, ${so}, 0)`;
-        g.fillRect(Math.floor((r.left - goc.left) * s), Math.floor((r.top - goc.top) * s), Math.ceil(r.width * s) + 1, Math.ceil(r.height * s) + 1);
+        oSo.push([Math.floor((r.left - goc.left) * s), Math.floor((r.top - goc.top) * s), Math.ceil(r.width * s) + 1, Math.ceil(r.height * s) + 1, so]);
       }
     };
-    ve(ten, 0);
-    for (const el of oChu) ve(el, Number(el.dataset.so) || 0);
+    gom(ten, 0);
+    for (const el of oChu) gom(el, Number(el.dataset.so) || 0);
+
+    // 2. Kênh R: nét chữ (tô + viền mảnh cho đậm như chữ đắp nổi)
+    g.fillStyle = g.strokeStyle = '#ff0000';
+    g.lineJoin = 'round';
+    for (const nh of nhom) {
+      g.font = `700 ${nh.co * s}px "DB Khai"`;
+      g.lineWidth = nh.co * s * 0.035;
+      for (const [k, x, y] of nh.chu) { g.fillText(k, x, y); g.strokeText(k, x, y); }
+    }
+    // 3. Kênh B: cùng nét chữ vẽ lên lớp tạm rồi làm mờ MỘT lần (mờ từng chữ tốn vài giây)
+    const tam = document.createElement('canvas');
+    tam.width = cw;
+    tam.height = ch;
+    const gt = tam.getContext('2d');
+    gt.textAlign = 'center';
+    gt.textBaseline = 'alphabetic';
+    gt.fillStyle = '#0000ff';
+    for (const nh of nhom) {
+      gt.font = `700 ${nh.co * s}px "DB Khai"`;
+      for (const [k, x, y] of nh.chu) gt.fillText(k, x, y);
+    }
+    g.filter = `blur(${Math.max(1, u.uCo.value * s * 0.05)}px)`;
+    g.drawImage(tam, 0, 0);
+    g.filter = 'none';
+    tam.width = tam.height = 0;
+    // 4. Kênh G: số câu của từng ô
+    for (const [x, y, w, h, so] of oSo) {
+      g.fillStyle = `rgb(0, ${so}, 0)`;
+      g.fillRect(x, y, w, h);
+    }
     chu.needsUpdate = true;
     u.uKho.value.set(cw, ch);
     u.uS.value = s;
@@ -249,7 +276,9 @@ export async function taoTuongGL({ canvas, tuong, boCuc, gsap }) {
   document.addEventListener('visibilitychange', anHien);
 
   let henCo = 0;
+  let lanDau = true; // ResizeObserver gọi ngay một lần khi bắt đầu theo dõi: tấm chữ vừa dựng xong, bỏ qua
   const ro = new ResizeObserver(() => {
+    if (lanDau) { lanDau = false; return; }
     clearTimeout(henCo);
     henCo = setTimeout(() => { dungChu(); ve(); }, 160);
   });
@@ -292,8 +321,10 @@ export async function taoTuongGL({ canvas, tuong, boCuc, gsap }) {
   }
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); destroy(); }, { once: true });
 
+  const t0 = performance.now();
   dungChu();
   ve();
   ro.observe(tuong);
+  window.DaiBi && (window.DaiBi.glDungMs = Math.round(performance.now() - t0)); // để đo (tools/kiem-dai-bi.py)
   return { datCau, destroy };
 }

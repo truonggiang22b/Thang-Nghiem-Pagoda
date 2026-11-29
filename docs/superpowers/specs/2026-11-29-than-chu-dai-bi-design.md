@@ -54,3 +54,13 @@ Bản Phạn dùng bản nào; chùa có tụng bản Phạn không; chữ trên
 
 ## Để người làm tự quyết
 Phông khải thư cụ thể (miễn phí, đủ chữ), cỡ chữ, nhịp tụng mặc định, chi tiết chiếu sáng, cách chia 84 câu thành hàng trên tường.
+
+## Kết quả (29/11/2026)
+- Dựng bản C (tường 3D three.js), bản B (CSS) giữ làm dự phòng: không WebGL, WebGL chạy bằng CPU, chế độ nhẹ `html.nhe`.
+- Đo `tools/do-muot.py` (card đồ họa thật): máy tính 108,7 fps / giật 0,5 % (lần đầu), 117,8 fps / 0,1 % (lần sau);
+  điện thoại (CPU chậm 4×) 108,7 fps / 0,4 % và 109,4 fps / 0,1 % — đạt mục tiêu (≥ 90 fps, ≤ 3 %), mượt hơn trang Lăng
+  Nghiêm (72–83 fps) và Bát Nhã (82–90 fps) đo cùng lượt. Lần đo đầu có cú khựng 3–9 giây do làm mờ từng chữ một khi dựng
+  tấm chữ; đã sửa (làm mờ một lần, dựng 0,3 giây, chỉ dựng khi người xem không cuộn).
+- Quyết định của người làm (xem sổ `.superpowers/sdd/…/progress.md`): chữ trên tường là chữ thếp vàng NỔI (theo ảnh); cả bức
+  tường vừa một màn hình máy tính nên không ghim, không "máy quay"; Tụng cùng không tự cuộn trang; chữ Hán theo Wikisource
+  (415 chữ), chia câu theo bài của chùa; đầu trang dùng tranh GPT tường đá ong ban đêm (không chữ).
