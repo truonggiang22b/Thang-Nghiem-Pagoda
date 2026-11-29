@@ -332,6 +332,9 @@
   /* ---------- Tường 3D: nạp lúc rảnh, khi có WebGL và máy không ở chế độ nhẹ (html.nhe, do site.js quyết) ---------- */
   // Tắt (29/11/2026): người dùng thấy tường 3D "không tự nhiên", nét chữ thô — chữ vẽ thành ảnh rồi phóng lên mềm hơn
   // chữ thật trên màn hình nét cao. Trang dùng chữ thật thếp vàng nổi bằng CSS; mã 3D giữ lại, bật lại bằng BAT_3D = true.
+  // Trước khi bật lại phải sửa (rà soát 29/11): dai-bi-gl.js không tạo lại CanvasTexture khi tấm chữ đổi cỡ (đổi khổ,
+  // xoay máy, 28→20→12 cột: chữ 3D cũ bị kéo giãn, bấm lệch câu), và khiAm/tween vẽ lại cả khi tường khuất, không theo
+  // bước 40 ms. Xem .superpowers/sdd/… hoặc docs/superpowers/specs/2026-11-29-than-chu-dai-bi-design.md (Kết quả).
   const BAT_3D = false;
   function napGL() {
     if (!BAT_3D) return;

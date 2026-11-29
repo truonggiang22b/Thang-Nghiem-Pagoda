@@ -47,7 +47,10 @@
   transform: translate3d(-30%, 0, 0);
   mix-blend-mode: screen;
 }
-[data-quang].is-hien .db-quang { animation: db-quet 14s linear infinite; }
+/* Vòng lặp theo luật THIET-KE §6: bước 40 ms (14 s = 350 bước) để đứng yên chỉ vẽ lại 25 khung/giây; lớp hòa màu nên ẩn
+   khi đang cuộn (mỗi khung cuộn phải dựng lại lớp hòa màu). */
+[data-quang].is-hien .db-quang { animation: db-quet 14s steps(350) infinite; transition: opacity .3s; }
+.lenis-scrolling .db-quang { opacity: 0; }
 @keyframes db-quet { from { transform: translate3d(-32%, 0, 0); } to { transform: translate3d(32%, 0, 0); } }
 html.nhe .db-quang { animation: none !important; transform: none; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .db-quang { animation: none !important; transform: none; opacity: .6; } }
@@ -61,7 +64,8 @@ html.nhe .db-quang { animation: none !important; transform: none; opacity: .6; }
 .db-hero-inner { display: flex; flex-direction: column; min-height: inherit; padding-top: 128px; }
 .db-hero-han {
   margin: clamp(8px, 6vh, 70px) auto auto;
-  font-size: min(calc((100vw - 2 * var(--gutter)) / 11.8), 98px);
+  /* 12 chữ + 12 × .04em giãn chữ = 12,48em; 100vw tính cả thanh cuộn máy tính (≈ 17 px) nên trừ thêm 20 px */
+  font-size: min(calc((100vw - 2 * var(--gutter) - 20px) / 12.6), 94px);
   line-height: 1.1; letter-spacing: .04em; white-space: nowrap; text-align: center;
 }
 .db-hero-chu { margin-top: clamp(36px, 8vh, 90px); }

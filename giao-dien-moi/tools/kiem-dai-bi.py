@@ -1,9 +1,12 @@
 """Kiểm trang Thần chú Đại Bi (máy chủ xem thử cổng 8001 phải đang chạy: python giao-dien-moi/tools/may-chu.py).
 
-Chạy (thư mục gốc dự án): python -X utf8 giao-dien-moi/tools/kiem-dai-bi.py [khung|luoi|chon|tung|nho|nogl|gl]
+Chạy (thư mục gốc dự án): python -X utf8 giao-dien-moi/tools/kiem-dai-bi.py [khung|tieude|quang|luoi|chon|tung|nho|nogl|gl]
 → in từng mục ĐẠT/LỖI, thoát mã 1 nếu có lỗi. Không ghi phần nào thì kiểm tất cả.
 - khung: máy tính 1440×900 và điện thoại 360×740: không lỗi JS / HTTP, đủ các phần, 84 câu trong danh sách, tường đủ
          415 chữ + 83 dấu ngăn, phông DB Khai và DB Tat Dam đã tải, không tràn ngang (cả chữ Tất Đàm trong danh sách).
+- tieude: (rà soát 29/11) tên chú chữ Hán ở đầu trang nằm trọn trong màn hình, ở đầu tường không rộng hơn lưới, tường
+         không tràn — đo phần chữ bằng Range ở 360 / 768 / 1024 / 1180 / 1440 px.
+- quang: (rà soát 29/11) vệt sáng đầu trang chạy theo bước steps() và ẩn khi đang cuộn (.lenis-scrolling).
 - luoi:  vị trí từng chữ trên tường (theo ô lưới) đúng boCucTuong(cau, --cot), ở cả ba khổ 28 / 20 / 12 cột.
 - chon:  bấm một chữ của câu 12 trên tường → khung tụng hiện câu 12; bấm câu 30 trong danh sách → khung hiện câu 30.
 - tung:  (đồng hồ giả của Playwright) Tụng cùng chạy qua ít nhất 3 câu, chữ đang tụng sáng (is-am); trang không tự cuộn;
@@ -90,6 +93,53 @@ def kiem_khung(b):
         ghi(f"{ten}: không tràn ngang", not tran, ", ".join(tran))
         ghi(f"{ten}: không lỗi JS / HTTP", not loi, " | ".join(loi[:4]))
         ctx.close()
+
+
+def kiem_tieude(b):
+    """Dòng tên chú chữ Hán (đầu trang, đầu tường) không tràn, không bị cắt: đo đúng phần chữ bằng Range (thẻ p nowrap
+    rộng hơn khung thì body overflow-x: clip giấu mất, đo hộp thẻ không thấy)."""
+    for w in (360, 768, 1024, 1180, 1440):
+        ctx, pg, loi = mo(b, w, 900, w < 700)
+        r = pg.evaluate("""(() => {
+          const chu = (el) => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
+          const h = chu(document.querySelector('.db-hero-han'));
+          const tuong = document.querySelector('.db-tuong').getBoundingClientRect();
+          const t = chu(document.querySelector('.db-tuong-ten'));
+          const luoi = document.querySelector('[data-luoi]').getBoundingClientRect();
+          return { vw: document.documentElement.clientWidth, hTrai: h.left, hPhai: h.right, tTrai: t.left, tPhai: t.right,
+                   lTrai: luoi.left, lPhai: luoi.right, wTrai: tuong.left, wPhai: tuong.right };
+        })()""")
+        ghi(f"{w}px: tên chú đầu trang nằm trọn trong màn hình", r["hTrai"] >= 0 and r["hPhai"] <= r["vw"] - 8,
+            f"{r['hTrai']:.0f}..{r['hPhai']:.0f} / {r['vw']}")
+        ghi(f"{w}px: tên chú đầu tường không rộng hơn lưới chữ", r["tTrai"] >= r["lTrai"] - 1 and r["tPhai"] <= r["lPhai"] + 1,
+            f"chữ {r['tTrai']:.0f}..{r['tPhai']:.0f}, lưới {r['lTrai']:.0f}..{r['lPhai']:.0f}")
+        ghi(f"{w}px: bức tường nằm trọn trong màn hình", r["wTrai"] >= 0 and r["wPhai"] <= r["vw"],
+            f"{r['wTrai']:.0f}..{r['wPhai']:.0f} / {r['vw']}")
+        ctx.close()
+
+
+def kiem_quang(b):
+    """Vệt sáng đầu trang theo luật vòng lặp của THIET-KE §6: bước 40 ms (steps), ẩn khi đang cuộn (.lenis-scrolling)."""
+    ctx, pg, loi = mo(b, duoi="?nhe=0")
+    r = pg.evaluate("""(async () => {
+      const q = document.querySelector('.db-hero .db-quang');
+      const cs = getComputedStyle(q);
+      const ham = cs.animationTimingFunction, ten = cs.animationName;
+      document.documentElement.classList.add('lenis-scrolling');
+      getComputedStyle(q).opacity;
+      // mờ dần 0,3 s; trình duyệt không giao diện vẽ bằng CPU nên khung chậm: chờ tới 3 giây cho mờ hẳn
+      let mo = '1';
+      for (let i = 0; i < 30 && parseFloat(mo) > 0.02; i++) {
+        await new Promise((r) => setTimeout(r, 100));
+        mo = getComputedStyle(q).opacity;
+      }
+      const lop = document.documentElement.className;
+      document.documentElement.classList.remove('lenis-scrolling');
+      return { ham, ten, mo, lop };
+    })()""")
+    ghi("vệt sáng đầu trang chạy theo bước (steps)", r["ten"] != "none" and r["ham"].startswith("steps("), str(r))
+    ghi("vệt sáng đầu trang ẩn khi đang cuộn", float(r["mo"]) <= 0.02, str(r))
+    ctx.close()
 
 
 def kiem_luoi(b):
@@ -220,10 +270,10 @@ def kiem_gl(b):
 
 
 def main():
-    chon = set(sys.argv[1:]) or {"khung", "luoi", "chon", "tung", "nho", "nogl", "gl"}
+    chon = set(sys.argv[1:]) or {"khung", "tieude", "quang", "luoi", "chon", "tung", "nho", "nogl", "gl"}
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
-        for ten, ham in (("khung", kiem_khung), ("luoi", kiem_luoi), ("chon", kiem_chon), ("tung", kiem_tung),
+        for ten, ham in (("khung", kiem_khung), ("tieude", kiem_tieude), ("quang", kiem_quang), ("luoi", kiem_luoi), ("chon", kiem_chon), ("tung", kiem_tung),
                          ("nho", kiem_nho), ("nogl", kiem_nogl)):
             if ten in chon:
                 ham(b)
