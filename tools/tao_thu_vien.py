@@ -163,6 +163,54 @@ BAI_ALBUMS = [
 ]
 
 
+# Album ảnh người dùng gửi (không có trên thangnghiem.vn). `thu_muc`: thư mục ảnh gốc trên ổ tư liệu;
+# `chon`: (tên tệp, mô tả ảnh) theo thứ tự hiện trong album. Đặt ngay sau các album không gian chùa.
+# Chi tiết kiến trúc (29/11/2026): 19 ảnh của Ha Dy (Instagram hadygallery), người chụp đồng ý cho dùng và xin ghi tên;
+# người dùng chọn ghi tên ở album này, không ghi trên trang Không gian kiến trúc. Ảnh có dấu chữ "Chùa Thắng Nghiêm" in sẵn.
+ANH_RIENG_ALBUMS = [
+    {
+        'id': 'chi-tiet-kien-truc', 'ten': 'Chi tiết kiến trúc',
+        'moTa': 'Mái ngói, cửa gỗ chạm thếp vàng, đá ong, đá xanh và những khoảng vườn trong khuôn viên chùa.',
+        'tacGia': 'Ha Dy (hadygallery)', 'bia': 14,
+        'thu_muc': 'D:/Chua_Thang_Nghiem_Tu_Lieu/anh-that/instagram-2026-11-29',
+        'chon': [
+            ('17.jpg', 'Đầu đao uốn cong đắp rồng thếp vàng, nhìn qua tán cây thế.'),
+            ('14.jpg', 'Góc mái cong đắp rồng, dưới là hiên gỗ và vườn cây thế.'),
+            ('03.jpg', 'Gác hai tầng mái cong đắp rồng thếp vàng sau hành lang đá xanh có hàng kinh luân.'),
+            ('02.jpg', 'Gác hai tầng mái sau giàn cây leo và hàng kinh luân.'),
+            ('01.jpg', 'Chuông gió treo dưới đầu xà gỗ, phía sau là mái ngói đỏ và hàng cửa thếp vàng.'),
+            ('13.jpg', 'Mặt tiền một tòa điện: cửa gỗ sơn son chạm Thiên vương thếp vàng, phía trên là băng chân ngôn.'),
+            ('07.jpg', 'Mặt trước một gian điện hai tầng mái, cửa mở thấy ban thờ, hai bên là ô gỗ chạm rồng thếp vàng.'),
+            ('10.jpg', 'Cửa gỗ ô hộc chạm thếp vàng giữa tường đá ong, phía dưới là bậc đá xanh.'),
+            ('09.jpg', 'Tấm đá xanh tạc hình lá bồ đề chạm rồng trước hàng cửa gỗ thếp vàng, hai bên là sư tử đá trắng.'),
+            ('05.jpg', 'Những ngôi tháp đá xanh nhiều tầng chóp nhọn trong Vườn Tháp Tổ Tăng.'),
+            ('06.jpg', 'Linh thú bằng đá xanh ngồi trên bệ, bên bức tường đá ong và cột gỗ sơn son.'),
+            ('19.jpg', 'Ô cửa tròn trên bức tường đá ong, trước tường là cây thế.'),
+            ('18.jpg', 'Các tầng hành lang lan can sơn vàng đỏ của một tòa trong Khu Tăng Xá, phía trước là tháp đá.'),
+            ('11.jpg', 'Non bộ đá xám xen cây thế trước bức tường đá ong đắp nổi bánh xe pháp.'),
+            ('08.jpg', 'Cầu đá xanh lan can chạm rồng bắc qua hồ cá chép, dẫn tới bậc thềm một tòa điện.'),
+            ('12.jpg', 'Lan can đá xanh có đầu rồng giữa vườn cây thế, phía sau là các gác mái cong.'),
+            ('04.jpg', 'Hiên dài với hàng cột gỗ, những lá phướn thêu nhiều màu treo dọc mái hiên.'),
+            ('15.jpg', 'Lối đi lát đá giữa các dãy nhà tường đá ong, hai bên là cỏ và cây xanh.'),
+            ('16.jpg', 'Đàn cá chép đỏ, vàng bơi dưới hồ nước bên mỏm đá.'),
+        ],
+    },
+]
+
+
+def dung_album_rieng(cfg):
+    thu_muc = os.path.join(DEMO, 'assets', 'images', 'album', cfg['id'])
+    os.makedirs(thu_muc, exist_ok=True)
+    anh = []
+    for i, (tep, mo_ta) in enumerate(cfg['chon'], 1):
+        w, h = tao_cac_ban(os.path.join(cfg['thu_muc'], tep), thu_muc, i)
+        anh.append({'w': w, 'h': h, 'moTa': mo_ta})
+    album = {k: cfg[k] for k in ('id', 'ten', 'ngay', 'thang', 'moTa', 'tacGia', 'nguon', 'phatSu', 'bia') if k in cfg}
+    album['goc'] = True
+    album['anh'] = anh
+    return album
+
+
 def anh_trong_bai(tu_lieu, duoi):
     """Đường dẫn ảnh gốc (trên ổ tư liệu) của các ảnh trong một bài, theo thứ tự xuất hiện."""
     bai = next(json.loads(dong) for dong in open(os.path.join(tu_lieu, 'data', 'articles.jsonl'), encoding='utf-8')
@@ -318,6 +366,9 @@ def main():
     albums = [dung_khong_gian()]
     for cfg in BAI_ALBUMS:
         albums.append(dung_album_bai(cfg, tu_lieu))
+        print(f'{len(albums[-1]["anh"]):4d} ảnh  {cfg["id"]}')
+    for cfg in ANH_RIENG_ALBUMS:
+        albums.append(dung_album_rieng(cfg))
         print(f'{len(albums[-1]["anh"]):4d} ảnh  {cfg["id"]}')
     for cfg in ALBUMS:
         albums.append(dung_album(cfg, goc[cfg['slug']], tu_lieu))
