@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image
 
 GOC = Path(__file__).resolve().parent.parent
-NGUON = Path("D:/Chua_Thang_Nghiem_Tu_Lieu/dai-bi/gpt/da-ong-1.png")
+NGUON = Path("D:/Chua_Thang_Nghiem_Tu_Lieu/dai-bi/gpt/da-ong-2.png")  # 29/11 bản 2: ban ngày, phong hóa (gỉ, rêu bẩn) như tường thật; bản 1 sạch quá
 RA = GOC / "assets" / "anh"
 
 

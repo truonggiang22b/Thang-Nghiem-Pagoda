@@ -195,6 +195,14 @@ def kiem_gl(b):
     """b: Chrome có giao diện, dùng card đồ họa thật (xem main)."""
     ctx, pg, loi = mo(b, duoi="?nhe=0")
     pg.evaluate("document.getElementById('tuong').scrollIntoView()")
+    if not pg.evaluate("window.DaiBi.bat3D"):
+        pg.wait_for_timeout(3000)
+        ghi("3D đang tắt (BAT_3D = false): tường dùng chữ thật, không .gl-on", not pg.query_selector(".gl-on"))
+        mau = pg.evaluate("getComputedStyle(document.querySelector('[data-luoi] .db-o')).color")
+        ghi("3D đang tắt: chữ thật hiện màu vàng", "0)" not in mau, mau)
+        ghi("3D đang tắt: không lỗi JS", not loi, " | ".join(loi[:3]))
+        ctx.close()
+        return
     try:
         pg.wait_for_selector(".db-tuong.gl-on canvas", timeout=12000)
         co = True

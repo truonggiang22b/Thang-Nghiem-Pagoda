@@ -2,11 +2,11 @@
 
 Chạy từ thư mục gốc dự án:  python -X utf8 -P giao-dien-moi/tools/xuat-phong-dai-bi.py
 
-- Chữ Hán: LXGW WenKai TC (霞鶩文楷 TC, SIL OFL 1.1, github google/fonts ofl/lxgwwenkaitc), nét khải thư gần chữ thếp
-  vàng trên bức tường đá ong của chùa. Gom mọi chữ Hán trong assets/trang/dai-bi*.js|css và dai-bi.html (nếu có), cắt
-  độ đậm Bold -> assets/phong/dai-bi-khai.woff2, họ 'DB Khai'. Sửa chữ trên trang thì chạy lại.
-  Chữ WenKai TC không có (vd. 嚧 ở câu 45, 78) lấy từ AR PL UKai TW (Arphic Public License, gói Debian
-  fonts-arphic-ukai, cũng nét khải) -> assets/phong/dai-bi-khai-bo.woff2, cùng họ 'DB Khai', khai báo unicode-range.
+- Chữ Hán: AR PL UKai TW (文鼎 PL 中楷, Arphic Public License, gói Debian fonts-arphic-ukai), chữ khải truyền thống
+  giống chữ thếp vàng trên bức tường đá ong của chùa (người dùng 29/11/2026 chê nét WenKai đậm, "quá thô"). Gom mọi chữ
+  Hán trong assets/trang/dai-bi*.js|css và dai-bi.html (nếu có) -> assets/phong/dai-bi-khai.woff2, họ 'DB Khai'.
+  Sửa chữ trên trang thì chạy lại. Chữ UKai không có thì lấy từ LXGW WenKai TC Bold (SIL OFL 1.1, github google/fonts
+  ofl/lxgwwenkaitc) -> assets/phong/dai-bi-khai-bo.woff2, cùng họ, khai báo unicode-range (hiện không cần).
 - Chữ Tất Đàm: Noto Sans Siddham (SIL OFL 1.1) đã tải cho trang Lăng Nghiêm, cắt theo các chữ td của 84 câu, giữ bảng
   GSUB/GPOS để ghép phụ âm -> assets/phong/dai-bi-tat-dam.woff2, họ 'DB Tat Dam'.
 - Phông gốc để ở D:/Chua_Thang_Nghiem_Tu_Lieu/dai-bi/phong/ (tải một lần).
@@ -83,15 +83,15 @@ def main():
     tat = gom(SIDDHAM, [TRANG / "dai-bi-chu.js"])
     if not han or not tat:
         sys.exit("LỖI: chưa có chữ Hán hoặc Tất Đàm trên trang (chạy xuat-du-lieu-dai-bi.py trước)")
-    tai(KHAI_URL, KHAI)
     if not TAT_DAM.exists():
         sys.exit(f"LỖI: thiếu {TAT_DAM} (chạy xuat-phong-lang-nghiem.py để tải)")
-    thieu_khai = cat(KHAI, han, RA / "dai-bi-khai.woff2")
+    if not UKAI.exists():
+        sys.exit(f"LỖI: thiếu {UKAI} (giải nén gói Debian fonts-arphic-ukai vào đó)")
+    thieu_khai = cat(UKAI, han, RA / "dai-bi-khai.woff2", mat=2)
     bo = RA / "dai-bi-khai-bo.woff2"
     if thieu_khai:
-        if not UKAI.exists():
-            sys.exit(f"LỖI: thiếu {UKAI} cho chữ {' '.join(thieu_khai)}")
-        thieu = cat(UKAI, set(thieu_khai), bo, mat=2)
+        tai(KHAI_URL, KHAI)
+        thieu = cat(KHAI, set(thieu_khai), bo)
     else:
         thieu = []
         bo.unlink(missing_ok=True)
@@ -100,8 +100,8 @@ def main():
     mat_bo = ("@font-face {\n  font-family: \"DB Khai\";\n  src: url(\"../phong/dai-bi-khai-bo.woff2\") format(\"woff2\");\n"
               f"  font-weight: 400 900;\n  unicode-range: {vung};\n  font-display: swap;\n}}\n") if thieu_khai else ""
     CSS.write_text(
-        "/* Sinh bởi giao-dien-moi/tools/xuat-phong-dai-bi.py — đừng sửa tay. LXGW WenKai TC, Noto Sans Siddham: SIL OFL 1.1;"
-        " AR PL UKai: Arphic Public License. */\n"
+        "/* Sinh bởi giao-dien-moi/tools/xuat-phong-dai-bi.py — đừng sửa tay. AR PL UKai: Arphic Public License;"
+        " Noto Sans Siddham, LXGW WenKai TC: SIL OFL 1.1. */\n"
         "@font-face {\n  font-family: \"DB Khai\";\n  src: url(\"../phong/dai-bi-khai.woff2\") format(\"woff2\");\n"
         "  font-weight: 400 900;\n  font-display: swap;\n}\n" + mat_bo +
         "@font-face {\n  font-family: \"DB Tat Dam\";\n  src: url(\"../phong/dai-bi-tat-dam.woff2\") format(\"woff2\");\n"

@@ -12,14 +12,23 @@
   background: var(--db-dem);
 }
 
-/* Chữ thếp vàng nổi: mép trên bắt sáng, bóng đổ ngắn xuống phải, viền tối rất mảnh */
+/* Chữ thếp vàng gắn nổi như trên tường thật (ảnh dan-01): ánh sáng từ trên bên phải, nên mép trên-phải bắt sáng, mặt bên
+   dày (ba lớp vàng tối dần) lộ về dưới-trái, bóng đổ mềm lên đá cũng về dưới-trái. --db-bong dùng lại khi chữ sáng lên. */
+.db-body {
+  --db-bong:
+    .014em -.012em 0 rgba(255, 240, 200, .55),
+    -.012em .014em 0 #977640,
+    -.024em .028em 0 #7f6232,
+    -.036em .042em 0 #654d26,
+    -.1em .12em .07em rgba(20, 14, 8, .62),
+    -.05em .07em .025em rgba(20, 14, 8, .55);
+}
 .db-vang {
   font-family: "DB Khai", "Noto Serif TC", serif;
-  color: var(--db-vang);
-  text-shadow:
-    0 -.03em 0 rgba(255, 238, 186, .5),
-    .05em .08em .03em rgba(16, 9, 3, .78),
-    0 0 .02em rgba(70, 42, 8, .85);
+  font-weight: 400;
+  color: #d4b36e;
+  -webkit-text-stroke: .018em #c4a25e;
+  text-shadow: var(--db-bong);
 }
 
 /* Đá ong: ảnh lát liền nhân với màu tối ấm (đêm); cỡ viên đá theo cỡ ô chữ */
@@ -85,43 +94,38 @@ html.nhe .db-quang { animation: none !important; transform: none; opacity: .6; }
   border-radius: 3px;
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 236, 200, .05);
 }
-.db-tuong .db-da { --da-co: calc(var(--o) * 8.4); background-color: #7a6c5b; }
-.db-tuong::after { /* đèn rọi ấm từ trên xuống, tối dần về chân tường */
+.db-tuong .db-da { --da-co: calc(var(--o) * 9.6); background-color: #d2cabf; }
+.db-tuong .db-quang { display: none; } /* tường thật không có vệt sáng chạy: ánh sáng ban ngày tự nhiên, đứng yên */
+.db-tuong::after { /* ánh sáng ban ngày từ trên bên phải, hơi tối về chân tường như ảnh thật */
   content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(90% 70% at 50% 0%, rgba(255, 206, 130, .14), transparent 65%),
-    linear-gradient(180deg, rgba(12, 8, 5, .05) 0%, rgba(12, 8, 5, .42) 100%);
+    radial-gradient(120% 90% at 85% 0%, rgba(255, 246, 228, .12), transparent 60%),
+    linear-gradient(180deg, rgba(20, 14, 8, 0) 40%, rgba(20, 14, 8, .22) 100%);
 }
 .db-tuong-ten {
   margin-bottom: calc(var(--o) * .35);
-  font-size: calc(var(--o) * .86); line-height: 1.2; letter-spacing: .1em; text-align: center; white-space: nowrap;
+  font-size: calc(var(--o) * .92); line-height: 1.2; letter-spacing: .1em; text-align: center; white-space: nowrap;
 }
 .db-luoi {
   display: grid;
   grid-template-columns: repeat(var(--cot), var(--o));
   grid-auto-rows: var(--o);
-  font-size: calc(var(--o) * .72); line-height: 1;
+  font-size: calc(var(--o) * .82); line-height: 1;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .db-o { display: grid; place-items: center; transition: color .35s, text-shadow .35s, opacity .35s; }
-.db-cham { color: rgba(214, 169, 78, .75); cursor: default; }
-.db-luoi .db-o[data-so]:hover { color: var(--db-vang-hi); }
-.db-luoi.dang-tung .db-o:not(.is-tung):not(.db-cham) { opacity: .72; }
+.db-cham { cursor: default; }
+.db-luoi .db-o[data-so]:hover { color: #ecca7c; }
+.db-luoi.dang-tung .db-o:not(.is-tung):not(.db-cham) { opacity: .62; }
 .db-o.is-tung {
-  background: radial-gradient(closest-side, rgba(255, 196, 104, .2), rgba(255, 196, 104, .07) 70%, transparent);
-  color: var(--db-vang-hi);
-  text-shadow:
-    0 -.03em 0 rgba(255, 244, 210, .6),
-    .05em .08em .03em rgba(16, 9, 3, .7),
-    0 0 .45em rgba(255, 190, 90, .32);
+  background: radial-gradient(closest-side, rgba(255, 214, 130, .34), rgba(255, 214, 130, .12) 70%, transparent);
+  color: #efcd7f;
+  text-shadow: var(--db-bong), 0 0 .5em rgba(255, 200, 100, .35);
 }
 .db-o.is-am {
-  color: var(--db-vang-sang);
-  text-shadow:
-    0 -.03em 0 rgba(255, 250, 230, .8),
-    .05em .08em .03em rgba(16, 9, 3, .6),
-    0 0 .6em rgba(255, 200, 100, .6);
+  color: #fbe3a4;
+  text-shadow: var(--db-bong), 0 0 .55em rgba(255, 206, 110, .75);
 }
 
 /* Tường 3D đang vẽ: chữ thật trong suốt (vẫn bấm, chọn, chép được), tấm đá CSS ẩn */
