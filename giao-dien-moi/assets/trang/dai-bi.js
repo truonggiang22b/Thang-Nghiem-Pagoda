@@ -36,6 +36,7 @@
 
   const D = window.DaiBiChu;
   const CAU = D.cau;
+  const URL_GL = new URL('dai-bi-gl.js', document.currentScript?.src || location.href).href;
   const $ = (s, r = document) => r.querySelector(s);
   const KHOA = 'dai-bi-cau';
   const NHIP = { cham: 640, vua: 470, nhanh: 330 }; // mili giây mỗi âm
@@ -167,6 +168,7 @@
       k.han.children[i]?.classList.add('is-am');
       k.hv.querySelectorAll('span')[i]?.classList.add('is-am');
     }
+    document.dispatchEvent(new CustomEvent('dai-bi:am', { detail: { so: st.so, i } }));
   }
 
   function datCau(so, { ghi = true } = {}) {
@@ -326,6 +328,29 @@
     const io = new IntersectionObserver((ds_) => ds_.forEach((m) => m.target.classList.toggle('is-hien', m.isIntersecting)));
     document.querySelectorAll('[data-quang]').forEach((el) => io.observe(el));
   }
+
+  /* ---------- Tường 3D: nạp lúc rảnh, khi có WebGL và máy không ở chế độ nhẹ (html.nhe, do site.js quyết) ---------- */
+  function napGL() {
+    const tuong = $('[data-tuong]');
+    const coGL = typeof window.WebGLRenderingContext === 'function' && !navigator.connection?.saveData;
+    if (!tuong || !luoi || !coGL || document.documentElement.classList.contains('nhe')) return;
+    const canvas = tao('canvas', 'db-gl');
+    canvas.setAttribute('aria-hidden', 'true');
+    tuong.prepend(canvas);
+    const cot = Number(getComputedStyle(luoi).getPropertyValue('--cot')) || 12;
+    import(URL_GL)
+      .then(({ taoTuongGL }) => taoTuongGL({ canvas, tuong, boCuc: boCucTuong(CAU, cot), gsap: window.gsap }))
+      .then((bo) => {
+        bo.datCau(st.so);
+        tuong.classList.add('gl-on');
+        window.DaiBi.gl = bo;
+      })
+      .catch(() => { canvas.remove(); tuong.classList.remove('gl-on'); });
+  }
+  const khiRanh = () => (window.requestIdleCallback ? requestIdleCallback(napGL, { timeout: 2000 }) : setTimeout(napGL, 600));
+  const sauTai = () => Promise.resolve(window.tnCheDoNhe).then(khiRanh, khiRanh);
+  if (document.readyState === 'complete') sauTai();
+  else addEventListener('load', sauTai, { once: true });
 
   // để kiểm tra (tools/kiem-dai-bi.py) và để tường 3D đọc câu đang chọn
   window.DaiBi.trangThai = () => ({ so: st.so, chay: st.chay, am: st.am });

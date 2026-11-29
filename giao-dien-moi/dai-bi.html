@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logo/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/phong/dai-bi-khai.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/anh/dai-bi-da-ong-1024.webp">
+  <link rel="preload" as="image" href="assets/anh/dai-bi-dau-trang-1536.webp" imagesrcset="assets/anh/dai-bi-dau-trang-960.webp 960w, assets/anh/dai-bi-dau-trang-1536.webp 1536w" imagesizes="100vw">
   <link rel="stylesheet" href="../thang-nghiem-public-demo/assets/fonts.css">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="assets/style.css">
@@ -78,9 +78,10 @@
        (assets/anh/dai-bi-da-ong-*.webp, GPT vẽ theo mẫu đá trên ảnh tường của chùa); chữ Hán thếp vàng nổi như trên tường. -->
   <main id="main" class="db">
 
-    <!-- 1. Đầu trang: tường đá ong ban đêm, tên chú thếp vàng, vệt sáng lướt chậm (chỉ chạy khi đang hiện) -->
-    <section class="ph-hero db-hero" id="dau-trang" data-theme="dark" aria-labelledby="page-title" data-quang>
-      <div class="db-da" aria-hidden="true"></div>
+    <!-- 1. Đầu trang: tường đá ong ban đêm (tranh GPT, không chữ), tên chú thếp vàng bằng chữ thật, vệt sáng lướt chậm
+         (chỉ chạy khi đang hiện) -->
+    <section class="ph-hero db-hero" id="dau-trang" data-theme="dark" aria-labelledby="page-title" data-quang style="--pos: 30% 40%">
+      <div class="ph-hero-media"><img src="assets/anh/dai-bi-dau-trang-1536.webp" srcset="assets/anh/dai-bi-dau-trang-960.webp 960w, assets/anh/dai-bi-dau-trang-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></div>
       <div class="db-quang" aria-hidden="true"></div>
       <div class="ph-hero-shade db-hero-shade" aria-hidden="true"></div>
       <div class="ph-hero-inner db-hero-inner">

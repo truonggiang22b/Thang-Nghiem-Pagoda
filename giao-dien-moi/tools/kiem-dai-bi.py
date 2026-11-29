@@ -9,8 +9,10 @@ Chạy (thư mục gốc dự án): python -X utf8 giao-dien-moi/tools/kiem-dai-
 - tung:  (đồng hồ giả của Playwright) Tụng cùng chạy qua ít nhất 3 câu, chữ đang tụng sáng (is-am); trang không tự cuộn;
          tụng từ câu 80 thì dừng ở câu 84 (nút về "Tụng cùng"), lần sau bấm tụng lại từ câu 1; mõ bật được không lỗi.
 - nho:   chọn câu 37 rồi tải lại → khung hiện câu 37; chỗ nhớ hỏng ('abc', '99') → câu 1.
-- nogl:  trình duyệt không có WebGL và chế độ nhẹ (?nhe=1): tường vẫn hiện chữ vàng (chữ thật không trong suốt), tụng chạy.
-- gl:    (sau Task 4) máy tính có WebGL: tường có .gl-on và canvas; bấm vào ba chữ (câu 5, 41, 77) theo toạ độ → đúng câu.
+- nogl:  trình duyệt không có WebGL và chế độ nhẹ (?nhe=1): tường vẫn hiện chữ vàng (chữ thật không trong suốt), tụng chạy;
+         WebGL chạy bằng CPU (SwiftShader, trình duyệt không giao diện của các mục trên) thì không bật tường 3D.
+- gl:    mở Chrome có giao diện dùng card đồ họa thật (cửa sổ đặt ngoài màn hình): tường có .gl-on và canvas; bấm vào ba
+         chữ (câu 5, 41, 77) theo toạ độ → đúng câu; tụng thì chữ thật vẫn trong suốt, không lỗi.
 """
 import sys
 
@@ -181,9 +183,16 @@ def kiem_nogl(b):
     ghi("không WebGL: tụng cùng vẫn chạy", so_khung(pg) >= 2, str(so_khung(pg)))
     ghi("không WebGL: không lỗi JS", not loi, " | ".join(loi[:3]))
     ctx.close()
+    ctx, pg, loi = mo(b, duoi="?nhe=0")
+    pg.evaluate("document.getElementById('tuong').scrollIntoView()")
+    pg.wait_for_timeout(4000)
+    ghi("WebGL bằng CPU (SwiftShader): không bật tường 3D", not pg.query_selector(".gl-on"))
+    ghi("WebGL bằng CPU: không lỗi JS", not loi, " | ".join(loi[:3]))
+    ctx.close()
 
 
 def kiem_gl(b):
+    """b: Chrome có giao diện, dùng card đồ họa thật (xem main)."""
     ctx, pg, loi = mo(b, duoi="?nhe=0")
     pg.evaluate("document.getElementById('tuong').scrollIntoView()")
     try:
@@ -207,10 +216,15 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         for ten, ham in (("khung", kiem_khung), ("luoi", kiem_luoi), ("chon", kiem_chon), ("tung", kiem_tung),
-                         ("nho", kiem_nho), ("nogl", kiem_nogl), ("gl", kiem_gl)):
+                         ("nho", kiem_nho), ("nogl", kiem_nogl)):
             if ten in chon:
                 ham(b)
         b.close()
+        if "gl" in chon:
+            bg = p.chromium.launch(executable_path=CHROME, headless=False, args=[
+                "--use-angle=d3d11", "--ignore-gpu-blocklist", "--window-position=-12000,-12000", "--window-size=1440,1000"])
+            kiem_gl(bg)
+            bg.close()
     print(f"\n{sum(ket_qua)}/{len(ket_qua)} đạt")
     sys.exit(0 if all(ket_qua) else 1)
 

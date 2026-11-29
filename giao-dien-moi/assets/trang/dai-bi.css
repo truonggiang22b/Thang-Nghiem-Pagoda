@@ -45,11 +45,9 @@ html.nhe .db-quang { animation: none !important; transform: none; opacity: .6; }
 
 /* ---------- 1. Đầu trang ---------- */
 .db-hero { background: var(--db-dem); }
-.db-hero .db-da { --da-co: clamp(380px, 46vw, 760px); background-color: #3b342b; }
 .db-hero-shade {
   background:
-    radial-gradient(70% 60% at 50% 34%, rgba(255, 196, 110, .16), transparent 70%),
-    linear-gradient(0deg, rgba(14, 10, 7, .92) 0%, rgba(14, 10, 7, .35) 46%, rgba(14, 10, 7, .55) 100%);
+    linear-gradient(0deg, rgba(14, 10, 7, .9) 0%, rgba(14, 10, 7, .25) 44%, rgba(14, 10, 7, .1) 70%, rgba(14, 10, 7, .5) 100%);
 }
 .db-hero-inner { display: flex; flex-direction: column; min-height: inherit; padding-top: 128px; }
 .db-hero-han {
@@ -58,6 +56,7 @@ html.nhe .db-quang { animation: none !important; transform: none; opacity: .6; }
   line-height: 1.1; letter-spacing: .04em; white-space: nowrap; text-align: center;
 }
 .db-hero-chu { margin-top: clamp(36px, 8vh, 90px); }
+.db-hero .crumbs { text-shadow: 0 1px 8px rgba(8, 5, 3, .9); }
 .db-hero .hero-actions { justify-content: flex-start; } /* style.css canh giữa nút ở đầu trang chủ theo khổ màn hình */
 .db-hero-hv { font-size: clamp(16px, 1.4vw, 19px); }
 
