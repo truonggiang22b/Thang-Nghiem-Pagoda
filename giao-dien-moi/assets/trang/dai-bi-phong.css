@@ -1,0 +1,20 @@
+/* Sinh bởi giao-dien-moi/tools/xuat-phong-dai-bi.py — đừng sửa tay. LXGW WenKai TC, Noto Sans Siddham: SIL OFL 1.1; AR PL UKai: Arphic Public License. */
+@font-face {
+  font-family: "DB Khai";
+  src: url("../phong/dai-bi-khai.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DB Khai";
+  src: url("../phong/dai-bi-khai-bo.woff2") format("woff2");
+  font-weight: 400 900;
+  unicode-range: U+56A7;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DB Tat Dam";
+  src: url("../phong/dai-bi-tat-dam.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
