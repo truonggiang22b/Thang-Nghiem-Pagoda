@@ -100,6 +100,28 @@ CHUONG = [
          cau="Ở chùa Khúc Thủy, ngày rằm tháng Tư là ngày đại lễ, có nghi thức mộc dục Đức Thích Tôn."),
 ]
 
+# Biểu tượng của từng thánh địa trên bản đồ (29/11/2026, người dùng muốn "nhìn và hiểu được ý nghĩa"): theo lối nghệ thuật
+# Phật giáo sơ kỳ (Sanchi, Bharhut) dùng biểu tượng thay cho hình Đức Phật. Huy hiệu do GPT vẽ (không người, không hình
+# Phật), xuất bởi tools/xuat-hoa-van-thich-ca.py thành assets/anh/thich-ca-tt-bt-<id>-<cỡ>.webp. Lời giải chờ nhà chùa duyệt.
+BIEU_TUONG = {
+    "lam-ty-ni": ("Cây vô ưu, bảy đóa sen",
+                  "Hoàng hậu Ma Da vịn cành cây hạ sinh Thái tử. Theo truyền thống Bắc tông, Thái tử đi bảy bước, mỗi bước một đóa sen nở dưới chân."),
+    "bo-de-dao-trang": ("Cội Bồ Đề, tòa Kim Cương",
+                        "Bồ Tát ngồi trên tòa cỏ dưới cội Bồ Đề, hàng phục quân ma và thành tựu Chánh giác. Tranh tượng sơ kỳ chỉ khắc cây và tòa trống để nói về Đức Phật."),
+    "loc-uyen": ("Bánh xe pháp, đôi nai",
+                 "Tại vườn Nai, Đức Phật giảng bài pháp đầu tiên cho năm vị đạo sĩ: bánh xe pháp bắt đầu chuyển. Đôi nai nhắc nơi chốn ấy."),
+    "cau-thi-na": ("Bảo tháp, đôi cây Ta La",
+                   "Đức Phật nằm giữa hai cây Ta La song thọ mà nhập Niết bàn. Sau lễ trà tỳ, xá lợi được phân chia và thờ trong các bảo tháp."),
+    "vuong-xa": ("Núi Linh Thứu, rừng trúc",
+                 "Đỉnh núi có tảng đá giống đầu chim kên, nơi Đức Phật giảng nhiều kinh, trong đó có kinh Bát Nhã. Dưới chân thành là Trúc Lâm, tinh xá đầu tiên, do vua Tần Bà Sa La cúng dường."),
+    "ty-xa-ly": ("Trụ đá sư tử, bát mật",
+                 "Vua A Dục dựng trụ đá đầu sư tử nơi đây. Truyền thống kể ở Tỳ Xá Ly có con khỉ dâng bát mật lên Đức Phật, và Ngài báo trước sẽ nhập Niết bàn sau ba tháng."),
+    "xa-ve": ("Kỳ Viên, đất lát vàng",
+              "Trưởng giả Cấp Cô Độc trải vàng kín mặt đất để mua vườn của Thái tử Kỳ Đà, dựng tinh xá cúng dường. Đức Phật an cư ở đây nhiều mùa nhất."),
+    "tang-ca-thi": ("Ba cấp báu từ trời",
+                    "Sau ba tháng thuyết pháp cho thân mẫu trên cõi trời Đao Lợi, Đức Phật theo ba cấp báu trở xuống: giữa bằng vàng, bên trái pha lê, bên phải bạc."),
+}
+
 NGAY_LE = [
     dict(id="dan-sanh", am="8/4", ten="Đản sanh", ngan="Theo truyền thống Bắc tông, ngày Thái tử đản sanh ở vườn Lâm Tỳ Ni.",
          ghi="Ngày mồng 8 tháng Tư theo truyền thống Bắc tông; Thái Tử Thụy Ứng Bản Khởi Kinh (T185) và Phật Sở Hành Tán (T192) đều ghi ngày này."),
@@ -328,7 +350,9 @@ def main():
         y = (khung[3] - lat) / (khung[3] - khung[2]) * 100
         hanh_tt = {"lam-ty-ni": 3, "bo-de-dao-trang": 10, "loc-uyen": 11, "cau-thi-na": 12}.get(d["id"]) or next(
             (theo_id[m]["hanh"] for m in (d.get("moc") or []) if m in theo_id and theo_id[m].get("hanh")), None)
-        thanh_tich.append(dict(id=d["id"], hanh=hanh_tt, viet=d["viet"], ten=re.split(r" \(|;", d["viet"])[0].strip(), nhanTrai=d["id"] in ("xa-ve",), han=d["han"], goc=d["goc"], nay=d["ten_nay"], nuoc=d["quoc_gia"],
+        bt = BIEU_TUONG[d["id"]]
+        thanh_tich.append(dict(id=d["id"], hanh=hanh_tt,
+                               bieuTuong=dict(ten=bt[0], yNghia=bt[1], hinh=f"assets/anh/thich-ca-tt-bt-{d['id']}-200.webp"), viet=d["viet"], ten=re.split(r" \(|;", d["viet"])[0].strip(), nhanTrai=d["id"] in ("xa-ve",), han=d["han"], goc=d["goc"], nay=d["ten_nay"], nuoc=d["quoc_gia"],
                                x=round(x, 2), y=round(y, 2), unesco=d.get("unesco"), suKien=viet(d["su_kien"]), conLai=viet(d["con_lai"]),
                                moc=d.get("moc") or [], tuDongTam=d.get("tu_dong_tam", False)))
     song = json.load(open(os.path.join(TL, "nguon", "ban-do", "duong-song.json"), encoding="utf-8"))

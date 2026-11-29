@@ -1,7 +1,7 @@
 // Dữ liệu trang Đức Bổn Sư Thích Ca Mâu Ni Phật (giao-dien-moi/assets/trang/thich-ca-du-lieu.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 
 const nap = () => {
@@ -149,5 +149,16 @@ test('ngày vía: mỗi ngày có câu ngắn không kèm số hiệu kinh (lờ
     assert.ok(l.ngan && l.ngan.length > 20 && l.ngan.length < 170, `${l.id}: câu ngắn`);
     assert.ok(!/\bT\d{2,4}\b|\(T|X\d{3,4}/.test(l.ngan), `${l.id}: không có số hiệu kinh trong câu ngắn`);
     assert.ok(l.ghi && l.ghi.length > 40 && l.ghi !== l.ngan, `${l.id}: lời giải có nguồn vẫn còn`);
+  });
+});
+
+test('thánh tích: mỗi nơi có biểu tượng (tên ngắn, ý nghĩa một hai câu) và hình huy hiệu', () => {
+  const k = nap();
+  k.thanhTich.forEach((t) => {
+    assert.ok(t.bieuTuong && t.bieuTuong.ten && t.bieuTuong.ten.length < 40, `${t.id}: tên biểu tượng`);
+    assert.ok(t.bieuTuong.yNghia && t.bieuTuong.yNghia.length > 40 && t.bieuTuong.yNghia.length < 260, `${t.id}: ý nghĩa`);
+    assert.ok(!/Bấm|Nhấn|Kéo|Chạm vào/.test(t.bieuTuong.yNghia), `${t.id}: không có chữ hướng dẫn`);
+    assert.match(t.bieuTuong.hinh, /^assets\/anh\/thich-ca-tt-bt-[a-z-]+-\d+\.webp$/, `${t.id}: đường dẫn hình`);
+    assert.ok(existsSync(new URL(`../../giao-dien-moi/${t.bieuTuong.hinh}`, import.meta.url)), `${t.id}: có tệp hình`);
   });
 });

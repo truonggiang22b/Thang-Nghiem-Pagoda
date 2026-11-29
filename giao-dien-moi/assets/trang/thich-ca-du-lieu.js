@@ -2878,6 +2878,11 @@ window.ThichCa = {
   {
    "id": "lam-ty-ni",
    "hanh": 3,
+   "bieuTuong": {
+    "ten": "Cây vô ưu, bảy đóa sen",
+    "yNghia": "Hoàng hậu Ma Da vịn cành cây hạ sinh Thái tử. Theo truyền thống Bắc tông, Thái tử đi bảy bước, mỗi bước một đóa sen nở dưới chân.",
+    "hinh": "assets/anh/thich-ca-tt-bt-lam-ty-ni-200.webp"
+   },
    "viet": "Lâm Tỳ Ni (Lam Tỳ Ni)",
    "ten": "Lâm Tỳ Ni",
    "nhanTrai": false,
@@ -2902,6 +2907,11 @@ window.ThichCa = {
   {
    "id": "bo-de-dao-trang",
    "hanh": 10,
+   "bieuTuong": {
+    "ten": "Cội Bồ Đề, tòa Kim Cương",
+    "yNghia": "Bồ Tát ngồi trên tòa cỏ dưới cội Bồ Đề, hàng phục quân ma và thành tựu Chánh giác. Tranh tượng sơ kỳ chỉ khắc cây và tòa trống để nói về Đức Phật.",
+    "hinh": "assets/anh/thich-ca-tt-bt-bo-de-dao-trang-200.webp"
+   },
    "viet": "Bồ Đề Đạo Tràng",
    "ten": "Bồ Đề Đạo Tràng",
    "nhanTrai": false,
@@ -2927,6 +2937,11 @@ window.ThichCa = {
   {
    "id": "loc-uyen",
    "hanh": 11,
+   "bieuTuong": {
+    "ten": "Bánh xe pháp, đôi nai",
+    "yNghia": "Tại vườn Nai, Đức Phật giảng bài pháp đầu tiên cho năm vị đạo sĩ: bánh xe pháp bắt đầu chuyển. Đôi nai nhắc nơi chốn ấy.",
+    "hinh": "assets/anh/thich-ca-tt-bt-loc-uyen-200.webp"
+   },
    "viet": "Lộc Uyển (Vườn Nai, Chư Thiên Đọa Xứ)",
    "ten": "Lộc Uyển",
    "nhanTrai": false,
@@ -2957,6 +2972,11 @@ window.ThichCa = {
   {
    "id": "cau-thi-na",
    "hanh": 12,
+   "bieuTuong": {
+    "ten": "Bảo tháp, đôi cây Ta La",
+    "yNghia": "Đức Phật nằm giữa hai cây Ta La song thọ mà nhập Niết bàn. Sau lễ trà tỳ, xá lợi được phân chia và thờ trong các bảo tháp.",
+    "hinh": "assets/anh/thich-ca-tt-bt-cau-thi-na-200.webp"
+   },
    "viet": "Câu Thi Na",
    "ten": "Câu Thi Na",
    "nhanTrai": false,
@@ -2983,6 +3003,11 @@ window.ThichCa = {
   {
    "id": "vuong-xa",
    "hanh": null,
+   "bieuTuong": {
+    "ten": "Núi Linh Thứu, rừng trúc",
+    "yNghia": "Đỉnh núi có tảng đá giống đầu chim kên, nơi Đức Phật giảng nhiều kinh, trong đó có kinh Bát Nhã. Dưới chân thành là Trúc Lâm, tinh xá đầu tiên, do vua Tần Bà Sa La cúng dường.",
+    "hinh": "assets/anh/thich-ca-tt-bt-vuong-xa-200.webp"
+   },
    "viet": "Vương Xá; núi Linh Thứu (Kỳ Xà Quật)",
    "ten": "Vương Xá",
    "nhanTrai": false,
@@ -3009,6 +3034,11 @@ window.ThichCa = {
   {
    "id": "ty-xa-ly",
    "hanh": 11,
+   "bieuTuong": {
+    "ten": "Trụ đá sư tử, bát mật",
+    "yNghia": "Vua A Dục dựng trụ đá đầu sư tử nơi đây. Truyền thống kể ở Tỳ Xá Ly có con khỉ dâng bát mật lên Đức Phật, và Ngài báo trước sẽ nhập Niết bàn sau ba tháng.",
+    "hinh": "assets/anh/thich-ca-tt-bt-ty-xa-ly-200.webp"
+   },
    "viet": "Tỳ Xá Ly (Quảng Nghiêm thành)",
    "ten": "Tỳ Xá Ly",
    "nhanTrai": false,
@@ -3036,6 +3066,11 @@ window.ThichCa = {
   {
    "id": "xa-ve",
    "hanh": null,
+   "bieuTuong": {
+    "ten": "Kỳ Viên, đất lát vàng",
+    "yNghia": "Trưởng giả Cấp Cô Độc trải vàng kín mặt đất để mua vườn của Thái tử Kỳ Đà, dựng tinh xá cúng dường. Đức Phật an cư ở đây nhiều mùa nhất.",
+    "hinh": "assets/anh/thich-ca-tt-bt-xa-ve-200.webp"
+   },
    "viet": "Xá Vệ; Kỳ Viên tinh xá",
    "ten": "Xá Vệ",
    "nhanTrai": true,
@@ -3062,6 +3097,11 @@ window.ThichCa = {
   {
    "id": "tang-ca-thi",
    "hanh": null,
+   "bieuTuong": {
+    "ten": "Ba cấp báu từ trời",
+    "yNghia": "Sau ba tháng thuyết pháp cho thân mẫu trên cõi trời Đao Lợi, Đức Phật theo ba cấp báu trở xuống: giữa bằng vàng, bên trái pha lê, bên phải bạc.",
+    "hinh": "assets/anh/thich-ca-tt-bt-tang-ca-thi-200.webp"
+   },
    "viet": "Tăng Ca Thi (Sankassa)",
    "ten": "Tăng Ca Thi",
    "nhanTrai": false,

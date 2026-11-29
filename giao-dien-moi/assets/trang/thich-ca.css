@@ -358,7 +358,10 @@
 .tc-bd-san { position: relative; z-index: 2; width: 100%; height: min(90vh, 900px); min-height: 560px; margin-top: clamp(20px, 3vw, 40px); overflow: hidden; }
 .tc-bd-lop { position: absolute; z-index: 1; left: 0; top: 0; transform-origin: 0 0; transition: transform 1s var(--ease); }
 /* Mép trên, dưới của sân tan vào giấy (khi phóng, bản đồ không bị cắt thẳng); dải giấy che sợi chỉ chỗ đi qua bản đồ */
-.tc-bd-san { -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); }
+/* Chỉ máy tính: mặt nạ trên sân sẽ cắt luôn tấm thông tin cố định ở đáy màn hình điện thoại */
+@media (min-width: 901px) {
+  .tc-bd-san { -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); }
+}
 .tc-bd-san::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: var(--soi-x, -20px); width: 10px; transform: translateX(-50%); background: var(--giay); }
 .tc-bd-anh {
   display: block; width: 100%; height: 100%;
@@ -376,6 +379,33 @@
 .tc-diem:hover .tc-diem-cham, .tc-diem:focus-visible .tc-diem-cham { transform: scale(1.25); }
 .tc-diem[aria-pressed="true"] .tc-diem-cham { transform: scale(1.35); box-shadow: 0 0 0 2px #fbe3a0, 0 0 0 7px rgb(226 173 69 / .35), 0 2px 8px rgb(70 40 15 / .45); }
 .tc-diem[aria-pressed="true"] .tc-diem-ten { background: var(--muc); color: #fff8e8; }
+/* Huy hiệu biểu tượng của thánh địa: tròn, viền giấy ngà mảnh, nằm phía trên chấm (hoặc bên phải nếu data-bt-huong) */
+.tc-bd-lop { container-type: inline-size; }
+.tc-diem-bt {
+  position: absolute; width: clamp(40px, 5cqw, 80px); height: auto; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(255 250 240 / .9), 0 6px 16px -4px rgb(70 40 15 / .55);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.tc-diem[data-bt-huong="tren"] .tc-diem-bt { left: 1px; bottom: calc(50% + 14px); }
+.tc-diem.is-trai[data-bt-huong="tren"] .tc-diem-bt { left: auto; right: 1px; translate: 50% 0; }
+.tc-diem:not(.is-trai)[data-bt-huong="tren"] .tc-diem-bt { translate: -50% 0; margin-left: 8px; }
+.tc-diem.is-trai[data-bt-huong="tren"] .tc-diem-bt { margin-right: 8px; }
+.tc-diem[data-bt-huong="phai"] .tc-diem-bt { top: 50%; right: -14px; translate: 100% -50%; }
+.tc-diem:hover .tc-diem-bt, .tc-diem:focus-visible .tc-diem-bt { transform: scale(1.08); }
+@media (max-width: 900px) {
+  /* Nút có đệm 13 px quanh chấm: huy hiệu canh theo tâm chấm, cách mép chấm khoảng 6 px */
+  .tc-diem .tc-diem-bt { margin: 0 !important; }
+  .tc-diem[data-bt-dt="tren"] .tc-diem-bt { top: auto; right: auto; left: 50%; bottom: calc(50% + 14px); translate: -50% 0; }
+  .tc-diem[data-bt-dt="phai"] .tc-diem-bt { top: 50%; bottom: auto; left: auto; right: 0; translate: 100% -50%; }
+  .tc-diem[data-bt-dt="trai"] .tc-diem-bt { top: 50%; bottom: auto; right: auto; left: 0; translate: -100% -50%; }
+}
+.tc-diem[aria-pressed="true"] .tc-diem-bt { transform: scale(1.12); box-shadow: 0 0 0 2px #fbe3a0, 0 0 0 6px rgb(226 173 69 / .45), 0 8px 20px -4px rgb(70 40 15 / .6); }
+/* Dòng biểu tượng trong thẻ */
+.tc-bd-bt { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; padding: 12px 0; border-top: 1px solid var(--duong); border-bottom: 1px solid var(--duong); }
+.tc-bd-bt img { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 2px #fffaf0, 0 6px 14px -6px rgb(70 40 15 / .5); }
+.tc-bd-bt-ten { margin: 0 !important; font-family: var(--serif); font-weight: 600; font-size: 1.15rem !important; line-height: 1.3 !important; color: var(--muc); }
+.tc-bd-bt-nhan { display: block; margin: 0 0 2px !important; font-size: 11.5px !important; line-height: 1.4 !important; }
+.tc-bd-bt-y { margin-top: 4px !important; font-size: 14.5px !important; line-height: 1.6 !important; color: var(--muc-2); }
 /* Thẻ thông tin: ẩn cho tới khi chọn */
 .tc-bd-the {
   position: absolute; z-index: 3; top: 92px; right: 24px; bottom: 24px; width: min(420px, 32%);
@@ -750,4 +780,79 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tc-doc-khung img, .tc-kim, .tc-vong-banh, .tc-bx-anh, .tc-bx-sang, .tc-dt-ro { transition: none; }
+}
+
+/* ---------- Phân vùng màu (29/11/2026) ----------
+   Người dùng: trang "liền quá, không có điểm nhấn", muốn phân vùng màu khéo léo, nhất là khung đầu trang có Đức Phật.
+   Nhịp: đầu trang SƠN SON THẾP VÀNG (như ban thờ chùa Việt) → giấy ngà → GIẤY DÓ cho Mười hai hạnh → ngà → giấy dó cho
+   Tăng đoàn → ngà → ÁNH CẦU VỒNG sáu sắc cho Trì tụng → ngà → sơn son cho Tại chùa Khúc Thủy (khép lại như đầu trang).
+   Vùng giấy dó và cầu vồng tan mềm vào giấy ngà ở hai mép (không vạch cắt); hai vùng sơn son có mép chủ ý: chỉ vàng và
+   dải sáu sắc. Không dùng màu đêm, màu xanh (người dùng 27/11). Màu chữ trong vùng sơn son đổi qua biến, nên mọi khối
+   dùng biến tự đổi theo. */
+.tc-vung-son {
+  --muc: #fbecd2; --muc-2: #efd9b2; --phu: #dcc199; --vang-chu: #f0c46a; --vang-dam: #f3c76a;
+  --duong: rgb(240 196 106 / .3); --giay: #6a1a12;
+  background-color: #6a1a12;
+  background-image: url("../hat-giay.png"), radial-gradient(ellipse 70% 80% at 50% 45%, #93301d 0%, #74200f 48%, #551209 100%);
+  color: var(--muc);
+}
+.tc-vung-son :where(a:not(.btn):not(.next-card)) { color: var(--vang-chu); text-decoration-color: rgb(240 196 106 / .5); }
+.tc-vung-son .crumbs, .tc-vung-son .crumbs a { color: var(--phu); }
+.tc-vung-son .crumbs [aria-current] { color: var(--muc); }
+.tc-vung-son .crumbs a:hover { color: var(--vang-chu); }
+/* Đầu trang sơn son: quầng vàng sau vòng tranh; chữ không cần viền sáng như trên nền giấy */
+.tc-hero.tc-vung-son {
+  background-image: url("../hat-giay.png"),
+    radial-gradient(circle at 50% 52%, rgb(255 205 120 / .32) 0, rgb(255 205 120 / .1) 26%, rgb(255 205 120 / 0) 40%),
+    radial-gradient(ellipse 75% 90% at 50% 50%, #96311d 0%, #74200f 50%, #4f1109 100%);
+}
+.tc-vung-son.tc-hero .kicker, .tc-vung-son.tc-hero .crumbs a, .tc-vung-son.tc-hero .crumbs [aria-current], .tc-vung-son .tc-hero-le, .tc-vung-son .tc-hero-ten dt, .tc-vung-son .tc-wylie {
+  text-shadow: 0 1px 14px rgb(40 8 4 / .55);
+}
+.tc-vung-son.tc-hero .kicker, .tc-vung-son.tc-hero .crumbs a { color: var(--vang-chu); }
+.tc-vung-son .tc-tieu em { color: var(--vang-chu); }
+.tc-vung-son .tc-hero-vong { filter: drop-shadow(0 0 34px rgb(255 190 90 / .35)) drop-shadow(0 18px 30px rgb(30 6 2 / .45)); }
+.tc-vung-son .tc-hero-tia { opacity: .9; filter: brightness(1.7) saturate(1.1); }
+.tc-hero.tc-vung-son.gl-on .tc-hero-tia { opacity: 0; }
+.tc-vung-son .tc-btn-vang { color: #2b2118; }
+.tc-vung-son .tc-btn-vien { color: var(--muc); background: rgb(255 236 200 / .06); border-color: rgb(240 196 106 / .6); }
+.tc-vung-son .tc-btn-vien:hover { background: rgb(255 236 200 / .14); }
+.tc-vung-son .tc-sap-toi { background: rgb(255 236 200 / .07); border-color: var(--duong); }
+/* Mép dưới đầu trang: một chỉ vàng thếp */
+.tc-hero.tc-vung-son::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(232 184 79 / 0), #e8b84f 14%, #f6dc94 50%, #e8b84f 86%, rgb(232 184 79 / 0));
+}
+/* Chương Tại chùa: khối sơn son riêng, có khoảng cách với chương trước, chỉ vàng hai mép */
+.tc-ch.tc-vung-son { margin-top: clamp(24px, 3vw, 48px); padding-block: clamp(84px, 9vw, 140px); }
+.tc-ch.tc-vung-son .tc-nut-chuong { top: calc(clamp(84px, 9vw, 140px) - 18px); }
+.tc-ch.tc-vung-son::before, .tc-ch.tc-vung-son::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(232 184 79 / 0), #e8b84f 14%, #f6dc94 50%, #e8b84f 86%, rgb(232 184 79 / 0));
+}
+.tc-ch.tc-vung-son::before { top: 0; }
+.tc-ch.tc-vung-son::after { bottom: 0; }
+.tc-vung-son .tc-tho { border-image: linear-gradient(180deg, #f6dc94, #e8b84f, #f6dc94) 1; }
+/* Giấy dó và cầu vồng: màu vùng là một lớp riêng (::before) phía sau nội dung, mờ dần ở hai mép bằng mặt nạ; nền giấy
+   ngà và hạt giấy chung vẫn hiện xuyên qua nên không có vạch cắt và không chồng hai lớp hạt. */
+.tc-vung-giay, .tc-vung-cau-vong { isolation: isolate; }
+.tc-vung-giay::before, .tc-vung-cau-vong::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%);
+}
+.tc-vung-giay::before { background: linear-gradient(180deg, rgb(214 182 120 / .38), rgb(214 182 120 / .42)); }
+.tc-vung-giay, .tc-vung-giay.tc-ch { padding-top: clamp(84px, 9vw, 128px); padding-bottom: clamp(84px, 9vw, 128px); }
+.tc-vung-giay .tc-nut-chuong { top: calc(clamp(84px, 9vw, 128px) - 18px) !important; }
+/* Trì tụng: ánh cầu vồng sáu sắc rất nhạt tỏa từ chuỗi hạt */
+.tc-vung-cau-vong { --tam-x: 72%; --tam-y: 52%; }
+.tc-vung-cau-vong::before {
+  background:
+    radial-gradient(ellipse 42% 58% at var(--tam-x) var(--tam-y), rgb(255 238 190 / .75), rgb(255 238 190 / 0) 70%),
+    conic-gradient(from 200deg at var(--tam-x) var(--tam-y), rgb(47 95 196 / .13), rgb(232 178 58 / .2), rgb(200 64 44 / .12), rgb(255 246 222 / .22), rgb(233 129 42 / .15), rgb(167 143 224 / .16), rgb(47 95 196 / .13));
+}
+.tc-vung-cau-vong, .tc-vung-cau-vong.tc-ch { padding-top: clamp(84px, 9vw, 128px); padding-bottom: clamp(84px, 9vw, 128px); }
+.tc-vung-cau-vong .tc-nut-chuong { top: calc(clamp(84px, 9vw, 128px) - 18px) !important; }
+@media (max-width: 960px) {
+  .tc-vung-cau-vong { --tam-x: 50%; --tam-y: 72%; }
 }

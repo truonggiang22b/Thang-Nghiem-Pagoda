@@ -253,13 +253,17 @@
   }
 
   // ---------- Chương bốn: Thánh tích ----------
+  // Hướng đặt huy hiệu biểu tượng so với chấm (mặc định phía trên); đổi khi phía trên vướng nhãn nơi khác
+  const BT_HUONG = { 'bo-de-dao-trang': 'phai', 'cau-thi-na': 'phai' };
+  // Điện thoại: năm nơi phía đông nằm sát nhau trên bản đồ hẹp, mỗi huy hiệu đặt về phía còn trống (đo 29/11 ở 390 px)
+  const BT_DT = { 'cau-thi-na': 'trai', 'bo-de-dao-trang': 'trai', 'vuong-xa': 'phai' };
   const bd = $('[data-ban-do]');
   if (bd) {
     bd.insertAdjacentHTML('beforeend', `
       <svg class="tc-bd-song" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
         ${k.song.map((s) => `<path class="${s.chinh ? 'is-hang' : ''}" d="${s.d}"/>`).join('')}
       </svg>
-      ${k.thanhTich.map((t) => `<button class="tc-diem${t.tuDongTam ? ' is-dong-tam' : ''}${t.x > 66 || t.nhanTrai ? ' is-trai' : ''}" type="button" style="--x:${t.x}%;--y:${t.y}%" data-thanh-tich="${t.id}" aria-pressed="false" aria-controls="bd-the"><span class="tc-diem-cham" aria-hidden="true"></span><span class="tc-diem-ten">${esc(t.ten)}</span></button>`).join('')}`);
+      ${k.thanhTich.map((t) => `<button class="tc-diem${t.tuDongTam ? ' is-dong-tam' : ''}${t.x > 66 || t.nhanTrai ? ' is-trai' : ''}" type="button" style="--x:${t.x}%;--y:${t.y}%" data-thanh-tich="${t.id}" data-bt-huong="${BT_HUONG[t.id] || 'tren'}" data-bt-dt="${BT_DT[t.id] || BT_HUONG[t.id] || 'tren'}" aria-pressed="false" aria-controls="bd-the"><span class="tc-diem-cham" aria-hidden="true"></span><span class="tc-diem-ten">${esc(t.ten)}</span>${t.bieuTuong ? `<img class="tc-diem-bt" src="${esc(t.bieuTuong.hinh.replace('-200.webp', '-120.webp'))}" srcset="${esc(t.bieuTuong.hinh.replace('-200.webp', '-120.webp'))} 120w, ${esc(t.bieuTuong.hinh)} 200w" sizes="(max-width: 900px) 40px, 80px" width="120" height="120" alt="" loading="lazy" decoding="async">` : ''}</button>`).join('')}`);
 
   }
 

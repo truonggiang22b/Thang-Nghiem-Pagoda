@@ -319,6 +319,7 @@ if (san && bd && theTT && k) {
         <h3 id="bd-the-ten" tabindex="-1">${esc(t.viet)}</h3>
         <p class="tc-bd-han" lang="zh-Hant">${esc(t.han.replace(/\s*\([^)]*[A-Za-zÀ-ỹ][^)]*\)/g, ''))}</p>
         <p class="tc-bd-goc">${esc(boNgoai(t.goc))}</p>
+        ${t.bieuTuong ? `<div class="tc-bd-bt"><img src="${esc(t.bieuTuong.hinh)}" width="200" height="200" alt="" decoding="async"><div><p class="tc-nhan tc-bd-bt-nhan">Biểu tượng</p><p class="tc-bd-bt-ten">${esc(t.bieuTuong.ten)}</p><p class="tc-bd-bt-y">${esc(t.bieuTuong.yNghia)}</p></div></div>` : ''}
         <p><span class="tc-nhan">Nay là</span>${esc(t.nay)}, ${esc(t.nuoc)}</p>
         <p>${esc(t.suKien)}</p>
         <p class="tc-ghi">${esc(t.conLai)}</p>

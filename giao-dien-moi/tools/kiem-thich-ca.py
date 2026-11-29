@@ -86,7 +86,7 @@ def kiem_khung(b):
             f"{kq['hieu']}, {kq['nan']}, {kq['duyen']}, {kq['an']}, {kq['de']}, {kq['den']}")
         ghi(f"{thiet}: 8 thánh tích, chuỗi 108 hạt, vòng năm 6 ngày vía, 10 nút chương", (kq["diem"], kq["hat"], kq["nam"], kq["nut"]) == (8, 108, 6, 10),
             f"{kq['diem']}, {kq['hat']}, {kq['nam']}, {kq['nut']}")
-        ghi(f"{thiet}: một h1, không tràn ngang, đầu trang nền sáng", kq["h1"] == 1 and kq["tran"] <= 0 and kq["hdr"] == "light",
+        ghi(f"{thiet}: một h1, không tràn ngang, thanh trên chữ sáng trên đầu trang sơn son", kq["h1"] == 1 and kq["tran"] <= 0 and kq["hdr"] == "dark",
             f"h1 {kq['h1']}, tràn {kq['tran']} px, hdr {kq['hdr']}")
         ghi(f"{thiet}: tên chương 'Con đường Trung Đạo'", "Trung Đạo" in kq["giua"] and "ở giữa" not in kq["giua"], kq["giua"])
         ghi(f"{thiet}: không lỗi JS", not loi, "; ".join(loi[:3]))
@@ -256,33 +256,60 @@ def kiem_hanh_trinh(b):
 
 
 # ---------------------------------------------------------------- nền
+def mau_tb(anh, x0, x1, y0, y1):
+    vung = anh.crop((x0, y0, x1, y1)).resize((1, 1), Image.BOX)
+    return vung.getpixel((0, 0))
+
+
 def do_sang(c):
     r, g, b_ = (x / 255 for x in c[:3])
     return 0.2126 * r + 0.7152 * g + 0.0722 * b_
 
 
 def kiem_nen(b):
+    """Phân vùng màu (29/11/2026, người dùng: trang "liền quá, không có điểm nhấn"): giấy ngà là nền chính; hai vùng sơn son
+    thếp vàng (đầu trang, Tại chùa Khúc Thủy); giấy dó cho Mười hai hạnh và Tăng đoàn; ánh cầu vồng cho Trì tụng.
+    Vẫn cấm màu đêm, màu xanh lam (người dùng 27/11)."""
+    import colorsys
     ctx, pg, loi = mo(b)
     cuon_het(pg)
-    toi_ds = pg.evaluate("""() => [...document.querySelectorAll('main > section, main > div')].filter((s) => !s.classList.contains('next')).map((s) => {
-        const c = getComputedStyle(s).backgroundColor.match(/[\\d.]+/g).map(Number);
-        const a = c.length > 3 ? c[3] : 1;
-        const L = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-        return { id: s.id || s.className, L, a, theme: s.dataset.theme || '' };
-    }).filter((s) => (s.a > 0.05 && s.L < 0.6) || s.theme === 'dark')""")
-    ghi("không phần nào có nền tối hay data-theme dark", not toi_ds, str(toi_ds)[:200])
-    # Lề trái màn hình (ngoài nội dung) suốt trang là giấy ngà
-    cuoi = pg.evaluate("document.querySelector('.next').getBoundingClientRect().top + scrollY")
-    xau = []
-    for y in range(0, int(cuoi) - 900, 900):
-        pg.evaluate(f"window.scrollTo(0, {y})")
-        pg.wait_for_timeout(260)
-        anh = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
-        for yy in range(120, 880, 190):
-            c = anh.getpixel((6, yy))
-            if do_sang(c) < 0.78:
-                xau.append((y + yy, c))
-    ghi("lề trái suốt trang là nền sáng (giấy ngà)", not xau, str(xau[:5]))
+    pg.evaluate("window.scrollTo(0, 0)")
+    pg.wait_for_timeout(500)
+    vung = pg.evaluate("""() => Object.fromEntries(['dau-trang', 'danh-hieu', 'muoi-hai-hanh', 'thanh-tich', 'de-tu', 'tam-chu', 'tai-chua'].map((id) => {
+        const s = document.getElementById(id); const cs = getComputedStyle(s); const tr = getComputedStyle(s, '::before');
+        return [id, { mau: cs.backgroundColor.match(/[\\d.]+/g).map(Number), anh: cs.backgroundImage + ' ' + tr.backgroundImage, theme: s.dataset.theme }];
+    }))""")
+    def hsl(c):
+        h, l, s_ = colorsys.rgb_to_hls(*(x / 255 for x in c[:3]))
+        return h * 360, l, s_
+    for id_ in ("dau-trang", "tai-chua"):
+        h, l, s_ = hsl(vung[id_]["mau"])
+        ghi(f"vùng sơn son: #{id_} nền son đậm (đỏ ấm, không xanh, không đêm), đầu trang báo nền tối cho thanh trên",
+            (h < 20 or h > 345) and l < 0.32 and s_ > 0.45 and vung[id_]["theme"] == "dark", f"hue {h:.0f}, sáng {l:.2f}, bão hòa {s_:.2f}, {vung[id_]['theme']}")
+    for id_ in ("muoi-hai-hanh", "de-tu"):
+        ghi(f"vùng giấy dó: #{id_} có lớp màu giấy đậm hơn nền ngà", "rgb(2" in vung[id_]["anh"] or "gradient" in vung[id_]["anh"], vung[id_]["anh"][:90])
+    ghi("vùng cầu vồng: #tam-chu có ánh nhiều màu", vung["tam-chu"]["anh"].count("rgb") >= 4, vung["tam-chu"]["anh"][:90])
+    # Không màu đêm, không màu lam làm nền ở bất kỳ phần nào
+    xanh = pg.evaluate("""() => [...document.querySelectorAll('main section')].map((s) => {
+        const c = getComputedStyle(s).backgroundColor.match(/[\\d.]+/g).map(Number); return { id: s.id || s.className, c }; })""")
+    xau = [x["id"] for x in xanh if (len(x["c"]) < 4 or x["c"][3] > 0.05) and 170 < hsl(x["c"])[0] < 280 and hsl(x["c"])[2] > 0.15]
+    ghi("không có nền màu đêm, màu xanh lam", not xau, str(xau))
+    # Giữa hai vùng giấy (ngà ↔ giấy dó) màu chuyển mềm: không có vạch cắt ngang
+    cat = []
+    for id_ in ("muoi-hai-hanh", "de-tu"):
+        for mep in ("top", "bottom"):
+            pg.evaluate(f"(() => {{ const r = document.getElementById('{id_}').getBoundingClientRect(); window.scrollTo(0, r.{mep} + scrollY - 450); }})()")
+            pg.wait_for_timeout(400)
+            yy = pg.evaluate(f"Math.round(document.getElementById('{id_}').getBoundingClientRect().{mep})")
+            anh = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            if not 10 < yy < 880:
+                continue
+            # trung bình một dải ở lề phải (ngoài nội dung, ngoài sợi chỉ) để hạt giấy không làm nhiễu
+            tren = mau_tb(anh, 1330, 1430, yy - 10, yy - 4); duoi = mau_tb(anh, 1330, 1430, yy + 4, yy + 10)
+            lech = max(abs(x - y) for x, y in zip(tren, duoi))
+            if lech > 6:
+                cat.append((id_, mep, lech))
+    ghi("vùng giấy dó chuyển mềm vào giấy ngà (không vạch cắt ở mép)", not cat, str(cat))
     ctx.close()
 
 
@@ -366,8 +393,14 @@ def kiem_tuong_phan(b):
             const m = cs.color.match(/[\\d.]+/g).map(Number);
             let n = [245, 238, 223];
             for (let p = el; p && p !== document.body; p = p.parentElement) {
-                const b = getComputedStyle(p).backgroundColor.match(/[\\d.]+/g).map(Number);
+                const pc = getComputedStyle(p);
+                const b = pc.backgroundColor.match(/[\\d.]+/g).map(Number);
                 if ((b.length < 4 || b[3] > 0.6)) { n = b.slice(0, 3); break; }
+                // Nền là dải màu (nút vàng): lấy trung bình các màu đặc của dải, bỏ qua lớp hạt giấy
+                const dai = [...pc.backgroundImage.matchAll(/rgba?\\(([^)]+)\\)/g)].map((x) => x[1].split(',').map(Number)).filter((x) => x.length < 4 || x[3] > 0.6);
+                if (/gradient/.test(pc.backgroundImage) && dai.length && p.matches('.btn, button')) {
+                    n = [0, 1, 2].map((i) => dai.reduce((t, x) => t + x[i], 0) / dai.length); break;
+                }
             }
             out.push({ t: el.textContent.trim().slice(0, 30), c: m, n, fs: parseFloat(cs.fontSize), fw: +cs.fontWeight });
         });
@@ -569,13 +602,58 @@ def kiem_sua_duyet(b):
     ctx.close()
 
 
+# ---------------------------------------------------------------- biểu tượng thánh địa (29/11)
+def kiem_bieu_tuong(b):
+    for w, h, mobile in ((1700, 940, False), (1226, 787, False), (390, 844, True)):
+        ctx, pg, loi = mo(b, w=w, h=h, mobile=mobile)
+        cuon_het(pg)
+        toi(pg, "[data-ban-do-san]", khoi="center", cho=1500)
+        kq = pg.evaluate("""() => {
+            const bt = [...document.querySelectorAll('[data-ban-do] .tc-diem-bt')];
+            const nap = bt.filter((i) => i.complete && i.naturalWidth > 0).length;
+            const r = (e) => e.getBoundingClientRect();
+            const chong = [];
+            bt.forEach((i) => {
+                const a = r(i); const minh = i.closest('.tc-diem');
+                document.querySelectorAll('[data-ban-do] .tc-diem').forEach((d) => {
+                    if (d === minh) return;
+                    [d.querySelector('.tc-diem-cham'), d.querySelector('.tc-diem-ten'), d.querySelector('.tc-diem-bt')].forEach((e) => {
+                        if (!e) return; const c = r(e); if (!c.width) return;
+                        const x = Math.min(a.right, c.right) - Math.max(a.left, c.left), y = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
+                        if (x > 2 && y > 2) chong.push(minh.dataset.thanhTich + '/' + d.dataset.thanhTich);
+                    });
+                });
+            });
+            return { so: bt.length, nap, rong: bt.length ? Math.round(r(bt[0]).width) : 0, chong: [...new Set(chong)] };
+        }""")
+        ghi(f"biểu tượng {w}px: tám huy hiệu trên bản đồ, đều tải được", kq["so"] == 8 and kq["nap"] == 8, f"{kq['so']} huy hiệu, {kq['nap']} tải, rộng {kq['rong']} px")
+        ghi(f"biểu tượng {w}px: huy hiệu không đè lên chấm, nhãn, huy hiệu của nơi khác", not kq["chong"], str(kq["chong"]))
+        ghi(f"biểu tượng {w}px: huy hiệu đủ lớn để nhìn rõ (≥ 34 px)", kq["rong"] >= 34, str(kq["rong"]))
+        # Bấm vào huy hiệu thì mở thẻ của nơi đó; thẻ có dòng biểu tượng và lời giải
+        pg.locator("[data-thanh-tich='loc-uyen'] .tc-diem-bt").click()
+        pg.wait_for_timeout(1300)
+        t = pg.evaluate("""(() => { const t = document.querySelector('[data-the-thanh-tich]'); const b = t.querySelector('.tc-bd-bt');
+            return { mo: t.classList.contains('is-open'), ten: t.querySelector('h3')?.textContent || '', bt: b ? b.innerText : '',
+                     hinh: !!(b && b.querySelector('img') && b.querySelector('img').complete && b.querySelector('img').naturalWidth) }; })()""")
+        ghi(f"biểu tượng {w}px: bấm huy hiệu Lộc Uyển thì thẻ mở, có hình và lời giải biểu tượng",
+            t["mo"] and "Lộc Uyển" in t["ten"] and "Bánh xe pháp" in t["bt"] and "vườn Nai" in t["bt"] and t["hinh"], str(t)[:160])
+        # Thẻ thật sự nhìn thấy: điểm giữa phần nội dung thẻ là của thẻ (không bị cắt hay bị nội dung khác che)
+        thay = pg.evaluate("""(() => { const t = document.querySelector('[data-the-thanh-tich]'); const c = t.querySelector('.tc-bd-cuon').getBoundingClientRect();
+            const tr = t.getBoundingClientRect(); const x = c.left + c.width / 2;
+            const diem = [c.top + 30, (c.top + Math.min(c.bottom, innerHeight)) / 2, Math.min(c.bottom, innerHeight) - 30];
+            return diem.every((y) => { const e = document.elementFromPoint(x, y); return !!e && t.contains(e); }); })()""")
+        ghi(f"biểu tượng {w}px: thẻ thông tin hiện rõ, không bị cắt hay che", thay)
+        ghi(f"không lỗi JS (biểu tượng {w}px)", not loi, "; ".join(loi[:3]))
+        ctx.close()
+
+
 def main():
     phan = sys.argv[1] if len(sys.argv) > 1 else "tat-ca"
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, headless=True)
         gl_b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         for ten, ham in (("khung", kiem_khung), ("tuong-tac", kiem_tuong_tac), ("hanh-trinh", kiem_hanh_trinh), ("nen", kiem_nen),
-                         ("chu", kiem_chu), ("anh", kiem_anh), ("tuong-phan", kiem_tuong_phan), ("sua-duyet", kiem_sua_duyet)):
+                         ("chu", kiem_chu), ("anh", kiem_anh), ("tuong-phan", kiem_tuong_phan), ("sua-duyet", kiem_sua_duyet), ("bieu-tuong", kiem_bieu_tuong)):
             if phan in (ten, "tat-ca"):
                 try:
                     ham(b)

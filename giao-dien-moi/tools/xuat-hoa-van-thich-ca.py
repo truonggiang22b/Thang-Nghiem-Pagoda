@@ -92,5 +92,48 @@ def main():
     luu(tt[9], "vien", [1300])
 
 
+THANH_DIA = ["lam-ty-ni", "bo-de-dao-trang", "loc-uyen", "cau-thi-na", "vuong-xa", "ty-xa-ly", "xa-ve", "tang-ca-thi"]
+
+
+def huy_hieu_thanh_dia():
+    """Tám huy hiệu biểu tượng thánh địa (gpt-thanh-dia.png, 4 x 2, đúng thứ tự THANH_DIA). Tìm khung từng vòng bằng
+    tach(), rồi cắt ảnh gốc theo hình tròn với mép mềm: bên trong huy hiệu giữ nguyên (chỗ sáng như mây, tháp trắng
+    không bị thủng), chỉ phần ngoài vòng trong suốt."""
+    goc = Image.open(os.path.join(NGUON, "gpt-thanh-dia.png")).convert("RGB")
+    # Chia tấm thành lưới 4 x 2; trong mỗi ô, khung vòng tròn = vùng điểm ảnh khác màu nền (huy hiệu sát nhau nên không
+    # dùng vùng liền cho cả tấm)
+    al = np.asarray(thanh_trong(goc))[..., 3] / 255.0
+    H, W = al.shape
+    hop = []
+    for hang in range(2):
+        for cot in range(4):
+            ya, yb, xa, xb = hang * H // 2, (hang + 1) * H // 2, cot * W // 4, (cot + 1) * W // 4
+            o = al[ya:yb, xa:xb] > 0.25
+            ys, xs = np.where(o)
+            # bỏ nhiễu lẻ tẻ: lấy phân vị thay cho min/max
+            y0, y1 = np.percentile(ys, 0.2), np.percentile(ys, 99.8)
+            x0, x1 = np.percentile(xs, 0.2), np.percentile(xs, 99.8)
+            hop.append((int(ya + y0), int(ya + y1), int(xa + x0), int(xa + x1)))
+    assert len(hop) == 8, len(hop)
+    for ten, (y0, y1, x0, x1) in zip(THANH_DIA, hop):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        r = min(x1 - x0, y1 - y0) / 2 - 3
+        n = int(2 * r + 4)
+        anh = goc.crop((round(cx - n / 2), round(cy - n / 2), round(cx - n / 2) + n, round(cy - n / 2) + n))
+        yy, xx = np.mgrid[0:n, 0:n] + 0.5
+        d = np.hypot(xx - n / 2, yy - n / 2)
+        mat = np.clip(r + 0.5 - d, 0, 1) * 255
+        anh = Image.fromarray(np.dstack([np.asarray(anh), mat.astype(np.uint8)]))
+        for dich in (200, 120):
+            b = anh.resize((dich, dich), Image.LANCZOS) if dich < n else anh
+            b.save(os.path.join(RA, f"thich-ca-tt-bt-{ten}-{b.width}.webp"), "WEBP", quality=88, method=6)
+        print("  ", ten, n, "px gốc")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--thanh-dia" in sys.argv:
+        huy_hieu_thanh_dia()
+    else:
+        main()
+        huy_hieu_thanh_dia()
