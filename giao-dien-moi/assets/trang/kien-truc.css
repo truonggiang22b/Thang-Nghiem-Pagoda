@@ -22,8 +22,8 @@
 }
 .bd-lop {
   position: absolute; left: 50%; top: calc(var(--tren) + (100cqh - var(--tren) - var(--duoi)) / 2);
-  width: min(100cqw - 48px, (100cqh - var(--tren) - var(--duoi)) * 1390 / 946);
-  aspect-ratio: 1390 / 946;
+  width: min(100cqw - 48px, (100cqh - var(--tren) - var(--duoi)) * 1390 / 1076);
+  aspect-ratio: 1390 / 1076;
   translate: -50% -50%; transform-origin: 0 0;
   transition: transform .8s cubic-bezier(.6, .05, .25, 1);
 }

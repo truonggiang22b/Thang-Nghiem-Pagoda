@@ -32,8 +32,12 @@ def mo(ma, tranh_gpt):
 
 # 29/11/2026: Tam quan, Giảng đường, Giả sơn và hai biểu tượng Tứ đại Thiên vương, Lá bồ đề đã có ảnh chụp
 # (người dùng gửi), xuất bằng tools/xuat-anh-kien-truc-chi-tiet.py; công cụ này không tạo lại tranh của các mục ấy.
+# 29/11/2026 (bảng Chỉ dẫn hành hương): tòa giữa mặt tiền là Thiêu Hương Điện, dùng tranh gpt-tam-quan.png (tranh ấy
+# vẽ đúng tòa giữa mặt tiền); "Cổng phụ" cũ chính là Cổng Tam Quan, đã có ảnh chụp, nên bỏ tranh gpt-cong-phu.png.
+# Tên tệp ra giữ như cũ (kien-truc-khu-<mã cũ>) dù công trình đã đổi tên; xem assets/trang/kien-truc-ban-do.js.
 KHU = ["quan-am-cac", "dia-tang-cac", "tay-duong", "dong-duong", "nha-tho-mau", "lau-kinh-luan",
-       "van-thu-vien", "di-lac-vien", "tang-xa", "phap-duong", "cong-phu"]
+       "van-thu-vien", "di-lac-vien", "tang-xa", "phap-duong"]
+KHU_DOI_TEN = {"thieu-huong-dien": "tam-quan"}  # tệp ra: tranh nguồn gpt-<…>.png
 
 
 def luu(im, ten, rongs, lam_net=False):
@@ -62,6 +66,9 @@ def vuong(im):
 def main():
     for k in KHU:
         im, that = mo(k, f"{GEN}/gpt-{k}.png")
+        luu(im, f"kien-truc-khu-{k}", [1200, 640], lam_net=that)
+    for k, nguon in KHU_DOI_TEN.items():
+        im, that = mo(k, f"{GEN}/gpt-{nguon}.png")
         luu(im, f"kien-truc-khu-{k}", [1200, 640], lam_net=that)
     # Nhà tượng: ảnh 116 (Facebook Thắng Nghiêm Quốc Tự)
     luu(Image.open(f"{MOI}/facebook-thangnghiemquoctu/116.jpg").convert("RGB"), "kien-truc-khu-nha-tuong", [1600, 800], lam_net=True)

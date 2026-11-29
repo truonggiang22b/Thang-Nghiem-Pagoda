@@ -1,0 +1,112 @@
+/*
+  Gian "Ngũ trí Như Lai" của trang Không gian kiến trúc theo lối phòng trưng bày (kien-truc.html, bố cục phòng trưng bày từ 29/11/2026).
+  Năm bức phù điêu thật trên tường đá ong của chùa (ảnh: tools/xuat-anh-ngu-tri.py).
+  Nạp sau kien-truc-trien-lam.css, dùng lại các lớp của trang: .tl-gian .tl-toi (đầu gian, chữ Hán một chữ), .tl-vat,
+  .tl-den-vat (ảnh bảy phần, nhãn bốn phần), .tl-nhan (nhãn hiện vật có số), .tl-nho. Chỉ thêm:
+  - nền tối ánh đá ong (để khác gian Trùng hưng tối ngay sau),
+  - hàng năm bức (Đông, Nam, Trung ương, Tây, Bắc; Đại Nhật ở giữa, lớn hơn) làm một hiện vật, nhãn bên dưới,
+  - trong nhãn từng vị: chữ phương thay số, bảng sắc thân / thủ ấn / trí / chuyển hóa, ô nhìn gần thủ ấn.
+  Cùng nguyên tắc: không bo góc, không bóng đổ, đường kẻ mảnh, chữ nhỏ giãn cách, không chữ nghiêng.
+*/
+
+/* Phông chữ Hán rút gọn cho gian này: tools/xuat-phong-ngu-tri.py */
+@font-face { font-family: "NT Han"; font-style: normal; font-weight: 500; font-display: swap; src: url("../phong/noto-serif-tc-ngu-tri-500.woff2") format("woff2"); }
+.nt-phong .nt-han { font-family: "NT Han", "TL Han", "Noto Serif TC", "Songti TC", serif; font-weight: 500; }
+
+/* Phòng tối ánh đá ong */
+.nt-phong { background: radial-gradient(64% 46% at 72% 16%, #2c1810 0%, #180e0a 48%, var(--tl-den) 80%); scroll-margin-top: 0; }
+
+/* ---------- Năm ô dọc tràn hai mép (cùng lối dải Bốn gian .tl-bon), 29/11 ----------
+   Mỗi ô: dải tối trên (phương, chữ Hán), ảnh phù điêu ở giữa (cắt quanh tôn tượng theo --x), dải tối dưới (tên, sắc thân, trí).
+   Chữ không đè lên tôn tượng. Rê chuột / tiêu điểm: ô nở rộng, ảnh sáng lên, vạch màu sắc thân hiện ở mép dải dưới. */
+.nt-phong { overflow-x: clip; }
+.nt-bo { margin-bottom: clamp(110px, 13vw, 190px); }
+.nt-bon {
+  --tren: 66px; --duoi: 128px;
+  display: flex; width: 100vw; height: clamp(560px, 82svh, 780px); margin: 0 0 0 calc(50% - 50vw); padding: 0; list-style: none;
+  background: var(--tl-den); border-block: 1px solid rgba(0, 0, 0, .55);
+}
+.nt-bon > li { flex: 1 1 0; min-width: 0; transition: flex-grow .9s var(--ease); }
+.nt-bon > li + li { border-left: 1px solid rgba(0, 0, 0, .6); }
+.nt-bon > li.nt-o-giua { flex-grow: 1.3; }
+.nt-bon > li:hover, .nt-bon > li:focus-within { flex-grow: 1.5; }
+.nt-bon > li.nt-o-giua:hover, .nt-bon > li.nt-o-giua:focus-within { flex-grow: 1.75; }
+.nt-o { position: relative; display: block; height: 100%; overflow: hidden; color: #f4e9d8; text-decoration: none; background: linear-gradient(180deg, #120b08, #1a100b 50%, #120b08); }
+.nt-o:focus-visible { outline: 1px solid var(--tl-dong-sang); outline-offset: -8px; }
+.nt-o-anh { position: absolute; left: 0; right: 0; top: var(--tren); bottom: var(--duoi); overflow: hidden; }
+.nt-o-anh img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%;
+  filter: brightness(.72) saturate(.9); transition: filter .9s var(--ease), transform 1.6s var(--ease);
+}
+.nt-o:hover img, .nt-o:focus-visible img { filter: brightness(.96) saturate(1); transform: scale(1.02); }
+/* mép trên dưới của ảnh tan vào nền tối của ô */
+.nt-o-anh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #120b08 0, rgba(18, 11, 8, 0) 9%, rgba(18, 11, 8, 0) 88%, #160d09 100%); pointer-events: none; }
+.nt-o-phuong { position: absolute; left: 24px; top: 26px; color: var(--tl-dong-sang); }
+.nt-o-han { position: absolute; right: 20px; top: 16px; font-size: clamp(28px, 2.6vw, 40px); line-height: 1; color: rgba(244, 233, 216, .92); }
+/* ghim mép trên dải tên ở cùng một mức trong mọi ô (tên dài xuống dòng thì chảy xuống, vạch màu không lệch) */
+.nt-o-ten { position: absolute; left: 24px; right: 20px; top: calc(100% - var(--duoi) + 14px); display: grid; align-content: start; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(239, 228, 210, .16); }
+.nt-o-ten::before {
+  content: ""; position: absolute; left: 0; top: -1px; width: 34px; height: 2px; background: var(--mau, var(--tl-dong-sang));
+  transition: width .8s var(--ease);
+}
+.nt-o:hover .nt-o-ten::before, .nt-o:focus-visible .nt-o-ten::before { width: 100%; }
+.nt-o-ten strong { font: 400 clamp(1.35rem, 1.9vw, 1.9rem)/1.08 var(--serif); }
+.nt-o-giua .nt-o-ten strong { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
+.nt-o-ten span { font-size: 12.5px; line-height: 1.6; color: rgba(244, 233, 216, .7); }
+/* Nhãn của cả bộ: số | tên | lời (như nhãn hiện vật ngang ở gian sáng) */
+.nt-bo .tl-nhan { margin-top: clamp(36px, 4vw, 56px); }
+@media (min-width: 761px) {
+  .nt-bo .tl-nhan { grid-template-columns: 52px minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 0; }
+  .nt-bo .tl-nhan > h3, .nt-bo .tl-nhan > .tl-nhan-chat { grid-column: 2; padding-right: 32px; }
+  .nt-bo .tl-nhan > h3 { grid-row: 1; }
+  .nt-bo .tl-nhan > .tl-nhan-chat { grid-row: 2; align-self: start; }
+  .nt-bo .tl-nhan > p:not(.tl-nhan-chat) { grid-column: 3; }
+  .nt-bo .tl-nhan > p:nth-of-type(2) { grid-row: 1 / span 2; margin-top: 0; }
+  .nt-bo .tl-nhan > p:nth-of-type(3) { grid-row: 3; }
+  .nt-bo .tl-nhan > .kt-source { grid-row: 4; }
+}
+
+/* ---------- Năm vị: hiện vật trong phòng tối, nhãn xen trái phải ---------- */
+.nt-vi { scroll-margin-top: 96px; }
+.nt-vi.nt-dao { grid-template-columns: minmax(0, 3.6fr) minmax(0, 7fr); }
+.nt-dao .tl-vat-anh { grid-column: 2; grid-row: 1; }
+.nt-dao .tl-nhan { grid-column: 1; grid-row: 1; }
+.nt-vi .tl-nhan-so.nt-han { font-size: 24px; line-height: 1.05; }
+.nt-vi .tl-nhan-chat { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+.nt-vi .tl-nhan-chat .nt-han { font-size: 15px; letter-spacing: .2em; color: rgba(239, 228, 210, .82); }
+.nt-bang { grid-column: 2; margin: 18px 0 0; border-top: 1px solid var(--tl-ke-toi); }
+.nt-bang > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--tl-ke-toi); }
+.nt-bang dt { font: 500 9.5px/2 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: rgba(239, 228, 210, .5); }
+.nt-bang dd { margin: 0; font-size: 14px; line-height: 1.65; color: rgba(239, 228, 210, .9); }
+.nt-bang dd .nt-han { margin-left: 10px; font-size: 13.5px; letter-spacing: .14em; color: var(--tl-dong-sang); white-space: nowrap; }
+.nt-bang dd small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: rgba(239, 228, 210, .6); }
+.nt-sac { display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--mau); box-shadow: 0 0 0 1px rgba(239, 228, 210, .3); vertical-align: 1px; }
+/* Nhìn gần thủ ấn (cùng kiểu ô "nhìn gần" của gian Gỗ chạm) */
+.nt-can { grid-column: 2; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: end; margin-top: 20px; }
+.nt-can img { display: block; width: 104px; height: 104px; object-fit: cover; }
+.nt-can span { font-size: 12px; line-height: 1.65; color: rgba(239, 228, 210, .62); }
+
+/* ---------- Màn hẹp ---------- */
+@media (max-width: 1100px) {
+  .nt-vi.nt-dao { grid-template-columns: minmax(0, 1fr); }
+  .nt-dao .tl-vat-anh, .nt-dao .tl-nhan { grid-column: 1; grid-row: auto; }
+  .nt-vi .tl-nhan { width: min(100%, 600px); }
+}
+@media (max-width: 1300px) { .nt-bon { --duoi: 146px; } }
+@media (max-width: 760px) {
+  /* Điện thoại: Đại Nhật trọn hàng trên, bốn phương hai hàng dưới; nhãn của bộ về hai cột */
+  .nt-bon { --tren: 50px; --duoi: 122px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+  .nt-bon > li { height: 430px; }
+  .nt-bon > li.nt-o-giua { grid-column: 1 / -1; order: -1; height: 480px; border-left: 0; border-bottom: 1px solid rgba(0, 0, 0, .6); }
+  .nt-bon > li:nth-child(4) { border-left: 0; }
+  .nt-bon > li:nth-child(n+4) { border-top: 1px solid rgba(0, 0, 0, .6); }
+  .nt-o-phuong { left: 14px; top: 18px; font-size: 9.5px; letter-spacing: .22em; }
+  .nt-o-han { right: 12px; top: 12px; font-size: 26px; }
+  .nt-o-ten { left: 14px; right: 12px; top: calc(100% - var(--duoi) + 12px); gap: 5px; padding-top: 12px; }
+  .nt-o-ten strong { font-size: 1.3rem; }
+  .nt-o-ten span { font-size: 11.5px; }
+  .nt-bang > div { grid-template-columns: 84px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-bon > li, .nt-o-anh img, .nt-o-ten::before { transition: none; }
+}

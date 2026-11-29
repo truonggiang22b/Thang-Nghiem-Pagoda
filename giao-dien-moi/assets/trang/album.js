@@ -277,10 +277,11 @@
   document.querySelectorAll('[data-hop-anh]').forEach((holder) => {
     const links = Array.from(holder.querySelectorAll('a[data-xem]'));
     if (!links.length || typeof document.createElement('dialog').showModal !== 'function') return;
+    // Lời chú trong hộp xem: data-chu của liên kết (tên ngắn) nếu có, không thì chữ của <figcaption>.
     const thongTin = (a) => {
       const img = a.querySelector('img');
       const chu = a.closest('figure')?.querySelector('figcaption');
-      return { img, moTa: chu ? chu.textContent.trim() : '' };
+      return { img, moTa: a.dataset.chu || (chu ? chu.textContent.trim() : '') };
     };
     const bo = {
       ten: holder.dataset.hopAnh,

@@ -15,19 +15,20 @@ function napDuLieu() {
   return window.KienTrucBanDo;
 }
 
-const TEN_NGUOI_DUNG = [
-  'Cổng Tam quan', 'Quán Âm Các', 'Địa Tạng Các', 'Ban Tam Bảo', 'Nhà thờ Tổ', 'Tây Đường', 'Đông Đường',
-  'Nhà thờ Mẫu', 'Vườn tháp Tổ', 'Lầu Ngũ Trí Kinh Luân', 'Văn Thù viện', 'Di Lặc viện', 'Tăng xá',
-  'Giảng đường', 'Nhà tượng', 'Pháp đường', 'Giả sơn', 'Cổng phụ'
-];
+// Số và tên theo bảng "Chỉ dẫn hành hương" của nhà chùa (29/11/2026); tranh bản đồ đã vẽ thêm đủ 26 công trình.
+const THEO_BANG = [
+  'Thiêu Hương Điện', 'Cổng Tam Quan', 'Động Thích Ca Niết Bàn', 'Địa Tạng Bồ Tát Điện', 'Đại Hùng Bảo Điện',
+  'Quan Âm Bồ Tát Điện', 'Cô Đôi Đa Đai Điện', 'Vườn Tháp Tổ Ni', 'Tam Thập Tam Tổ Điện', 'Thập Bát La Hán Điện',
+  'Vườn Tháp Tổ Tăng', 'Điện Mẫu – Tứ Ân – Đức Thánh Trần', 'Thích Ca Phật Tổ Điện', 'Di Lặc Bồ Tát Điện',
+  'Văn Thù Sư Lợi Bồ Tát Điện', 'Khu Tháp Kinh Luân', 'Khu Tăng Xá', 'Đài Tượng', 'Khách Đường', 'Lầu Trống',
+  'Pháp Đường', 'Lầu Chuông', 'Khu Bếp', 'Trai Đường', 'WC', 'Học Đường'
+].map((ten, i) => [i + 1, ten]);
 
-test('bản đồ có 18 địa điểm đánh số 1 đến 18, đúng tên người dùng đặt', () => {
+test('bản đồ có đủ 26 công trình, số và tên đúng bảng Chỉ dẫn hành hương, xếp theo số', () => {
   const bd = napDuLieu();
-  assert.equal(bd.diaDiem.length, 18);
-  bd.diaDiem.forEach((d, i) => {
-    assert.equal(d.so, i + 1);
-    assert.equal(d.ten, TEN_NGUOI_DUNG[i]);
-  });
+  assert.equal(bd.tongSo, 26);
+  // dữ liệu nạp trong vm khác realm: chuyển qua JSON để so theo giá trị
+  assert.deepEqual(JSON.parse(JSON.stringify(bd.diaDiem.map((d) => [d.so, d.ten]))), THEO_BANG);
 });
 
 test('mã địa điểm duy nhất và dùng được trong địa chỉ #khu-<mã>', () => {
@@ -39,7 +40,7 @@ test('mã địa điểm duy nhất và dùng được trong địa chỉ #khu-<
 test('đa giác và tâm nút số nằm trong khung ảnh bản đồ', () => {
   const bd = napDuLieu();
   assert.equal(bd.rong, 1390);
-  assert.equal(bd.cao, 946);
+  assert.equal(bd.cao, 1076);
   const trongKhung = ([x, y]) => x >= 0 && x <= bd.rong && y >= 0 && y <= bd.cao;
   for (const d of bd.diaDiem) {
     assert.ok(d.hinh.length >= 1, `${d.id}: thiếu đa giác`);
@@ -52,10 +53,10 @@ test('đa giác và tâm nút số nằm trong khung ảnh bản đồ', () => {
   }
 });
 
-test('Tăng xá gồm hai lầu: hai đa giác, hai nút số', () => {
-  const tangXa = napDuLieu().diaDiem.find((d) => d.ten === 'Tăng xá');
-  assert.equal(tangXa.hinh.length, 2);
-  assert.equal(tangXa.diem.length, 2);
+test('Khu Tăng Xá gồm ba tòa: ba đa giác, ba nút số', () => {
+  const tangXa = napDuLieu().diaDiem.find((d) => d.ten === 'Khu Tăng Xá');
+  assert.equal(tangXa.hinh.length, 3);
+  assert.equal(tangXa.diem.length, 3);
 });
 
 test('mọi tệp ảnh trong dữ liệu đều có trên đĩa', () => {
@@ -85,17 +86,17 @@ test('liên kết nội bộ trỏ tới trang có thật; mô tả là mảng �
   }
 });
 
-// Thân tượng Phật ngồi trong ảnh bản đồ 1390 × 946 (đo ngày 26/11/2026). Không đặt chấm, viền hay màu phủ lên tôn tượng.
-const HOP_TUONG = { x1: 805, y1: 160, x2: 858, y2: 263 };
+// Thân tượng Phật ngồi trong ảnh bản đồ (đo ngày 26/11/2026 trên ảnh 1390 × 946; tranh mới 29/11 nới 130 px phía trên). Không đặt chấm, viền hay màu phủ lên tôn tượng.
+const HOP_TUONG = { x1: 805, y1: 290, x2: 858, y2: 393 };
 const trongHop = ([x, y]) => x >= HOP_TUONG.x1 && x <= HOP_TUONG.x2 && y >= HOP_TUONG.y1 && y <= HOP_TUONG.y2;
 const trongDaGiac = ([x, y], poly) => poly.reduce((trong, [xi, yi], i) => {
   const [xj, yj] = poly[(i + poly.length - 1) % poly.length];
   return ((yi > y) !== (yj > y)) && x < (xj - xi) * (y - yi) / (yj - yi) + xi ? !trong : trong;
 }, false);
 
-test('chấm và viền Nhà tượng không chạm thân tượng', () => {
-  const d = napDuLieu().diaDiem.find((x) => x.id === 'nha-tuong');
-  assert.equal(d.tonTuong, true, 'Nhà tượng phải có cờ tonTuong');
+test('chấm và viền Đài Tượng không chạm thân tượng', () => {
+  const d = napDuLieu().diaDiem.find((x) => x.id === 'dai-tuong');
+  assert.equal(d.tonTuong, true, 'Đài Tượng phải có cờ tonTuong');
   d.diem.forEach((p) => assert.ok(!trongHop(p), `chấm ${p} nằm trên tượng`));
   d.hinh.forEach((poly) => {
     poly.forEach((p) => assert.ok(!trongHop(p), `đỉnh ${p} nằm trên tượng`));
@@ -106,7 +107,7 @@ test('chấm và viền Nhà tượng không chạm thân tượng', () => {
 
 test('không viền hay chấm của công trình nào khác cắt qua thân tượng', () => {
   for (const d of napDuLieu().diaDiem) {
-    if (d.id === 'nha-tuong') continue;
+    if (d.id === 'dai-tuong') continue;
     d.diem.forEach((p) => assert.ok(!trongHop(p), `${d.id}: chấm ${p} nằm trên tượng`));
     d.hinh.forEach((poly) => poly.forEach(([x1, y1], i) => {
       const [x2, y2] = poly[(i + 1) % poly.length];

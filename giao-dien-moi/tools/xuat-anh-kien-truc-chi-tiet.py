@@ -54,7 +54,16 @@ CHI_TIET = [
     ("08.jpg", "cau-da"), ("12.jpg", "lan-can-rong"), ("04.jpg", "hien-phuon"), ("16.jpg", "ca-chep"),
 ]
 
+# Bố cục "phòng trưng bày" của kien-truc.html (29/11): cổng Tam quan nguyên khung dọc cho phần cuối trang.
+THU_TRIEN_LAM = [("dan-06.png", "tam-quan")]
+
 if __name__ == "__main__":
+    if "--chi-trien-lam" in __import__("sys").argv:
+        for tep, ten in THU_TRIEN_LAM:
+            nhe.luu(nhe.mo(anh(tep)), f"kien-truc-ct-{ten}", (1440, 720, 480))
+        raise SystemExit
+    for tep, ten in THU_TRIEN_LAM:
+        nhe.luu(nhe.mo(anh(tep)), f"kien-truc-ct-{ten}", (1440, 720, 480))
     for tep, ten, hop, rongs in CAT:
         nhe.luu(cat_px(anh(tep), hop), ten, rongs)
     for tep, ten in CHI_TIET:

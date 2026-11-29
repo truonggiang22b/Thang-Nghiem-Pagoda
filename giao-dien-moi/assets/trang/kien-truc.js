@@ -163,7 +163,8 @@
 
   const dien = (d) => {
     hienAnh(d.anh);
-    ctSo.textContent = `${so2(d.so)} / ${ds.length}`;
+    // Số theo bảng Chỉ dẫn hành hương của chùa (26 công trình); bản đồ tranh chỉ có một phần trong số đó.
+    ctSo.textContent = `${so2(d.so)} / ${data.tongSo || ds.length}`;
     ctTen.textContent = d.ten;
     ctMoc.textContent = d.nam || '';
     ctMoc.hidden = !d.nam;
@@ -345,4 +346,20 @@
   };
   theoDiaChi();
   window.addEventListener('hashchange', theoDiaChi);
+
+  // Mở thẳng địa chỉ #khu-…: lúc cuộn tới bản đồ, phông chữ và các phần phía trên (tiêu đề tách chữ, tranh thư pháp)
+  // chưa dựng xong; dựng xong thì phía trên dài thêm vài chục điểm ảnh và bản đồ lệch khỏi đỉnh. Căn lại một lần khi
+  // trang tải xong và phông đã sẵn, trừ khi người xem đã tự cuộn hay bấm.
+  if (/^#khu-/.test(location.hash) && !hep.matches) {
+    let tuCuon = false;
+    const thoi = () => { tuCuon = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, thoi, { once: true, passive: true }));
+    const canhLai = () => {
+      if (tuCuon || !ct.classList.contains('is-open')) return;
+      if (Math.abs(san.getBoundingClientRect().top) > 2) san.scrollIntoView({ block: 'start' });
+    };
+    const sauKhiTai = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(canhLai)));
+    if (document.readyState === 'complete') sauKhiTai();
+    else window.addEventListener('load', sauKhiTai, { once: true });
+  }
 })();
