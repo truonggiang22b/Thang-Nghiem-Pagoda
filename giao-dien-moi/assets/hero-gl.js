@@ -426,6 +426,10 @@ export async function createHeroGL({ canvas, images, reducedDust = false }) {
       if (t >= 1) {
         current = next;
         currentStart = nextStart;
+        // Độ phóng của ảnh mới phải theo ảnh mới ngay trong khung này: uZoom0 đã tính ở đầu khung theo ảnh CŨ (đã phóng
+        // gần hết, ~1,00), ảnh mới đang ở ~1,026 → nếu không gán lại, đúng một khung sau hiệu ứng loang ảnh co lại 2,5%
+        // rồi nở ra ("giật một cái" sau mỗi lần đổi ảnh, người dùng báo 29/11/2026).
+        uniforms.uZoom0.value = uniforms.uZoom1.value;
         uniforms.uTex0.value = uniforms.uTex1.value;
         uniforms.uBlur0.value = uniforms.uBlur1.value;
         uniforms.uSize0.value.copy(uniforms.uSize1.value);
