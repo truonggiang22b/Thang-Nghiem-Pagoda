@@ -57,6 +57,30 @@ def main():
             ghep.paste(nho, (x, y))
     ghep.save(NGUON.parent / "kiem-ghep-2x2.png")
     print("ảnh ghép 2×2 để xem bằng mắt:", NGUON.parent / "kiem-ghep-2x2.png")
+    anh_the(im)
+
+
+def anh_the(im):
+    """Ảnh thẻ trang ở hàng "Tụng kinh, trì chú" của Thư viện (thu-vien.html): tường đá ong ban đêm, đèn ấm từ trên,
+    không chữ (thẻ tự đặt tên chú chữ Hán lên ảnh) -> assets/anh/dai-bi-dau-trang-{960,1536}.webp."""
+    W, H, VIEN = 1536, 1024, 560  # một tấm lát (6 hàng đá) thu còn 560 px: chỉ thu nhỏ, không phóng
+    tam = thu_nho_lat(im, VIEN)
+    nen = Image.new("RGB", (W, H))
+    for x in range(0, W, VIEN):
+        for y in range(0, H, VIEN):
+            nen.paste(tam, (x, y))
+    a = np.asarray(nen).astype(np.float32) / 255
+    a *= np.array([0x3b, 0x34, 0x2b], np.float32) / 255 * 1.9  # nhân màu đêm ấm như đầu trang (dai-bi.css)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    den = np.exp(-(((xx - W * 0.5) / (W * 0.42)) ** 2 + ((yy - H * 0.3) / (H * 0.5)) ** 2))
+    a += den[..., None] * a * np.array([0.9, 0.62, 0.3], np.float32)  # đèn ấm
+    toi = np.clip(1 - 0.55 * (yy / H) ** 1.6, 0, 1)
+    a *= toi[..., None]
+    o = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
+    for rong in (1536, 960):
+        ten = RA / f"dai-bi-dau-trang-{rong}.webp"
+        (o if rong == W else o.resize((rong, rong * H // W), Image.LANCZOS)).save(ten, "WEBP", quality=86, method=6)
+        print(f"assets/anh/{ten.name}: {ten.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
