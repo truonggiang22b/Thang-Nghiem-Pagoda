@@ -1,29 +1,31 @@
-/* Trang Thần chú Đại Bi (dai-bi.html). Script thường, nạp trước site.js, sau dai-bi-chu.js (window.DaiBiChu).
+/* Trang Thần chú Đại Bi (dai-bi.html), dựng lại 30/11/2026 thành trang riêng như Lăng Nghiêm, Bát Nhã.
+  Script thường, nạp trước site.js; sau dai-bi-chu.js (window.DaiBiChu: 84 câu) và dai-bi-kinh.js (window.DaiBiKinh:
+  trích kinh T1060, hình tướng bản tôn).
 
-  Bản B (chữ thật), cũng là lớp chữ thật nằm trên tường 3D:
-  - Bức tường: 84 câu chữ Hán xếp liền thành hàng trái sang phải như tường thật ở chùa, câu ngăn bằng dấu "·"; lưới ô
-    vuông, số cột theo khổ màn hình (CSS --cot: 28 / 20 / 12). boCucTuong(cau, cot) tính đúng lưới ấy cho tường 3D.
-  - Khung tụng: số câu, chữ Hán, âm Hán-Việt, chữ Tất Đàm và Phạn la-tinh của câu đang chọn; câu trước/sau; Tụng cùng
-    (mỗi âm một nhịp, chữ đang tụng sáng lên trên tường), nhịp Chậm/Vừa/Nhanh, mõ (Web Audio, tắt sẵn, chỉ tạo sau khi
-    người xem bấm). Tụng hết câu 84 thì dừng. Tụng không tự cuộn trang.
-  - Nhớ câu đang đọc: localStorage 'dai-bi-cau' (bọc try/catch; hỏng hay ngoài 1..84 thì về câu 1).
-  - Mỗi lần đổi câu phát sự kiện document 'dai-bi:cau' (detail: số câu) cho tường 3D.
-  - Danh sách 84 câu ba tầng; Nguồn lấy từ DaiBiChu.nguon.
-  Tường 3D (assets/trang/dai-bi-gl.js) chỉ nạp lúc rảnh, khi có WebGL và máy không ở chế độ nhẹ.
+  - Nhân duyên, mười nguyện, mười tâm, công đức trì tụng, chín tên: dựng từ DaiBiKinh.
+  - Bản tôn: tranh Thiên Thủ Thiên Nhãn; chọn một hình tướng thì tranh phóng tới đó và số của mục hiện CẠNH hình tướng
+    (lúc nghỉ không có gì đè lên tranh); "Toàn tranh" hoặc Esc để về.
+  - Tràng hạt: 84 câu là 84 hạt trên một vòng (hạt đầu ở đỉnh, theo chiều kim đồng hồ). Tụng cùng: mỗi âm một nhịp, chữ
+    đang tụng sáng ở giữa vòng, hạt đang tụng sáng; nhịp Chậm/Vừa/Nhanh, mõ (Web Audio, tắt sẵn, chỉ tạo sau khi người xem
+    bấm), số biến 1/3/7: hết câu 84 thì sang biến sau, hết biến cuối thì dừng. Không tự cuộn trang. Nhớ câu ở
+    localStorage 'dai-bi-cau' (hỏng hay ngoài 1..84 thì về câu 1). Mũi tên trái/phải trên vòng để đổi câu.
+  - Bốn mươi tay: 40 huy hiệu quanh vòng hào quang nghìn tay; chọn một tay thì khung bên hiện tên tay và điều cầu.
+  Hiệu ứng nền (gợn sóng đầu trang) chỉ chạy khi phần ấy đang hiện (lớp .is-hien).
 */
 (function () {
   'use strict';
 
-  /** Lưới chữ: các câu nối liền, sau mỗi câu (trừ câu cuối) một ô dấu ngăn; xếp theo hàng, đủ `cot` ô thì xuống hàng.
-   *  Trả về [{so, han: [{ch, x, y}], cham: {x, y} | null, hang}] — x cột, y hàng (tính từ 0), hang = hàng của chữ đầu. */
-  function boCucTuong(cau, cot) {
-    let i = 0;
-    const o = () => { const v = { x: i % cot, y: Math.floor(i / cot) }; i++; return v; };
-    return cau.map((c, n) => {
-      const han = [...c.han].map((ch) => ({ ch, ...o() }));
-      const cham = n < cau.length - 1 ? o() : null;
-      return { so: c.so, han, cham, hang: han[0].y };
-    });
+  /** Vị trí hạt thứ i (0..n-1) trên vòng bán kính r, tâm (0,0): hạt đầu ở đỉnh, đi theo chiều kim đồng hồ. */
+  function viTriHat(i, n, r) {
+    const g = (i / n) * Math.PI * 2 - Math.PI / 2;
+    return { x: Math.cos(g) * r, y: Math.sin(g) * r };
+  }
+
+  /** Câu kế tiếp khi tụng: hết câu cuối thì sang biến sau (từ câu 1), hết biến cuối thì xong. */
+  function buocTiep(so, lan, bien, tong) {
+    if (so < tong) return { so: so + 1, lan, xong: false };
+    if (lan < bien) return { so: 1, lan: lan + 1, xong: false };
+    return { so, lan, xong: true };
   }
 
   /** Âm Hán-Việt của một câu, bỏ dấu câu và ngoặc: "Án. A bà lô hê" -> ["Án", "A", "bà", "lô", "hê"] */
@@ -31,15 +33,16 @@
     return hv.replace(/[().,;:!?“”"]/g, ' ').split(/\s+/).filter(Boolean);
   }
 
-  window.DaiBi = { boCucTuong, chiaAm };
-  if (typeof document === 'undefined' || !window.DaiBiChu) return;
+  window.DaiBi = { viTriHat, buocTiep, chiaAm };
+  if (typeof document === 'undefined' || !window.DaiBiChu || !window.DaiBiKinh) return;
 
-  const D = window.DaiBiChu;
-  const CAU = D.cau;
-  const URL_GL = new URL('dai-bi-gl.js', document.currentScript?.src || location.href).href;
+  const CAU = window.DaiBiChu.cau;
+  const K = window.DaiBiKinh;
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const KHOA = 'dai-bi-cau';
   const NHIP = { cham: 640, vua: 470, nhanh: 330 }; // mili giây mỗi âm
+  const SO_HAN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五'];
   const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const tao = (the, lop, chu) => {
@@ -48,60 +51,59 @@
     if (chu != null) el.textContent = chu;
     return el;
   };
+  const han = (the, lop, chu) => { const el = tao(the, lop, chu); el.lang = 'zh-Hant'; return el; };
 
-  /* ---------- Dựng bức tường ---------- */
-  const luoi = $('[data-luoi]');
-  const oCau = new Map(); // so -> [span chữ]
-  if (luoi) {
-    const manh = document.createDocumentFragment();
-    CAU.forEach((c, n) => {
-      const ds = [];
-      for (const ch of c.han) {
-        const s = tao('span', 'db-o', ch);
-        s.dataset.so = c.so;
-        manh.append(s);
-        ds.push(s);
-      }
-      oCau.set(c.so, ds);
-      if (n < CAU.length - 1) {
-        const d = tao('span', 'db-o db-cham', '·');
-        d.setAttribute('aria-hidden', 'true');
-        manh.append(d);
-      }
+  /* ---------- Nhân duyên ---------- */
+  const nd = $('[data-nhan-duyen]');
+  if (nd) {
+    K.nhanDuyen.forEach((d, i) => {
+      const li = tao('li', 'db-nd-buoc');
+      li.append(han('span', 'db-nd-so', SO_HAN[i]), tao('h3', 'db-nd-ten', d.tieuDe), tao('p', 'db-nd-chu', d.chu));
+      nd.append(li);
     });
-    luoi.append(manh);
   }
+  const trich = (el, t) => {
+    if (!el) return;
+    el.append(han('p', 'db-trich-han', t.han), tao('p', 'db-trich-viet', t.viet));
+  };
+  trich($('[data-trich-thien-nhan]'), K.trich.thienNhan);
+  trich($('[data-trich-the-nguyen]'), K.trich.theNguyen);
 
-  /* ---------- Danh sách 84 câu ---------- */
-  const ds = $('[data-ds]');
-  const dongDs = new Map();
-  if (ds) {
-    const manh = document.createDocumentFragment();
-    for (const c of CAU) {
-      const li = tao('li', 'db-ds-dong');
-      li.id = `cau-${c.so}`;
-      const nut = tao('button', 'db-ds-cau');
-      nut.type = 'button';
-      nut.dataset.so = c.so;
-      const han = tao('span', 'db-ds-han', c.han);
-      han.lang = 'zh-Hant';
-      const td = tao('span', 'db-ds-td', c.td);
-      td.lang = 'sa-Sidd';
-      const iast = tao('span', 'db-ds-iast', c.iast);
-      iast.lang = 'sa-Latn';
-      nut.append(tao('span', 'db-ds-so', String(c.so)), han, tao('span', 'db-ds-hv', c.hv), td, iast);
-      li.append(nut);
-      if (c.ghiChu) li.append(tao('span', 'db-ds-chu', c.ghiChu));
-      manh.append(li);
-      dongDs.set(c.so, li);
+  /* ---------- Mười nguyện, mười tâm, chín tên ---------- */
+  const dsBaTang = (el, ds, truoc = '') => {
+    if (!el) return;
+    ds.forEach((x, i) => {
+      const li = tao('li', 'db-tt');
+      li.append(han('span', 'db-tt-so', SO_HAN[i]), han('span', 'db-tt-han', truoc + x.han), tao('span', 'db-tt-hv', x.hv),
+        tao('span', 'db-tt-viet', x.viet));
+      el.append(li);
+    });
+  };
+  dsBaTang($('[data-nguyen]'), K.nguyen.map((x) => ({ ...x, hv: 'Nguyện ngã ' + x.hv, viet: 'Nguyện con ' + x.viet })), '願我');
+  dsBaTang($('[data-tam]'), K.tam);
+  const dsTen = $('[data-ten]');
+  if (dsTen) {
+    for (const x of K.ten) {
+      const li = tao('li', 'db-ten');
+      li.append(han('span', 'db-ten-han', x.han), tao('span', 'db-ten-hv', x.hv), tao('span', 'db-ten-viet', x.viet));
+      dsTen.append(li);
     }
-    ds.append(manh);
   }
+  const dsHai = (el, ds) => {
+    if (!el) return;
+    ds.forEach((x, i) => {
+      const li = tao('li', 'db-cd');
+      li.append(han('span', 'db-cd-so', SO_HAN[i]), tao('span', 'db-cd-viet', x.viet), han('span', 'db-cd-han', x.han));
+      el.append(li);
+    });
+  };
+  dsHai($('[data-thien-sinh]'), K.thienSinh);
+  dsHai($('[data-ac-tu]'), K.acTu);
 
   /* ---------- Nguồn ---------- */
   const nguon = $('[data-nguon]');
   if (nguon) {
-    for (const n of D.nguon) {
+    for (const n of [...K.nguon, ...window.DaiBiChu.nguon]) {
       const li = tao('li');
       const a = tao('a', null, n.ten);
       a.href = n.href;
@@ -112,17 +114,130 @@
     }
   }
 
-  /* ---------- Khung tụng ---------- */
-  const khung = $('[data-khung]');
-  const k = khung ? {
-    so: $('[data-k-so]', khung), han: $('[data-k-han]', khung), hv: $('[data-k-hv]', khung),
-    td: $('[data-k-td]', khung), iast: $('[data-k-iast]', khung), chu: $('[data-k-chu]', khung),
-    truoc: $('[data-k-truoc]', khung), sau: $('[data-k-sau]', khung), chay: $('[data-k-chay]', khung),
-    mo: $('[data-k-mo]', khung), nhip: [...khung.querySelectorAll('[data-k-nhip]')],
+  /* ---------- Bản tôn: nhận biết hình tướng ---------- */
+  const bt = $('[data-ban-ton]');
+  if (bt) {
+    const khung = $('[data-bt-khung]', bt);
+    const so = $('[data-bt-so]', bt);
+    const ds = $('[data-bt-ds]', bt);
+    const loiGiai = $('[data-bt-loi]', bt);
+    const nutToan = $('[data-bt-toan]', bt);
+    const nut = K.banTon.hinhTuong.map((h, i) => {
+      const li = tao('li');
+      const b = tao('button', 'db-bt-muc');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.append(tao('span', 'db-bt-muc-so', String(i + 1)), tao('span', 'db-bt-muc-ten', h.ten));
+      b.addEventListener('click', () => (b.getAttribute('aria-pressed') === 'true' ? toan() : chon(i)));
+      li.append(b);
+      ds.append(li);
+      return b;
+    });
+    function chon(i) {
+      const h = K.banTon.hinhTuong[i];
+      nut.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      khung.style.setProperty('--bt-x', h.x + '%');
+      khung.style.setProperty('--bt-y', h.y + '%');
+      khung.style.setProperty('--bt-phong', h.phong);
+      khung.classList.add('dang-xem');
+      so.textContent = String(i + 1);
+      // tranh phóng quanh điểm (x, y) nên chỗ đặt số cũng dời theo: x + (nhan - x) × phóng, giữ trong khung
+      const doi = (goc, n) => Math.min(94, Math.max(6, goc + (n - goc) * h.phong));
+      so.style.left = doi(h.x, h.nhan.x) + '%';
+      so.style.top = doi(h.y, h.nhan.y) + '%';
+      so.hidden = false;
+      loiGiai.textContent = h.moTa;
+      nutToan.hidden = false;
+    }
+    function toan() {
+      nut.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      khung.classList.remove('dang-xem');
+      so.hidden = true;
+      loiGiai.textContent = '';
+      nutToan.hidden = true;
+    }
+    nutToan.addEventListener('click', toan);
+    bt.addEventListener('keydown', (e) => { if (e.key === 'Escape') toan(); });
+    toan();
+  }
+
+  /* ---------- Bốn mươi tay ---------- */
+  const tay = $('[data-tay]');
+  if (tay) {
+    const vong = $('[data-tay-vong]', tay);
+    const ra = { han: $('[data-tay-han]', tay), hv: $('[data-tay-hv]', tay), viet: $('[data-tay-viet]', tay), cau: $('[data-tay-cau]', tay), so: $('[data-tay-so]', tay) };
+    const nut = K.tay.map((t, i) => {
+      const b = han('button', 'db-tay-huy', t.chu);
+      b.type = 'button';
+      b.style.setProperty('--i', i);
+      b.setAttribute('aria-label', `${i + 1}. ${t.hv}`);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => chonTay(i));
+      vong.append(b);
+      return b;
+    });
+    function chonTay(i) {
+      const t = K.tay[i];
+      nut.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      ra.so.textContent = `${i + 1} / 40`;
+      ra.han.textContent = t.han;
+      ra.hv.textContent = t.hv;
+      ra.viet.textContent = t.viet;
+      ra.cau.textContent = t.cauHan;
+    }
+    chonTay(0);
+  }
+
+  /* ---------- Tràng hạt ---------- */
+  const th = $('[data-trang-hat]');
+  const svg = th && $('[data-hat-vong]', th);
+  const hat = [];
+  if (svg) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const R = 46;
+    const ve = (ten, thuoc) => { const e = document.createElementNS(NS, ten); for (const k in thuoc) e.setAttribute(k, thuoc[k]); return e; };
+    svg.append(ve('circle', { class: 'db-day', cx: 50, cy: 50, r: R }));
+    const dau = ve('circle', { class: 'db-hat-dau', cx: 50, cy: 50 - R - 2.6, r: 2.1 }); // hạt mẫu ở đỉnh
+    svg.append(dau);
+    CAU.forEach((c, i) => {
+      const p = viTriHat(i + 0.5, CAU.length, R);
+      const g = ve('circle', { class: 'db-hat', cx: (50 + p.x).toFixed(3), cy: (50 + p.y).toFixed(3), r: 1.45, 'data-so': c.so });
+      const t = document.createElementNS(NS, 'title');
+      t.textContent = `Câu ${c.so}`;
+      g.append(t);
+      svg.append(g);
+      hat.push(g);
+    });
+  }
+  const k = th ? {
+    so: $('[data-k-so]', th), han: $('[data-k-han]', th), hv: $('[data-k-hv]', th), td: $('[data-k-td]', th),
+    iast: $('[data-k-iast]', th), chu: $('[data-k-chu]', th), truoc: $('[data-k-truoc]', th), sau: $('[data-k-sau]', th),
+    chay: $('[data-k-chay]', th), mo: $('[data-k-mo]', th), nhip: $$('[data-k-nhip]', th), bien: $$('[data-k-bien]', th),
+    lan: $('[data-k-lan]', th),
   } : null;
 
-  const st = { so: 1, chay: false, am: -1, nhip: 'vua', mo: false, hen: 0 };
-  let sang = [];
+  /* Bản tụng đủ 84 câu (trong <details>) */
+  const ban = $('[data-ban-tung]');
+  const dongBan = new Map();
+  if (ban) {
+    for (const c of CAU) {
+      const li = tao('li', 'db-ban-dong');
+      const b = tao('button', 'db-ban-cau');
+      b.type = 'button';
+      b.dataset.so = c.so;
+      const td = tao('span', 'db-ban-td', c.td);
+      td.lang = 'sa-Sidd';
+      const ia = tao('span', 'db-ban-iast', c.iast);
+      ia.lang = 'sa-Latn';
+      b.append(tao('span', 'db-ban-so', String(c.so)), han('span', 'db-ban-han', c.han), tao('span', 'db-ban-hv', c.hv), td, ia);
+      li.append(b);
+      if (c.ghiChu) li.append(tao('span', 'db-ban-chu', c.ghiChu));
+      ban.append(li);
+      dongBan.set(c.so, li);
+    }
+  }
+
+  const st = { so: 1, chay: false, am: -1, nhip: 'vua', mo: false, hen: 0, bien: 1, lan: 1, xong: false };
 
   function docCho() {
     let v = null;
@@ -138,54 +253,40 @@
     if (!k) return;
     k.so.textContent = String(c.so);
     k.han.replaceChildren(...[...c.han].map((ch) => tao('span', null, ch)));
-    k.hv.replaceChildren(...chiaAm(c.hv).map((a, i) => {
-      const s = tao('span', null, a);
-      return i ? [document.createTextNode(' '), s] : [s];
-    }).flat());
+    k.hv.replaceChildren(...chiaAm(c.hv).flatMap((a, i) => (i ? [document.createTextNode(' '), tao('span', null, a)] : [tao('span', null, a)])));
     k.td.textContent = c.td;
     k.iast.textContent = c.iast;
     k.chu.textContent = c.ghiChu || '';
     k.chu.hidden = !c.ghiChu;
     k.truoc.disabled = c.so <= 1;
     k.sau.disabled = c.so >= CAU.length;
+    k.lan.textContent = st.bien > 1 ? `Biến ${st.lan} / ${st.bien}` : '';
   }
-
-  function xoaSang() {
-    sang.forEach(([el, lop]) => el.classList.remove(lop));
-    sang = [];
-  }
-  const themSang = (el, lop) => { if (el) { el.classList.add(lop); sang.push([el, lop]); } };
 
   function sangAm(i) {
     st.am = i;
-    for (const el of [...(oCau.get(st.so) || []), ...(k ? [...k.han.children, ...k.hv.querySelectorAll('span')] : [])]) {
-      el.classList.remove('is-am');
-    }
+    if (!k) return;
+    [...k.han.children, ...k.hv.querySelectorAll('span')].forEach((el) => el.classList.remove('is-am'));
     if (i < 0) return;
-    const o = oCau.get(st.so);
-    if (o && o[i]) o[i].classList.add('is-am');
-    if (k) {
-      k.han.children[i]?.classList.add('is-am');
-      k.hv.querySelectorAll('span')[i]?.classList.add('is-am');
-    }
-    document.dispatchEvent(new CustomEvent('dai-bi:am', { detail: { so: st.so, i } }));
+    k.han.children[i]?.classList.add('is-am');
+    k.hv.querySelectorAll('span')[i]?.classList.add('is-am');
   }
 
   function datCau(so, { ghi = true } = {}) {
     const c = CAU[so - 1];
     if (!c) return;
     st.so = so;
-    xoaSang();
-    (oCau.get(so) || []).forEach((el) => themSang(el, 'is-tung'));
-    themSang(dongDs.get(so), 'is-tung');
-    luoi?.classList.add('co-cau');
+    hat.forEach((g, i) => {
+      g.classList.toggle('is-tung', i === so - 1);
+      g.classList.toggle('da-tung', i < so - 1);
+    });
+    dongBan.forEach((li, s) => li.classList.toggle('is-tung', s === so));
     veKhung(c);
     sangAm(-1);
     if (ghi) ghiCho(so);
-    document.dispatchEvent(new CustomEvent('dai-bi:cau', { detail: so }));
   }
 
-  /* ---------- Mõ ---------- */
+  /* Mõ gỗ (như trang Lăng Nghiêm): thân gỗ rỗng hạ giọng nhanh + tiếng gõ nhiễu lọc dải, tắt dưới 0,2 giây */
   let am = null;
   let nhieu = null;
   function moAm() {
@@ -199,7 +300,6 @@
       }
     } catch (e) { am = null; }
   }
-  // Tiếng mõ gỗ (như cuốn kinh trang Lăng Nghiêm): thân gỗ rỗng hạ giọng nhanh + tiếng gõ nhiễu lọc dải, tắt dưới 0,2 giây
   function goMo(manh) {
     if (!st.mo || !am) return;
     try {
@@ -237,39 +337,41 @@
     } catch (e) { /* trình duyệt không cho âm thanh: bỏ qua */ }
   }
 
-  /* ---------- Tụng cùng ---------- */
   function veNutChay() {
     if (!k) return;
     k.chay.setAttribute('aria-pressed', String(st.chay));
     k.chay.querySelector('[data-k-chay-chu]').textContent = st.chay ? 'Tạm dừng' : 'Tụng cùng';
-    khung.classList.toggle('dang-tung', st.chay);
-    luoi?.classList.toggle('dang-tung', st.chay);
+    th.classList.toggle('dang-tung', st.chay);
   }
 
   function buoc() {
     const c = CAU[st.so - 1];
-    const soAm = [...c.han].length;
     const i = st.am + 1;
-    if (i < soAm) {
+    if (i < [...c.han].length) {
       sangAm(i);
       goMo(i === 0);
       st.hen = setTimeout(buoc, NHIP[st.nhip]);
       return;
     }
-    // hết câu: nghỉ một chút rồi sang câu sau; hết câu 84 thì dừng
-    if (st.so >= CAU.length) {
+    const tiep = buocTiep(st.so, st.lan, st.bien, CAU.length);
+    if (tiep.xong) {
       dung();
       sangAm(-1);
       ghiCho(1);
       st.xong = true;
       return;
     }
-    st.hen = setTimeout(() => { datCau(st.so + 1); buoc(); }, NHIP[st.nhip] * 0.9);
+    const sangBien = tiep.lan !== st.lan;
+    st.hen = setTimeout(() => {
+      st.lan = tiep.lan;
+      datCau(tiep.so);
+      buoc();
+    }, NHIP[st.nhip] * (sangBien ? 3 : 0.9));
   }
 
   function chay() {
     if (st.chay) return;
-    if (st.xong) { st.xong = false; datCau(1); }
+    if (st.xong) { st.xong = false; st.lan = 1; datCau(1); }
     st.chay = true;
     veNutChay();
     if (st.mo) moAm();
@@ -302,73 +404,43 @@
       st.nhip = n.dataset.kNhip;
       k.nhip.forEach((m) => m.setAttribute('aria-pressed', String(m === n)));
     }));
+    k.bien.forEach((n) => n.addEventListener('click', () => {
+      st.bien = Number(n.dataset.kBien);
+      st.lan = Math.min(st.lan, st.bien);
+      k.bien.forEach((m) => m.setAttribute('aria-pressed', String(m === n)));
+      veKhung(CAU[st.so - 1]);
+    }));
+    svg.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-so]');
+      if (g) chonCau(Number(g.dataset.so));
+    });
+    svg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); chonCau(st.so % CAU.length + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); chonCau(((st.so + CAU.length - 2) % CAU.length) + 1); }
+    });
   }
-  luoi?.addEventListener('click', (e) => {
+  ban?.addEventListener('click', (e) => {
     const o = e.target.closest('[data-so]');
     if (o) chonCau(Number(o.dataset.so));
   });
-  ds?.addEventListener('click', (e) => {
-    const o = e.target.closest('[data-so]');
-    if (o) chonCau(Number(o.dataset.so));
-  });
-  // Nút "Tụng cùng" đầu trang: cuộn tới bức tường rồi bắt đầu tụng từ câu đang nhớ
-  document.querySelectorAll('[data-tung-ngay]').forEach((a) => a.addEventListener('click', (e) => {
-    const dich = document.getElementById('tuong');
-    if (!dich) return;
+  // Nút "Tụng cùng" đầu trang: cuộn tới tràng hạt rồi bắt đầu tụng từ câu đang nhớ
+  $$('[data-tung-ngay]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!th) return;
     e.preventDefault();
-    const ev = new CustomEvent('cuon-toi', { detail: dich, cancelable: true });
-    if (document.dispatchEvent(ev)) dich.scrollIntoView({ behavior: giamChuyenDong ? 'auto' : 'smooth' });
+    const ev = new CustomEvent('cuon-toi', { detail: th, cancelable: true });
+    if (document.dispatchEvent(ev)) th.scrollIntoView({ behavior: giamChuyenDong ? 'auto' : 'smooth' });
     setTimeout(chay, giamChuyenDong ? 0 : 900);
   }));
 
   datCau(docCho(), { ghi: false });
 
-  /* ---------- Vệt sáng chỉ chạy khi phần ấy đang hiện ---------- */
+  /* ---------- Hiệu ứng nền chỉ chạy khi phần ấy đang hiện ---------- */
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((ds_) => ds_.forEach((m) => m.target.classList.toggle('is-hien', m.isIntersecting)));
-    document.querySelectorAll('[data-quang]').forEach((el) => io.observe(el));
+    const io = new IntersectionObserver((ds) => ds.forEach((m) => m.target.classList.toggle('is-hien', m.isIntersecting)));
+    $$('[data-hien]').forEach((el) => io.observe(el));
   }
 
-  /* ---------- Tường 3D: nạp lúc rảnh, khi có WebGL và máy không ở chế độ nhẹ (html.nhe, do site.js quyết) ---------- */
-  // Tắt (29/11/2026): người dùng thấy tường 3D "không tự nhiên", nét chữ thô — chữ vẽ thành ảnh rồi phóng lên mềm hơn
-  // chữ thật trên màn hình nét cao. Trang dùng chữ thật thếp vàng nổi bằng CSS; mã 3D giữ lại, bật lại bằng BAT_3D = true.
-  // Trước khi bật lại phải sửa (rà soát 29/11): dai-bi-gl.js không tạo lại CanvasTexture khi tấm chữ đổi cỡ (đổi khổ,
-  // xoay máy, 28→20→12 cột: chữ 3D cũ bị kéo giãn, bấm lệch câu), và khiAm/tween vẽ lại cả khi tường khuất, không theo
-  // bước 40 ms. Xem docs/superpowers/specs/2026-11-29-than-chu-dai-bi-design.md (Rà soát cuối).
-  const BAT_3D = false;
-  function napGL() {
-    if (!BAT_3D) return;
-    const tuong = $('[data-tuong]');
-    const coGL = typeof window.WebGLRenderingContext === 'function' && !navigator.connection?.saveData;
-    if (!tuong || !luoi || !coGL || document.documentElement.classList.contains('nhe')) return;
-    const canvas = tao('canvas', 'db-gl');
-    canvas.setAttribute('aria-hidden', 'true');
-    tuong.prepend(canvas);
-    const cot = Number(getComputedStyle(luoi).getPropertyValue('--cot')) || 12;
-    import(URL_GL)
-      .then(({ taoTuongGL }) => taoTuongGL({ canvas, tuong, boCuc: boCucTuong(CAU, cot), gsap: window.gsap }))
-      .then((bo) => {
-        bo.datCau(st.so);
-        tuong.classList.add('gl-on');
-        window.DaiBi.gl = bo;
-      })
-      .catch(() => { canvas.remove(); tuong.classList.remove('gl-on'); });
-  }
-  // Chỉ dựng tường 3D (nạp three.js, dịch shader, vẽ tấm chữ) khi người xem không đang cuộn, để cú khựng ấy không rơi
-  // vào lúc cuộn (như trang Lăng Nghiêm)
-  let cuonLuc = 0;
-  addEventListener('scroll', () => { cuonLuc = performance.now(); }, { passive: true });
-  const khiYen = () => {
-    if (performance.now() - cuonLuc < 900) { setTimeout(khiYen, 700); return; }
-    napGL();
-  };
-  const khiRanh = () => (window.requestIdleCallback ? requestIdleCallback(khiYen, { timeout: 2000 }) : setTimeout(khiYen, 600));
-  const sauTai = () => Promise.resolve(window.tnCheDoNhe).then(khiRanh, khiRanh);
-  if (document.readyState === 'complete') sauTai();
-  else addEventListener('load', sauTai, { once: true });
-
-  // để kiểm tra (tools/kiem-dai-bi.py) và để tường 3D đọc câu đang chọn
-  window.DaiBi.trangThai = () => ({ so: st.so, chay: st.chay, am: st.am });
-  window.DaiBi.bat3D = BAT_3D;
+  // để kiểm tra (tools/kiem-dai-bi.py)
+  window.DaiBi.trangThai = () => ({ so: st.so, chay: st.chay, am: st.am, lan: st.lan, bien: st.bien });
   window.DaiBi.chonCau = chonCau;
 })();

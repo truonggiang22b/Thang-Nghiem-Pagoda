@@ -1,22 +1,19 @@
-"""Kiểm trang Thần chú Đại Bi (máy chủ xem thử cổng 8001 phải đang chạy: python giao-dien-moi/tools/may-chu.py).
+"""Kiểm trang Thần chú Đại Bi (dựng lại 30/11/2026; máy chủ xem thử cổng 8001: python giao-dien-moi/tools/may-chu.py).
 
-Chạy (thư mục gốc dự án): python -X utf8 giao-dien-moi/tools/kiem-dai-bi.py [khung|tieude|quang|luoi|chon|tung|nho|nogl|gl]
+Chạy (thư mục gốc dự án): python -X utf8 giao-dien-moi/tools/kiem-dai-bi.py [khung|hat|tung|nho|tay|banton|gon]
 → in từng mục ĐẠT/LỖI, thoát mã 1 nếu có lỗi. Không ghi phần nào thì kiểm tất cả.
-- khung: máy tính 1440×900 và điện thoại 360×740: không lỗi JS / HTTP, đủ các phần, 84 câu trong danh sách, tường đủ
-         415 chữ + 83 dấu ngăn, phông DB Khai và DB Tat Dam đã tải, không tràn ngang (cả chữ Tất Đàm trong danh sách).
-- tieude: (rà soát 29/11) tên chú chữ Hán ở đầu trang nằm trọn trong màn hình, ở đầu tường không rộng hơn lưới, tường
-         không tràn — đo phần chữ bằng Range ở 360 / 768 / 1024 / 1180 / 1440 px.
-- quang: (rà soát 29/11) vệt sáng đầu trang chạy theo bước steps() và ẩn khi đang cuộn (.lenis-scrolling).
-- luoi:  vị trí từng chữ trên tường (theo ô lưới) đúng boCucTuong(cau, --cot), ở cả ba khổ 28 / 20 / 12 cột.
-- chon:  bấm một chữ của câu 12 trên tường → khung tụng hiện câu 12; bấm câu 30 trong danh sách → khung hiện câu 30.
-- tung:  (đồng hồ giả của Playwright) Tụng cùng chạy qua ít nhất 3 câu, chữ đang tụng sáng (is-am); trang không tự cuộn;
-         tụng từ câu 80 thì dừng ở câu 84 (nút về "Tụng cùng"), lần sau bấm tụng lại từ câu 1; mõ bật được không lỗi.
-- nho:   chọn câu 37 rồi tải lại → khung hiện câu 37; chỗ nhớ hỏng ('abc', '99') → câu 1.
-- nogl:  trình duyệt không có WebGL và chế độ nhẹ (?nhe=1): tường vẫn hiện chữ vàng (chữ thật không trong suốt), tụng chạy;
-         WebGL chạy bằng CPU (SwiftShader, trình duyệt không giao diện của các mục trên) thì không bật tường 3D.
-- gl:    mở Chrome có giao diện dùng card đồ họa thật (cửa sổ đặt ngoài màn hình): tường có .gl-on và canvas; bấm vào ba
-         chữ (câu 5, 41, 77) theo toạ độ → đúng câu; tụng thì chữ thật vẫn trong suốt, không lỗi.
+- khung:  máy tính 1440×900, điện thoại 360×740: đủ các phần; đủ 84 hạt, 40 tay, 10 nguyện, 10 tâm, 15 + 15 mục công đức,
+          9 tên, 8 hình tướng, 84 câu bản tụng; phông DB Khai, DB Tat Dam đã tải; không tràn ngang (đo cả phần chữ của dòng
+          tên chú và câu thệ nguyện bằng Range); không lỗi JS / HTTP.
+- hat:    84 hạt nằm trên một đường tròn, hạt 1 ở đỉnh, đi theo chiều kim đồng hồ; bấm hạt 12 → giữa vòng hiện câu 12.
+- tung:   (đồng hồ giả) Tụng cùng chạy qua ≥ 3 câu, đúng một chữ đang sáng; trang không tự cuộn; 1 biến: dừng ở câu 84,
+          bấm lại thì từ câu 1; 3 biến: hết câu 84 sang câu 1 "Biến 2 / 3"; mõ bật được không lỗi.
+- nho:    chọn câu 37 trong bản tụng rồi tải lại → câu 37; chỗ nhớ hỏng ('abc', '99') → câu 1.
+- tay:    bấm huy hiệu thứ 11 → khung hiện 寶箭手 và "bạn lành"; chỉ một huy hiệu được chọn.
+- banton: lúc nghỉ không có số nào trên tranh; chọn hình tướng 3 → tranh phóng, số 3 hiện cạnh; "Toàn tranh" và Esc về.
+- gon:    gợn sóng đầu trang chạy theo bước (steps), dừng khi cuộn khỏi đầu trang, ẩn khi giảm chuyển động.
 """
+import math
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -24,7 +21,7 @@ from playwright.sync_api import sync_playwright
 CHROME = r"C:/Users/Admin/AppData/Local/Google/Chrome/Application/chrome.exe"
 GOC = "http://127.0.0.1:8001/giao-dien-moi/"
 TRANG = "dai-bi.html"
-PHAN = ["dau-trang", "tuong", "tung-84", "ve-bai-chu", "nguon"]
+PHAN = ["dau-trang", "nhan-duyen", "ban-ton", "muoi-nguyen", "trang-hat", "bon-muoi-tay", "cong-duc", "tai-chua", "nguon"]
 ket_qua = []
 
 
@@ -33,8 +30,9 @@ def ghi(ten, dat, chi_tiet=""):
     print(("ĐẠT " if dat else "LỖI ") + ten + (f" — {chi_tiet}" if chi_tiet else ""))
 
 
-def mo(b, w=1440, h=900, mobile=False, them=None, dong_ho=False, duoi=""):
-    ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile)
+def mo(b, w=1440, h=900, mobile=False, them=None, dong_ho=False, giam=False):
+    ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile,
+                        reduced_motion="reduce" if giam else "no-preference")
     if them:
         ctx.add_init_script(them)
     pg = ctx.new_page()
@@ -44,7 +42,7 @@ def mo(b, w=1440, h=900, mobile=False, them=None, dong_ho=False, duoi=""):
     pg.on("response", lambda r: loi.append(f"HTTP {r.status} {r.url}") if r.status >= 400 else None)
     if dong_ho:
         pg.clock.install()
-    pg.goto(GOC + TRANG + duoi, wait_until="load")
+    pg.goto(GOC + TRANG, wait_until="load")
     if dong_ho:
         pg.clock.run_for(1500)
     else:
@@ -69,12 +67,19 @@ def kiem_khung(b):
         thieu = [p for p in PHAN if not pg.query_selector(f"#{p}")]
         ghi(f"{ten}: đủ các phần", not thieu, ", ".join(thieu))
         dem = pg.evaluate("""(() => ({
-          ds: document.querySelectorAll('[data-ds] > li').length,
-          chu: document.querySelectorAll('[data-luoi] .db-o:not(.db-cham)').length,
-          cham: document.querySelectorAll('[data-luoi] .db-cham').length,
+          hat: document.querySelectorAll('[data-hat-vong] .db-hat').length,
+          tay: document.querySelectorAll('[data-tay-vong] .db-tay-huy').length,
+          nguyen: document.querySelectorAll('[data-nguyen] > li').length,
+          tam: document.querySelectorAll('[data-tam] > li').length,
+          thien: document.querySelectorAll('[data-thien-sinh] > li').length,
+          ac: document.querySelectorAll('[data-ac-tu] > li').length,
+          ten: document.querySelectorAll('[data-ten] > li').length,
+          hinh: document.querySelectorAll('[data-bt-ds] .db-bt-muc').length,
+          ban: document.querySelectorAll('[data-ban-tung] > li').length,
+          nd: document.querySelectorAll('[data-nhan-duyen] > li').length,
         }))()""")
-        ghi(f"{ten}: 84 câu, 415 chữ, 83 dấu ngăn", dem == {"ds": 84, "chu": 415, "cham": 83}, str(dem))
-        pg.evaluate("document.fonts.ready")
+        mong = {"hat": 84, "tay": 40, "nguyen": 10, "tam": 10, "thien": 15, "ac": 15, "ten": 9, "hinh": 8, "ban": 84, "nd": 3}
+        ghi(f"{ten}: đủ số mục", dem == mong, str(dem))
         phong = pg.evaluate("""(async () => {
           await document.fonts.load('40px "DB Khai"', '大悲'); await document.fonts.load('20px "DB Tat Dam"', '\\u{11580}');
           return [document.fonts.check('40px "DB Khai"', '大悲嚧'), document.fonts.check('20px "DB Tat Dam"', '\\u{11580}')];
@@ -82,11 +87,15 @@ def kiem_khung(b):
         ghi(f"{ten}: phông DB Khai, DB Tat Dam đã tải", all(phong), str(phong))
         tran = pg.evaluate("""(() => {
           const r = [];
+          const vw = document.documentElement.clientWidth;
           if (document.documentElement.scrollWidth > innerWidth + 1) r.push('trang ' + document.documentElement.scrollWidth);
-          const luoi = document.querySelector('[data-luoi]').getBoundingClientRect();
-          if (luoi.right > innerWidth + 1 || luoi.left < -1) r.push('tường ' + Math.round(luoi.left) + '..' + Math.round(luoi.right));
-          document.querySelectorAll('.db-ds-td, .db-ds-han, .db-ds-iast, [data-k-td], [data-k-han]').forEach((e) => {
-            if (e.scrollWidth > e.clientWidth + 1) r.push(e.className || e.getAttribute('data-k-td') || 'khung');
+          const chu = (el) => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
+          for (const s of ['.db-hero-han', '.db-trich-ngang .db-trich-han', '.db-tay-han']) {
+            const e = document.querySelector(s); if (!e) continue;
+            const q = chu(e); if (q.width && (q.left < 0 || q.right > vw)) r.push(s + ' ' + Math.round(q.left) + '..' + Math.round(q.right));
+          }
+          document.querySelectorAll('.db-ban-td, .db-ban-han, .db-k-td, .db-k-han, .db-tt-han').forEach((e) => {
+            if (e.scrollWidth > e.clientWidth + 1) r.push(e.className);
           });
           return [...new Set(r)].slice(0, 6);
         })()""")
@@ -95,104 +104,39 @@ def kiem_khung(b):
         ctx.close()
 
 
-def kiem_tieude(b):
-    """Dòng tên chú chữ Hán (đầu trang, đầu tường) không tràn, không bị cắt: đo đúng phần chữ bằng Range (thẻ p nowrap
-    rộng hơn khung thì body overflow-x: clip giấu mất, đo hộp thẻ không thấy)."""
-    for w in (360, 768, 1024, 1180, 1440):
-        ctx, pg, loi = mo(b, w, 900, w < 700)
-        r = pg.evaluate("""(() => {
-          const chu = (el) => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
-          const h = chu(document.querySelector('.db-hero-han'));
-          const tuong = document.querySelector('.db-tuong').getBoundingClientRect();
-          const t = chu(document.querySelector('.db-tuong-ten'));
-          const luoi = document.querySelector('[data-luoi]').getBoundingClientRect();
-          return { vw: document.documentElement.clientWidth, hTrai: h.left, hPhai: h.right, tTrai: t.left, tPhai: t.right,
-                   lTrai: luoi.left, lPhai: luoi.right, wTrai: tuong.left, wPhai: tuong.right };
-        })()""")
-        ghi(f"{w}px: tên chú đầu trang nằm trọn trong màn hình", r["hTrai"] >= 0 and r["hPhai"] <= r["vw"] - 8,
-            f"{r['hTrai']:.0f}..{r['hPhai']:.0f} / {r['vw']}")
-        ghi(f"{w}px: tên chú đầu tường không rộng hơn lưới chữ", r["tTrai"] >= r["lTrai"] - 1 and r["tPhai"] <= r["lPhai"] + 1,
-            f"chữ {r['tTrai']:.0f}..{r['tPhai']:.0f}, lưới {r['lTrai']:.0f}..{r['lPhai']:.0f}")
-        ghi(f"{w}px: bức tường nằm trọn trong màn hình", r["wTrai"] >= 0 and r["wPhai"] <= r["vw"],
-            f"{r['wTrai']:.0f}..{r['wPhai']:.0f} / {r['vw']}")
-        ctx.close()
-
-
-def kiem_quang(b):
-    """Vệt sáng đầu trang theo luật vòng lặp của THIET-KE §6: bước 40 ms (steps), ẩn khi đang cuộn (.lenis-scrolling)."""
-    ctx, pg, loi = mo(b, duoi="?nhe=0")
-    r = pg.evaluate("""(async () => {
-      const q = document.querySelector('.db-hero .db-quang');
-      const cs = getComputedStyle(q);
-      const ham = cs.animationTimingFunction, ten = cs.animationName;
-      document.documentElement.classList.add('lenis-scrolling');
-      getComputedStyle(q).opacity;
-      // mờ dần 0,3 s; trình duyệt không giao diện vẽ bằng CPU nên khung chậm: chờ tới 3 giây cho mờ hẳn
-      let mo = '1';
-      for (let i = 0; i < 30 && parseFloat(mo) > 0.02; i++) {
-        await new Promise((r) => setTimeout(r, 100));
-        mo = getComputedStyle(q).opacity;
-      }
-      const lop = document.documentElement.className;
-      document.documentElement.classList.remove('lenis-scrolling');
-      return { ham, ten, mo, lop };
-    })()""")
-    ghi("vệt sáng đầu trang chạy theo bước (steps)", r["ten"] != "none" and r["ham"].startswith("steps("), str(r))
-    ghi("vệt sáng đầu trang ẩn khi đang cuộn", float(r["mo"]) <= 0.02, str(r))
-    ctx.close()
-
-
-def kiem_luoi(b):
-    for w in (1440, 900, 390):
-        ctx, pg, loi = mo(b, w, 900, w < 700)
-        sai = pg.evaluate("""(() => {
-          const luoi = document.querySelector('[data-luoi]');
-          const cot = Number(getComputedStyle(luoi).getPropertyValue('--cot'));
-          const bc = window.DaiBi.boCucTuong(window.DaiBiChu.cau, cot);
-          const o = [...luoi.children];
-          const g = luoi.getBoundingClientRect();
-          const rong = o[0].getBoundingClientRect().width;
-          const cao = o[0].getBoundingClientRect().height;
-          const sai = [];
-          let i = 0;
-          for (const c of bc) {
-            for (const k of [...c.han, ...(c.cham ? [c.cham] : [])]) {
-              const r = o[i++].getBoundingClientRect();
-              const x = Math.round((r.left - g.left) / rong), y = Math.round((r.top - g.top) / cao);
-              if (x !== k.x || y !== k.y) sai.push(`câu ${c.so} (${x},${y}) ≠ (${k.x},${k.y})`);
-            }
-          }
-          return { cot, sai: sai.slice(0, 3), dem: i };
-        })()""")
-        ghi(f"lưới {w}px ({sai['cot']} cột): chữ đúng ô boCucTuong", not sai["sai"] and sai["dem"] == 498, str(sai))
-        ctx.close()
-
-
-def kiem_chon(b):
+def kiem_hat(b):
     ctx, pg, loi = mo(b)
-    bam(pg, '[data-luoi] .db-o[data-so="12"]')
-    ghi("bấm chữ câu 12 trên tường → khung câu 12", so_khung(pg) == 12, str(so_khung(pg)))
+    r = pg.evaluate("""(() => {
+      const hat = [...document.querySelectorAll('[data-hat-vong] .db-hat')].map((c) => [+c.getAttribute('cx'), +c.getAttribute('cy')]);
+      return hat;
+    })()""")
+    kc = [math.hypot(x - 50, y - 50) for x, y in r]
+    goc = [(math.degrees(math.atan2(y - 50, x - 50)) + 90) % 360 for x, y in r]
+    deu = max(kc) - min(kc) < 0.01
+    tang = all(goc[i] < goc[i + 1] for i in range(len(goc) - 1))
+    ghi("84 hạt trên một đường tròn, hạt 1 ở đỉnh, theo chiều kim đồng hồ", deu and tang and goc[0] < 5,
+        f"bán kính {min(kc):.2f}..{max(kc):.2f}, góc hạt 1 {goc[0]:.1f}°")
+    bam(pg, '[data-hat-vong] .db-hat[data-so="12"]')
     han = pg.evaluate("document.querySelector('[data-k-han]').textContent")
-    ghi("khung hiện đúng chữ Hán câu 12", han == pg.evaluate("window.DaiBiChu.cau[11].han"), han)
-    bam(pg, '[data-ds] .db-ds-cau[data-so="30"]')
-    ghi("bấm câu 30 trong danh sách → khung câu 30", so_khung(pg) == 30, str(so_khung(pg)))
-    ghi("chọn câu: không lỗi JS", not loi, " | ".join(loi[:3]))
+    ghi("bấm hạt 12 → giữa vòng hiện câu 12", so_khung(pg) == 12 and han == pg.evaluate("window.DaiBiChu.cau[11].han"), f"{so_khung(pg)} {han}")
+    ghi("tràng hạt: không lỗi JS", not loi, " | ".join(loi[:3]))
     ctx.close()
 
 
 def kiem_tung(b):
     ctx, pg, loi = mo(b, dong_ho=True, them="try { localStorage.setItem('dai-bi-cau', '1') } catch (e) {}")
-    pg.evaluate("document.getElementById('tuong').scrollIntoView()")
+    pg.evaluate("document.getElementById('trang-hat').scrollIntoView()")
     pg.clock.run_for(500)
-    y0 = pg.evaluate("scrollY")
     pg.click("[data-k-mo]")
     pg.click("[data-k-chay]")
-    pg.clock.run_for(2000)
-    am = pg.evaluate("document.querySelectorAll('[data-luoi] .db-o.is-am').length")
+    pg.clock.run_for(500)
+    y0 = pg.evaluate("scrollY")  # đo sau khi bấm: Playwright tự cuộn nút vào tầm nhìn trước khi bấm
+    pg.clock.run_for(1500)
+    am = pg.evaluate("document.querySelectorAll('[data-k-han] span.is-am').length")
     pg.clock.run_for(14000)
     so = so_khung(pg)
     ghi("tụng cùng chạy qua ít nhất 3 câu", so >= 4, f"đang ở câu {so}")
-    ghi("chữ đang tụng sáng trên tường (đúng một chữ)", am == 1, str(am))
+    ghi("đúng một chữ đang sáng giữa vòng", am == 1, str(am))
     ghi("tụng không tự cuộn trang", abs(pg.evaluate("scrollY") - y0) < 2, f"{y0} → {pg.evaluate('scrollY')}")
     pg.click("[data-k-chay]")
     pg.evaluate("window.DaiBi.chonCau(80)")
@@ -200,17 +144,26 @@ def kiem_tung(b):
     pg.clock.run_for(60000)
     tt = pg.evaluate("window.DaiBi.trangThai()")
     nut = pg.evaluate("document.querySelector('[data-k-chay]').getAttribute('aria-pressed')")
-    ghi("tụng hết câu 84 thì dừng", tt["so"] == 84 and not tt["chay"] and nut == "false", str(tt))
+    ghi("1 biến: tụng hết câu 84 thì dừng", tt["so"] == 84 and not tt["chay"] and nut == "false", str(tt))
     pg.click("[data-k-chay]")
     pg.clock.run_for(300)
-    ghi("bấm tụng lại sau khi xong → bắt đầu từ câu 1", so_khung(pg) == 1, str(so_khung(pg)))
-    ghi("tụng + mõ: không lỗi JS", not loi, " | ".join(loi[:3]))
+    ghi("bấm tụng lại sau khi xong → từ câu 1", so_khung(pg) == 1, str(so_khung(pg)))
+    pg.click("[data-k-chay]")
+    pg.click('[data-k-bien="3"]')
+    pg.evaluate("window.DaiBi.chonCau(83)")
+    pg.click("[data-k-chay]")
+    pg.clock.run_for(6500)  # câu 83, 84 (3 âm mỗi câu), nghỉ giữa hai biến, rồi vào câu 1
+    tt = pg.evaluate("window.DaiBi.trangThai()")
+    lan = pg.evaluate("document.querySelector('[data-k-lan]').textContent")
+    ghi("3 biến: hết câu 84 sang câu 1, biến 2 / 3", tt["lan"] == 2 and tt["chay"] and tt["so"] == 1 and lan == "Biến 2 / 3", f"{tt} '{lan}'")
+    ghi("tụng + mõ + biến: không lỗi JS", not loi, " | ".join(loi[:3]))
     ctx.close()
 
 
 def kiem_nho(b):
     ctx, pg, loi = mo(b)
-    bam(pg, '[data-ds] .db-ds-cau[data-so="37"]')
+    pg.evaluate("document.querySelector('.db-ban').open = true")
+    bam(pg, '[data-ban-tung] .db-ban-cau[data-so="37"]')
     pg.reload(wait_until="load")
     pg.wait_for_timeout(800)
     ghi("tải lại nhớ câu 37", so_khung(pg) == 37, str(so_khung(pg)))
@@ -222,67 +175,67 @@ def kiem_nho(b):
     ctx.close()
 
 
-def kiem_nogl(b):
-    tat_gl = "delete window.WebGLRenderingContext; delete window.WebGL2RenderingContext;"
-    ctx, pg, loi = mo(b, them=tat_gl, dong_ho=True, duoi="?nhe=1")
-    mau = pg.evaluate("getComputedStyle(document.querySelector('[data-luoi] .db-o')).color")
-    ghi("không WebGL + chế độ nhẹ: chữ trên tường hiện (không trong suốt)", "0)" not in mau and mau != "transparent", mau)
-    ghi("không WebGL: không có .gl-on", not pg.query_selector(".gl-on"))
-    pg.click("[data-k-chay]")
-    pg.clock.run_for(8000)
-    ghi("không WebGL: tụng cùng vẫn chạy", so_khung(pg) >= 2, str(so_khung(pg)))
-    ghi("không WebGL: không lỗi JS", not loi, " | ".join(loi[:3]))
-    ctx.close()
-    ctx, pg, loi = mo(b, duoi="?nhe=0")
-    pg.evaluate("document.getElementById('tuong').scrollIntoView()")
-    pg.wait_for_timeout(4000)
-    ghi("WebGL bằng CPU (SwiftShader): không bật tường 3D", not pg.query_selector(".gl-on"))
-    ghi("WebGL bằng CPU: không lỗi JS", not loi, " | ".join(loi[:3]))
-    ctx.close()
-
-
-def kiem_gl(b):
-    """b: Chrome có giao diện, dùng card đồ họa thật (xem main)."""
-    ctx, pg, loi = mo(b, duoi="?nhe=0")
-    pg.evaluate("document.getElementById('tuong').scrollIntoView()")
-    if not pg.evaluate("window.DaiBi.bat3D"):
-        pg.wait_for_timeout(3000)
-        ghi("3D đang tắt (BAT_3D = false): tường dùng chữ thật, không .gl-on", not pg.query_selector(".gl-on"))
-        mau = pg.evaluate("getComputedStyle(document.querySelector('[data-luoi] .db-o')).color")
-        ghi("3D đang tắt: chữ thật hiện màu vàng", "0)" not in mau, mau)
-        ghi("3D đang tắt: không lỗi JS", not loi, " | ".join(loi[:3]))
+def kiem_tay(b):
+    for ten, w, h, mobile in (("máy tính", 1440, 900, False), ("điện thoại 360", 360, 740, True)):
+        ctx, pg, loi = mo(b, w, h, mobile)
+        bam(pg, '[data-tay-vong] .db-tay-huy:nth-of-type(11)')
+        r = pg.evaluate("""(() => ({
+          han: document.querySelector('[data-tay-han]').textContent,
+          viet: document.querySelector('[data-tay-viet]').textContent,
+          chon: [...document.querySelectorAll('.db-tay-huy')].filter((b) => b.getAttribute('aria-pressed') === 'true').length,
+        }))()""")
+        ghi(f"{ten}: bấm huy hiệu 11 → 寶箭手, bạn lành", r["han"] == "寶箭手" and "bạn lành" in r["viet"] and r["chon"] == 1, str(r))
+        ghi(f"{ten}: bốn mươi tay không lỗi JS", not loi, " | ".join(loi[:3]))
         ctx.close()
-        return
-    try:
-        pg.wait_for_selector(".db-tuong.gl-on canvas", timeout=12000)
-        co = True
-    except Exception:
-        co = False
-    ghi("WebGL: tường có .gl-on và canvas", co)
-    if co:
-        for so in (5, 41, 77):
-            r = pg.evaluate(f"(() => {{ const e = document.querySelector('[data-luoi] .db-o[data-so=\"{so}\"]'); e.scrollIntoView({{block: 'center'}}); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
-            pg.wait_for_timeout(250)
-            pg.mouse.click(r[0], r[1])
-            ghi(f"WebGL: bấm chữ câu {so} → khung câu {so}", so_khung(pg) == so, str(so_khung(pg)))
-    ghi("WebGL: không lỗi JS", not loi, " | ".join(loi[:3]))
+
+
+def kiem_banton(b):
+    ctx, pg, loi = mo(b)
+    nghi = pg.evaluate("document.querySelector('[data-bt-so]').hidden")
+    ghi("lúc nghỉ không có số nào trên tranh", nghi)
+    bam(pg, '[data-bt-ds] li:nth-child(3) .db-bt-muc')
+    pg.wait_for_timeout(1100)
+    r = pg.evaluate("""(() => {
+      const so = document.querySelector('[data-bt-so]'), k = document.querySelector('[data-bt-khung]');
+      const a = k.getBoundingClientRect(), s = so.getBoundingClientRect();
+      return { hien: !so.hidden, chu: so.textContent, phong: k.classList.contains('dang-xem'),
+               trong: s.left >= a.left - 1 && s.right <= a.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1,
+               anh: getComputedStyle(k.querySelector('img')).transform };
+    })()""")
+    ghi("chọn hình tướng 3 → tranh phóng, số 3 hiện trong khung", r["hien"] and r["chu"] == "3" and r["phong"] and r["trong"] and r["anh"] != "none", str(r))
+    pg.click("[data-bt-toan]")
+    ghi("Toàn tranh → về, số ẩn", pg.evaluate("document.querySelector('[data-bt-so]').hidden && !document.querySelector('[data-bt-khung]').classList.contains('dang-xem')"))
+    bam(pg, '[data-bt-ds] li:nth-child(5) .db-bt-muc')
+    pg.keyboard.press("Escape")
+    ghi("Esc → về toàn tranh", pg.evaluate("document.querySelector('[data-bt-so]').hidden"))
+    ghi("bản tôn: không lỗi JS", not loi, " | ".join(loi[:3]))
+    ctx.close()
+
+
+def kiem_gon(b):
+    ctx, pg, loi = mo(b)
+    r = pg.evaluate("""(() => { const i = document.querySelector('.db-gon i'); const cs = getComputedStyle(i);
+      return { ham: cs.animationTimingFunction, chay: cs.animationPlayState }; })()""")
+    ghi("gợn sóng đầu trang chạy theo bước khi đang hiện", r["ham"].startswith("steps(") and r["chay"] == "running", str(r))
+    pg.evaluate("window.scrollTo(0, document.getElementById('ban-ton').offsetTop)")
+    pg.wait_for_timeout(900)
+    ghi("cuộn khỏi đầu trang → gợn sóng dừng", pg.evaluate("getComputedStyle(document.querySelector('.db-gon i')).animationPlayState") == "paused")
+    ctx.close()
+    ctx, pg, loi = mo(b, giam=True)
+    ghi("giảm chuyển động → không có gợn sóng", pg.evaluate("getComputedStyle(document.querySelector('.db-gon')).display") == "none")
+    ghi("giảm chuyển động: không lỗi JS", not loi, " | ".join(loi[:3]))
     ctx.close()
 
 
 def main():
-    chon = set(sys.argv[1:]) or {"khung", "tieude", "quang", "luoi", "chon", "tung", "nho", "nogl", "gl"}
+    chon = set(sys.argv[1:]) or {"khung", "hat", "tung", "nho", "tay", "banton", "gon"}
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
-        for ten, ham in (("khung", kiem_khung), ("tieude", kiem_tieude), ("quang", kiem_quang), ("luoi", kiem_luoi), ("chon", kiem_chon), ("tung", kiem_tung),
-                         ("nho", kiem_nho), ("nogl", kiem_nogl)):
+        b = p.chromium.launch(executable_path=CHROME, headless=True)
+        for ten, ham in (("khung", kiem_khung), ("hat", kiem_hat), ("tung", kiem_tung), ("nho", kiem_nho),
+                         ("tay", kiem_tay), ("banton", kiem_banton), ("gon", kiem_gon)):
             if ten in chon:
                 ham(b)
         b.close()
-        if "gl" in chon:
-            bg = p.chromium.launch(executable_path=CHROME, headless=False, args=[
-                "--use-angle=d3d11", "--ignore-gpu-blocklist", "--window-position=-12000,-12000", "--window-size=1440,1000"])
-            kiem_gl(bg)
-            bg.close()
     print(f"\n{sum(ket_qua)}/{len(ket_qua)} đạt")
     sys.exit(0 if all(ket_qua) else 1)
 
