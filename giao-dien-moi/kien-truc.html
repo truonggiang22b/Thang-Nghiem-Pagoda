@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/trang/kien-truc.css">
   <link rel="stylesheet" href="assets/trang/kien-truc-trien-lam.css">
   <link rel="stylesheet" href="assets/trang/ngu-tri-trien-lam.css">
+  <link rel="stylesheet" href="assets/trang/bat-bao.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="tl">
@@ -319,14 +320,68 @@
         <p class="tl-gian-dan">Ý nghĩa các biểu tượng theo tư liệu Phật học phổ thông. Quý Phật tử muốn tìm hiểu thêm, xin thỉnh hỏi chư Tăng khi về chùa lễ Phật.</p>
       </header>
       <div class="tl-trai">
-        <figure class="tl-vat tl-o-a">
+        <figure class="tl-vat tl-o-a bb-dai-sen">
           <a class="tl-vat-anh" href="assets/anh/gt-tuong-phat-dong-2026-1200.webp" data-xem data-chu="Đài sen"><img src="assets/anh/gt-tuong-phat-dong-2026-1200.webp" srcset="assets/anh/gt-tuong-phat-dong-2026-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" width="1200" height="800" loading="lazy" decoding="async" alt="Những pho tượng Phật nhỏ bằng đồng thếp vàng ngồi trên đài sen, chắp tay."></a>
           <figcaption class="tl-nhan"><span class="tl-nhan-so" aria-hidden="true">21</span><h3>Đài sen</h3><p class="tl-nhan-chat">Tượng đồng thếp vàng trên đài sen</p><p>Hoa sen mọc lên từ bùn mà không nhiễm mùi bùn, nên được xem là biểu tượng của sự thanh tịnh. Theo Mật tông, tâm con người như đóa sen chưa nở; khi Phật tính phát triển thì sen nở, vì vậy chư Phật thường được tạc ngồi trên tòa sen.</p><p class="kt-source">Nguồn tham khảo: <a href="https://vi.wikipedia.org/wiki/Hoa_sen_(Ph%E1%BA%ADt_gi%C3%A1o)" target="_blank" rel="noopener">Wikipedia: Hoa sen (Phật giáo)<span aria-hidden="true">&nbsp;↗</span></a></p></figcaption>
         </figure>
-        <figure class="tl-vat tl-o-b">
-          <a class="tl-vat-anh" href="assets/anh/kien-truc-bt-bat-bao-800.webp" data-xem data-chu="Bát bảo cát tường"><img src="assets/anh/kien-truc-bt-bat-bao-800.webp" srcset="assets/anh/kien-truc-bt-bat-bao-480.webp 480w, assets/anh/kien-truc-bt-bat-bao-800.webp 800w" sizes="(max-width: 760px) 74vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa nét mực màu nước: tám biểu tượng cát tường xếp vòng quanh đóa sen: bánh xe pháp, lọng, đôi cá vàng, bình báu, nút thắt vô tận, ốc trắng, hoa sen và cờ chiến thắng."></a><span class="tl-nhan-tranh">Tranh minh họa</span>
-          <figcaption class="tl-nhan"><span class="tl-nhan-so" aria-hidden="true">22</span><h3>Bát bảo cát tường</h3><p>Tám biểu tượng cát tường của Phật giáo, thường thấy trong nghệ thuật Kim Cương Thừa: lọng báu che chở chúng sinh khỏi điều dữ và bệnh tật; đôi cá vàng tự tại như cá bơi trong nước; bình báu của trường thọ, sung túc và trí tuệ; hoa sen của thân, khẩu, ý thanh tịnh; ốc trắng vang tiếng pháp; nút thắt vô tận nói lên sự hợp nhất tối hậu của vạn pháp; cờ chiến thắng ma chướng; và bánh xe pháp tượng trưng cho Đức Phật cùng giáo pháp của Ngài.</p><p class="kt-source">Nguồn tham khảo: <a href="https://en.wikipedia.org/wiki/Ashtamangala" target="_blank" rel="noopener">Wikipedia (tiếng Anh): Ashtamangala<span aria-hidden="true">&nbsp;↗</span></a></p></figcaption>
-        </figure>
+        <!-- 22. Bát bảo cát tường (30/11/2026): tranh GPT vẽ lại theo vật thật của chùa (tools/xuat-anh-bat-bao.py,
+             docs/superpowers/specs/2026-11-30-bat-bao-cot-design.md). Cột bên trái: bốn trụ sơn son hai bên cửa chạm Tứ đại Thiên vương;
+             khung xem bên phải lúc đầu là hoa sen tám cánh trên ô cửa điện, mở một biểu tượng thì hiện ảnh cận và ý nghĩa
+             (assets/trang/bat-bao.js). Ý nghĩa chép nguyên văn đoạn cũ của mục 22. -->
+        <div class="tl-vat bb" id="bat-bao" role="group" aria-labelledby="bb-title">
+          <div class="bb-cot">
+            <img src="assets/anh/kien-truc-bat-bao-cot.webp" width="265" height="1536" loading="lazy" decoding="async" alt="Tranh minh họa: trụ gỗ sơn son viền chỉ vàng, tám biểu tượng cát tường chạm nổi thếp vàng xếp từ trên xuống: bánh xe pháp, nút thắt vô tận, lọng báu, hoa sen, đôi cá vàng, bình báu, cờ chiến thắng, ốc trắng; mỗi biểu tượng có dải lụa hai bên và đế sen.">
+            <ol class="bb-nut">
+              <li id="bb-1" style="--y: 4.56%; --h: 11.07%"><button class="bb-o" type="button" id="bb-nut-1" aria-expanded="false" aria-controls="bb-ct-1"><span class="sr-only">Bánh xe pháp</span></button></li>
+              <li id="bb-2" style="--y: 15.63%; --h: 11.26%"><button class="bb-o" type="button" id="bb-nut-2" aria-expanded="false" aria-controls="bb-ct-2"><span class="sr-only">Nút thắt vô tận</span></button></li>
+              <li id="bb-3" style="--y: 26.89%; --h: 11.2%"><button class="bb-o" type="button" id="bb-nut-3" aria-expanded="false" aria-controls="bb-ct-3"><span class="sr-only">Lọng báu</span></button></li>
+              <li id="bb-4" style="--y: 38.09%; --h: 9.57%"><button class="bb-o" type="button" id="bb-nut-4" aria-expanded="false" aria-controls="bb-ct-4"><span class="sr-only">Hoa sen</span></button></li>
+              <li id="bb-5" style="--y: 47.66%; --h: 12.3%"><button class="bb-o" type="button" id="bb-nut-5" aria-expanded="false" aria-controls="bb-ct-5"><span class="sr-only">Đôi cá vàng</span></button></li>
+              <li id="bb-6" style="--y: 59.96%; --h: 10.09%"><button class="bb-o" type="button" id="bb-nut-6" aria-expanded="false" aria-controls="bb-ct-6"><span class="sr-only">Bình báu</span></button></li>
+              <li id="bb-7" style="--y: 70.05%; --h: 11.46%"><button class="bb-o" type="button" id="bb-nut-7" aria-expanded="false" aria-controls="bb-ct-7"><span class="sr-only">Cờ chiến thắng</span></button></li>
+              <li id="bb-8" style="--y: 81.51%; --h: 12.24%"><button class="bb-o" type="button" id="bb-nut-8" aria-expanded="false" aria-controls="bb-ct-8"><span class="sr-only">Ốc trắng</span></button></li>
+            </ol>
+            <span class="tl-nhan-tranh">Tranh minh họa</span>
+          </div>
+          <div class="bb-xem">
+            <div class="bb-mo-dau">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-tron-800.webp" data-xem data-chu="Bát bảo cát tường · hoa sen tám cánh"><img src="assets/anh/kien-truc-bat-bao-tron-800.webp" srcset="assets/anh/kien-truc-bat-bao-tron-480.webp 480w, assets/anh/kien-truc-bat-bao-tron-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: hoa sen tám cánh chạm nổi thếp vàng trên nền sơn son; giữa là chày kim cang chữ thập trong vòng hạt, mỗi cánh một biểu tượng cát tường."></a>
+              <div class="tl-nhan"><span class="tl-nhan-so" aria-hidden="true">22</span><h3 id="bb-title">Bát bảo cát tường</h3><p class="tl-nhan-chat"><span class="tl-han" lang="zh-Hant">八吉祥</span> · Trụ sơn son và ô cửa điện, chạm nổi thếp vàng</p><p>Tám biểu tượng cát tường của Phật giáo, thường thấy trong nghệ thuật Kim Cương Thừa.</p><p>Ở chùa, tám biểu tượng được chạm nổi, thếp vàng trên các trụ sơn son hai bên cửa chạm Tứ đại Thiên vương, và gom thành hoa sen tám cánh trên những ô cửa điện.</p><p class="kt-source">Nguồn tham khảo: <a href="https://en.wikipedia.org/wiki/Ashtamangala" target="_blank" rel="noopener">Wikipedia (tiếng Anh): Ashtamangala<span aria-hidden="true">&nbsp;↗</span></a></p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-1" role="region" aria-labelledby="bb-ten-1">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-1-banh-xe-phap-800.webp" data-xem data-chu="Bát bảo cát tường · Bánh xe pháp"><img src="assets/anh/kien-truc-bat-bao-1-banh-xe-phap-800.webp" srcset="assets/anh/kien-truc-bat-bao-1-banh-xe-phap-480.webp 480w, assets/anh/kien-truc-bat-bao-1-banh-xe-phap-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: bánh xe pháp tám nan, trục giữa xoắn, dải lụa uốn hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">01</span><span class="tl-han" lang="zh-Hant">法輪</span></p><h4 id="bb-ten-1">Bánh xe pháp</h4><p>Bánh xe pháp tượng trưng cho Đức Phật cùng giáo pháp của Ngài.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-2" role="region" aria-labelledby="bb-ten-2">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-2-nut-that-800.webp" data-xem data-chu="Bát bảo cát tường · Nút thắt vô tận"><img src="assets/anh/kien-truc-bat-bao-2-nut-that-800.webp" srcset="assets/anh/kien-truc-bat-bao-2-nut-that-480.webp 480w, assets/anh/kien-truc-bat-bao-2-nut-that-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: nút thắt vô tận đan ô vuông, hai vòng lụa hai bên, dải lụa buông xuống, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">02</span><span class="tl-han" lang="zh-Hant">吉祥結</span></p><h4 id="bb-ten-2">Nút thắt vô tận</h4><p>Nút thắt vô tận nói lên sự hợp nhất tối hậu của vạn pháp.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-3" role="region" aria-labelledby="bb-ten-3">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-3-long-800.webp" data-xem data-chu="Bát bảo cát tường · Lọng báu"><img src="assets/anh/kien-truc-bat-bao-3-long-800.webp" srcset="assets/anh/kien-truc-bat-bao-3-long-480.webp 480w, assets/anh/kien-truc-bat-bao-3-long-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: lọng báu mái vòm có chóp, diềm rủ chuỗi hạt, dải lụa hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">03</span><span class="tl-han" lang="zh-Hant">寶傘</span></p><h4 id="bb-ten-3">Lọng báu</h4><p>Lọng báu che chở chúng sinh khỏi điều dữ và bệnh tật.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-4" role="region" aria-labelledby="bb-ten-4">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-4-hoa-sen-800.webp" data-xem data-chu="Bát bảo cát tường · Hoa sen"><img src="assets/anh/kien-truc-bat-bao-4-hoa-sen-800.webp" srcset="assets/anh/kien-truc-bat-bao-4-hoa-sen-480.webp 480w, assets/anh/kien-truc-bat-bao-4-hoa-sen-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: hoa sen nở xòe nhiều lớp cánh, dải lụa thắt nơ phía dưới, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">04</span><span class="tl-han" lang="zh-Hant">蓮花</span></p><h4 id="bb-ten-4">Hoa sen</h4><p>Hoa sen của thân, khẩu, ý thanh tịnh.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-5" role="region" aria-labelledby="bb-ten-5">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-5-doi-ca-800.webp" data-xem data-chu="Bát bảo cát tường · Đôi cá vàng"><img src="assets/anh/kien-truc-bat-bao-5-doi-ca-800.webp" srcset="assets/anh/kien-truc-bat-bao-5-doi-ca-480.webp 480w, assets/anh/kien-truc-bat-bao-5-doi-ca-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: đôi cá vàng vảy chạm, đầu chụm vào nhau, đuôi uốn sang hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">05</span><span class="tl-han" lang="zh-Hant">金魚</span></p><h4 id="bb-ten-5">Đôi cá vàng</h4><p>Đôi cá vàng tự tại như cá bơi trong nước.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-6" role="region" aria-labelledby="bb-ten-6">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-6-binh-bau-800.webp" data-xem data-chu="Bát bảo cát tường · Bình báu"><img src="assets/anh/kien-truc-bat-bao-6-binh-bau-800.webp" srcset="assets/anh/kien-truc-bat-bao-6-binh-bau-480.webp 480w, assets/anh/kien-truc-bat-bao-6-binh-bau-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: bình báu thân tròn có nắp, chóp ngọc, dải lụa hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">06</span><span class="tl-han" lang="zh-Hant">寶瓶</span></p><h4 id="bb-ten-6">Bình báu</h4><p>Bình báu của trường thọ, sung túc và trí tuệ.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-7" role="region" aria-labelledby="bb-ten-7">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-7-co-chien-thang-800.webp" data-xem data-chu="Bát bảo cát tường · Cờ chiến thắng"><img src="assets/anh/kien-truc-bat-bao-7-co-chien-thang-800.webp" srcset="assets/anh/kien-truc-bat-bao-7-co-chien-thang-480.webp 480w, assets/anh/kien-truc-bat-bao-7-co-chien-thang-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: cờ chiến thắng hình trụ có mũ chóp, diềm xòe nhiều tầng, dải lụa hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">07</span><span class="tl-han" lang="zh-Hant">勝利幢</span></p><h4 id="bb-ten-7">Cờ chiến thắng</h4><p>Cờ chiến thắng ma chướng.</p></div>
+            </div>
+            <div class="bb-ct" id="bb-ct-8" role="region" aria-labelledby="bb-ten-8">
+              <a class="tl-vat-anh bb-anh" href="assets/anh/kien-truc-bat-bao-8-oc-trang-800.webp" data-xem data-chu="Bát bảo cát tường · Ốc trắng"><img src="assets/anh/kien-truc-bat-bao-8-oc-trang-800.webp" srcset="assets/anh/kien-truc-bat-bao-8-oc-trang-480.webp 480w, assets/anh/kien-truc-bat-bao-8-oc-trang-800.webp 800w" sizes="(max-width: 760px) 58vw, 34vw" width="800" height="800" loading="lazy" decoding="async" alt="Tranh minh họa: ốc trắng xoắn ở đỉnh, dải lụa uốn hai bên, đứng trên đế sen, chạm nổi thếp vàng trên nền sơn son."></a>
+              <div class="bb-ct-chu"><p class="bb-ct-so"><span class="tl-nho">08</span><span class="tl-han" lang="zh-Hant">白螺</span></p><h4 id="bb-ten-8">Ốc trắng</h4><p>Ốc trắng vang tiếng pháp.</p></div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="tl-pk-dau" id="phap-khi"><p class="tl-nho">Pháp khí trong thời khóa</p><p>Những pháp khí dùng trong thời khóa và các buổi lễ của chùa.</p></div>
       <div class="tl-pk">
@@ -592,6 +647,7 @@
   <script src="assets/trang/kien-truc-ban-do.js"></script>
   <script src="assets/trang/kien-truc.js"></script>
   <script src="assets/trang/ngu-tri.js"></script>
+  <script src="assets/trang/bat-bao.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>

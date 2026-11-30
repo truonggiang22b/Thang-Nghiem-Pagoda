@@ -76,9 +76,7 @@ def main():
     for k in ["ngu-tri"]:
         im, that = mo(f"bt-{k}", f"{GEN}/gpt-{k}.png")
         luu(im if that else cat_theo_noi_dung(im), f"kien-truc-bt-{k}", [1200, 720], lam_net=that)
-    for k in ["bat-bao"]:
-        im, that = mo(f"bt-{k}", f"{GEN}/gpt-{k}.png")
-        luu(vuong(im), f"kien-truc-bt-{k}", [800, 480], lam_net=that)
+    # Bát bảo cát tường: từ 30/11/2026 là "Cột bát bảo", ảnh xuất bằng tools/xuat-anh-bat-bao.py
     # Pháp khí
     for k in ["chay-chuong-kim-cang", "dai-hong-chung", "trong"]:
         im, that = mo(f"pk-{k}", f"{GEN}/gpt-{k}.png")
