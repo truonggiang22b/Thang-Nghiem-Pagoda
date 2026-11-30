@@ -15,7 +15,28 @@
   if (!dau || ct.some((x) => !x)) return;
   let mo = -1;
 
+  // Ảnh của tám biểu tượng (khoảng 2,5 MB) chỉ tải khi người xem bắt đầu rê, chạm hoặc dùng phím trong khối này.
+  const hoan = Array.from(bb.querySelectorAll('.bb-ct img'));
+  hoan.forEach((img) => {
+    img.dataset.src = img.getAttribute('src');
+    img.dataset.srcset = img.getAttribute('srcset') || '';
+    img.removeAttribute('srcset');
+    img.removeAttribute('src');
+  });
+  let daNap = false;
+  function nap() {
+    if (daNap) return;
+    daNap = true;
+    hoan.forEach((img) => {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+    });
+  }
+  bb.addEventListener('pointerenter', nap, { once: true });
+  bb.addEventListener('focusin', nap, { once: true });
+
   function dat(i) {
+    if (i >= 0) nap();
     mo = i;
     nut.forEach((b, k) => {
       const bat = k === i;

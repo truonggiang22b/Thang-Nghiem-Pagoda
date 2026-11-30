@@ -47,6 +47,13 @@
 .bb-ct-chu h4 { margin: 10px 0 0; font: 400 clamp(1.6rem, 2.2vw, 2.2rem)/1.1 var(--serif); }
 .bb-ct-chu p:not(.bb-ct-so) { max-width: 34ch; margin-top: 14px; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
 .bb .tl-nhan-chat .tl-han { letter-spacing: .2em; color: var(--tl-son); }
+/* ảnh nhỏ nhìn chéo dọc thân trụ (người dùng chọn dùng cả ảnh nhìn thẳng và nhìn chéo); mở trong hộp xem ảnh */
+.bb-ct-xem { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; color: var(--tl-dong); text-decoration: none; cursor: zoom-in; }
+.bb-ct-xem img { display: block; width: 76px; height: 76px; object-fit: cover; transition: transform .8s var(--ease); }
+.bb-ct-xem .tl-nho { padding-bottom: 3px; border-bottom: 1px solid rgba(154, 122, 64, .45); transition: border-color .4s var(--ease); }
+.bb-ct-xem:hover .tl-nho, .bb-ct-xem:focus-visible .tl-nho { border-bottom-color: var(--tl-dong); }
+.bb-ct-xem:hover img { transform: scale(1.04); }
+.bb-ct-xem:focus-visible { outline: 1px solid var(--tl-dong); outline-offset: 4px; }
 
 /* Có JS: các lớp chồng lên nhau trong cùng một ô, chỉ lớp đang mở hiện ra (mờ dần, không trượt) */
 .js .bb-xem { display: grid; }
@@ -76,6 +83,8 @@
   .bb-o::after { display: none; }
   .bb-ct-chu h4 { font-size: 1.45rem; }
   .bb-ct-chu p:not(.bb-ct-so) { font-size: 14px; line-height: 1.75; }
+  .bb-ct-xem { gap: 10px; margin-top: 18px; }
+  .bb-ct-xem img { width: 56px; height: 56px; }
   .bb .tl-nhan { grid-template-columns: 36px minmax(0, 1fr); }
   .bb .tl-nhan-so { font-size: 18px; }
 }

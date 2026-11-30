@@ -7,7 +7,7 @@ Máy tính 1440x900 và điện thoại 390x844 (chạm):
 - bấm biểu tượng 2 thì khung 2 hiện, nút ghi aria-expanded="true", các khung khác inert; bấm lại thì đóng;
 - mở 3, Esc thì đóng và tiêu điểm về nút 3; mũi tên xuống từ 3 sang 4;
 - rê chuột lên 5 (máy tính) chỉ làm mờ các biểu tượng khác, không mở;
-- chạm 6 (điện thoại) thì mở; bấm ảnh cận của 6 mở hộp xem ảnh;
+- chạm 6 (điện thoại) thì mở; bấm ảnh cận của 6 mở hộp xem ảnh; bấm ảnh nhỏ "Nhìn dọc thân trụ" mở ảnh nhìn chéo;
 - địa chỉ #bb-7 mở biểu tượng 7;
 - không lỗi JavaScript, không tràn ngang. Chụp ảnh khu vực ra thư mục --ra.
 """
@@ -40,6 +40,7 @@ def kiem(pg, kho, ra, loi):
     phai(pg.eval_on_selector(".bb", "e => !e.classList.contains('co-mo')"), "lúc đầu đã có biểu tượng mở")
     phai(hien(pg, ".bb-mo-dau"), "lúc đầu hoa sen không hiện")
     phai(pg.evaluate("[...document.querySelectorAll('.bb-ct')].every(x => x.inert)"), "lúc đầu khung chi tiết không inert")
+    phai(pg.evaluate("[...document.querySelectorAll('.bb-ct img')].every(i => !i.getAttribute('src'))"), "ảnh tám biểu tượng tải ngay từ đầu")
     if ra:
         pg.locator("#bat-bao").screenshot(path=os.path.join(ra, f"bat-bao-{kho}-dau.png"))
 
@@ -83,6 +84,12 @@ def kiem(pg, kho, ra, loi):
     bam("#bb-ct-6 a[data-xem]")
     pg.wait_for_timeout(900)
     phai(pg.evaluate("!!document.querySelector('dialog[open]')"), "ảnh cận không mở hộp xem ảnh")
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(500)
+    bam("#bb-ct-6 .bb-ct-xem")
+    pg.wait_for_timeout(1200)
+    phai(pg.evaluate("[...document.querySelectorAll('dialog[open] img')].some(i => (i.currentSrc || i.src).includes('-cheo-'))"),
+         "ảnh nhìn chéo không mở trong hộp xem ảnh")
     pg.keyboard.press("Escape")
     pg.wait_for_timeout(500)
 
