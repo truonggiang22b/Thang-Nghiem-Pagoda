@@ -1,46 +1,53 @@
-"""Dải xà rồng vân mây cho trang Không gian kiến trúc (30/11/2026).
+"""Dải rồng vân mây chạm lộng cho trang Không gian kiến trúc (30/11/2026).
 
-Chạy từ thư mục gốc dự án:  python -X utf8 giao-dien-moi/tools/xuat-anh-xa-rong-may.py
+Chạy từ thư mục gốc dự án:  python -X utf8 giao-dien-moi/tools/xuat-anh-xa-rong-may.py [tên tệp nguồn trong thư mục rong-may]
 
-Nguồn: tranh GPT (Codex CLI) D:\\Chua_Thang_Nghiem_Tu_Lieu\\anh-gen\\rong-may\\xa-b.png, vẽ lại theo tấm xà thếp vàng trên cửa
-chạm Tứ đại Thiên vương (ảnh Ha Dy số 13): đôi rồng cuộn trong mây, khung viền, dây hoa có đóa sen; giữa là chày kim cang chữ
-thập thay cho hai dòng thần chú của tấm xà thật (không đem thần chú làm hoa văn). Vẽ trên nền đen phẳng để tách nền.
+Nguồn: tranh GPT (Codex CLI) trong D:\\Chua_Thang_Nghiem_Tu_Lieu\\anh-gen\\rong-may\\, vẽ theo ảnh cánh cửa chạm lộng rồng vân mây
+thếp vàng của chùa người dùng gửi (mây dựng đứng như lưỡi lửa, vàng sáng bạc và ánh đồng, kẽ sâu lộ sơn son), có dấu thời gian
+(vàng mòn, bụi trong kẽ, nét đục không đều) vì người dùng chê bản trước "kiểu AI gen, không có yếu tố giống thật kiểu tháng năm".
+GPT vẽ trên phông xanh lá phẳng để tách nền.
 
-Tách nền: coi tranh là vàng "cộng" trên nền đen, alpha = độ sáng lớn nhất của điểm ảnh (bỏ phần nhiễu dưới NGUONG),
-màu = màu gốc chia alpha. Ghép lại lên nền đen ra đúng tranh gốc; trên nền tối của trang (#0f0a08 – #21160f) gần như y hệt.
-Dải xà chỉ dùng trên nền tối (Gian II, Về chùa). Cắt sát khung rồi thu nhỏ, không phóng to; WebP có kênh trong suốt.
+Tách nền xanh: độ "xanh trội" d = G - max(R, B); nền xanh có d lớn, vàng và sơn son có d âm. alpha giảm dần từ 1 xuống 0
+khi d đi từ D0 lên D1. Màu mép tính ngược từ màu nền đo ở bốn góc (bỏ phần nền trộn vào), rồi khử ánh xanh hắt lên vàng
+(G không vượt max(R, B)). Cắt sát khung, thu nhỏ, không phóng to; WebP có kênh trong suốt.
 """
 import os
+import sys
 
 import numpy as np
 from PIL import Image
 
-NGUON = r"D:\Chua_Thang_Nghiem_Tu_Lieu\anh-gen\rong-may\xa-b.png"
+THU_MUC = r"D:\Chua_Thang_Nghiem_Tu_Lieu\anh-gen\rong-may"
+TEP = sys.argv[1] if len(sys.argv) > 1 else "long-chon.png"
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # giao-dien-moi
 RA = os.path.join(GOC, "assets", "anh")
-NGUONG = 14  # nhiễu của nền đen
-LE = 6       # lề trong suốt quanh khung (điểm ảnh gốc)
+D0, D1 = 18.0, 70.0  # ngưỡng "xanh trội": dưới D0 là vật, trên D1 là nền
+LE = 8
 
 
-def tach_nen(anh):
+def tach_xanh(anh):
     a = np.asarray(anh.convert("RGB")).astype(np.float32)
-    m = a.max(axis=2)
-    alpha = np.clip((m - NGUONG) / (255 - NGUONG), 0, 1)
-    # màu gốc = màu thấy được / alpha; nếu vượt 255 thì thu cả ba kênh theo cùng tỉ lệ để giữ sắc vàng
-    mau = a / np.maximum(alpha[..., None], 1e-3)
-    tran = np.maximum(mau.max(axis=2, keepdims=True) / 255, 1)
-    mau = np.where(alpha[..., None] > 0, mau / tran, 0)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    d = g - np.maximum(r, b)
+    alpha = 1 - np.clip((d - D0) / (D1 - D0), 0, 1)
+    goc = np.concatenate([a[:24, :24].reshape(-1, 3), a[:24, -24:].reshape(-1, 3), a[-24:, :24].reshape(-1, 3), a[-24:, -24:].reshape(-1, 3)])
+    nen = np.median(goc, axis=0)
+    am = np.maximum(alpha[..., None], 1e-3)
+    mau = (a - (1 - alpha[..., None]) * nen) / am
+    mau = np.clip(mau, 0, 255)
+    mau[..., 1] = np.minimum(mau[..., 1], np.maximum(mau[..., 0], mau[..., 2]))  # khử ánh xanh
+    alpha[alpha < 0.03] = 0
     rgba = np.dstack([mau, alpha * 255]).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA"), alpha
+    return Image.fromarray(rgba), alpha, nen
 
 
 def main():
-    anh = Image.open(NGUON)
-    rgba, alpha = tach_nen(anh)
-    ys, xs = np.nonzero(alpha > 0.08)
+    anh = Image.open(os.path.join(THU_MUC, TEP))
+    rgba, alpha, nen = tach_xanh(anh)
+    ys, xs = np.nonzero(alpha > 0.1)
     hop = (max(xs.min() - LE, 0), max(ys.min() - LE, 0), min(xs.max() + LE + 1, anh.width), min(ys.max() + LE + 1, anh.height))
     xa = rgba.crop(hop)
-    print(f"khung {hop}, {xa.width}x{xa.height}")
+    print(f"nền đo được {nen.round()}, khung {hop}, {xa.width}x{xa.height}")
     for w in (1240, 640):
         assert w <= xa.width, "không phóng to"
         h = round(xa.height * w / xa.width)

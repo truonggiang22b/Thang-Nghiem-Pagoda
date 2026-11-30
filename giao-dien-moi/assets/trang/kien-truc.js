@@ -364,7 +364,7 @@
   }
 })();
 
-/* Dải xà rồng vân mây (.tl-xa, Gian II và "Về chùa"): hiện dần một lần khi cuộn tới. */
+/* Dải rồng vân mây chạm lộng (.tl-xa, Gian II và "Về chùa"): hiện dần một lần khi cuộn tới. */
 (function () {
   'use strict';
   const xa = document.querySelectorAll('.tl-xa');

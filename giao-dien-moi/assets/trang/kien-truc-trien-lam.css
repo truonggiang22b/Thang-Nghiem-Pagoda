@@ -295,8 +295,8 @@
   .tl-bon-o, .tl-bon-o img, .tl-vat-anh img { transition: none; }
 }
 
-/* ---------- Dải xà rồng vân mây (30/11/2026) ----------
-   Tranh GPT vẽ lại tấm xà thếp vàng trên cửa chạm Tứ đại Thiên vương, đã tách nền (tools/xuat-anh-xa-rong-may.py); chỉ đặt
+/* ---------- Dải rồng vân mây chạm lộng (30/11/2026) ----------
+   Tranh GPT theo cánh cửa chạm lộng rồng vân mây của chùa, đã tách nền xanh (tools/xuat-anh-xa-rong-may.py); đặt
    trên nền tối: đầu Gian II (thẳng mép với tên gian) và phần "Về chùa". Hiện dần khi cuộn tới, không chuyển động thêm. */
 .tl-xa { margin-bottom: clamp(30px, 3.6vw, 52px); padding-left: calc(96px + clamp(24px, 3vw, 48px)); }
 .tl-xa img { display: block; width: min(100%, 620px); height: auto; }
