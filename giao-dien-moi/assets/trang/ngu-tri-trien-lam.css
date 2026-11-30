@@ -28,6 +28,10 @@
 }
 .nt-bon > li { display: flex; flex: 1 1 0; min-width: 0; transition: flex-grow .9s var(--ease); }
 .nt-bon > li + li { border-left: 1px solid rgba(0, 0, 0, .6); }
+.nt-bon > li.nt-o-giua { flex-grow: 1.3; }
+/* Chưa mở ô nào: rê chuột / tiêu điểm thì ô nở mượt như dải Bốn gian (.tl-bon) */
+.nt-bon:not(.co-mo) > li:hover, .nt-bon:not(.co-mo) > li:has(.nt-o:focus-visible) { flex-grow: 1.5; }
+.nt-bon:not(.co-mo) > li.nt-o-giua:hover, .nt-bon:not(.co-mo) > li.nt-o-giua:has(.nt-o:focus-visible) { flex-grow: 1.75; }
 .nt-bon > li.is-mo { flex-grow: 3.7; }
 .nt-o {
   position: relative; flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; margin: 0; padding: 0; border: 0;
@@ -40,14 +44,14 @@
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%;
   filter: brightness(.66) saturate(.86); transition: filter .9s var(--ease), transform 1.6s var(--ease);
 }
-.nt-o:hover img, .nt-o:focus-visible img { filter: brightness(.84) saturate(.95); }
+.nt-o:hover img, .nt-o:focus-visible img { filter: brightness(.92) saturate(1); transform: scale(1.02); }
 .is-mo .nt-o img { filter: brightness(.97) saturate(1); }
 /* mép trên dưới của ảnh tan vào nền tối của ô */
 .nt-o-anh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #120b08 0, rgba(18, 11, 8, 0) 9%, rgba(18, 11, 8, 0) 88%, #160d09 100%); pointer-events: none; }
 .nt-o-phuong { position: absolute; left: 22px; top: 26px; color: var(--tl-dong-sang); }
 /* ô hẹp (đang đóng) chỉ giữ chữ Hán; tên phương hiện khi ô mở (và có trong phần chi tiết) */
 .nt-o-phuong { transition: opacity .4s var(--ease); }
-.js .nt-bon > li:not(.is-mo) .nt-o-phuong { opacity: 0; }
+.js .nt-bon.co-mo > li:not(.is-mo) .nt-o-phuong { opacity: 0; }
 .nt-bon > li { scroll-margin-top: 96px; }
 .nt-o-han { position: absolute; right: 18px; top: 16px; font-size: clamp(28px, 2.6vw, 40px); line-height: 1; color: rgba(244, 233, 216, .92); }
 /* ghim mép trên dải tên ở cùng một mức trong mọi ô (tên dài xuống dòng thì chảy xuống, vạch màu không lệch) */
@@ -56,9 +60,10 @@
   content: ""; position: absolute; left: 0; top: -1px; width: 34px; height: 2px; background: var(--mau, var(--tl-dong-sang));
   transition: width .8s var(--ease);
 }
-.is-mo .nt-o-ten::before { width: 100%; }
+.is-mo .nt-o-ten::before, .nt-o:hover .nt-o-ten::before, .nt-o:focus-visible .nt-o-ten::before { width: 100%; }
 .nt-o-ten strong { font: 400 clamp(1.25rem, 1.7vw, 1.75rem)/1.08 var(--serif); }
-.is-mo .nt-o-ten strong { font-size: clamp(1.5rem, 2.2vw, 2.2rem); }
+.nt-o-giua .nt-o-ten strong, .is-mo .nt-o-ten strong { font-size: clamp(1.5rem, 2.2vw, 2.2rem); }
+.co-mo .nt-o-giua:not(.is-mo) .nt-o-ten strong { font-size: clamp(1.25rem, 1.7vw, 1.75rem); }
 .nt-o-ten span { font-size: 12.5px; line-height: 1.6; color: rgba(244, 233, 216, .7); }
 
 /* Phần chi tiết của ô đang mở: cột bên phải ảnh; ô đóng thì thu về 0 */
@@ -104,6 +109,7 @@
 
 /* ---------- Màn hẹp ---------- */
 @media (max-width: 1300px) { .nt-bon { --duoi: 146px; } .nt-bon > li.is-mo { flex-grow: 4.2; } }
+@media (hover: none) { .nt-o:hover img { filter: brightness(.66) saturate(.86); transform: none; } .is-mo .nt-o:hover img { filter: brightness(.97) saturate(1); } }
 @media (max-width: 760px) {
   /* Điện thoại: năm hàng ngang (Đại Nhật trên cùng): ảnh bên trái, tên bên phải; hàng đang mở hiện chi tiết ngay dưới */
   .nt-bon { flex-direction: column; height: auto; }
