@@ -42,12 +42,12 @@
 .nt-o-anh { position: absolute; left: 0; right: 0; top: var(--tren); bottom: var(--duoi); overflow: hidden; }
 .nt-o-anh img {
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%;
-  filter: brightness(.66) saturate(.86); transition: filter .9s var(--ease), transform 1.6s var(--ease);
+  filter: brightness(.92) saturate(.98); transition: filter .9s var(--ease), transform 1.6s var(--ease);
 }
-.nt-o:hover img, .nt-o:focus-visible img { filter: brightness(.92) saturate(1); transform: scale(1.02); }
-.is-mo .nt-o img { filter: brightness(.97) saturate(1); }
+.nt-o:hover img, .nt-o:focus-visible img { filter: brightness(1.06) saturate(1.03); transform: scale(1.02); }
+.is-mo .nt-o img { filter: brightness(1.06) saturate(1.03); }
 /* mép trên dưới của ảnh tan vào nền tối của ô */
-.nt-o-anh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #120b08 0, rgba(18, 11, 8, 0) 9%, rgba(18, 11, 8, 0) 88%, #160d09 100%); pointer-events: none; }
+.nt-o-anh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #120b08 0, rgba(18, 11, 8, 0) 6%, rgba(18, 11, 8, 0) 92%, #160d09 100%); pointer-events: none; }
 .nt-o-phuong { position: absolute; left: 22px; top: 26px; color: var(--tl-dong-sang); }
 /* ô hẹp (đang đóng) chỉ giữ chữ Hán; tên phương hiện khi ô mở (và có trong phần chi tiết) */
 .nt-o-phuong { transition: opacity .4s var(--ease); }
@@ -109,7 +109,7 @@
 
 /* ---------- Màn hẹp ---------- */
 @media (max-width: 1300px) { .nt-bon { --duoi: 146px; } .nt-bon > li.is-mo { flex-grow: 4.2; } }
-@media (hover: none) { .nt-o:hover img { filter: brightness(.66) saturate(.86); transform: none; } .is-mo .nt-o:hover img { filter: brightness(.97) saturate(1); } }
+@media (hover: none) { .nt-o:hover img { filter: brightness(.92) saturate(.98); transform: none; } .is-mo .nt-o:hover img { filter: brightness(1.06) saturate(1.03); } }
 @media (max-width: 760px) {
   /* Điện thoại: năm hàng ngang (Đại Nhật trên cùng): ảnh bên trái, tên bên phải; hàng đang mở hiện chi tiết ngay dưới */
   .nt-bon { flex-direction: column; height: auto; }
