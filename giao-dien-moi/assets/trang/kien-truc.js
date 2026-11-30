@@ -364,10 +364,10 @@
   }
 })();
 
-/* Dải rồng vân mây chạm lộng (.tl-xa, Gian II và "Về chùa"): hiện dần một lần khi cuộn tới. */
+/* Tấm cửa chạm lộng rồng vân mây (.tl-tam, Gian II và "Về chùa"): hiện dần một lần khi cuộn tới. */
 (function () {
   'use strict';
-  const xa = document.querySelectorAll('.tl-xa');
+  const xa = document.querySelectorAll('.tl-tam');
   if (!xa.length) return;
   if (!('IntersectionObserver' in window)) { xa.forEach((x) => x.classList.add('is-hien')); return; }
   const io = new IntersectionObserver((ds) => ds.forEach((d) => {

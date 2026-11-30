@@ -295,14 +295,23 @@
   .tl-bon-o, .tl-bon-o img, .tl-vat-anh img { transition: none; }
 }
 
-/* ---------- Dải rồng vân mây chạm lộng (30/11/2026) ----------
-   Tranh GPT theo cánh cửa chạm lộng rồng vân mây của chùa, đã tách nền xanh (tools/xuat-anh-xa-rong-may.py); đặt
-   trên nền tối: đầu Gian II (thẳng mép với tên gian) và phần "Về chùa". Hiện dần khi cuộn tới, không chuyển động thêm. */
-.tl-xa { margin-bottom: clamp(30px, 3.6vw, 52px); padding-left: calc(96px + clamp(24px, 3vw, 48px)); }
-.tl-xa img { display: block; width: min(100%, 620px); height: auto; }
-.tl-ve-chu .tl-xa { margin-bottom: clamp(30px, 3.6vw, 48px); padding-left: 0; }
-.tl-ve-chu .tl-xa img { width: 100%; }
-.js .tl-xa img { opacity: 0; transition: opacity 2s var(--ease); }
-.js .tl-xa.is-hien img { opacity: 1; }
-@media (max-width: 760px) { .tl-xa { padding-left: 0; } }
-@media (prefers-reduced-motion: reduce) { .js .tl-xa img { opacity: 1; transition: none; } }
+/* ---------- Tấm cửa chạm lộng rồng vân mây (30/11/2026) ----------
+   GPT nắn thẳng chính tấm cửa chạm lộng trong ảnh người dùng gửi, đã tách nền xanh (tools/xuat-anh-xa-rong-may.py).
+   Đặt đứng như một cánh cửa nhỏ: giữa tên Gian II và lời dẫn của gian; giữa chữ và ảnh cổng ở phần "Về chùa".
+   Hiện dần khi cuộn tới, không chuyển động thêm. */
+.tl-gian-dau:has(> .tl-tam) { grid-template-columns: 96px minmax(0, 1.25fr) auto minmax(0, .75fr); }
+.tl-tam { align-self: end; }
+.tl-tam img { display: block; width: auto; height: clamp(230px, 22vw, 320px); }
+.tl-ve:has(> .tl-tam) { grid-template-columns: minmax(0, 1fr) auto minmax(0, .82fr); }
+.tl-ve-tam img { height: clamp(280px, 28vw, 420px); }
+.js .tl-tam img { opacity: 0; transition: opacity 2s var(--ease); }
+.js .tl-tam.is-hien img { opacity: 1; }
+@media (max-width: 760px) {
+  .tl-gian-dau:has(> .tl-tam) { grid-template-columns: 52px minmax(0, 1fr); }
+  .tl-gian-dau > .tl-tam { grid-column: 2; margin-top: 22px; justify-self: start; }
+  .tl-tam img { height: 200px; }
+  .tl-ve:has(> .tl-tam) { grid-template-columns: minmax(0, 1fr); }
+  .tl-ve-tam { justify-self: start; margin-top: 40px; }
+  .tl-ve-tam img { height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .tl-tam img { opacity: 1; transition: none; } }
