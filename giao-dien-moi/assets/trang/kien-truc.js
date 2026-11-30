@@ -363,3 +363,17 @@
     else window.addEventListener('load', sauKhiTai, { once: true });
   }
 })();
+
+/* Dải xà rồng vân mây (.tl-xa, Gian II và "Về chùa"): hiện dần một lần khi cuộn tới. */
+(function () {
+  'use strict';
+  const xa = document.querySelectorAll('.tl-xa');
+  if (!xa.length) return;
+  if (!('IntersectionObserver' in window)) { xa.forEach((x) => x.classList.add('is-hien')); return; }
+  const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+    if (!d.isIntersecting) return;
+    d.target.classList.add('is-hien');
+    io.unobserve(d.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  xa.forEach((x) => io.observe(x));
+})();

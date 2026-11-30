@@ -294,3 +294,15 @@
   .tl-dau-anh img, .tl-dau-chu > *, .tl-dau-han, .tl-muc { animation: none; }
   .tl-bon-o, .tl-bon-o img, .tl-vat-anh img { transition: none; }
 }
+
+/* ---------- Dải xà rồng vân mây (30/11/2026) ----------
+   Tranh GPT vẽ lại tấm xà thếp vàng trên cửa chạm Tứ đại Thiên vương, đã tách nền (tools/xuat-anh-xa-rong-may.py); chỉ đặt
+   trên nền tối: đầu Gian II (thẳng mép với tên gian) và phần "Về chùa". Hiện dần khi cuộn tới, không chuyển động thêm. */
+.tl-xa { margin-bottom: clamp(30px, 3.6vw, 52px); padding-left: calc(96px + clamp(24px, 3vw, 48px)); }
+.tl-xa img { display: block; width: min(100%, 620px); height: auto; }
+.tl-ve-chu .tl-xa { margin-bottom: clamp(30px, 3.6vw, 48px); padding-left: 0; }
+.tl-ve-chu .tl-xa img { width: 100%; }
+.js .tl-xa img { opacity: 0; transition: opacity 2s var(--ease); }
+.js .tl-xa.is-hien img { opacity: 1; }
+@media (max-width: 760px) { .tl-xa { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .js .tl-xa img { opacity: 1; transition: none; } }
