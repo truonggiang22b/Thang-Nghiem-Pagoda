@@ -4,6 +4,7 @@ Chạy từ thư mục gốc dự án:  python -X utf8 giao-dien-moi/tools/xuat-
 
 Đang dùng (30/11, người dùng chọn "nguyên tấm cửa, đặt đứng", "lấy giống hệt như ảnh"): tam-b.png, GPT nắn thẳng góc chụp
 chính tấm cửa chạm lộng trong ảnh người dùng gửi, giữ đúng hai con rồng và hàng mây, vẽ nối phần đỉnh bị ảnh cắt.
+Đặt cạnh hiện vật 08 "Cửa điện, ô hộc chạm rồng" của kien-truc.html (người dùng: "đưa vào vị trí phù hợp").
 
 Nguồn: tranh GPT (Codex CLI) trong D:\\Chua_Thang_Nghiem_Tu_Lieu\\anh-gen\\rong-may\\, vẽ theo ảnh cánh cửa chạm lộng rồng vân mây
 thếp vàng của chùa người dùng gửi (mây dựng đứng như lưỡi lửa, vàng sáng bạc và ánh đồng, kẽ sâu lộ sơn son), có dấu thời gian
@@ -23,7 +24,7 @@ from PIL import Image
 THU_MUC = r"D:\Chua_Thang_Nghiem_Tu_Lieu\anh-gen\rong-may"
 TEP = sys.argv[1] if len(sys.argv) > 1 else "tam-b.png"
 TEN = sys.argv[2] if len(sys.argv) > 2 else "kien-truc-tam-rong-may"
-CO = tuple(int(x) for x in sys.argv[3].split(",")) if len(sys.argv) > 3 else (400, 240)
+CO = tuple(int(x) for x in sys.argv[3].split(",")) if len(sys.argv) > 3 else (780, 560, 400, 240)  # 780: chỉ mở trong hộp xem ảnh
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # giao-dien-moi
 RA = os.path.join(GOC, "assets", "anh")
 D0, D1 = 18.0, 70.0  # ngưỡng "xanh trội": dưới D0 là vật, trên D1 là nền
@@ -57,7 +58,8 @@ def main():
         assert w <= xa.width, "không phóng to"
         h = round(xa.height * w / xa.width)
         ten = f"{TEN}-{w}.webp"
-        xa.resize((w, h), Image.LANCZOS).save(os.path.join(RA, ten), "WEBP", quality=90, method=6)
+        # chạm lộng nhiều chi tiết làm tệp nặng: nén vừa phải, ảnh lớn (chỉ mở khi bấm) nén thêm một chút
+        xa.resize((w, h), Image.LANCZOS).save(os.path.join(RA, ten), "WEBP", quality=80 if w > 600 else 84, method=6)
         print(f"{ten}: {w}x{h}, {os.path.getsize(os.path.join(RA, ten)) // 1024} KB")
 
 

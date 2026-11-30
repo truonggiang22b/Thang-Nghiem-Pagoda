@@ -296,22 +296,29 @@
 }
 
 /* ---------- Tấm cửa chạm lộng rồng vân mây (30/11/2026) ----------
-   GPT nắn thẳng chính tấm cửa chạm lộng trong ảnh người dùng gửi, đã tách nền xanh (tools/xuat-anh-xa-rong-may.py).
-   Đặt đứng như một cánh cửa nhỏ: giữa tên Gian II và lời dẫn của gian; giữa chữ và ảnh cổng ở phần "Về chùa".
-   Hiện dần khi cuộn tới, không chuyển động thêm. */
-.tl-gian-dau:has(> .tl-tam) { grid-template-columns: 96px minmax(0, 1.25fr) auto minmax(0, .75fr); }
-.tl-tam { align-self: end; }
-.tl-tam img { display: block; width: auto; height: clamp(230px, 22vw, 320px); }
-.tl-ve:has(> .tl-tam) { grid-template-columns: minmax(0, 1fr) auto minmax(0, .82fr); }
-.tl-ve-tam img { height: clamp(280px, 28vw, 420px); }
-.js .tl-tam img { opacity: 0; transition: opacity 2s var(--ease); }
+   GPT nắn thẳng chính ô hộc chạm lộng trong ảnh người dùng gửi, đã tách nền xanh (tools/xuat-anh-xa-rong-may.py).
+   Đứng ở cột trống bên phải hiện vật 08 "Cửa điện, ô hộc chạm rồng", chân bằng chân ảnh: ảnh cho thấy cả mặt cửa,
+   tấm này là một ô hộc nhìn gần. Bấm mở hộp xem ảnh. Hiện dần khi cuộn tới, không chuyển động thêm. */
+.tl-dao > .tl-tam { grid-column: 3; grid-row: 1; justify-self: start; width: min(100%, 250px); }
+.tl-tam-anh { display: block; }
+.tl-tam img { display: block; width: 100%; height: auto; }
+.tl-tam .tl-nhan-tranh { margin-top: 14px; }
+.js .tl-tam img { opacity: 0; transition: opacity 2s var(--ease), filter .5s var(--ease); }
 .js .tl-tam.is-hien img { opacity: 1; }
+@media (hover: hover) { .tl-tam-anh:hover img { filter: brightness(1.08); } }
+@media (max-width: 1100px) {
+  /* ảnh cửa điện và ô hộc đứng cạnh nhau, nhãn xuống dưới */
+  .tl-den-vat.tl-dao:has(> .tl-tam) { grid-template-columns: minmax(0, 560px) auto; justify-content: start; column-gap: clamp(28px, 5vw, 56px); }
+  .tl-den-vat.tl-dao:has(> .tl-tam) > .tl-vat-anh { grid-column: 1; grid-row: 1; width: 100%; }
+  .tl-den-vat.tl-dao:has(> .tl-tam) > .tl-nhan { grid-column: 1 / -1; grid-row: 2; }
+  .tl-dao > .tl-tam { grid-column: 2; width: clamp(130px, 19vw, 200px); }
+}
 @media (max-width: 760px) {
-  .tl-gian-dau:has(> .tl-tam) { grid-template-columns: 52px minmax(0, 1fr); }
-  .tl-gian-dau > .tl-tam { grid-column: 2; margin-top: 22px; justify-self: start; }
-  .tl-tam img { height: 200px; }
-  .tl-ve:has(> .tl-tam) { grid-template-columns: minmax(0, 1fr); }
-  .tl-ve-tam { justify-self: start; margin-top: 40px; }
-  .tl-ve-tam img { height: 230px; }
+  /* điện thoại: ảnh đủ bề ngang; ô hộc nhỏ đứng bên phải nhãn */
+  .tl-den-vat.tl-dao:has(> .tl-tam) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: start; }
+  .tl-den-vat.tl-dao:has(> .tl-tam) > .tl-vat-anh { grid-column: 1 / -1; }
+  .tl-den-vat.tl-dao:has(> .tl-tam) > .tl-nhan { grid-column: 1; }
+  .tl-dao > .tl-tam { grid-column: 2; grid-row: 2; width: 104px; margin-top: 20px; }
+  .tl-tam .tl-nhan-tranh { margin-top: 10px; font-size: 9.5px; letter-spacing: .07em; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .js .tl-tam img { opacity: 1; transition: none; } }
