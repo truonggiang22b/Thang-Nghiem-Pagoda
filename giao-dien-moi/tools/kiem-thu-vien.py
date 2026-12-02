@@ -358,7 +358,17 @@ def kiem_thu_vien(b):
 
     # Kinh sách: bấm một cuốn đọc tại chùa → trang đọc, đường dẫn về Kinh sách
     ctx, pg, loi = mo(b, "kinh-sach.html#dai-thua")
-    pg.locator(".kd-thua:not([hidden]) a.kd-sach").first.click()
+    # Bộ kinh có bản đọc tại chùa (Lăng Nghiêm, Khởi Tín…): hộp thông tin có nút "Đọc trong thư viện chùa"
+    doc = pg.evaluate("""() => { const n = document.querySelector('#kd-dai-thua button.kd-sach[data-bo]'); const ds = [...document.querySelectorAll('#kd-dai-thua .kd-ke')];
+        for (const k of ds) { for (let i = 0; i < 50; i++) {
+            const c = [...k.querySelectorAll('button.kd-sach[data-bo]')].find((x) => window.KinhDien.bo.find((b) => b.id === x.dataset.bo && b.docTaiChua));
+            if (c) { c.click(); const a = document.querySelector('dialog.kd-hop a[href^="doc-sach.html?sach="]'); const r = a ? a.getAttribute('href') : ''; document.querySelector('dialog.kd-hop').close(); return r; }
+            const sau = k.querySelector('.kd-trang-nut[aria-label="Trang sau"]'); if (!sau || sau.disabled) break; sau.click(); } }
+        return ''; }""")
+    ghi("bộ kinh có bản đọc tại chùa: hộp có nút Đọc trong thư viện chùa", doc.startswith("doc-sach.html?sach="), doc)
+    pg.goto(GOC + "kinh-sach.html#phat-hoc", wait_until="load")
+    pg.wait_for_timeout(800)
+    pg.locator("#kd-phat-hoc a.kd-sach").first.click()
     pg.wait_for_load_state("load")
     ghi("bấm một cuốn đọc tại chùa: sang trang đọc", "doc-sach.html?sach=" in pg.url, pg.url)
     ve = pg.evaluate("[...document.querySelectorAll('.crumbs a')].map((a) => a.getAttribute('href'))")
