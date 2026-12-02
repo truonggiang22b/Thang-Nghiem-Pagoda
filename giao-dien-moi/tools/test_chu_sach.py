@@ -28,6 +28,24 @@ def test_vni():
     assert cs.vni("TRÖÔØNG") == "TRƯỜNG"
 
 
+class _Trang:
+    def __init__(self, chu):
+        self.chu = chu
+
+    def get_text(self):
+        return self.chu
+
+
+def test_ma_hong():
+    # PDF in từ Word có bảng mã hỏng: "ư/Ư" ra "ƣ/Ƣ", "Ú" ra "Ö" (Kinh Thủ Lăng Nghiêm, bản Tâm Minh).
+    assert cs.sua_ma_hong("Cƣ Sĩ Tâm Minh") == "Cư Sĩ Tâm Minh"
+    assert cs.sua_ma_hong("CHƢƠNG I") == "CHƯƠNG I"
+    assert cs.sua_ma_hong("THẦM-GIÖP") == "THẦM-GIÚP"
+    assert cs.co_ma_hong([_Trang("Mục lục"), _Trang("Việt Dịch: Cƣ Sĩ")])
+    # Sách lành không bị đổi chữ "Ö" (tên riêng nước ngoài…)
+    assert not cs.co_ma_hong([_Trang("Österreich, người Việt")])
+
+
 def test_dau_chan_trang():
     # Ba trang, mỗi trang có tên sách ở chân và số trang: cả hai bị bỏ; dòng nội dung giữ lại.
     trang = []

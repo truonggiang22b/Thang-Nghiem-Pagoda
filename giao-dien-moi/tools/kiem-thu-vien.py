@@ -306,7 +306,7 @@ def kiem_thu_vien(b):
     cua = pg.evaluate("[...document.querySelectorAll('nav.tv-cua a')].map((a) => a.getAttribute('href'))")
     ghi("bốn ô dẫn đúng bốn phần", cua == ["#kinh-sach", "#phap-thoai", "#kenh-youtube", "#album"], str(cua))
     ghi("bốn phần đều có trên trang", pg.evaluate("['kinh-sach','phap-thoai','kenh-youtube','album'].every((id) => document.getElementById(id))"))
-    ghi("kệ sách: 4 kệ, 11 cuốn", pg.locator(".ks-ke").count() == 4 and pg.locator("a.ks-sach[href^='doc-sach.html?sach=']").count() == 11,
+    ghi("kệ sách: 5 kệ, 15 cuốn", pg.locator(".ks-ke").count() == 5 and pg.locator("a.ks-sach[href^='doc-sach.html?sach=']").count() == 15,
         f"{pg.locator('.ks-ke').count()} kệ, {pg.locator('a.ks-sach').count()} cuốn")
     lap = pg.evaluate("""() => [...document.querySelectorAll('a.ks-sach')].filter((a) => {
         const ban = a.cloneNode(true);

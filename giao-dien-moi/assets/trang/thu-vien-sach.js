@@ -8,6 +8,10 @@ window.ThuVienSach = {
       "ten": "Kinh và thần chú"
     },
     {
+      "id": "luan",
+      "ten": "Luận giải"
+    },
+    {
       "id": "phat-hoc",
       "ten": "Phật học căn bản"
     },
@@ -285,6 +289,95 @@ window.ThuVienSach = {
       "nguon": {
         "href": "https://thangnghiem.com/an-do-phat-giao-su-luan-nxb-phuong-dong-2005-vien-tri-338-trang/",
         "text": "Tàng Kinh Các – thangnghiem.com"
+      }
+    },
+    {
+      "id": "kinh-thu-lang-nghiem",
+      "ten": "Kinh Thủ Lăng Nghiêm",
+      "tacGia": "Tâm Minh Lê Đình Thám dịch · Bát Thích Mật Đế Hán dịch",
+      "nhom": "kinh-chu",
+      "nxb": "Phật Học Viện Quốc Tế",
+      "nam": 1983,
+      "soTrang": 198,
+      "kieu": "doc",
+      "rong": 927,
+      "cao": 1200,
+      "thuMuc": "assets/sach/kinh-thu-lang-nghiem/",
+      "hd": {
+        "rong": 1855,
+        "cao": 2400
+      },
+      "docChu": true,
+      "bia": null,
+      "nguon": {
+        "href": "https://www.niemphat.vn/downloads/giang-kinh/kinh-lang-nghiem/kinh-lang-nghiem-cs-tam-minh-le-dinh-tham-dich.pdf",
+        "text": "niemphat.vn"
+      }
+    },
+    {
+      "id": "dai-thua-khoi-tin-luan",
+      "ten": "Luận Đại Thừa Khởi Tín",
+      "tacGia": "HT. Thích Thiện Hoa dịch nghĩa và lược giải · Mã Minh Bồ Tát tạo luận",
+      "nhom": "luan",
+      "nam": 1962,
+      "soTrang": 121,
+      "kieu": "doc",
+      "rong": 927,
+      "cao": 1200,
+      "thuMuc": "assets/sach/dai-thua-khoi-tin-luan/",
+      "hd": {
+        "rong": 1855,
+        "cao": 2400
+      },
+      "docChu": true,
+      "bia": null,
+      "nguon": {
+        "href": "https://www.niemphat.vn/downloads/dai-tang-kinh/luan-bac-tong/dai-thua-khoi-tin-luan-ht-thien-hoa-dich.pdf",
+        "text": "niemphat.vn"
+      }
+    },
+    {
+      "id": "duy-thuc-hoc",
+      "ten": "Duy Thức Học và Nhơn Minh Luận",
+      "tacGia": "HT. Thích Thiện Hoa dịch giải · Thiên Thân Bồ Tát tạo luận",
+      "nhom": "luan",
+      "soTrang": 143,
+      "kieu": "doc",
+      "rong": 927,
+      "cao": 1200,
+      "thuMuc": "assets/sach/duy-thuc-hoc/",
+      "hd": {
+        "rong": 1855,
+        "cao": 2400
+      },
+      "docChu": true,
+      "bia": null,
+      "nguon": {
+        "href": "https://www.niemphat.vn/downloads/duy-thuc-tong/hoc-duy-thuc/duy-thuc-hoc-va-nhan-minh-luan-ht-thien-hoa.pdf",
+        "text": "niemphat.vn"
+      }
+    },
+    {
+      "id": "phat-hoc-pho-thong",
+      "ten": "Phật Học Phổ Thông",
+      "tacGia": "HT. Thích Thiện Hoa",
+      "nhom": "phat-hoc",
+      "nxb": "NXB Tôn Giáo",
+      "nam": 2006,
+      "soTrang": 1128,
+      "kieu": "doc",
+      "rong": 927,
+      "cao": 1200,
+      "thuMuc": "assets/sach/phat-hoc-pho-thong/",
+      "hd": {
+        "rong": 1855,
+        "cao": 2400
+      },
+      "docChu": true,
+      "bia": null,
+      "nguon": {
+        "href": "https://www.niemphat.vn/downloads/buoc-dau-hoc-phat/so-do-hoc-phat/phat-hoc-pho-thong-size-lon-ht-thien-hoa.pdf",
+        "text": "niemphat.vn"
       }
     }
   ]

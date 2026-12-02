@@ -6,7 +6,7 @@ Chạy từ thư mục gốc dự án (máy chủ xem thử cổng 8001 phải �
 Việc làm:
 1. Ba bài chữ của nhà chùa (trang cũ thangnghiem.com, bản sao ở D:\\...\\thangnghiem-vn) dàn thành sách A5
    bằng mẫu tools/sach-chu/mau.html, in PDF bằng Chrome.
-2. Mọi cuốn (8 PDF của Tàng Kinh Các + 3 sách chữ) dựng thành ảnh từng trang:
+2. Mọi cuốn (8 PDF của Tàng Kinh Các + 3 sách chữ + 4 cuốn đã hết hạn bản quyền) dựng thành ảnh từng trang:
    trang dọc cao 1200 px, trang ngang rộng 1400 px, WebP chất lượng 68, trang không màu lưu xám,
    bản quét không vượt độ phân giải gốc. Ảnh ở D:\\Chua_Thang_Nghiem_Tu_Lieu\\kinh-sach\\web\\<mã>\\NNN.webp
    (ổ C: gần đầy), nối vào trang bằng liên kết thư mục giao-dien-moi\\assets\\sach.
@@ -49,12 +49,14 @@ CAO_BIA = 680  # cao lúc vẽ; sau khi cắt viền trắng vẫn đủ nét ch
 
 NHOM = [
     {"id": "kinh-chu", "ten": "Kinh và thần chú"},
+    {"id": "luan", "ten": "Luận giải"},
     {"id": "phat-hoc", "ten": "Phật học căn bản"},
     {"id": "thien", "ten": "Thiền tập"},
     {"id": "lich-su", "ten": "Lịch sử Phật giáo"},
 ]
 
 CU = "https://thangnghiem.com/"
+NP = "https://www.niemphat.vn/downloads/"
 SACH = [
     # Ba bài chữ của nhà chùa (bài, kiểu dàn)
     dict(id="chu-dai-bi", ten="Chú Đại Bi", tacGia=None, nhom="kinh-chu",
@@ -93,6 +95,26 @@ SACH = [
     dict(id="an-do-phat-giao-su-luan", ten="Ấn Độ Phật Giáo Sử Luận", tacGia="Viên Trí",
          nxb="NXB Phương Đông", nam=2005, nhom="lich-su", pdf="an-do-phat-giao-su-luan.pdf", biaThat=True,
          nguon=CU + "an-do-phat-giao-su-luan-nxb-phuong-dong-2005-vien-tri-338-trang/"),
+    # Bốn cuốn đã hết thời hạn bảo hộ (Luật SHTT Điều 27: đời dịch giả + 50 năm), không cần xin phép;
+    # vẫn phải giữ tên dịch giả, không thêm bớt lời. Bản điện tử của niemphat.vn (gốc Thư viện Hoa Sen).
+    # Cư sĩ Tâm Minh Lê Đình Thám mất 1969 → tự do từ 1/1/2020. Bản 1983 có thêm tiểu sử không ký tên (tr. 1–7).
+    dict(id="kinh-thu-lang-nghiem", ten="Kinh Thủ Lăng Nghiêm",
+         tacGia="Tâm Minh Lê Đình Thám dịch · Bát Thích Mật Đế Hán dịch",
+         nxb="Phật Học Viện Quốc Tế", nam=1983, nhom="kinh-chu", pdf="kinh-thu-lang-nghiem-tam-minh.pdf",
+         nguon=NP + "giang-kinh/kinh-lang-nghiem/kinh-lang-nghiem-cs-tam-minh-le-dinh-tham-dich.pdf", nguonTen="niemphat.vn"),
+    # HT. Thích Thiện Hoa mất 1973 → tự do từ 1/1/2024; chính Ngài ghi "sách của tôi phiên dịch hoặc sáng tác
+    # đều không giữ bản quyền" (Phật Học Phổ Thông, tr. 901).
+    dict(id="dai-thua-khoi-tin-luan", ten="Luận Đại Thừa Khởi Tín",
+         tacGia="HT. Thích Thiện Hoa dịch nghĩa và lược giải · Mã Minh Bồ Tát tạo luận",
+         nam=1962, nhom="luan", pdf="dai-thua-khoi-tin-luan-thien-hoa.pdf",
+         nguon=NP + "dai-tang-kinh/luan-bac-tong/dai-thua-khoi-tin-luan-ht-thien-hoa-dich.pdf", nguonTen="niemphat.vn"),
+    dict(id="duy-thuc-hoc", ten="Duy Thức Học và Nhơn Minh Luận",
+         tacGia="HT. Thích Thiện Hoa dịch giải · Thiên Thân Bồ Tát tạo luận",
+         nhom="luan", pdf="duy-thuc-hoc-thien-hoa.pdf",
+         nguon=NP + "duy-thuc-tong/hoc-duy-thuc/duy-thuc-hoc-va-nhan-minh-luan-ht-thien-hoa.pdf", nguonTen="niemphat.vn"),
+    dict(id="phat-hoc-pho-thong", ten="Phật Học Phổ Thông", tacGia="HT. Thích Thiện Hoa",
+         nxb="NXB Tôn Giáo", nam=2006, nhom="phat-hoc", pdf="phat-hoc-pho-thong-thien-hoa.pdf",
+         nguon=NP + "buoc-dau-hoc-phat/so-do-hoc-phat/phat-hoc-pho-thong-size-lon-ht-thien-hoa.pdf", nguonTen="niemphat.vn"),
 ]
 
 
@@ -369,7 +391,8 @@ def ghi_du_lieu(ds):
         if s["anh"].get("docChu"):
             muc["docChu"] = True
         muc["bia"] = s["anh"]["bia"]
-        muc["nguon"] = {"href": s["nguon"], "text": "Tàng Kinh Các – thangnghiem.com" if s.get("pdf") else "thangnghiem.com"}
+        ten_nguon = s.get("nguonTen") or ("Tàng Kinh Các – thangnghiem.com" if s.get("pdf") else "thangnghiem.com")
+        muc["nguon"] = {"href": s["nguon"], "text": ten_nguon}
         sach.append(muc)
     noi = json.dumps({"nhom": NHOM, "sach": sach}, ensure_ascii=False, indent=2)
     with open(DU_LIEU, "w", encoding="utf-8", newline="\n") as f:

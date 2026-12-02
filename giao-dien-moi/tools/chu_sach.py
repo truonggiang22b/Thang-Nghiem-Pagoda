@@ -55,6 +55,20 @@ def vni(s):
     return unicodedata.normalize("NFC", "".join(ra))
 
 
+# ---------- PDF in từ Word có bảng mã chữ hỏng ----------
+# Chữ hiện đúng trên trang nhưng lấy ra thì "ư/Ư" thành "ƣ/Ƣ" (chữ oi Latinh), "Ú" thành "Ö".
+# "ƣ/Ƣ" không có trong tiếng Việt nên lấy làm dấu hiệu: chỉ sách có dấu hiệu mới đổi cả "Ö".
+MA_HONG = str.maketrans({"ƣ": "ư", "Ƣ": "Ư", "Ö": "Ú"})
+
+
+def sua_ma_hong(s):
+    return s.translate(MA_HONG)
+
+
+def co_ma_hong(tai_lieu, so_trang=30):
+    return any(c in tai_lieu[i].get_text() for i in range(min(len(tai_lieu), so_trang)) for c in "ƣƢ")
+
+
 # ---------- Dòng chữ của một trang ----------
 
 def _kieu_chu(sp):
@@ -86,10 +100,11 @@ def co_chinh(mau):
     return dem.most_common(1)[0][0]
 
 
-def lay_dong(trang, clip=None):
+def lay_dong(trang, clip=None, ma_hong=False):
     """Các dòng chữ của trang (hoặc của vùng clip), trên xuống dưới. Mảnh cùng một dòng được gộp lại.
     clip và tọa độ trả về theo trang như lúc hiện (đã xoay). Trang PDF có xoay (/Rotate): PyMuPDF trả tọa độ chữ
-    theo trang chưa xoay, nên đổi sang trang đã xoay bằng rotation_matrix rồi mới lọc theo clip."""
+    theo trang chưa xoay, nên đổi sang trang đã xoay bằng rotation_matrix rồi mới lọc theo clip.
+    ma_hong: sách có bảng mã hỏng (co_ma_hong) thì sửa chữ ở phông không phải VNI."""
     xoay = bool(trang.rotation)
     mt = trang.rotation_matrix
     manh = []
@@ -112,6 +127,8 @@ def lay_dong(trang, clip=None):
                 t = sp["text"]
                 if "vni" in sp["font"].lower():
                     t = vni(t)
+                elif ma_hong:
+                    t = sua_ma_hong(t)
                 t = _sach_chu(t)
                 if t:
                     mau.append([t, _kieu_chu(sp), sp["size"], _co_mau(sp)])
@@ -391,8 +408,9 @@ def xuat_doc(tai_lieu, nguon_trang, thu_muc, bia_that=False, sach_chu=False):
     """nguon_trang: [(số trang PDF, khung cắt hoặc None)] theo đúng thứ tự trang sách.
     Trả về số liệu (dict) hoặc None khi sách không có chữ (bản quét)."""
     trang_dong, khung = [], []
+    ma_hong = co_ma_hong(tai_lieu)
     for i, clip in nguon_trang:
-        trang_dong.append(lay_dong(tai_lieu[i], clip))
+        trang_dong.append(lay_dong(tai_lieu[i], clip, ma_hong))
         r = clip if clip is not None else tai_lieu[i].rect
         khung.append((r[0], r[1], r[2], r[3]))
     tong = sum(len(d["chu"]) for t in trang_dong for d in t)
