@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/trang/thu-vien.css">
+  <!-- Liên kết cũ tới từng phần (thu-vien.html#album…) sang trang con mới -->
+  <script>(function () { var m = { "#kinh-sach": "kinh-sach.html", "#phap-thoai": "phap-thoai.html", "#kenh-youtube": "kenh-youtube.html", "#album": "kenh-anh.html" }; function di() { var d = m[location.hash]; if (d) location.replace(d); } di(); addEventListener("hashchange", di); })();</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -99,136 +101,27 @@
       </div>
     </section>
 
-    <!-- Bốn phần của Thư viện: số đếm do assets/trang/thu-vien.js điền từ dữ liệu -->
-    <section class="tv-cua-dai" data-theme="light" aria-label="Các phần của Thư viện">
+    <!-- Bốn phần của Thư viện, mỗi phần một trang con; số đếm do assets/trang/thu-vien.js điền từ dữ liệu -->
+    <section class="tv-cua-dai tv-cua-lon" data-theme="light" aria-label="Các phần của Thư viện">
       <div class="wrap">
         <nav class="tv-cua" aria-label="Các phần của Thư viện" data-stagger="0.06">
-          <a href="#kinh-sach"><span class="tv-cua-so">01</span><span class="tv-cua-ten">Kinh sách</span><span class="tv-cua-dem" data-dem="sach"></span><span class="tv-cua-di" aria-hidden="true">↓</span></a>
-          <a href="#phap-thoai"><span class="tv-cua-so">02</span><span class="tv-cua-ten">Pháp thoại</span><span class="tv-cua-dem" data-dem="phap-thoai"></span><span class="tv-cua-di" aria-hidden="true">↓</span></a>
-          <a href="#kenh-youtube"><span class="tv-cua-so">03</span><span class="tv-cua-ten">Kênh YouTube</span><span class="tv-cua-dem" data-dem="video"></span><span class="tv-cua-di" aria-hidden="true">↓</span></a>
-          <a href="#album"><span class="tv-cua-so">04</span><span class="tv-cua-ten">Kênh ảnh</span><span class="tv-cua-dem" data-dem="album"></span><span class="tv-cua-di" aria-hidden="true">↓</span></a>
+          <a href="kinh-sach.html">
+            <span class="tv-cua-anh"><img src="assets/anh/thu-vien-cua-kinh-sach-720.webp" srcset="assets/anh/thu-vien-cua-kinh-sach-480.webp 480w, assets/anh/thu-vien-cua-kinh-sach-720.webp 720w" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 24vw" width="720" height="540" loading="lazy" decoding="async" alt=""></span>
+            <span class="tv-cua-so">01</span><span class="tv-cua-ten">Kinh sách</span><span class="tv-cua-mo">Kinh – Luật – Luận ba thừa và kệ sách đọc trọn từng trang.</span><span class="tv-cua-dem" data-dem="sach"></span><span class="tv-cua-di" aria-hidden="true">→</span>
+          </a>
+          <a href="phap-thoai.html">
+            <span class="tv-cua-anh"><img src="assets/anh/thu-vien-cua-phap-thoai-720.webp" srcset="assets/anh/thu-vien-cua-phap-thoai-480.webp 480w, assets/anh/thu-vien-cua-phap-thoai-720.webp 720w" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 24vw" width="720" height="540" loading="lazy" decoding="async" alt=""></span>
+            <span class="tv-cua-so">02</span><span class="tv-cua-ten">Pháp thoại</span><span class="tv-cua-mo">Giảng kinh và pháp thoại trong các pháp hội.</span><span class="tv-cua-dem" data-dem="phap-thoai"></span><span class="tv-cua-di" aria-hidden="true">→</span>
+          </a>
+          <a href="kenh-youtube.html">
+            <span class="tv-cua-anh"><img src="assets/anh/thu-vien-cua-kenh-youtube-720.webp" srcset="assets/anh/thu-vien-cua-kenh-youtube-480.webp 480w, assets/anh/thu-vien-cua-kenh-youtube-720.webp 720w" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 24vw" width="720" height="540" loading="lazy" decoding="async" alt=""></span>
+            <span class="tv-cua-so">03</span><span class="tv-cua-ten">Kênh YouTube</span><span class="tv-cua-mo">Lễ, pháp hội phát trực tiếp và tư liệu Phật sự.</span><span class="tv-cua-dem" data-dem="video"></span><span class="tv-cua-di" aria-hidden="true">→</span>
+          </a>
+          <a href="kenh-anh.html">
+            <span class="tv-cua-anh"><img src="assets/anh/thu-vien-cua-kenh-anh-720.webp" srcset="assets/anh/thu-vien-cua-kenh-anh-480.webp 480w, assets/anh/thu-vien-cua-kenh-anh-720.webp 720w" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 24vw" width="720" height="540" loading="lazy" decoding="async" alt=""></span>
+            <span class="tv-cua-so">04</span><span class="tv-cua-ten">Kênh ảnh</span><span class="tv-cua-mo">Hình ảnh Phật sự, khóa tu và không gian chùa.</span><span class="tv-cua-dem" data-dem="album"></span><span class="tv-cua-di" aria-hidden="true">→</span>
+          </a>
         </nav>
-      </div>
-    </section>
-
-    <!-- 1. Kinh sách: kệ sách theo nhóm, dựng từ assets/trang/thu-vien-sach.js; bấm một cuốn mở doc-sach.html -->
-    <section class="sec sec-dark" id="kinh-sach" data-theme="dark" aria-labelledby="sach-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker kicker-light">Kinh sách</p>
-            <h2 class="h-display" id="sach-title" data-reveal="words">Kệ <em>kinh sách</em></h2>
-          </div>
-          <p class="section-note">Kinh, chú và sách Phật học nhà chùa sưu tầm, giới thiệu, đọc trọn từng trang như sách in.</p>
-        </div>
-        <!-- Dải "Tụng kinh, trì chú": mỗi bài kinh, bài chú có trang riêng, mỗi bài một thẻ đứng như cuộn thư.
-             Thêm bài: chép một <li> rồi đổi href, ảnh (tranh đầu trang của chính trang đó, bản 960 + 1536),
-             --nen (màu nền trang), --vi (chỗ cắt khổ đứng, object-position), loại, tên, một câu.
-             Số bài và hai nút trước/sau (chỉ hiện khi hàng tràn) do assets/trang/thu-vien.js lo. -->
-        <section class="kc" aria-labelledby="kc-tieu-de">
-          <div class="kc-gioi">
-            <h3 class="kc-tieu-de" id="kc-tieu-de">Tụng kinh, <em>trì chú</em></h3>
-            <p class="kc-cau">Mỗi bài kinh, bài chú có trang riêng, chữ Hán đi cùng âm Hán-Việt.</p>
-            <p class="kc-dem">3 bài</p>
-            <div class="kc-nut" hidden>
-              <button class="kc-truoc" type="button" aria-controls="kc-hang" aria-label="Bài trước" disabled><span aria-hidden="true">←</span></button>
-              <button class="kc-sau" type="button" aria-controls="kc-hang" aria-label="Bài sau"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <ul class="kc-hang" id="kc-hang" data-stagger="0.08">
-            <li><a class="kc-the" href="bat-nha-tam-kinh.html" style="--nen: #0a1128; --vi: 100% 50%">
-              <span class="kc-anh">
-                <img src="assets/anh/bat-nha-dau-trang-960.webp" srcset="assets/anh/bat-nha-dau-trang-960.webp 960w, assets/anh/bat-nha-dau-trang-1536.webp 1536w" sizes="(max-width: 760px) 139vw, 600px" width="960" height="640" loading="lazy" decoding="async" alt="">
-                <span class="kc-de" lang="zh-Hant">摩訶般若波羅蜜多心經</span>
-              </span>
-              <span class="kc-chu">
-                <span class="kc-loai">Kinh</span>
-                <span class="kc-ten">Bát Nhã <em>Tâm Kinh</em></span>
-                <span class="kc-mota">Chữ Hán, âm Hán-Việt và nghĩa; tụng cùng và chân ngôn.</span>
-                <span class="kc-di">Vào trang kinh<span aria-hidden="true">→</span></span>
-              </span>
-            </a></li>
-            <li><a class="kc-the" href="chu-lang-nghiem.html" style="--nen: #100e1d; --vi: 84% 50%">
-              <span class="kc-anh">
-                <img src="assets/anh/lang-nghiem-dau-trang-960.webp" srcset="assets/anh/lang-nghiem-dau-trang-960.webp 960w, assets/anh/lang-nghiem-dau-trang-1536.webp 1536w" sizes="(max-width: 760px) 139vw, 600px" width="960" height="640" loading="lazy" decoding="async" alt="">
-                <span class="kc-de" lang="zh-Hant">大佛頂首楞嚴神咒</span>
-              </span>
-              <span class="kc-chu">
-                <span class="kc-loai">Thần chú</span>
-                <span class="kc-ten">Thần chú <em>Lăng Nghiêm</em></span>
-                <span class="kc-mota">Năm hội, bốn trăm hai mươi bảy câu trên kinh chiết trang.</span>
-                <span class="kc-di">Vào trang chú<span aria-hidden="true">→</span></span>
-              </span>
-            </a></li>
-            <li><a class="kc-the" href="dai-bi.html" style="--nen: #0b1c24; --vi: 80% 50%">
-              <span class="kc-anh">
-                <img src="assets/anh/dai-bi-bo-da-960.webp" srcset="assets/anh/dai-bi-bo-da-960.webp 960w, assets/anh/dai-bi-bo-da-1536.webp 1536w" sizes="(max-width: 760px) 139vw, 600px" width="960" height="640" loading="lazy" decoding="async" alt="">
-                <span class="kc-de" lang="zh-Hant">千手千眼無礙大悲心陀羅尼</span>
-              </span>
-              <span class="kc-chu">
-                <span class="kc-loai">Thần chú</span>
-                <span class="kc-ten">Thần chú <em>Đại Bi</em></span>
-                <span class="kc-mota">Hội Đại Bi trên núi Bổ Đà, tràng hạt tám mươi bốn câu, bốn mươi tay hộ trì.</span>
-                <span class="kc-di">Vào trang chú<span aria-hidden="true">→</span></span>
-              </span>
-            </a></li>
-          </ul>
-        </section>
-        <div class="ks" data-ke-sach>
-          <p class="tv-fallback">Kệ kinh sách cần JavaScript để hiện.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Pháp thoại: khung xem + danh sách theo loạt bài, dựng từ assets/trang/thu-vien-video.js.
-         Khung YouTube (youtube-nocookie) chỉ nạp khi bấm phát. -->
-    <section class="sec sec-paper" id="phap-thoai" data-theme="light" aria-labelledby="phap-thoai-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Pháp thoại</p>
-            <h2 class="h-display" id="phap-thoai-title" data-reveal="words">Lời <em>giảng pháp</em></h2>
-          </div>
-          <p class="section-note">Giảng kinh, pháp thoại trong các pháp hội và loạt bài Phật học phổ thông, lưu trên kênh YouTube của nhà chùa.</p>
-        </div>
-        <div class="pt" data-phap-thoai>
-          <p class="tv-fallback">Danh sách pháp thoại cần JavaScript để hiện. Quý Phật tử có thể nghe trên <a href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer">kênh YouTube của nhà chùa</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Kênh YouTube: video mới nhất để lớn, lọc theo nhóm, xem trong hộp (dialog) -->
-    <section class="sec sec-dark2" id="kenh-youtube" data-theme="dark" aria-labelledby="youtube-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker kicker-light">Kênh YouTube</p>
-            <h2 class="h-display" id="youtube-title" data-reveal="words">Video <em>Phật sự</em></h2>
-          </div>
-          <div class="yt-dau">
-            <p class="section-note">Lễ, pháp hội phát trực tiếp, thần chú và tư liệu trên kênh YouTube Chùa Thắng Nghiêm.</p>
-            <a class="btn btn-gold" href="https://www.youtube.com/@chuathangnghiem?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Đăng ký kênh<span class="btn-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="yt" data-kenh-youtube>
-          <p class="tv-fallback">Danh sách video cần JavaScript để hiện. Quý Phật tử có thể xem trên <a href="https://www.youtube.com/@chuathangnghiem" target="_blank" rel="noopener noreferrer">kênh YouTube của nhà chùa</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Kênh ảnh: thẻ album do assets/trang/thu-vien.js dựng từ thu-vien-data.js (giữ id="album": trang album trỏ về đây) -->
-    <section class="sec sec-paper" id="album" data-theme="light" aria-labelledby="album-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Kênh ảnh</p>
-            <h2 class="h-display" id="album-title" data-reveal="words">Album <em>ảnh</em></h2>
-          </div>
-          <p class="section-note">Hình ảnh Phật sự, khóa tu và không gian chùa do nhà chùa ghi lại.</p>
-        </div>
-        <ul class="tv-grid" data-album-list data-stagger="0.06">
-          <li class="tv-fallback">Danh sách album cần JavaScript để hiện. Quý Phật tử có thể xem các album trên <a href="https://thangnghiem.vn/tin-tuc?cat=album-anh" target="_blank" rel="noopener">thangnghiem.vn</a>.</li>
-        </ul>
       </div>
     </section>
 

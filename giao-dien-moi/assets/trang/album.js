@@ -320,7 +320,7 @@
   if (!hero) return;
 
   const crumbs = (last) => '<nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span class="sep" aria-hidden="true">/</span>'
-    + `<a href="thu-vien.html">Thư viện</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(last)}</span></nav>`;
+    + `<a href="thu-vien.html">Thư viện</a><span class="sep" aria-hidden="true">/</span><a href="kenh-anh.html">Kênh ảnh</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(last)}</span></nav>`;
 
   // Năm ở cuối tên album viết nghiêng màu vàng như các tiêu đề khác; chữ giữ nguyên.
   const titleHtml = (name) => esc(name).replace(/ (\d{4})$/, ' <em>$1</em>');
@@ -337,7 +337,7 @@
         <p class="kicker kicker-light">Album ảnh</p>
         <h1 class="ph-title" id="page-title">Không tìm thấy <em>album</em></h1>
         <p class="ph-lede">Đường dẫn có thể đã thay đổi. Quý Phật tử vui lòng xem lại danh sách album trong Thư viện.</p>
-        <div class="hero-actions"><a class="btn btn-gold" href="thu-vien.html#album">Xem Thư viện<span class="btn-arrow" aria-hidden="true">→</span></a></div>
+        <div class="hero-actions"><a class="btn btn-gold" href="kenh-anh.html">Xem Thư viện<span class="btn-arrow" aria-hidden="true">→</span></a></div>
       </div>`;
     if (photos) photos.remove();
     return;
@@ -350,7 +350,7 @@
   const actions = [
     dip ? `<a class="btn btn-gold" href="lich-phat-su.html?dip=${encodeURIComponent(dip.id)}" title="${esc(dip.ten)}">Xem trên Lịch Phật sự<span class="btn-arrow" aria-hidden="true">→</span></a>` : '',
     album.nguon ? `<a class="btn ${dip ? 'btn-glass' : 'btn-gold'}" href="${esc(album.nguon)}" target="_blank" rel="noopener">Bài viết trên thangnghiem.vn<span class="btn-arrow" aria-hidden="true">↗</span></a>` : '',
-    '<a class="btn btn-glass" href="thu-vien.html#album">Các album khác</a>'
+    '<a class="btn btn-glass" href="kenh-anh.html">Các album khác</a>'
   ].join('');
   // Tên người chụp đã có trong dòng thông tin (metaText); góc ảnh chỉ ghi nguồn khi dòng đó chưa có.
   const heroCredit = '';

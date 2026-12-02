@@ -39,6 +39,20 @@
 }
 .tv-cua a:hover .tv-cua-di { transform: translateY(2px); background: var(--cinnabar); border-color: var(--cinnabar); color: var(--on-dark); }
 
+/* Trang cha (3/12/2026): bốn ô có ảnh, mỗi ô dẫn sang một trang con. Đường kẻ mảnh, không bo góc, không bóng. */
+.tv-cua-lon { padding-block: clamp(40px, 5vw, 76px); }
+.tv-cua-lon .tv-cua { gap: clamp(22px, 2.4vw, 36px); }
+.tv-cua-lon .tv-cua a {
+  grid-template-areas: "anh anh" "so di" "ten di" "mo mo" "dem dem"; align-items: end;
+  padding: 0 0 18px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none;
+}
+.tv-cua-lon .tv-cua a:hover, .tv-cua-lon .tv-cua a:focus-visible { transform: none; }
+.tv-cua-anh { grid-area: anh; display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 18px; background: var(--paper-3, #e9e1d2); }
+.tv-cua-anh img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.tv-cua-lon .tv-cua a:hover .tv-cua-anh img { transform: scale(1.035); }
+.tv-cua-mo { grid-area: mo; margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.tv-cua-lon .tv-cua-dem { margin-top: 6px; color: var(--gold-lo); }
+
 /* ---------- 1. Kệ kinh sách ---------- */
 
 .ks {
@@ -369,6 +383,8 @@
   .ks-hang { gap: 30px 20px; padding: 0 10px; }
   .ks-hang > li::before { left: -11px; right: -11px; }
   .tv-cua a { grid-template-areas: "so" "ten" "dem"; grid-template-columns: minmax(0, 1fr); }
+  .tv-cua-lon .tv-cua { grid-template-columns: minmax(0, 1fr); }
+  .tv-cua-lon .tv-cua a { grid-template-areas: "anh" "so" "ten" "mo" "dem"; }
   .tv-cua-di { display: none; }
   .yt-ten { font-size: 1rem; }
 }

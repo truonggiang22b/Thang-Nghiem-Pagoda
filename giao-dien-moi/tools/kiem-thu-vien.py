@@ -1,15 +1,17 @@
-"""Kiểm thao tác trang Thư viện và trang đọc sách (máy chủ xem thử cổng 8001 phải đang chạy).
+"""Kiểm thao tác trang Thư viện (trang cha + 4 trang con từ 3/12/2026) và trang đọc sách (máy chủ xem thử cổng 8001
+phải đang chạy; kiểm bản khác thì đặt GOC_KIEM, ví dụ GOC_KIEM=http://127.0.0.1:8003/giao-dien-moi/).
 
 Chạy: python -X utf8 tools/kiem-thu-vien.py [doc|thu-vien|kinh-chu]   → in từng mục ĐẠT/LỖI, thoát mã 1 nếu có lỗi.
 Không ghi phần nào thì kiểm cả ba (kinh-chu: dải "Tụng kinh, trì chú" đầu phần Kinh sách).
 """
+import os
 import re
 import sys
 
 from playwright.sync_api import sync_playwright
 
 CHROME = r"C:/Users/Admin/AppData/Local/Google/Chrome/Application/chrome.exe"
-GOC = "http://127.0.0.1:8001/giao-dien-moi/"
+GOC = os.environ.get("GOC_KIEM", "http://127.0.0.1:8001/giao-dien-moi/")
 ket_qua = []
 
 
@@ -24,7 +26,8 @@ def mo(b, duong, w=1440, h=900, mobile=False, chan_luu=False):
         ctx.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('chặn'); } });")
     pg = ctx.new_page()
     loi = []
-    pg.on("console", lambda m: loi.append(m.text) if m.type == "error" else None)
+    # "Permissions policy violation…" do khung YouTube nhúng tự báo (lúc có lúc không), không phải lỗi của trang.
+    pg.on("console", lambda m: loi.append(m.text) if m.type == "error" and "Permissions policy violation" not in m.text else None)
     pg.on("pageerror", lambda e: loi.append(str(e)))
     pg.goto(GOC + duong, wait_until="load")
     pg.wait_for_timeout(1500)
@@ -154,7 +157,7 @@ def kiem_doc(b):
     # Sách không có
     ctx, pg, loi = mo(b, "doc-sach.html?sach=khong-co")
     ghi("sách không có: hiện lời báo", pg.locator(".ds-loi").is_visible())
-    ghi("sách không có: có đường về Thư viện", pg.locator(".ds-loi a[href='thu-vien.html#kinh-sach']").count() == 1)
+    ghi("sách không có: có đường về Kinh sách", pg.locator(".ds-loi a[href='kinh-sach.html']").count() == 1)
     ghi("sách không có: không lỗi JS", not loi, "; ".join(loi[:3]))
     ctx.close()
 
@@ -279,7 +282,8 @@ def kiem_doc_moi(b):
     pg = ctx.new_page()
     loi = []
     pg.on("pageerror", lambda e: loi.append(str(e)))
-    pg.on("console", lambda m: loi.append(m.text) if m.type == "error" else None)
+    # "Permissions policy violation…" do khung YouTube nhúng tự báo (lúc có lúc không), không phải lỗi của trang.
+    pg.on("console", lambda m: loi.append(m.text) if m.type == "error" and "Permissions policy violation" not in m.text else None)
     pg.goto(GOC + duong + "&xem=chu", wait_until="load")
     pg.wait_for_timeout(1800)
     t = trang_thai(pg)
@@ -301,11 +305,59 @@ def kiem_doc_moi(b):
 
 # ---------- Trang Thư viện ----------
 
+CON = ["kinh-sach.html", "phap-thoai.html", "kenh-youtube.html", "kenh-anh.html"]
+TEN_CON = {"kinh-sach.html": "Kinh sách", "phap-thoai.html": "Pháp thoại", "kenh-youtube.html": "Kênh YouTube", "kenh-anh.html": "Kênh ảnh"}
+DU_LIEU = {"ThuVienSach": "kinh-sach.html", "ThuVienVideo": ("phap-thoai.html", "kenh-youtube.html"), "ThangNghiemThuVien": "kenh-anh.html"}
+
+
+def kiem_menu_trang_con(pg, trang):
+    m = pg.evaluate("""(t) => {
+        const sub = document.querySelector('.hdr-nav .submenu[aria-label="Trang con thư viện"]');
+        const dt = [...document.querySelectorAll('#menu a')].find((a) => a.getAttribute('href') === 'thu-vien.html');
+        const dtSub = dt && dt.parentElement.querySelector('.menu-sub');
+        return { con: sub ? [...sub.querySelectorAll('a')].map((a) => a.getAttribute('href')) : [],
+                 cur: sub ? [...sub.querySelectorAll('a[aria-current="page"]')].map((a) => a.getAttribute('href')) : [],
+                 cha: !!(sub && sub.closest('.nav-item').classList.contains('is-current')),
+                 dt: dtSub ? [...dtSub.querySelectorAll('a')].map((a) => a.getAttribute('href')) : [] };
+    }""", trang)
+    ghi(f"{trang}: menu Thư viện có 4 mục con, đánh dấu đúng trang", m["con"] == CON and m["dt"] == CON and m["cur"] == [trang] and m["cha"], str(m))
+
+
 def kiem_thu_vien(b):
+    # Trang cha: bốn ô dẫn sang bốn trang con, có số đếm
     ctx, pg, loi = mo(b, "thu-vien.html")
     cua = pg.evaluate("[...document.querySelectorAll('nav.tv-cua a')].map((a) => a.getAttribute('href'))")
-    ghi("bốn ô dẫn đúng bốn phần", cua == ["#kinh-sach", "#phap-thoai", "#kenh-youtube", "#album"], str(cua))
-    ghi("bốn phần đều có trên trang", pg.evaluate("['kinh-sach','phap-thoai','kenh-youtube','album'].every((id) => document.getElementById(id))"))
+    ghi("trang cha: bốn ô dẫn sang bốn trang con", cua == CON, str(cua))
+    dem = pg.evaluate("[...document.querySelectorAll('nav.tv-cua [data-dem]')].map((e) => e.textContent.trim())")
+    ghi("trang cha: ô nào cũng có số đếm", len(dem) == 4 and all(dem), str(dem))
+    ghi("trang cha: không còn phần nội dung cũ", pg.evaluate("!['kinh-sach','phap-thoai','kenh-youtube','album'].some((id) => document.getElementById(id))"))
+    ghi("không lỗi JS (trang cha)", not loi, "; ".join(loi[:3]))
+    # Liên kết cũ tới từng phần chuyển sang trang con
+    for cu, moi in (("#kinh-sach", "kinh-sach.html"), ("#phap-thoai", "phap-thoai.html"), ("#kenh-youtube", "kenh-youtube.html"), ("#album", "kenh-anh.html")):
+        pg.goto(GOC + "thu-vien.html" + cu, wait_until="load")
+        pg.wait_for_timeout(300)
+        ghi(f"liên kết cũ thu-vien.html{cu} mở {moi}", pg.url.split("?")[0].endswith(moi), pg.url)
+    pg.go_back(wait_until="load")
+    pg.wait_for_timeout(300)
+    ghi("quay lại (Back) không kẹt ở trang chuyển hướng", "#" not in pg.url or not pg.url.endswith(("#album", "#kenh-youtube")), pg.url)
+    ctx.close()
+
+    # Từng trang con: menu, đường dẫn, gợi ý các phần khác, chỉ nạp dữ liệu của phần mình
+    for t in CON:
+        ctx, pg, loi = mo(b, t)
+        kiem_menu_trang_con(pg, t)
+        crumbs = pg.evaluate("[...document.querySelectorAll('.crumbs a, .crumbs [aria-current]')].map((e) => e.textContent.trim())")
+        ghi(f"{t}: đường dẫn Trang chủ / Thư viện / {TEN_CON[t]}", crumbs == ["Trang chủ", "Thư viện", TEN_CON[t]], str(crumbs))
+        tiep = pg.evaluate("[...document.querySelectorAll('.next-grid a')].map((a) => a.getAttribute('href'))")
+        ghi(f"{t}: gợi ý ba phần còn lại", sorted(tiep) == sorted(x for x in CON if x != t), str(tiep))
+        nap = pg.evaluate("['ThuVienSach','ThuVienVideo','ThangNghiemThuVien'].filter((k) => window[k])")
+        can = [k for k, v in DU_LIEU.items() if t in (v if isinstance(v, tuple) else (v,))]
+        ghi(f"{t}: chỉ nạp dữ liệu của phần mình", nap == can, str(nap))
+        ghi(f"không lỗi JS ({t})", not loi, "; ".join(loi[:3]))
+        ctx.close()
+
+    # Kinh sách
+    ctx, pg, loi = mo(b, "kinh-sach.html")
     ghi("kệ sách: 5 kệ, 15 cuốn", pg.locator(".ks-ke").count() == 5 and pg.locator("a.ks-sach[href^='doc-sach.html?sach=']").count() == 15,
         f"{pg.locator('.ks-ke').count()} kệ, {pg.locator('a.ks-sach').count()} cuốn")
     lap = pg.evaluate("""() => [...document.querySelectorAll('a.ks-sach')].filter((a) => {
@@ -315,11 +367,22 @@ def kiem_thu_vien(b):
         return ban.textContent.split(ten).length - 1 !== 1;
     }).map((a) => a.querySelector('.ks-ten').textContent.trim())""")
     ghi("trình đọc màn hình: tên mỗi cuốn chỉ đọc một lần", lap == [], str(lap))
-    ghi("lúc mở trang chưa nạp YouTube", pg.locator("iframe").count() == 0, str(pg.locator("iframe").count()))
+    pg.locator("a.ks-sach").first.click()
+    pg.wait_for_load_state("load")
+    ghi("bấm một cuốn: sang trang đọc", "doc-sach.html?sach=" in pg.url, pg.url)
+    ve = pg.evaluate("[...document.querySelectorAll('.crumbs a')].map((a) => a.getAttribute('href'))")
+    ghi("trang đọc: đường dẫn về Thư viện / Kinh sách", ve[-2:] == ["thu-vien.html", "kinh-sach.html"], str(ve))
+    ctx.close()
+
+    # Kênh ảnh
+    ctx, pg, loi = mo(b, "kenh-anh.html")
     so_album = pg.evaluate("window.ThangNghiemThuVien.albums.length")
     ghi("lưới album còn đủ mọi album trong dữ liệu", so_album > 0 and pg.locator(".tv-grid a.tv-card").count() == so_album, f"{pg.locator('.tv-grid a.tv-card').count()} / {so_album}")
+    ctx.close()
 
     # Pháp thoại
+    ctx, pg, loi = mo(b, "phap-thoai.html")
+    ghi("lúc mở trang chưa nạp YouTube", pg.locator("iframe").count() == 0, str(pg.locator("iframe").count()))
     pg.locator("#phap-thoai").scroll_into_view_if_needed()
     pg.wait_for_timeout(500)
     ten0 = pg.locator(".pt-xem-ten").inner_text().strip()
@@ -344,8 +407,11 @@ def kiem_thu_vien(b):
     nhan = pg.locator("button.pt-loat[data-loat='pho-thong']").get_attribute("aria-pressed")
     so_bai = pg.locator("button.pt-bai").count()
     ghi("đổi loạt Phật học phổ thông: 7 bài", nhan == "true" and so_bai == 7, f"{nhan}, {so_bai} bài")
+    ghi("không lỗi JS (pháp thoại)", not loi, "; ".join(loi[:3]))
+    ctx.close()
 
     # Kênh YouTube
+    ctx, pg, loi = mo(b, "kenh-youtube.html")
     pg.locator("#kenh-youtube").scroll_into_view_if_needed()
     pg.wait_for_timeout(500)
     the = pg.locator("button.yt-the").first
@@ -354,7 +420,7 @@ def kiem_thu_vien(b):
     pg.wait_for_timeout(500)
     mo_hop = pg.evaluate("(() => { const d = document.querySelector('dialog.yt-hop'); const f = d && d.querySelector('iframe'); return [!!(d && d.open), f ? f.src : '']; })()")
     ghi("bấm thẻ video: mở hộp xem có khung YouTube đúng mã", mo_hop[0] and "youtube-nocookie.com/embed/" + yt in mo_hop[1], str(mo_hop))
-    ghi("mở hộp xem: khung pháp thoại đã dừng (chỉ còn một khung)", pg.locator("iframe").count() == 1, str(pg.locator("iframe").count()))
+    ghi("mở hộp xem: cả trang chỉ một khung", pg.locator("iframe").count() == 1, str(pg.locator("iframe").count()))
     khe = pg.evaluate("""() => { const a = document.querySelector('.yt-hop-ngoai').getBoundingClientRect(); const d = document.querySelector('dialog.yt-hop').getBoundingClientRect(); return [d.left + 30, a.top + a.height / 2]; }""")
     pg.mouse.click(khe[0], khe[1])
     pg.wait_for_timeout(300)
@@ -380,41 +446,39 @@ def kiem_thu_vien(b):
     pg.wait_for_timeout(500)
     hien = pg.evaluate("[...document.querySelectorAll('button.yt-the')].filter((t) => t.closest('li').offsetParent !== null).map((t) => t.dataset.nhom)")
     ghi("lọc Thần chú: chỉ còn thẻ thần chú", len(hien) >= 1 and all(n == "than-chu" for n in hien), str(hien))
-    ghi("không lỗi JS (máy tính)", not loi, "; ".join(loi[:3]))
-
-    # Bấm một cuốn sách → trang đọc
-    pg.locator("#kinh-sach").scroll_into_view_if_needed()
-    pg.locator("a.ks-sach").first.click()
-    pg.wait_for_load_state("load")
-    ghi("bấm một cuốn: sang trang đọc", "doc-sach.html?sach=" in pg.url, pg.url)
+    ghi("không lỗi JS (YouTube)", not loi, "; ".join(loi[:3]))
     ctx.close()
 
     # Điện thoại
-    ctx, pg, loi = mo(b, "thu-vien.html", 390, 844, True)
-    tran = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
-    ghi("điện thoại: không tràn ngang", tran <= 0, f"{tran}px")
-    pg.locator("#phap-thoai").scroll_into_view_if_needed()
-    pg.wait_for_timeout(600)
-    r = pg.evaluate("(() => { const a = document.querySelector('.pt-xem').getBoundingClientRect(); const b = document.querySelector('.pt-ds').getBoundingClientRect(); return [a.width, b.top >= a.bottom - 1]; })()")
-    ghi("điện thoại: khung xem rộng hết, danh sách nằm dưới", r[0] >= 340 and r[1], str(r))
-    # Hết danh sách thì vuốt tiếp trên danh sách vẫn cuộn được trang
-    pg.evaluate("(() => { const d = document.querySelector('.pt-bai-ds'); d.scrollIntoView({ block: 'center' }); d.scrollTop = d.scrollHeight; })()")
-    pg.wait_for_timeout(600)
-    hop = pg.locator(".pt-bai-ds").bounding_box()
-    cdp = ctx.new_cdp_session(pg)
-    y0 = pg.evaluate("scrollY")
-    x, y = hop["x"] + hop["width"] / 2, hop["y"] + hop["height"] / 2
-    for _ in range(2):  # vuốt bằng các sự kiện chạm từng bước (synthesizeScrollGesture không cuộn trang khi chạy không cửa sổ)
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
-        for i in range(1, 13):
-            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y - 300 * i / 12}]})
-            pg.wait_for_timeout(16)
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-        pg.wait_for_timeout(900)
-    y1 = pg.evaluate("scrollY")
-    ghi("điện thoại: hết danh sách pháp thoại, vuốt tiếp thì trang cuộn", y1 > y0 + 120, f"{y0} → {y1}")
-    ghi("không lỗi JS (điện thoại)", not loi, "; ".join(loi[:3]))
-    ctx.close()
+    for t in ["thu-vien.html"] + CON:
+        ctx, pg, loi = mo(b, t, 390, 844, True)
+        tran = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+        ghi(f"điện thoại {t}: không tràn ngang", tran <= 0, f"{tran}px")
+        if t != "phap-thoai.html":
+            ctx.close()
+            continue
+        pg.locator("#phap-thoai").scroll_into_view_if_needed()
+        pg.wait_for_timeout(600)
+        r = pg.evaluate("(() => { const a = document.querySelector('.pt-xem').getBoundingClientRect(); const b = document.querySelector('.pt-ds').getBoundingClientRect(); return [a.width, b.top >= a.bottom - 1]; })()")
+        ghi("điện thoại: khung xem rộng hết, danh sách nằm dưới", r[0] >= 340 and r[1], str(r))
+        # Hết danh sách thì vuốt tiếp trên danh sách vẫn cuộn được trang
+        pg.evaluate("(() => { const d = document.querySelector('.pt-bai-ds'); d.scrollIntoView({ block: 'center' }); d.scrollTop = d.scrollHeight; })()")
+        pg.wait_for_timeout(600)
+        hop = pg.locator(".pt-bai-ds").bounding_box()
+        cdp = ctx.new_cdp_session(pg)
+        y0 = pg.evaluate("scrollY")
+        x, y = hop["x"] + hop["width"] / 2, hop["y"] + hop["height"] / 2
+        for _ in range(2):  # vuốt bằng các sự kiện chạm từng bước (synthesizeScrollGesture không cuộn trang khi chạy không cửa sổ)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            for i in range(1, 13):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y - 300 * i / 12}]})
+                pg.wait_for_timeout(16)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            pg.wait_for_timeout(900)
+        y1 = pg.evaluate("scrollY")
+        ghi("điện thoại: hết danh sách pháp thoại, vuốt tiếp thì trang cuộn", y1 > y0 + 120, f"{y0} → {y1}")
+        ghi("không lỗi JS (điện thoại)", not loi, "; ".join(loi[:3]))
+        ctx.close()
 
 
 # ---------- Dải "Tụng kinh, trì chú" đầu phần Kinh sách ----------
@@ -452,7 +516,7 @@ def anh_khong_phong_to(d):
 
 
 def kiem_kinh_chu(b):
-    ctx, pg, loi = mo(b, "thu-vien.html", 1600, 900)
+    ctx, pg, loi = mo(b, "kinh-sach.html", 1600, 900)
     pg.evaluate("document.querySelector('.kc')?.scrollIntoView()")
     pg.wait_for_timeout(1600)
     d = pg.evaluate(DO_KC)
@@ -461,7 +525,7 @@ def kiem_kinh_chu(b):
         ctx.close()
         return
     ghi("hai thẻ cũ đã thay", d["cu"] == 0, f"{d['cu']} thẻ .ks-noi-bat")
-    ghi("2 thẻ dẫn đúng trang", [t["href"] for t in d["the"]] == ["bat-nha-tam-kinh.html", "chu-lang-nghiem.html"], str([t["href"] for t in d["the"]]))
+    ghi("3 thẻ dẫn đúng trang", [t["href"] for t in d["the"]] == ["bat-nha-tam-kinh.html", "chu-lang-nghiem.html", "dai-bi.html"], str([t["href"] for t in d["the"]]))
     ghi("đếm đúng số bài", d["dem"] == f"{len(d['the'])} bài", str(d["dem"]))
     ghi("thẻ đứng, cao bằng nhau", all(t["h"] > t["w"] for t in d["the"]) and abs(d["the"][0]["h"] - d["the"][1]["h"]) <= 1,
         str([(round(t["w"]), round(t["h"])) for t in d["the"]]))
@@ -503,7 +567,7 @@ def kiem_kinh_chu(b):
     # Màn hình đặc: ảnh 1536 phải đủ nét
     ctx = b.new_context(viewport={"width": 1600, "height": 900}, device_scale_factor=2)
     pg = ctx.new_page()
-    pg.goto(GOC + "thu-vien.html", wait_until="load")
+    pg.goto(GOC + "kinh-sach.html", wait_until="load")
     pg.evaluate("document.querySelector('.kc')?.scrollIntoView()")
     pg.wait_for_timeout(2000)
     d = pg.evaluate(DO_KC)
@@ -511,7 +575,7 @@ def kiem_kinh_chu(b):
     ctx.close()
 
     # Điện thoại
-    ctx, pg, loi = mo(b, "thu-vien.html", 390, 844, True)
+    ctx, pg, loi = mo(b, "kinh-sach.html", 390, 844, True)
     pg.evaluate("document.querySelector('.kc')?.scrollIntoView()")
     pg.wait_for_timeout(1200)
     tran = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
