@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/trang/thu-vien.css">
+  <link rel="stylesheet" href="assets/trang/kinh-dien.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -162,7 +163,9 @@
             </a></li>
           </ul>
         </section>
-        <div class="ks" data-ke-sach>
+        <!-- Kinh sách theo ba thừa (Kinh – Luật – Luận) và sách Phật học: assets/trang/kinh-dien.js dựng từ
+             assets/trang/thu-vien-kinh-dien.js (danh mục) và assets/trang/thu-vien-sach.js (sách đọc tại chùa) -->
+        <div class="kd" data-kinh-dien>
           <p class="tv-fallback">Kệ kinh sách cần JavaScript để hiện.</p>
         </div>
       </div>
@@ -228,7 +231,9 @@
 
   <!-- Dữ liệu album của bản cũ, dữ liệu kinh sách và video, phần dựng các phần, rồi thư viện, rồi module -->
   <script src="assets/trang/thu-vien-sach.js"></script>
+  <script src="assets/trang/thu-vien-kinh-dien.js"></script>
   <script src="assets/trang/thu-vien.js"></script>
+  <script src="assets/trang/kinh-dien.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>

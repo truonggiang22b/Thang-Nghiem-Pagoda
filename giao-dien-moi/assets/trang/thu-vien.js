@@ -29,7 +29,7 @@
   // ---------- Bốn ô ----------
 
   const dem = {
-    sach: sachDu && `${sachDu.sach.length} cuốn`,
+    sach: sachDu && (window.KinhDien ? `${window.KinhDien.bo.length} bộ kinh · ${sachDu.sach.length} cuốn` : `${sachDu.sach.length} cuốn`),
     'phap-thoai': videoDu && `${videoDu.phapThoai.reduce((n, l) => n + l.bai.length, 0)} bài`,
     video: videoDu && `${videoDu.video.length} video`,
     album: albumDu && `${albumDu.albums.length} album`,

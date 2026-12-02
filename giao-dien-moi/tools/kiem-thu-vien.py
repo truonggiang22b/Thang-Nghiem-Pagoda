@@ -1,7 +1,7 @@
 """Kiểm thao tác trang Thư viện (trang cha + 4 trang con từ 3/12/2026) và trang đọc sách (máy chủ xem thử cổng 8001
 phải đang chạy; kiểm bản khác thì đặt GOC_KIEM, ví dụ GOC_KIEM=http://127.0.0.1:8003/giao-dien-moi/).
 
-Chạy: python -X utf8 tools/kiem-thu-vien.py [doc|thu-vien|kinh-chu]   → in từng mục ĐẠT/LỖI, thoát mã 1 nếu có lỗi.
+Chạy: python -X utf8 tools/kiem-thu-vien.py [doc|thu-vien|kinh-dien|kinh-chu]   → in từng mục ĐẠT/LỖI, thoát mã 1 nếu có lỗi.
 Không ghi phần nào thì kiểm cả ba (kinh-chu: dải "Tụng kinh, trì chú" đầu phần Kinh sách).
 """
 import os
@@ -356,20 +356,11 @@ def kiem_thu_vien(b):
         ghi(f"không lỗi JS ({t})", not loi, "; ".join(loi[:3]))
         ctx.close()
 
-    # Kinh sách
-    ctx, pg, loi = mo(b, "kinh-sach.html")
-    ghi("kệ sách: 5 kệ, 15 cuốn", pg.locator(".ks-ke").count() == 5 and pg.locator("a.ks-sach[href^='doc-sach.html?sach=']").count() == 15,
-        f"{pg.locator('.ks-ke').count()} kệ, {pg.locator('a.ks-sach').count()} cuốn")
-    lap = pg.evaluate("""() => [...document.querySelectorAll('a.ks-sach')].filter((a) => {
-        const ban = a.cloneNode(true);
-        ban.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-        const ten = a.querySelector('.ks-ten').textContent.trim();
-        return ban.textContent.split(ten).length - 1 !== 1;
-    }).map((a) => a.querySelector('.ks-ten').textContent.trim())""")
-    ghi("trình đọc màn hình: tên mỗi cuốn chỉ đọc một lần", lap == [], str(lap))
-    pg.locator("a.ks-sach").first.click()
+    # Kinh sách: bấm một cuốn đọc tại chùa → trang đọc, đường dẫn về Kinh sách
+    ctx, pg, loi = mo(b, "kinh-sach.html#dai-thua")
+    pg.locator(".kd-thua:not([hidden]) a.kd-sach").first.click()
     pg.wait_for_load_state("load")
-    ghi("bấm một cuốn: sang trang đọc", "doc-sach.html?sach=" in pg.url, pg.url)
+    ghi("bấm một cuốn đọc tại chùa: sang trang đọc", "doc-sach.html?sach=" in pg.url, pg.url)
     ve = pg.evaluate("[...document.querySelectorAll('.crumbs a')].map((a) => a.getAttribute('href'))")
     ghi("trang đọc: đường dẫn về Thư viện / Kinh sách", ve[-2:] == ["thu-vien.html", "kinh-sach.html"], str(ve))
     ctx.close()
@@ -479,6 +470,123 @@ def kiem_thu_vien(b):
         ghi("điện thoại: hết danh sách pháp thoại, vuốt tiếp thì trang cuộn", y1 > y0 + 120, f"{y0} → {y1}")
         ghi("không lỗi JS (điện thoại)", not loi, "; ".join(loi[:3]))
         ctx.close()
+
+
+# ---------- Kệ ba thừa (Kinh – Luật – Luận) trong trang Kinh sách ----------
+
+GOM_KE = """() => {
+    // Đi hết các trang của mọi kệ (mỗi lần bấm số trang kệ vẽ lại ngay), gom mục theo tab
+    const ra = {};
+    document.querySelectorAll('.kd-thua').forEach((p) => {
+        ra[p.id] = {};
+        p.querySelectorAll('.kd-ke').forEach((k) => {
+            const ds = [];
+            const gom = () => k.querySelectorAll('.kd-sach').forEach((e) => ds.push(e.dataset.bo ? 'bo:' + e.dataset.bo : e.getAttribute('href')));
+            const dau = k.querySelector('.kd-trang-nut[data-trang="0"]');
+            if (dau && !dau.hasAttribute('aria-current')) dau.click();
+            gom();
+            for (let i = 0; i < 50; i++) {
+                const sau = k.querySelector('.kd-trang-nut[aria-label="Trang sau"]');
+                if (!sau || sau.disabled) break;
+                sau.click(); gom();
+            }
+            ra[p.id][k.querySelector('.kd-ke-ten').firstChild.textContent.trim()] = ds;
+        });
+    });
+    return ra;
+}"""
+
+
+def kiem_kinh_dien(b):
+    ctx, pg, loi = mo(b, "kinh-sach.html")
+    tab = pg.evaluate("[...document.querySelectorAll('.kd-tab-nut')].map((n) => [n.id, n.getAttribute('aria-selected')])")
+    ghi("bốn tab: ba thừa và Sách Phật học, tab đầu đang chọn",
+        [t[0] for t in tab] == ["kd-tab-thanh-van", "kd-tab-dai-thua", "kd-tab-kim-cuong-thua", "kd-tab-phat-hoc"] and tab[0][1] == "true", str(tab))
+    du = pg.evaluate("""() => { const d = window.KinhDien, r = {}; d.bo.forEach((b) => { r[b.thua + '/' + b.tang] = (r[b.thua + '/' + b.tang] || 0) + 1; });
+        return { r, sach: window.ThuVienSach.sach.map((s) => s.id), doc: d.bo.filter((b) => b.docTaiChua).map((b) => [b.id, b.docTaiChua]),
+                 mat: d.bo.filter((b) => b.muc === 'mo-ta').map((b) => b.id) }; }""")
+    gom = pg.evaluate(GOM_KE)
+    ghi("mỗi thừa đủ ba kệ Kinh, Luật, Luận", all(list(gom[f"kd-{t}"].keys()) == ["Kinh", "Luật", "Luận"] for t in ("thanh-van", "dai-thua", "kim-cuong-thua")),
+        str({k: list(v.keys()) for k, v in gom.items()}))
+    thieu = []
+    for t in ("thanh-van", "dai-thua", "kim-cuong-thua"):
+        for g, ten in (("kinh", "Kinh"), ("luat", "Luật"), ("luan", "Luận")):
+            bo = [x for x in gom[f"kd-{t}"][ten] if x.startswith("bo:")]
+            if len(bo) != du["r"].get(f"{t}/{g}", 0) or len(set(bo)) != len(bo):
+                thieu.append(f"{t}/{g}: {len(bo)} / {du['r'].get(f'{t}/{g}', 0)}")
+    ghi("kệ nào cũng hiện đủ các bộ trong danh mục, qua các trang, không lặp", not thieu, "; ".join(thieu))
+    tat = [x for p in gom.values() for k in p.values() for x in k]
+    doc_duoc = {x.split("sach=")[1] for x in tat if x.startswith("doc-sach.html?sach=")} | {d for i, d in du["doc"] if f"bo:{i}" in tat}
+    ghi("đủ 15 cuốn đọc tại chùa (trực tiếp hoặc qua bộ kinh)", set(du["sach"]) <= doc_duoc, str(sorted(set(du["sach"]) - doc_duoc)))
+    mat = gom["kd-kim-cuong-thua"]["Kinh"]
+    ghi("Kim Cương thừa có Kinh Đại Nhật, Tô Tất Địa, Kim Cương Đỉnh", pg.evaluate("""(ds) => ['T848', 'T893', 'T865'].every((so) =>
+        window.KinhDien.bo.some((b) => b.thua === 'kim-cuong-thua' && b.goc.includes(so) && ds.includes('bo:' + b.id)))""", mat))
+
+    # Chia trang: hai hàng một trang
+    k = pg.locator("#kd-thanh-van .kd-ke").first
+    cot = pg.evaluate("parseInt(getComputedStyle(document.querySelector('#kd-thanh-van .kd-hang')).getPropertyValue('--cot'))")
+    n1 = k.locator(".kd-sach").count()
+    ghi("một trang kệ đúng hai hàng", n1 == min(2 * cot, len(gom["kd-thanh-van"]["Kinh"])), f"{n1} cuốn, {cot} cột")
+
+    # Hộp thông tin
+    pg.goto(GOC + "kinh-sach.html#dai-thua", wait_until="load")
+    pg.wait_for_timeout(800)
+    ghi("địa chỉ #dai-thua mở sẵn tab Đại thừa", pg.evaluate("!document.getElementById('kd-dai-thua').hidden && document.getElementById('kd-thanh-van').hidden"))
+    nut = pg.locator("#kd-dai-thua button.kd-sach[data-bo]").first
+    ten = pg.evaluate("(id) => window.KinhDien.bo.find((b) => b.id === id).ten", nut.get_attribute("data-bo"))
+    nut.click()
+    pg.wait_for_timeout(500)
+    h = pg.evaluate("""() => { const d = document.querySelector('dialog.kd-hop'); return { mo: d.open, ten: d.querySelector('.kd-hop-ten').textContent,
+        ngoai: [...d.querySelectorAll('a[href^="http"]')].map((a) => [a.target, a.rel]) }; }""")
+    ghi("bấm một bộ: mở hộp thông tin đúng bộ", h["mo"] and h["ten"] == ten, str(h["ten"]))
+    ghi("liên kết ra ngoài mở thẻ mới, có rel noopener", all(t == "_blank" and "noopener" in r for t, r in h["ngoai"]), str(h["ngoai"]))
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(400)
+    ghi("Esc: đóng hộp, tiêu điểm về cuốn vừa bấm", pg.evaluate("!document.querySelector('dialog.kd-hop').open && document.activeElement.classList.contains('kd-sach')"))
+    if du["mat"]:
+        ok = pg.evaluate("""(id) => { const b = window.KinhDien.bo.find((x) => x.id === id);
+            document.getElementById('kd-tab-' + b.thua).click();
+            let n = null;
+            for (const k of document.querySelectorAll('#kd-' + b.thua + ' .kd-ke')) {
+                const dau = k.querySelector('.kd-trang-nut[data-trang="0"]');
+                if (dau && !dau.hasAttribute('aria-current')) dau.click();
+                for (let i = 0; i < 50 && !n; i++) {
+                    n = k.querySelector('[data-bo="' + id + '"]');
+                    const sau = k.querySelector('.kd-trang-nut[aria-label="Trang sau"]');
+                    if (n || !sau || sau.disabled) break;
+                    sau.click();
+                }
+                if (n) break;
+            }
+            if (!n) return 'không thấy';
+            n.click();
+            const d = document.querySelector('dialog.kd-hop');
+            const r = [d.open, d.querySelectorAll('a[href^="http"]').length, !!d.querySelector('.kd-hop-mat')];
+            d.close();
+            return r; }""", du["mat"][0])
+        ghi("bộ chỉ giới thiệu (mật pháp): không có liên kết đọc", ok == [True, 0, True], str(ok))
+
+    # Tra cứu không dấu
+    o = pg.locator("[data-kd-tim]")
+    o.fill("dai nhat")
+    pg.wait_for_timeout(500)
+    kq = pg.evaluate("""() => ({ ket: !document.querySelector('.kd-ket').hidden, an: [...document.querySelectorAll('.kd-thua')].every((p) => p.hidden),
+        ten: [...document.querySelectorAll('.kd-ket .kd-ten')].map((e) => e.textContent) })""")
+    ghi("tra cứu không dấu 'dai nhat': Kinh Đại Nhật đứng đầu", kq["ket"] and kq["an"] and kq["ten"][:1] == ["Kinh Đại Nhật"], str(kq["ten"][:4]))
+    o.fill("")
+    o.press("Escape")
+    pg.wait_for_timeout(400)
+    ghi("xoá ô tra cứu: trở lại tab đang chọn", pg.evaluate("""() => { const n = document.querySelector('.kd-tab-nut[aria-selected="true"]');
+        return document.querySelector('.kd-ket').hidden && !document.getElementById(n.getAttribute('aria-controls')).hidden; }"""))
+    ghi("không lỗi JS (kệ ba thừa)", not loi, "; ".join(loi[:3]))
+    ctx.close()
+
+    ctx, pg, loi = mo(b, "kinh-sach.html#kim-cuong-thua", 390, 844, True)
+    tran = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+    cot = pg.evaluate("parseInt(getComputedStyle(document.querySelector('#kd-kim-cuong-thua .kd-hang')).getPropertyValue('--cot'))")
+    ghi("điện thoại: hai cột, không tràn ngang", tran <= 0 and cot == 2, f"tràn {tran}px, {cot} cột")
+    ghi("không lỗi JS (kệ ba thừa, điện thoại)", not loi, "; ".join(loi[:3]))
+    ctx.close()
 
 
 # ---------- Dải "Tụng kinh, trì chú" đầu phần Kinh sách ----------
@@ -599,6 +707,8 @@ def main():
             kiem_kinh_chu(b)
         if phan in ("thu-vien", "tat-ca"):
             kiem_thu_vien(b)
+        if phan in ("kinh-dien", "tat-ca"):
+            kiem_kinh_dien(b)
         b.close()
     sys.exit(0 if all(ket_qua) else 1)
 

@@ -1,0 +1,52 @@
+{
+  "thanh-van-kinh": {
+    "nen": "sang",
+    "chu": "#160e09",
+    "phu": "#482d1b"
+  },
+  "thanh-van-luat": {
+    "nen": "sang",
+    "chu": "#22160e",
+    "phu": "#4f321d"
+  },
+  "thanh-van-luan": {
+    "nen": "sang",
+    "chu": "#120c08",
+    "phu": "#462c1a"
+  },
+  "dai-thua-kinh": {
+    "nen": "toi",
+    "chu": "#e0ceb0",
+    "phu": "#ccab70"
+  },
+  "dai-thua-luat": {
+    "nen": "toi",
+    "chu": "#e0ceb0",
+    "phu": "#ccaa6f"
+  },
+  "dai-thua-luan": {
+    "nen": "toi",
+    "chu": "#e2cfb1",
+    "phu": "#cdab70"
+  },
+  "kim-cuong-thua-kinh": {
+    "nen": "toi",
+    "chu": "#dad0b5",
+    "phu": "#c5ac74"
+  },
+  "kim-cuong-thua-luat": {
+    "nen": "toi",
+    "chu": "#d9d0b5",
+    "phu": "#c5ac74"
+  },
+  "kim-cuong-thua-luan": {
+    "nen": "toi",
+    "chu": "#dad0b5",
+    "phu": "#c6ac74"
+  },
+  "phat-hoc": {
+    "nen": "sang",
+    "chu": "#3d2f22",
+    "phu": "#68472e"
+  }
+}
