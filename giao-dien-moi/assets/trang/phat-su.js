@@ -194,7 +194,7 @@
     const hinh = lan.thongBao && lan.thongBao.hinh;
     const anhDip = ANH_DIP[dip.id];
     const figure = hinh
-      ? `<figure class="psf-ct-hinh"><img src="assets/anh/${esc(hinh.anh)}-${hinh.w}.webp" srcset="assets/anh/${esc(hinh.anh)}-480.webp 480w, assets/anh/${esc(hinh.anh)}-${hinh.w}.webp ${hinh.w}w" sizes="(max-width: 980px) calc(100vw - 64px), 600px" width="${hinh.w}" height="${hinh.h}" alt="${esc(hinh.ten)} ngồi kiết già trên tòa sen, hai tay ôm bình cam lộ trường thọ, hai bên là hoa mẫu đơn." decoding="async"><figcaption>${esc(hinh.ten)}</figcaption></figure>`
+      ? `<figure class="psf-ct-hinh"><img src="assets/anh/${esc(hinh.anh)}-${hinh.w}.webp" srcset="assets/anh/${esc(hinh.anh)}-480.webp 480w, assets/anh/${esc(hinh.anh)}-${hinh.w}.webp ${hinh.w}w" sizes="(max-width: 980px) calc(100vw - 64px), 600px" width="${hinh.w}" height="${hinh.h}" alt="${esc(hinh.ten)} ngồi kiết già trên tòa sen, hai tay ôm bình cam lộ trường thọ, hai bên là hoa mẫu đơn." decoding="async"></figure>`
       : anhDip ? `<figure class="psf-ct-hinh"><img src="${esc(anhDip.src)}" width="${anhDip.w}" height="${anhDip.h}" alt="${esc(anhDip.alt)}" decoding="async"></figure>` : '';
     let dem = [String(item.soNgay), 'ngày nữa'];
     if (item.loai === 'dang-dien-ra') dem = ['Đang', 'diễn ra'];

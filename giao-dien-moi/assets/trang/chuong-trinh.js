@@ -64,7 +64,6 @@
     return `<div class="tb-ngay-list">${days.map((day, i) => {
       const d = core.parseIso(day.ngay);
       const l = am(d);
-      const nhan = [day.chang, day.ghiChu].filter(Boolean).join(' · ');
       const rows = day.rows.map((row, j) => `
             <li class="tb-dong${row.nhe ? ' is-nhe' : ''}${row.chinh ? ' is-chinh' : ''}" data-dong="${j}">
               <span class="tb-gio">${esc(gioKhoang(row))}</span><span class="tb-viec">${esc(row.noiDung)}</span>
@@ -79,7 +78,6 @@
             </span>
             <span class="chip chip-live tb-hom-nay">Hôm nay</span>
           </${headingTag}>
-          ${nhan ? `<p class="tb-ngay-chang">${esc(nhan)}</p>` : ''}
           <ol class="tb-dong-list">${rows}</ol>
         </section>`;
     }).join('')}</div>`;
@@ -97,7 +95,7 @@
     const img = tt
       ? `<img src="assets/anh/${esc(tt.anh)}-${tt.w}.webp" srcset="assets/anh/${esc(tt.anh)}-800.webp 800w, assets/anh/${esc(tt.anh)}-${tt.w}.webp ${tt.w}w" sizes="(max-width: 1240px) 100vw, 1180px" width="${tt.w}" height="${tt.h}" decoding="async" alt="${esc(alt)}">`
       : `<img src="assets/anh/${esc(hinh.anh)}-${hinh.w}.webp" width="${hinh.w}" height="${hinh.h}" decoding="async" alt="${esc(alt)}">`;
-    return `<figure class="tb-dai-dau${tt ? '' : ' is-hep'}"><picture>${phone}${img}</picture>${hinh ? `<figcaption>${esc(hinh.ten)}</figcaption>` : ''}</figure>`;
+    return `<figure class="tb-dai-dau${tt ? '' : ' is-hep'}"><picture>${phone}${img}</picture></figure>`;
   }
 
   function daiDayHtml(tb) {

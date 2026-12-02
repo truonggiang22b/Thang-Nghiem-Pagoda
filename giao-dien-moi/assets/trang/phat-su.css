@@ -70,8 +70,7 @@
 .psf-ct-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 .psf-ct-hinh { display: grid; justify-items: center; gap: 12px; margin: 0; padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 44px); }
 .psf-ct-hinh img { display: block; width: 100%; max-width: 640px; height: auto; }
-.psf-ct-hinh figcaption { font-size: 12.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
-.psf-title-sub { display: block; margin-top: .3em; font-size: .62em; line-height: 1.25; color: var(--cinnabar); }
+.psf-title-sub { display: block; margin-top: .3em; font-size: .62em; line-height: 1.25; color: var(--tb-do); }
 .has-ct .psf-body { padding-left: clamp(8px, 1vw, 16px); }
 .has-ct .tb-chang { margin: 2px 0 0; }
 .has-ct .tb-chang-muc { padding: 18px 18px 18px 0; }
