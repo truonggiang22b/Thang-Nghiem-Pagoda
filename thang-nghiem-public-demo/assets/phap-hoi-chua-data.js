@@ -11,7 +11,11 @@
   Mỗi lần cử hành (cacLan), `nam` là năm âm lịch:
     phapHoi, banTon (id trong ban-ton-data.js), lienKet (bài của chùa)
     ngay          ngày dương thực tế khi khác khung âm lịch, dạng YYYY-MM-DD
-    lichTrinh     [{ ngay, denNgay?, gio?, noiDung }] theo bài thông báo
+    lichTrinh     [{ ngay, denNgay?, gio?, denGio?, noiDung, nhe?, chinh? }] theo bài thông báo
+                  (denGio: giờ kết thúc; nhe: thụ trai, trì tĩnh… in nhạt; chinh: nghi lễ chính in nổi)
+    cacNgay       [{ ngay, chang, ghiChu?, chinh? }] chặng của từng ngày (vd. "Pháp hội Lăng Nghiêm"); chinh: ngày lễ chính
+    thongBao      { anh, w, h, hinh?, loi?, ky? } tờ thông báo của nhà chùa: ảnh giao-dien-moi/assets/anh/<anh>-<w>.webp
+                  và -480.webp; hinh { anh, w, h, ten } là hình vị Phật ở đầu tờ; loi các đoạn lời thông báo; ky dòng ký
     dangKy        { noiDung, tu?, den?, kenh, ghiChu? } của năm đó; không ghi số điện thoại cá nhân
     album         id album trong thu-vien-data.js
   Nhà chùa chưa duyệt danh sách này; trang hiển thị ghi rõ "theo thông lệ".
@@ -310,13 +314,13 @@
     },
     {
       id: 'huy-ky-to-su-mua-dong',
-      ten: 'Lễ húy kỵ Tổ sư – Khóa tu A Di Đà',
+      ten: 'Lễ húy kỵ Tổ sư mùa đông',
       thoiGian: { tu: '14/11', den: '25/11' },
       thoiGianGhiChu: 'Ngày cụ thể đổi theo từng năm, nằm trong khoảng này.',
-      moTa: 'Lễ húy kỵ Tổ sư cùng Khóa tu Amitabha – A Di Đà Phật ba ngày, thường kèm lễ Quy y Tam Bảo và truyền thụ Bồ Tát giới.',
+      moTa: 'Lễ húy kỵ Lịch đại Tổ sư cùng pháp hội ba ngày (Khóa tu Amitabha – A Di Đà Phật, có năm là Pháp hội Lăng Nghiêm – Vía Đức Trường Thọ Phật), thường kèm lễ Quy y Tam Bảo và truyền thụ Bồ Tát giới.',
       thongLe: [
         'Quy y Tam Bảo, thụ Bồ Tát giới',
-        'Khóa tu Amitabha ba ngày: công phu khuya, quán hạnh, Đại đàn Hỏa thực, giảng pháp',
+        'Pháp hội ba ngày: trì tụng thần chú, quán hạnh, Đại đàn Hỏa thực, giảng pháp',
         'Lễ quán đỉnh cộng đồng, tạ đàn'
       ],
       dangKyThongLe: { noiDung: 'quy y Tam Bảo, thụ Bồ Tát giới', nghiLe: 'quy-y' },
@@ -347,6 +351,60 @@
             { ngay: '2022-12-16', denNgay: '2022-12-18', gio: '09:00', noiDung: 'Nghi quỹ Hộ ma – Đại đàn Hỏa thực' },
             { ngay: '2022-12-16', denNgay: '2022-12-18', gio: '14:00', noiDung: 'Giảng pháp' },
             { ngay: '2022-12-18', gio: '16:00', noiDung: 'Quán hạnh Amitabha – lễ quán đỉnh cộng đồng, chúc phúc – tạ đàn hoàn mãn' }
+          ]
+        },
+        {
+          // Theo tờ thông báo của Ban Chức sự Tùng lâm (người quản trị gửi 2/12/2026); thangnghiem.vn chưa đăng bài.
+          // Chữ lịch trình giữ nguyên văn tờ thông báo. nhe: thụ trai, trì tĩnh, ăn tối (in nhạt); chinh: nghi lễ chính.
+          nam: 2026,
+          phapHoi: 'Pháp hội Lăng Nghiêm – Vía Đức Trường Thọ Phật – Lễ Huý kỵ Lịch đại Tổ sư',
+          moTa: 'Nhân Lễ huý kỵ lịch đại Tổ sư tiền bối PL.2570 – DL.2026, Ban Chức sự Tùng lâm khải kiến pháp hội, nguyện đem công đức trang nghiêm ngôi Tam Bảo – báo ân Tổ đức; kính thỉnh chư Tôn đức Tăng Ni, kính mời quý nhân dân, Phật tử gần xa về tham dự.',
+          ngay: { tu: '2026-12-25', den: '2026-12-29' },
+          thongBao: {
+            anh: 'thong-bao-phap-hoi-lang-nghiem-2026', w: 1365, h: 2048,
+            // Hình Đức Trường Thọ Phật ở đầu tờ thông báo, cắt đúng kích thước gốc.
+            hinh: { anh: 'truong-tho-phat-thong-bao-2026', w: 785, h: 452, ten: 'Đức Trường Thọ Phật' },
+            // Lời thông báo, nguyên văn tờ thông báo (chỉ đổi gạch nối thành gạch ngang).
+            loi: [
+              'Kính bạch Chư Tôn Đức.',
+              'Kính thưa quý Phật tử.',
+              'Nhân Lễ huý kỵ lịch đại Tổ sư tiền bối PL.2570 – DL.2026. Ban Chức Sự Tùng lâm Luật Mật viện Thắng Nghiêm – Chùa Khúc Thuỷ khải kiến Pháp Hội Lăng Nghiêm – Vía Đức Trường Thọ Phật – Lễ Huý Kỵ Lịch Đại Tổ Sư. Nguyện đem công đức này trang nghiêm ngôi Tam Bảo – Báo ân Tổ đức. Cầu nguyện Phật nhật tăng huy – Pháp luân thường chuyển – Phong điều vũ thuận – Quốc thái dân an – Thế giới hòa bình – Chúng sinh an lạc. Ban Chức Sự Tùng lâm xin trân trọng thông báo và kính thỉnh chư tôn đức Tăng Ni, kính mời quý nhân dân, Phật tử gần xa về tham dự.'
+            ],
+            ky: ['Ban Chức Sự Tùng Lâm', 'Kính Yết!']
+          },
+          cacNgay: [
+            { ngay: '2026-12-25', chang: 'Pháp hội Lăng Nghiêm', ghiChu: 'Vía Đức Trường Thọ Phật' },
+            { ngay: '2026-12-26', chang: 'Pháp hội Lăng Nghiêm' },
+            { ngay: '2026-12-27', chang: 'Pháp hội Lăng Nghiêm', ghiChu: 'Tạ đàn hoàn mãn' },
+            { ngay: '2026-12-29', chang: 'Lễ Huý kỵ Lịch đại Tổ sư', chinh: true }
+          ],
+          lichTrinh: [
+            { ngay: '2026-12-25', gio: '08:00', denGio: '09:15', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm' },
+            { ngay: '2026-12-25', gio: '09:15', denGio: '11:00', noiDung: 'Khai quang Mandala Bản tôn – Gia Trì Đàn Hỏa Thực cúng dàng Đức Trường Thọ Phật', chinh: true },
+            { ngay: '2026-12-25', gio: '11:30', denGio: '12:00', noiDung: 'Thụ trai', nhe: true },
+            { ngay: '2026-12-25', gio: '12:00', denGio: '13:30', noiDung: 'Trì tĩnh', nhe: true },
+            { ngay: '2026-12-25', gio: '14:00', denGio: '15:30', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm' },
+            { ngay: '2026-12-25', gio: '16:00', denGio: '17:30', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm – Thí thực' },
+            { ngay: '2026-12-25', gio: '18:00', noiDung: 'Ăn tối', nhe: true },
+            { ngay: '2026-12-25', gio: '19:30', denGio: '21:00', noiDung: 'Quán Hạnh Nghi Quỹ Đại Bi' },
+            { ngay: '2026-12-26', gio: '08:00', denGio: '09:15', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm' },
+            { ngay: '2026-12-26', gio: '09:15', denGio: '11:00', noiDung: 'Nghi Quỹ Hộ Ma Đại Bi – Gia Trì Đàn Hỏa Thực', chinh: true },
+            { ngay: '2026-12-26', gio: '11:30', denGio: '12:00', noiDung: 'Thụ trai', nhe: true },
+            { ngay: '2026-12-26', gio: '12:00', denGio: '13:30', noiDung: 'Trì tĩnh', nhe: true },
+            { ngay: '2026-12-26', gio: '14:00', denGio: '15:30', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm' },
+            { ngay: '2026-12-26', gio: '16:00', denGio: '17:30', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm – Thí thực' },
+            { ngay: '2026-12-26', gio: '18:00', noiDung: 'Ăn tối', nhe: true },
+            { ngay: '2026-12-26', gio: '19:30', denGio: '21:00', noiDung: 'Quán Hạnh Nghi Quỹ Đại Bi' },
+            { ngay: '2026-12-27', gio: '08:00', denGio: '09:15', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm' },
+            { ngay: '2026-12-27', gio: '09:15', denGio: '11:00', noiDung: 'Nghi Quỹ Hộ Ma Đại Bi – Gia Trì Đàn Hỏa Thực', chinh: true },
+            { ngay: '2026-12-27', gio: '11:30', denGio: '12:00', noiDung: 'Thụ trai', nhe: true },
+            { ngay: '2026-12-27', gio: '12:00', denGio: '13:30', noiDung: 'Trì tĩnh', nhe: true },
+            { ngay: '2026-12-27', gio: '14:00', denGio: '16:00', noiDung: 'Trì tụng Thần Chú Thủ Lăng Nghiêm – Thí thực' },
+            { ngay: '2026-12-27', gio: '16:30', denGio: '18:00', noiDung: 'Gia trì Hoả Tịnh – Quán đỉnh cộng đồng – Tạ đàn hoàn mãn', chinh: true },
+            { ngay: '2026-12-29', gio: '07:30', noiDung: 'Cung đón Chư Tôn Đức Tăng Ni, quý quan khách, nhân dân, Phật tử gần xa về dự lễ' },
+            { ngay: '2026-12-29', gio: '08:00', noiDung: 'Cúng Phật Đại Khoa', chinh: true },
+            { ngay: '2026-12-29', gio: '09:00', noiDung: 'Tụng kinh – Cúng Tổ', chinh: true },
+            { ngay: '2026-12-29', gio: '11:00', noiDung: 'Thụ trai – Hoàn mãn', nhe: true }
           ]
         }
       ]

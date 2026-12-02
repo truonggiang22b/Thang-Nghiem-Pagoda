@@ -63,6 +63,21 @@
 .psf-note { margin-top: 20px; padding: 16px 18px; border-radius: 12px; background: rgba(201, 164, 92, .13); }
 .psf-note-h { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .psf-note ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+/* Pháp hội có chương trình theo ngày (phat-su.js renderFeatureCt): hình vị Phật và tên ở trên, chương trình trải cả
+   bề ngang ở dưới, chữ lớn như tờ thông báo của nhà chùa (kiểu chữ của chương trình ở chuong-trinh.css). */
+.ps-feature.has-ct { display: block; background: url("../hat-giay.png"), #f7eed9; }
+.psf-ct-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.psf-ct-hinh { display: grid; justify-items: center; gap: 12px; margin: 0; padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 44px); }
+.psf-ct-hinh img { display: block; width: 100%; max-width: 640px; height: auto; }
+.psf-ct-hinh figcaption { font-size: 12.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
+.psf-title-sub { display: block; margin-top: .3em; font-size: .62em; line-height: 1.25; color: var(--cinnabar); }
+.has-ct .psf-body { padding-left: clamp(8px, 1vw, 16px); }
+.has-ct .tb-chang { margin: 2px 0 0; }
+.has-ct .tb-chang-muc { padding: 18px 18px 18px 0; }
+.has-ct .tb-chang-muc + .tb-chang-muc { padding-left: 20px; }
+.psf-ct-prog { padding: clamp(28px, 4vw, 60px); border-top: 1px solid rgba(138, 102, 41, .35); }
+.psf-ct-prog .tb-h { margin-top: 0; text-align: center; }
 .ps-rest-title { margin-bottom: 6px; }
 
 /* ---------- Các ngày lễ trong năm: dải thẻ kéo ngang ---------- */
@@ -266,11 +281,16 @@
 }
 @media (max-width: 980px) {
   .ps-feature { grid-template-columns: minmax(0, 1fr); }
+  .psf-ct-head { grid-template-columns: minmax(0, 1fr); }
+  .has-ct .psf-body { padding-left: clamp(24px, 3vw, 40px); }
   .psf-img { order: 0; flex: none; min-height: 0; aspect-ratio: 16 / 10; }
   .psf-prog { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   .psf-img { aspect-ratio: 4 / 3; }
+  .psf-ct-hinh { padding: 18px 16px 0; }
+  .psf-ct-prog { padding: 26px 16px 30px; }
+  .has-ct .tb-chang-muc, .has-ct .tb-chang-muc + .tb-chang-muc { padding: 16px 0; }
   .psf-row { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; font-size: 15px; }
 }
 @media (max-width: 900px) {

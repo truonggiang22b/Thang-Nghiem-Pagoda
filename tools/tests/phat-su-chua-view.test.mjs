@@ -101,3 +101,75 @@ test('dòng "Hôm nay" và trang không tìm thấy', () => {
   assert.equal(view.renderTodayLine(null), '');
   assert.ok(view.renderMissing().includes('Không tìm thấy Phật sự'));
 });
+
+/* ---------- Pháp hội Lăng Nghiêm – Lễ Huý kỵ Lịch đại Tổ sư, 25 – 29/12/2026 ---------- */
+
+const lan2026 = () => core.lanCuaNam(dip('huy-ky-to-su-mua-dong'), 2026);
+// Kết quả tạo trong ngữ cảnh vm khác realm: chuyển về giá trị thường trước khi so sánh sâu.
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+test('đợt 25 – 29/12/2026 đúng 17 – 21 tháng 11 Bính Ngọ, đứng đầu lịch ngày 2/12', () => {
+  const lan = lan2026();
+  assert.ok(lan, 'có lần cử hành 2026');
+  assert.equal(lan.phapHoi, 'Pháp hội Lăng Nghiêm – Vía Đức Trường Thọ Phật – Lễ Huý kỵ Lịch đại Tổ sư');
+  const lunar = (iso) => amLich.solarToLunar(core.parseIso(iso));
+  assert.deepEqual(plain([lunar('2026-12-25').day, lunar('2026-12-25').month]), [17, 11]);
+  assert.deepEqual(plain([lunar('2026-12-29').day, lunar('2026-12-29').month]), [21, 11]);
+  const first = core.lichNam(list, new Date(2026, 11, 2), amLich)[0];
+  assert.equal(first.dip.id, 'huy-ky-to-su-mua-dong');
+  assert.equal(first.soNgay, 23);
+  assert.equal(first.occ.den.getDate(), 29);
+});
+
+test('chuongTrinh gom 26 dòng thành 4 ngày, có chặng, dòng nhạt và ngày lễ chính', () => {
+  const ngay = core.chuongTrinh(lan2026());
+  assert.deepEqual(plain(ngay.map((d) => d.ngay)), ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-29']);
+  assert.deepEqual(plain(ngay.map((d) => d.rows.length)), [8, 8, 6, 4]);
+  assert.equal(ngay[0].rows[0].gio, '08:00');
+  assert.equal(ngay[0].rows[0].denGio, '09:15');
+  assert.equal(ngay[0].rows[0].noiDung, 'Trì tụng Thần Chú Thủ Lăng Nghiêm');
+  assert.equal(ngay[0].chang, 'Pháp hội Lăng Nghiêm');
+  assert.equal(ngay[0].ghiChu, 'Vía Đức Trường Thọ Phật');
+  assert.equal(ngay[3].chang, 'Lễ Huý kỵ Lịch đại Tổ sư');
+  assert.equal(ngay[3].chinh, true);
+  assert.equal(ngay[0].chinh, false);
+  assert.ok(ngay[0].rows[2].nhe, 'Thụ trai in nhạt');
+  assert.ok(ngay[0].rows[1].chinh, 'Khai quang Mandala là nghi lễ chính');
+  assert.deepEqual(plain(core.chuongTrinh(null)), []);
+  assert.deepEqual(plain(core.chuongTrinh({ nam: 2026 })), []);
+});
+
+test('chuongTrinh xếp giờ tăng dần trong ngày, ngày không có trong cacNgay thì chặng rỗng', () => {
+  const ngay = core.chuongTrinh({ lichTrinh: [
+    { ngay: '2027-01-02', gio: '14:00', noiDung: 'B' },
+    { ngay: '2027-01-02', gio: '08:00', noiDung: 'A' },
+    { ngay: '2027-01-01', noiDung: 'C' }
+  ] });
+  assert.deepEqual(plain(ngay.map((d) => d.ngay)), ['2027-01-01', '2027-01-02']);
+  assert.deepEqual(plain(ngay[1].rows.map((r) => r.noiDung)), ['A', 'B']);
+  assert.equal(ngay[0].chang, '');
+  assert.equal(ngay[0].rows[0].nhe, false);
+});
+
+test('cacChang tách hai chặng quanh ngày nghỉ 28/12', () => {
+  const chang = core.cacChang(core.chuongTrinh(lan2026()));
+  assert.deepEqual(plain(chang.map((c) => [c.ten, c.tu, c.den, c.chinh])), [
+    ['Pháp hội Lăng Nghiêm', '2026-12-25', '2026-12-27', false],
+    ['Lễ Huý kỵ Lịch đại Tổ sư', '2026-12-29', '2026-12-29', true]
+  ]);
+  assert.deepEqual(plain(core.cacChang([])), []);
+});
+
+test('thoiKhoaHienTai: đúng thời khoá đang cử hành, ngoài giờ và ngoài đợt thì không có', () => {
+  const ngay = core.chuongTrinh(lan2026());
+  const at = (d, h, m) => core.thoiKhoaHienTai(ngay, new Date(2026, 11, d, h, m));
+  assert.deepEqual(plain(at(25, 10, 0)), { ngay: 0, dong: 1 });
+  assert.deepEqual(plain(at(25, 8, 0)), { ngay: 0, dong: 0 });
+  assert.equal(at(25, 11, 10), null, 'giữa 11h00 và 11h30 không có thời khoá');
+  assert.deepEqual(plain(at(26, 18, 30)), { ngay: 1, dong: 6 }, 'Ăn tối 18h00 không ghi giờ kết thúc: đến 19h30');
+  assert.deepEqual(plain(at(29, 7, 45)), { ngay: 3, dong: 0 });
+  assert.deepEqual(plain(at(29, 11, 30)), { ngay: 3, dong: 3 }, 'dòng cuối không ghi giờ kết thúc: 60 phút');
+  assert.equal(at(29, 12, 30), null);
+  assert.equal(at(28, 10, 0), null, 'Thứ Hai 28/12 không có chương trình');
+  assert.equal(at(2, 10, 0), null);
+});

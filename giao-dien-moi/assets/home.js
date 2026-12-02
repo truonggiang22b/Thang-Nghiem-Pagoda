@@ -247,6 +247,8 @@ function upcomingEvents() {
 
 const monthName = (m) => (m === 1 ? 'Giêng' : m === 12 ? 'Chạp' : String(m));
 const eventHref = (item) => `lich-phat-su.html?dip=${encodeURIComponent(item.dip.id)}`;
+// Tên năm nay khi nhà chùa đã có thông báo (vd. "Pháp hội Lăng Nghiêm – …"), không thì tên dịp.
+const tenDip = (item) => (item.occ.lan && item.occ.lan.phapHoi) || item.dip.ten;
 
 function dateLine(item, core, amLich) {
   const a = amLich.solarToLunar(item.occ.tu);
@@ -277,7 +279,7 @@ function initHeroEvents({ items, core, amLich }) {
   let timer = 0;
   const render = () => {
     const item = list[i];
-    body.innerHTML = `<a class="hero-event-link" href="${eventHref(item)}"><p class="hero-event-name">${esc(item.dip.ten)}</p><p class="hero-event-date">${esc(dateLine(item, core, amLich))}</p>${chips(item, 'hero-event-chip')}</a>`;
+    body.innerHTML = `<a class="hero-event-link" href="${eventHref(item)}"><p class="hero-event-name">${esc(tenDip(item))}</p><p class="hero-event-date">${esc(dateLine(item, core, amLich))}</p>${chips(item, 'hero-event-chip')}</a>`;
     count.textContent = `${pad2(i + 1)} / ${pad2(list.length)}`;
     if (!reduceMotion) gsap.fromTo(body, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' });
   };
@@ -337,19 +339,35 @@ function renderEvents({ items, core, amLich }) {
   };
   const solar = (item) => esc(core.solarRangeText(item.occ.tu, item.occ.den));
   const c = countdown(first);
+  // Lần cử hành có chương trình theo ngày: tên năm nay tách dòng, thêm các chặng (vd. 25 – 27/12 Pháp hội, 29/12 Lễ Huý kỵ).
+  const [tenDau, ...tenSau] = tenDip(first).split(' – ');
+  const days = core.chuongTrinh ? core.chuongTrinh(first.occ.lan) : [];
+  const chang = days.length && core.cacChang ? core.cacChang(days).filter((c) => c.ten) : [];
+  const changNgay = (c) => {
+    const tu = core.parseIso(c.tu);
+    const den = core.parseIso(c.den);
+    if (c.tu === c.den) return `${tu.getDate()}/${tu.getMonth() + 1}`;
+    return tu.getMonth() === den.getMonth() ? `${tu.getDate()} – ${den.getDate()}/${den.getMonth() + 1}` : `${tu.getDate()}/${tu.getMonth() + 1} – ${den.getDate()}/${den.getMonth() + 1}`;
+  };
   const dangKy = first.dangKy
     ? `<p class="evf-reg">Đang nhận đăng ký${first.dangKy.han ? ` đến ${first.dangKy.han.getDate()}/${first.dangKy.han.getMonth() + 1}` : ''}</p>`
     : '';
+  // Tờ thông báo có hình vị Phật (vd. Đức Trường Thọ Phật): hiện trọn hình trên nền giấy, không cắt, không phóng to.
+  const hinh = first.occ.lan && first.occ.lan.thongBao && first.occ.lan.thongBao.hinh;
+  const evfImg = hinh
+    ? `<a class="evf-img evf-hinh" href="${eventHref(first)}" tabindex="-1" aria-hidden="true"><img src="assets/anh/${esc(hinh.anh)}-${hinh.w}.webp" srcset="assets/anh/${esc(hinh.anh)}-480.webp 480w, assets/anh/${esc(hinh.anh)}-${hinh.w}.webp ${hinh.w}w" sizes="(max-width: 900px) 100vw, 50vw" width="${hinh.w}" height="${hinh.h}" alt="" loading="lazy" decoding="async"></a>`
+    : `<a class="evf-img" href="${eventHref(first)}" tabindex="-1" aria-hidden="true"><img src="${img(first)}"${srcset(first)} sizes="(max-width: 900px) 100vw, 55vw" alt="" loading="lazy" decoding="async"></a>`;
   box.innerHTML = `
     <article class="evf">
-      <a class="evf-img" href="${eventHref(first)}" tabindex="-1" aria-hidden="true"><img src="${img(first)}"${srcset(first)} sizes="(max-width: 900px) 100vw, 55vw" alt="" loading="lazy" decoding="async"></a>
+      ${evfImg}
       <div class="evf-body">
         <p class="evf-count"><b>${c.big}</b><span>${c.small}</span></p>
-        <h3 class="evf-name"><a href="${eventHref(first)}">${esc(first.dip.ten)}</a></h3>
+        <h3 class="evf-name"><a href="${eventHref(first)}">${esc(tenDau)}</a>${tenSau.map((phan) => `<span class="evf-name-sub">${esc(phan)}</span>`).join('')}</h3>
         <p class="evf-when"><span>${solar(first)}</span><span>${esc(lunarRange(first, amLich))}</span></p>
+        ${chang.length > 1 ? `<ul class="evf-chang">${chang.map((c) => `<li${c.chinh ? ' class="is-chinh"' : ''}><b>${esc(changNgay(c))}</b><span>${esc(c.ten)}</span></li>`).join('')}</ul>` : ''}
         ${(first.occ.lan && first.occ.lan.moTa) || first.dip.moTa ? `<p class="evf-desc">${esc((first.occ.lan && first.occ.lan.moTa) || first.dip.moTa)}</p>` : ''}
         ${dangKy}
-        <a class="btn btn-dark evf-btn" href="${eventHref(first)}">Xem lịch trình<span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-dark evf-btn" href="${eventHref(first)}">${chang.length ? 'Xem chương trình' : 'Xem lịch trình'}<span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
     </article>
     <ul class="evc-list">${rest.map((item) => `

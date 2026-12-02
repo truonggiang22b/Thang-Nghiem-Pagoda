@@ -185,11 +185,51 @@
       }).join('')}</ol>`;
   }
 
+  // Lần cử hành có chương trình theo ngày (assets/trang/chuong-trinh.js): hình vị Phật ở đầu tờ thông báo, tên năm nay,
+  // các chặng, rồi chương trình từng ngày trải cả bề ngang, chữ lớn như tờ thông báo của nhà chùa.
+  function renderFeatureCt(box, item, days) {
+    const ct = window.ThangNghiemChuongTrinh;
+    const { dip, occ } = item;
+    const lan = occ.lan;
+    const hinh = lan.thongBao && lan.thongBao.hinh;
+    const anhDip = ANH_DIP[dip.id];
+    const figure = hinh
+      ? `<figure class="psf-ct-hinh"><img src="assets/anh/${esc(hinh.anh)}-${hinh.w}.webp" srcset="assets/anh/${esc(hinh.anh)}-480.webp 480w, assets/anh/${esc(hinh.anh)}-${hinh.w}.webp ${hinh.w}w" sizes="(max-width: 980px) calc(100vw - 64px), 600px" width="${hinh.w}" height="${hinh.h}" alt="${esc(hinh.ten)} ngồi kiết già trên tòa sen, hai tay ôm bình cam lộ trường thọ, hai bên là hoa mẫu đơn." decoding="async"><figcaption>${esc(hinh.ten)}</figcaption></figure>`
+      : anhDip ? `<figure class="psf-ct-hinh"><img src="${esc(anhDip.src)}" width="${anhDip.w}" height="${anhDip.h}" alt="${esc(anhDip.alt)}" decoding="async"></figure>` : '';
+    let dem = [String(item.soNgay), 'ngày nữa'];
+    if (item.loai === 'dang-dien-ra') dem = ['Đang', 'diễn ra'];
+    else if (item.soNgay === 0) dem = ['Hôm', 'nay'];
+    const [dau, ...sau] = (lan.phapHoi || dip.ten).split(' – ');
+    box.classList.add('has-ct');
+    box.innerHTML = `
+      <div class="psf-ct-head">
+        ${figure}
+        <div class="psf-body">
+          <p class="psf-count"><b>${dem[0]}</b><span>${dem[1]}</span></p>
+          <h3 class="psf-title" id="ps-feature-title">${esc(dau)}${sau.map((phan) => `<span class="psf-title-sub">${esc(phan)}</span>`).join('')}</h3>
+          <p class="psf-dip">${esc(dip.ten)}</p>
+          ${ct.changHtml(days, lan.phapHoi)}
+          <div class="psf-actions">
+            <a class="btn btn-dark" href="${dipHref(dip)}">Xem thông báo đầy đủ${ARROW}</a>
+          </div>
+        </div>
+      </div>
+      <div class="psf-ct-prog">
+        <h4 class="tb-h">Nội dung chương trình</h4>
+        ${ct.ngayHtml(days, 'h5')}
+      </div>`;
+    box.hidden = false;
+    ct.init(box, days);
+    return true;
+  }
+
   function renderFeature(item) {
     const box = document.querySelector('[data-ps-feature]');
     if (!box || !item) return false;
     const { dip, occ } = item;
     const lan = occ.lan;
+    const ctDays = window.ThangNghiemChuongTrinh ? window.ThangNghiemChuongTrinh.ngayCuaLan(lan) : [];
+    if (ctDays.length) return renderFeatureCt(box, item, ctDays);
     const img = (window.ThangNghiemBanMau && window.ThangNghiemBanMau.anh(lan)) || ANH_DIP[dip.id];
     const ten = (lan && lan.phapHoi) || dip.ten;
     const a = amLich.solarToLunar(occ.tu);

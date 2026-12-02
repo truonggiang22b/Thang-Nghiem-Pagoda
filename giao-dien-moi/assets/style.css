@@ -1472,6 +1472,10 @@ a.card:hover .card-img img { transform: scale(1.06); }
 .evf-img { display: block; position: relative; overflow: hidden; min-height: 380px; }
 .evf-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .evf:hover .evf-img img { transform: scale(1.04); }
+/* Hình vị Phật từ tờ thông báo của nhà chùa: trọn hình, nền giấy ấm, không phóng to quá kích thước gốc */
+.evf-hinh { display: grid; place-items: center; min-height: 0; padding: clamp(20px, 3vw, 44px); background: url("hat-giay.png"), #f7eed9; }
+.evf-hinh img { position: static; width: 100%; max-width: 785px; height: auto; object-fit: contain; }
+.evf:hover .evf-hinh img { transform: none; }
 .evf-body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(28px, 3.6vw, 52px); }
 .evf-count { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--cinnabar); }
 .evf-count b { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 5vw, 4.6rem); line-height: .9; }
@@ -1479,6 +1483,18 @@ a.card:hover .card-img img { transform: scale(1.06); }
 .evf-name { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: 1.12; }
 .evf-name a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
 .evf-name a:hover { background-size: 100% 1px; }
+/* Phần sau của tên năm nay (vd. "Vía Đức Trường Thọ Phật", "Lễ Huý kỵ Lịch đại Tổ sư"), mỗi phần một dòng */
+.evf-name-sub { display: block; margin-top: .32em; font-size: .6em; line-height: 1.25; color: var(--gold-lo); }
+.evf-name-sub + .evf-name-sub { margin-top: .06em; }
+/* Các chặng của lần cử hành có chương trình theo ngày */
+.evf-chang { width: 100%; margin: 0; padding: 0; list-style: none; }
+.evf-chang li {
+  display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; align-items: baseline;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink-2);
+}
+.evf-chang li:first-child { border-top: 1px solid var(--line); }
+.evf-chang b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.evf-chang li.is-chinh :is(b, span) { color: var(--cinnabar); }
 .evf-when { display: grid; gap: 2px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); width: 100%; }
 .evf-when span:first-child { font-size: 16px; font-weight: 600; color: var(--ink); }
 .evf-when span:last-child { font-family: var(--sans); font-style: normal; font-size: min(17px, 15.5px); color: var(--gold-lo); font-weight: 400;}

@@ -33,10 +33,11 @@
 
   /* ---------- Đầu trang ---------- */
 
-  function setHero({ crumb, kicker, title, lede, img, actions }) {
+  function setHero({ crumb, kicker, title, titleHtml, lede, img, actions }) {
     hero.querySelector('[data-ld-crumb]').textContent = crumb;
     hero.querySelector('[data-ld-kicker]').textContent = kicker;
-    hero.querySelector('[data-ld-title]').textContent = title;
+    if (titleHtml) hero.querySelector('[data-ld-title]').innerHTML = titleHtml;
+    else hero.querySelector('[data-ld-title]').textContent = title;
     const ledeEl = hero.querySelector('[data-ld-lede]');
     if (lede) ledeEl.textContent = lede;
     else ledeEl.remove();
@@ -156,11 +157,74 @@
           </div>`;
   }
 
+  /* ---------- Lần cử hành có chương trình riêng theo ngày (vd. Pháp hội Lăng Nghiêm 25 – 29/12/2026) ----------
+     Đầu trang mang tên năm nay; ngay sau là tờ thông báo trình bày như tờ của nhà chùa (assets/trang/chuong-trinh.js):
+     hình vị Phật, tên, các chặng, lời thông báo, nội dung chương trình từng ngày; kèm tờ thông báo gốc xem toàn màn hình. */
+
+  function renderProgramPage(dip, item, lan, days) {
+    const ct = window.ThangNghiemChuongTrinh;
+    const ten = lan.phapHoi || dip.ten;
+    document.title = `${ten} | Lịch Phật sự | Luật Mật Viện Thắng Nghiêm`;
+    const [dau, ...sau] = ten.split(' – ');
+    const titleHtml = sau.length
+      ? `<span class="ld-t1">${esc(dau)}</span>${sau.map((phan) => `<span class="ld-t2">${esc(phan)}</span>`).join('')}`
+      : esc(ten);
+    const anhRieng = window.ThangNghiemBanMau && window.ThangNghiemBanMau.anh(lan);
+    setHero({
+      crumb: dip.ten,
+      kicker: `Phật sự tại chùa · ${dip.ten}`,
+      title: ten,
+      titleHtml,
+      lede: lan.moTa || dip.moTa || '',
+      img: anhRieng || ANH_DIP[dip.id],
+      actions: `<a class="btn btn-gold" href="#chuong-trinh">Xem chương trình<span class="btn-arrow" aria-hidden="true">↓</span></a>`
+    });
+    hero.classList.add('ld-hero-ct');
+    const register = item.dangKy ? registerBlock(dip, item) : '';
+    const poster = lan.thongBao && lan.thongBao.anh
+      ? `<button type="button" class="btn btn-line" data-tb-poster aria-haspopup="dialog">Xem tờ thông báo gốc</button>` : '';
+    const notice = `
+    <section class="sec sec-paper ld-tb" id="chuong-trinh" data-theme="light">
+      <div class="wrap">
+        ${ct.toHtml({ lan, days, item })}
+        <div class="ld-tb-sau">
+          <p class="ld-place">Luật Mật Viện Thắng Nghiêm – Chùa Khúc Thủy, 38 Khúc Thủy, xã Bình Minh, TP.&nbsp;Hà&nbsp;Nội <a class="ld-place-go" href="lien-he.html#duong-di">Đường đến chùa<span aria-hidden="true"> →</span></a></p>
+          ${poster}
+        </div>
+        ${register}
+      </div>
+    </section>`;
+    const banTon = lan.banTon ? banTonForDip(lan.banTon) : [];
+    const history = historyBlock(dip);
+    const albumHtml = albumsBlock(dip);
+    const last = `
+    <section class="sec sec-dark2 ld-history" data-theme="dark" aria-label="Các lần cử hành và hình ảnh">
+      <div class="wrap">
+        ${history || albumHtml ? `<div class="ld-hist-grid${history && albumHtml ? '' : ' is-single'}">${history}${albumHtml}</div>` : ''}
+        <div class="hero-actions ld-actions">
+          <a class="btn btn-gold" href="phat-su.html#phat-su-chua">Quay lại lịch${ARROW}</a>
+          ${lan.lienKet ? `<a class="btn btn-glass" href="${esc(lan.lienKet)}" ${extAttr}>Thông báo năm ${lan.nam}${EXT}</a>` : ''}
+          ${banTonButtons(banTon, 'btn-glass')}
+        </div>
+      </div>
+    </section>`;
+    addSections(notice + last);
+    ct.init(document.querySelector('.ld-tb'), days);
+    ct.initPoster(document.querySelector('[data-tb-poster]'), lan);
+  }
+
   function renderDip(dip) {
     document.title = `${dip.ten} | Lịch Phật sự | Luật Mật Viện Thắng Nghiêm`;
     const item = core.lichNam([dip], today, amLich)[0] || null;
     const occ = item ? item.occ : null;
     const lan = occ ? occ.lan : null;
+    // Lần sắp tới có chương trình riêng theo ngày (không có dòng lặp nhiều ngày): trang dạng chương trình.
+    const ct = window.ThangNghiemChuongTrinh;
+    const days = ct ? ct.ngayCuaLan(lan) : [];
+    if (days.length) {
+      renderProgramPage(dip, item, lan, days);
+      return;
+    }
     const status = item ? whenText(item) : '';
     // Lần cử hành có mô tả, ảnh riêng (đăng thử từ bản mẫu quản trị) thì dùng, không có thì dùng của dịp.
     const anhRieng = window.ThangNghiemBanMau && window.ThangNghiemBanMau.anh(lan);

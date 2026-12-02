@@ -134,3 +134,31 @@
   .ld-note { font-size: 1.15rem; }
   .ld-register .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ==========================================================================
+   Lần cử hành có chương trình riêng theo ngày (lich-phat-su.js renderProgramPage). Tờ thông báo và chương trình
+   ở assets/trang/chuong-trinh.css; ở đây chỉ đầu trang và các dòng quanh tờ thông báo.
+   ========================================================================== */
+
+/* Đầu trang: dòng lớn là tên pháp hội, các dòng nhỏ là phần còn lại của tên */
+.ld-hero-ct .ph-title { max-width: 20ch; }
+.ld-t1 { display: block; }
+.ld-t2 {
+  display: block; max-width: 30ch; margin-top: .5em;
+  font-size: clamp(1.45rem, 2.4vw, 2.3rem); line-height: 1.22; letter-spacing: 0; color: var(--gold-hi);
+}
+.ld-t2 + .ld-t2 { margin-top: .12em; }
+/* style.css căn giữa .hero-actions cho đầu trang chủ ở vài khổ; đầu trang con chữ căn trái nên nút cũng căn trái */
+.ph-hero .hero-actions { justify-content: flex-start; }
+
+.ld-tb-sau {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  max-width: 1180px; margin: 28px auto 0;
+}
+.ld-place { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.ld-place-go {
+  display: inline-block; margin-left: 4px; font-weight: 600; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: rgba(28, 20, 16, .3); text-underline-offset: 4px; transition: color .3s;
+}
+.ld-place-go:hover { color: var(--cinnabar); text-decoration-color: currentColor; }
+.ld-tb .ld-register { max-width: 1180px; margin: 32px auto 0; }
