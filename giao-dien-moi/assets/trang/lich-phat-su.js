@@ -183,9 +183,15 @@
     const register = item.dangKy ? registerBlock(dip, item) : '';
     const poster = lan.thongBao && lan.thongBao.anh
       ? `<button type="button" class="btn btn-line" data-tb-poster aria-haspopup="dialog">Xem tờ thông báo gốc</button>` : '';
+    // Mây vàng ở lề hai bên tờ thông báo (màn hình rộng), cắt từ tờ thông báo.
+    const may = lan.thongBao && lan.thongBao.trangTri && lan.thongBao.trangTri.may;
+    const mayHtml = may && may.length
+      ? `<div class="ld-may" aria-hidden="true">${may.map((ten, i) => `<img class="ld-may-${i + 1}" src="assets/anh/${esc(ten)}.webp" alt="" loading="lazy" decoding="async">`).join('')}</div>`
+      : '';
     const notice = `
     <section class="sec sec-paper ld-tb" id="chuong-trinh" data-theme="light">
       <div class="wrap">
+        ${mayHtml}
         ${ct.toHtml({ lan, days, item })}
         <div class="ld-tb-sau">
           <p class="ld-place">Luật Mật Viện Thắng Nghiêm – Chùa Khúc Thủy, 38 Khúc Thủy, xã Bình Minh, TP.&nbsp;Hà&nbsp;Nội <a class="ld-place-go" href="lien-he.html#duong-di">Đường đến chùa<span aria-hidden="true"> →</span></a></p>

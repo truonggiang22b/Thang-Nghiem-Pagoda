@@ -162,3 +162,33 @@
 }
 .ld-place-go:hover { color: var(--cinnabar); text-decoration-color: currentColor; }
 .ld-tb .ld-register { max-width: 1180px; margin: 32px auto 0; }
+
+/* Mây vàng ở lề hai bên tờ thông báo, nép sau mép tờ; chỉ khi màn hình đủ rộng để có lề */
+.ld-tb { overflow: clip; }
+.ld-tb .wrap { position: relative; }
+.ld-tb .tb-to { z-index: 1; }
+.ld-may { display: none; }
+@media (min-width: 1440px) {
+  .ld-may { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .ld-may img {
+    position: absolute; width: clamp(260px, 17vw, 330px); height: auto;
+    /* mép trên của cụm mây là mép tờ thông báo gốc: cho tan dần */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  /* mép ngoài là chỗ cắt ảnh: cũng cho tan dần; mép trong nép sau tờ */
+  .ld-may .ld-may-1 {
+    top: 30%; right: calc(50% + 590px - 110px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%), linear-gradient(to right, transparent, #000 24%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%), linear-gradient(to right, transparent, #000 24%);
+    mask-composite: intersect;
+  }
+  .ld-may .ld-may-2 {
+    top: 63%; left: calc(50% + 590px - 110px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%), linear-gradient(to left, transparent, #000 24%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%), linear-gradient(to left, transparent, #000 24%);
+    mask-composite: intersect;
+  }
+}

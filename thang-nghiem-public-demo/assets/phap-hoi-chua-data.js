@@ -364,6 +364,15 @@
             anh: 'thong-bao-phap-hoi-lang-nghiem-2026', w: 1365, h: 2048,
             // Hình Đức Trường Thọ Phật ở đầu tờ thông báo, cắt đúng kích thước gốc.
             hinh: { anh: 'truong-tho-phat-thong-bao-2026', w: 785, h: 452, ten: 'Đức Trường Thọ Phật' },
+            // Trang trí cắt từ tờ thông báo, kích thước gốc: dải đầu (trời đêm, mây vàng, Đức Trường Thọ Phật),
+            // dải đáy (sóng nước cả bề ngang, hoa sen hai góc; cùng tỉ lệ nên ghép khớp như trên tờ).
+            trangTri: {
+              dau: { anh: 'tb-lang-nghiem-2026-dau', w: 1365, h: 452 },
+              day: { song: 'tb-lang-nghiem-2026-song-1365', trai: 'tb-lang-nghiem-2026-sen-trai', phai: 'tb-lang-nghiem-2026-sen-phai', w: 1365, h: 330, songH: 88, gocW: 370 },
+              // hai cụm mây vàng tách khỏi nền trời, cho lề trái và lề phải của tờ (chỉ màn hình rộng). Cụm ở góc phải
+              // của tờ thông báo bị cắt ở mép phải nên đặt ở lề trái (mép cắt nép sau tờ), cụm góc trái thì ngược lại.
+              may: ['tb-may-phai', 'tb-may-trai']
+            },
             // Lời thông báo, nguyên văn tờ thông báo (chỉ đổi gạch nối thành gạch ngang).
             loi: [
               'Kính bạch Chư Tôn Đức.',
