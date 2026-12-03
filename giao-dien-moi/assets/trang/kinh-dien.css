@@ -69,6 +69,11 @@
   display: flex; align-items: center; justify-content: center; text-align: center;
 }
 .kd-bia-mat .kd-bia-o { top: 25%; bottom: 41%; }
+/* Đại thừa (bìa mây lửa, 3/12): ô tên 17,8%–81,3% ngang, 26,4%–52,5% dọc */
+.kd-bia-dai .kd-bia-o { left: 21%; right: 21.5%; top: 28%; bottom: 49.3%; }
+.kd-bia-dai .kd-bia-ten { font-size: 7.8cqw; line-height: 1.16; }
+/* Tên rất dài (trên 56 ký tự) nhỏ hơn một bậc để nằm gọn trong ô tên */
+.kd-bia .kd-bia-ten-dai { font-size: 6.6cqw; }
 .kd-bia-ten {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden;
   font-family: var(--serif); font-weight: 500; font-size: 8.4cqw; line-height: 1.2; color: var(--chu);

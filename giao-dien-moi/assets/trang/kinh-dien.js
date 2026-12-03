@@ -83,7 +83,7 @@
     const anh = `assets/anh/bia-kinh/${m.bia}`;
     return `<span class="kd-bia kd-bia-${m.bia.startsWith('kim-cuong') ? 'mat' : m.bia.split('-')[0]}" style="--chu:${chu};--phu:${phu}" aria-hidden="true">
       <img src="${anh}-360.webp" srcset="${anh}-360.webp 360w, ${anh}-720.webp 720w" sizes="(max-width: 640px) 44vw, 210px" width="360" height="540" loading="lazy" decoding="async" alt="">
-      <span class="kd-bia-o"><span class="kd-bia-ten">${esc(m.ten)}</span></span>
+      <span class="kd-bia-o"><span class="kd-bia-ten${m.ten.length > 56 ? ' kd-bia-ten-dai' : ''}">${esc(m.ten)}</span></span>
     </span>`;
   };
 
