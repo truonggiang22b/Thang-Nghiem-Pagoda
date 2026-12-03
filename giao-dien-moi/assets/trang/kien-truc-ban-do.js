@@ -51,12 +51,8 @@
         so: 2, id: 'tam-quan', ten: 'Cổng Tam Quan',
         nam: 'Xây dựng năm 1920 · xây lại 2022 – 2024',
         moTa: [
-          'Tam quan là cổng chùa có ba lối vào. Theo một cách giải thích của nhà Phật, ba lối ứng với ba cách nhìn: hữu quan, không quan và trung quan.',
+          'Tam quan là cổng chùa có ba lối vào. Nhà Phật giải thích ba lối ấy ứng với ba pháp quán: hữu quan, không quan và trung quan.',
           'Năm 1920, chùa xây dựng Tam quan. Giai đoạn 2022 – 2024, cổng Tam quan được xây lại bằng đá ong, chất liệu quen thuộc của kiến trúc xứ Đoài.'
-        ],
-        nguon: [
-          { href: 'https://en.wikipedia.org/wiki/Tam_quan', text: 'Wikipedia (tiếng Anh): Tam quan' },
-          { href: 'https://vi.wikipedia.org/wiki/%C4%90%C3%A1_ong', text: 'Wikipedia: Đá ong' }
         ],
         anh: {
           src: `${A}kien-truc-anh-tam-quan-1080.webp`,
@@ -69,21 +65,15 @@
       },
       {
         so: 3, id: 'dong-niet-ban', ten: 'Động Thích Ca Niết Bàn',
-        moTa: ['Ngọn núi đá giả sơn ở góc khuôn viên: những khối đá vôi xám xếp thành núi nhỏ, xen cây thế, dương xỉ và rêu.'],
-        anh: {
-          src: `${A}kien-truc-anh-gia-son-1200.webp`,
-          srcset: `${A}kien-truc-anh-gia-son-640.webp 640w, ${A}kien-truc-anh-gia-son-1200.webp 1200w, ${A}kien-truc-anh-gia-son-1440.webp 1440w`,
-          w: 1440, h: 960, tranh: false,
-          alt: 'Non bộ đá xám xen cây thế; phía sau là bức tường đá ong đắp nổi cánh tay khoác áo vàng nâng bánh xe pháp, quanh là mây ngũ sắc.'
-        },
+        moTa: ['Động ở góc trước khuôn viên, cạnh Thiêu Hương Điện và Địa Tạng Bồ Tát Điện; tên động gợi giờ phút Đức Phật Thích Ca nhập Niết Bàn.'],
+        anh: catTranh('dong-niet-ban', 'khối núi đá xám giữa vòm cây ở góc trước khuôn viên, cạnh các tòa điện mái ngói đỏ viền vàng.'),
         hinh: [[[1160, 745], [1195, 740], [1240, 770], [1265, 830], [1270, 890], [1230, 905], [1170, 900], [1150, 850], [1135, 790]]],
         diem: [[1200, 820]]
       },
       {
         so: 4, id: 'dia-tang', ten: 'Địa Tạng Bồ Tát Điện',
         tho: 'Bồ Tát Địa Tạng',
-        moTa: ['Điện thờ Bồ Tát Địa Tạng, vị Bồ Tát phát nguyện cứu độ tất cả chúng sinh trong lục đạo luân hồi, nguyện không chứng Phật quả nếu địa ngục chưa trống rỗng. Điện đứng bên sân trước, cạnh Động Thích Ca Niết Bàn, đối xứng với Quan Âm Bồ Tát Điện qua trục chính.'],
-        nguon: [{ href: 'https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Ba_T%E1%BA%A1ng', text: 'Wikipedia: Địa Tạng' }],
+        moTa: ['Điện thờ Bồ Tát Địa Tạng, vị Bồ Tát phát đại nguyện cứu độ chúng sinh trong lục đạo: địa ngục chưa trống, thề không thành Phật. Điện đứng bên sân trước, cạnh Động Thích Ca Niết Bàn, đối xứng với Quan Âm Bồ Tát Điện qua trục chính.'],
         anh: tranh('dia-tang-cac', 'điện nhỏ hai tầng mái cong viền vàng, cửa gỗ, bậc đá và chậu cây trước hiên.'),
         hinh: [[[1060, 802], [1150, 802], [1172, 830], [1178, 900], [1160, 952], [1050, 952], [1035, 900], [1040, 830]]],
         diem: [[1105, 868]]
@@ -119,7 +109,7 @@
         so: 7, id: 'co-doi', ten: 'Cô Đôi Đa Đai Điện',
         nam: 'Phục dựng 2022 – 2024',
         tho: 'Hai vị công chúa Ngọc Hoa, Ngọc Châu thời Hùng Vương thứ 16',
-        moTa: ['Điện nhỏ ở góc trước khuôn viên, giữa vòm cây. Theo bài Lịch sử của chùa, trong giai đoạn 2022 – 2024 chùa phục dựng phủ thờ cô Đa Đai, thờ hai vị công chúa Ngọc Hoa, Ngọc Châu thời Hùng Vương thứ 16.'],
+        moTa: ['Điện nhỏ ở góc trước khuôn viên, giữa vòm cây. Giai đoạn 2022 – 2024, chùa phục dựng phủ thờ cô Đa Đai, thờ hai vị công chúa Ngọc Hoa, Ngọc Châu thời Hùng Vương thứ 16.'],
         lienKet: [LICH_SU],
         anh: catTranh('co-doi', 'điện nhỏ một lớp mái cong viền vàng dưới tán cây lớn ở góc trước khuôn viên, bên cạnh là các khám tháp gạch đỏ.'),
         hinh: [[[64, 880], [92, 860], [124, 878], [126, 928], [64, 930]]],
@@ -128,7 +118,7 @@
       {
         so: 8, id: 'vuon-thap-to-ni', ten: 'Vườn Tháp Tổ Ni',
         nam: 'Khánh thành năm 2025',
-        moTa: ['Vườn tháp ở góc trước khuôn viên, cạnh Điện Mẫu – Tứ Ân – Đức Thánh Trần: những khám tháp nhỏ xây gạch đỏ xếp thành hàng. Theo bài Lịch sử của chùa, vườn tháp Tổ Ni khánh thành năm 2025.'],
+        moTa: ['Vườn tháp ở góc trước khuôn viên, cạnh Điện Mẫu – Tứ Ân – Đức Thánh Trần: những khám tháp nhỏ xây gạch đỏ xếp thành hàng. Vườn tháp Tổ Ni khánh thành năm 2025.'],
         lienKet: [LICH_SU],
         anh: catTranh('vuon-thap-to-ni', 'những khám tháp nhỏ gạch đỏ xếp hàng trước dãy Điện Mẫu, bên lối đi lát đá.'),
         hinh: [[[176, 812], [262, 812], [268, 864], [240, 870], [240, 914], [202, 914], [200, 870], [174, 862]]],
@@ -163,9 +153,8 @@
         nam: 'Phục dựng 2011 – 2021',
         moTa: [
           'Vườn tháp Tổ có 55 ngôi tháp bằng đá xanh, phục dựng trong giai đoạn 2011 – 2021; phía trước là khu vườn cây có lan can đá bao quanh.',
-          'Tháp (stupa, phù đồ) ban đầu là nơi thờ xá lợi chư Phật; về sau còn là nơi an táng di cốt các bậc tôn túc từng hành đạo trong chùa.'
+          'Tháp (stupa, phù đồ) xưa là nơi tôn trí xá lợi chư Phật; về sau còn là nơi an táng di cốt các bậc tôn túc từng hành đạo tại chùa.'
         ],
-        nguon: [{ href: 'https://vi.wikipedia.org/wiki/Th%C3%A1p_(Ph%E1%BA%ADt_gi%C3%A1o)', text: 'Wikipedia: Tháp (Phật giáo)' }],
         anh: {
           src: `${A}kien-truc-vuon-thap-2026-1200.webp`,
           srcset: `${A}kien-truc-vuon-thap-2026-640.webp 640w, ${A}kien-truc-vuon-thap-2026-1200.webp 1200w, ${A}kien-truc-vuon-thap-2026-1440.webp 1440w`,
@@ -179,7 +168,7 @@
         so: 12, id: 'dien-mau', ten: 'Điện Mẫu – Tứ Ân – Đức Thánh Trần',
         nam: 'Xây dựng 2022 – 2024 · khánh thành năm 2025',
         tho: 'Tam Tòa Thánh Mẫu, Nhị vị Đức Thánh Trần và các vị vua có công',
-        moTa: ['Tòa nhà hai dãy mái song song. Theo bài Lịch sử của chùa, nhà Tứ Ân thờ Tam Tòa Thánh Mẫu, Nhị vị Đức Thánh Trần và các vị vua có công, xây dựng trong giai đoạn 2022 – 2024 và khánh thành năm 2025.'],
+        moTa: ['Tòa nhà hai dãy mái song song, thờ Tam Tòa Thánh Mẫu, Nhị vị Đức Thánh Trần và các vị vua có công; xây dựng trong giai đoạn 2022 – 2024, khánh thành năm 2025.'],
         lienKet: [LICH_SU],
         anh: tranh('nha-tho-mau', 'tòa nhà hai dãy mái ngói song song, hiên gỗ và hàng cửa gỗ, trước sân là mấy khám thờ nhỏ bằng gạch đỏ.'),
         hinh: [[[210, 542], [360, 548], [372, 570], [305, 760], [280, 822], [62, 820], [58, 760], [75, 735]]],
@@ -204,7 +193,6 @@
         nam: 'Khánh thành năm 2025',
         tho: 'Bồ Tát Di Lặc',
         moTa: ['Điện thờ Bồ Tát Di Lặc, vị Bồ Tát sẽ thành Phật trong tương lai, ở chân lầu Tăng xá, đối xứng với Văn Thù Sư Lợi Bồ Tát Điện.'],
-        nguon: [{ href: 'https://vi.wikipedia.org/wiki/Di-l%E1%BA%B7c', text: 'Wikipedia: Di-lặc' }],
         anh: tranh('di-lac-vien', 'tòa điện hai tầng mái cong viền vàng ở chân một lầu tường vàng nhiều tầng, cây xanh bên cạnh.'),
         hinh: [[[975, 435], [1068, 435], [1072, 475], [1062, 515], [985, 515], [970, 475]]],
         diem: [[1015, 472]]
@@ -223,10 +211,9 @@
         so: 16, id: 'thap-kinh-luan', ten: 'Khu Tháp Kinh Luân',
         moTa: [
           'Tháp gỗ ba tầng mái. Chùa quy hoạch năm lầu Ngũ Trí Kinh Luân, xây dựng theo phong cách kết hợp hài hòa giữa truyền thống văn hóa đồng bằng Bắc Bộ và nghệ thuật Phật giáo Kim Cương Thừa, tạo không gian nhiễu tháp, chuyển kinh luân cầu nguyện quốc thái dân an cho tăng chúng và Phật tử.',
-          'Kinh luân là ống trụ quay quanh trục, mặt ngoài khắc chân ngôn, bên trong cuộn giấy in chân ngôn, phổ biến nhất là Lục tự Đại minh “Om Mani Padme Hum”. Theo truyền thống Phật giáo Tây Tạng, chuyển kinh luân có công đức tương tự như trì tụng những lời chú ấy.'
+          'Kinh luân là ống trụ quay quanh một trục; mặt ngoài khắc chân ngôn, bên trong cuộn giấy in chân ngôn, thường là Lục tự Đại minh chân ngôn “Om Mani Padme Hum”. Theo truyền thống Phật giáo Tây Tạng, mỗi vòng chuyển kinh luân có công đức như trì tụng chân ngôn ấy.'
         ],
         lienKet: [{ href: 'kien-truc.html#bt-ngu-tri', text: 'Ngũ trí Như Lai' }],
-        nguon: [{ href: 'https://en.wikipedia.org/wiki/Prayer_wheel', text: 'Wikipedia (tiếng Anh): Prayer wheel' }],
         anh: tranh('lau-kinh-luan', 'tháp gỗ ba tầng mái ngói nâu sẫm, cột và lan can gỗ, đứng trên nền đá giữa vòm cây.'),
         hinh: [[[400, 335], [490, 335], [510, 380], [525, 420], [520, 470], [500, 520], [380, 520], [365, 470], [380, 380]]],
         diem: [[445, 430]]
@@ -265,14 +252,14 @@
       {
         so: 19, id: 'khach-duong', ten: 'Khách Đường',
         congNang: 'Nơi đón tiếp khách',
-        moTa: ['Dãy nhà một tầng ở phía sau khuôn viên, cạnh Lầu Trống và WC.'],
+        moTa: ['Dãy nhà một tầng ở phía sau khuôn viên, cạnh Lầu Trống và khu vệ sinh.'],
         anh: catTranh('khach-duong', 'dãy nhà một tầng mái ngói đỏ phía sau lầu Tăng xá, bên cạnh là một tòa hình chữ L và lầu trống nhỏ.'),
         hinh: [[[1148, 318], [1158, 300], [1340, 316], [1356, 340], [1348, 364], [1150, 350]]],
         diem: [[1250, 336]]
       },
       {
         so: 20, id: 'lau-trong', ten: 'Lầu Trống',
-        moTa: ['Lầu nhỏ hai tầng mái treo trống, bên Pháp Đường, đối xứng với Lầu Chuông. Chuông và trống hợp thành chuông trống Bát Nhã; trước khi khởi sự và sau khi kết thúc buổi lễ, chùa thỉnh chuông trống Bát Nhã.'],
+        moTa: ['Lầu nhỏ hai tầng mái treo trống, bên Pháp Đường, đối xứng với Lầu Chuông. Chuông và trống hợp thành chuông trống Bát Nhã, được thỉnh trước và sau mỗi khóa lễ.'],
         lienKet: [PHAP_KHI],
         anh: catTranh('lau-trong', 'lầu nhỏ hai tầng mái cong viền vàng treo một chiếc trống, đứng cạnh lầu Tăng xá tường vàng.'),
         hinh: [[[1078, 256], [1104, 232], [1130, 254], [1134, 314], [1074, 316]]],
@@ -289,7 +276,7 @@
       },
       {
         so: 22, id: 'lau-chuong', ten: 'Lầu Chuông',
-        moTa: ['Lầu nhỏ hai tầng mái treo chuông, bên Pháp Đường, đối xứng với Lầu Trống. Chuông và trống hợp thành chuông trống Bát Nhã; trước khi khởi sự và sau khi kết thúc buổi lễ, chùa thỉnh chuông trống Bát Nhã.'],
+        moTa: ['Lầu nhỏ hai tầng mái treo chuông, bên Pháp Đường, đối xứng với Lầu Trống. Chuông và trống hợp thành chuông trống Bát Nhã, được thỉnh trước và sau mỗi khóa lễ.'],
         lienKet: [PHAP_KHI],
         anh: catTranh('lau-chuong', 'lầu nhỏ hai tầng mái cong viền vàng treo một quả chuông, phía sau tòa Tăng xá nhiều tầng.'),
         hinh: [[[530, 182], [562, 160], [594, 180], [600, 236], [528, 238]]],

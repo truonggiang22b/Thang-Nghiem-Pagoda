@@ -188,6 +188,8 @@ def xuat():
 CAT_ANH = {
     "co-doi": (95, 895), "vuon-thap-to-ni": (222, 850), "khach-duong": (1220, 320), "lau-trong": (1104, 280),
     "lau-chuong": (565, 205), "khu-bep": (190, 385), "trai-duong": (275, 295), "wc": (1225, 262), "hoc-duong": (730, 75),
+    # 3/12/2026: ảnh giả sơn trước đây gắn nhầm cho số 3 (đó là phù điêu bánh xe Pháp luân), nay dùng tranh bản đồ
+    "dong-niet-ban": (1200, 820),
 }
 
 
