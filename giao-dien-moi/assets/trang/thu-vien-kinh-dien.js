@@ -4,6 +4,52 @@
    kiểm lại bằng: python -X utf8 giao-dien-moi/tools/kiem-kinh-dien.py --mang */
 window.KinhDien = {
   "capNhat": "2026-12-03",
+  "tich": {
+    "thanh-van": {
+      "ten": "Chuyển pháp luân ở Lộc Uyển",
+      "loi": [
+        "Thành đạo dưới cội Bồ-đề rồi, đức Phật đến vườn Lộc Uyển gần thành Ba-la-nại, giảng cho năm vị Tỳ-kheo đứng đầu là ngài Kiều-trần-như bài pháp đầu tiên: xa lìa hai cực đoan, đi theo Trung đạo, thấy rõ Tứ diệu đế.",
+        "Nghe xong, ngài Kiều-trần-như chứng pháp nhãn thanh tịnh; bánh xe Chánh pháp từ đó bắt đầu lăn và Tăng-già đầu tiên thành hình. Nghệ thuật Phật giáo buổi đầu không tạc tượng Phật, chỉ khắc bánh xe pháp giữa hai con nai để ghi nhớ giờ phút ấy."
+      ],
+      "nguon": "Kinh Chuyển Pháp Luân, Tương Ưng Bộ 56.11",
+      "anh": "assets/anh/tich-thanh-van",
+      "alt": "Tranh: bánh xe pháp vàng trên bệ đá phủ vải giữa hai con nai, năm tấm tọa cụ để trống, vườn cây lúc rạng đông và ngôi tháp xa.",
+      "viTri": "50% 55%"
+    },
+    "dai-thua": {
+      "ten": "Long Thọ vào Long cung",
+      "loi": [
+        "Truyện ngài Long Thọ do ngài Cưu-ma-la-thập dịch kể: khi ngài đã đọc khắp kinh điển ở cõi người, vị Đại Long Bồ-tát thương xót, đón ngài xuống cung điện dưới biển, mở các kho bảy báu và những hòm hoa bảy báu, trao cho vô lượng kinh điển Phương Đẳng sâu xa.",
+        "Ngài đọc trong chín mươi ngày, thông hiểu rất nhiều, rồi được đưa trở lại Nam Thiên Trúc, hoằng truyền Phật pháp rộng khắp. Đời sau tương truyền kinh Hoa Nghiêm cũng do ngài ghi nhớ từ long cung mà truyền ra."
+      ],
+      "nguon": "Long Thọ Bồ-tát truyện, ngài Cưu-ma-la-thập dịch (T2047)",
+      "anh": "assets/anh/tich-dai-thua",
+      "alt": "Tranh: cung điện cột son dưới đáy biển, những hòm bảy báu mở nắp đầy cuộn kinh và kinh lá bối, ánh sáng từ mặt nước rọi xuống.",
+      "viTri": "40% 60%"
+    },
+    "kim-cuong-thua": {
+      "ten": "Nam Thiên Thiết Tháp",
+      "loi": [
+        "Ngài Bất Không chép: ở Nam Thiên Trúc có ngôi tháp sắt, cửa sắt khóa kín mấy trăm năm, trong tháp cất kinh Kim Cương Đỉnh. Một vị đại đức trì tụng chân ngôn Tỳ-lô-giá-na thành tựu, đi nhiễu tháp tụng niệm bảy ngày, rồi lấy bảy hạt cải trắng ném vào cửa tháp, cửa liền mở.",
+        "Chư thần trong tháp không cho vào; ngài chí tâm sám hối, phát đại thệ nguyện mới được bước vào, thấy hương đèn sáng rực, nghe lời tán thán kinh vương, được chư Phật, Bồ-tát chỉ dạy và ghi nhớ không quên. Truyền thừa Mật giáo về sau cho vị đại đức ấy chính là ngài Long Thọ."
+      ],
+      "nguon": "Kim Cương Đỉnh kinh Đại Du-già bí mật tâm địa pháp môn nghĩa quyết, ngài Bất Không soạn (T1798)",
+      "anh": "assets/anh/tich-kim-cuong-thua",
+      "alt": "Tranh: ngôi tháp sắt cổ giữa đồi đá và hàng dừa, cửa tháp vừa mở, ánh vàng tràn ra bậc đá, trên trời mây năm sắc.",
+      "viTri": "45% 62%"
+    },
+    "phat-hoc": {
+      "ten": "Vô tận đăng",
+      "loi": [
+        "Trong kinh Duy-ma-cật, cư sĩ Duy-ma-cật dạy các thiên nữ pháp môn Vô tận đăng: như một ngọn đèn mồi sáng trăm nghìn ngọn đèn, chỗ tối đều sáng mà ánh sáng không bao giờ cạn. Một vị Bồ-tát dẫn dắt trăm nghìn chúng sinh phát tâm Bồ-đề cũng như thế, đạo tâm của chính mình không vì thế mà vơi.",
+        "Những cuốn sách Phật học của các bậc thầy đi trước là những ngọn đèn nối nhau như thế, soi đường cho người hôm nay bước vào Tam tạng."
+      ],
+      "nguon": "Kinh Duy-ma-cật, phẩm Bồ-tát (T475)",
+      "anh": "assets/anh/tich-phat-hoc",
+      "alt": "Tranh: kệ gỗ trong thư phòng chùa về đêm, chồng sách cũ và bọc kinh, một ngọn đèn dầu lớn mồi sáng cả hàng đèn nhỏ nối dài vào bóng tối.",
+      "viTri": "40% 55%"
+    }
+  },
   "thua": [
     {
       "id": "thanh-van",

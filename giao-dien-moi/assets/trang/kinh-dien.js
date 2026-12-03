@@ -105,6 +105,27 @@
       <nav class="kd-trang" aria-label="Các trang của kệ ${esc(ten)}" hidden></nav>
     </section>`;
 
+  // Tích truyện đầu mỗi tab (3/12/2026): tranh không người, lời ngắn, ghi xuất xứ kinh văn
+  const TICH = kd.tich || {};
+  const anhTab = (id) => {
+    const t = TICH[id];
+    return t ? `<span class="kd-tab-anh" aria-hidden="true"><img src="${esc(t.anh)}-480.webp" srcset="${esc(t.anh)}-480.webp 480w, ${esc(t.anh)}-960.webp 960w" sizes="(max-width: 900px) 46vw, 24vw" width="480" height="320" style="object-position:${esc(t.viTri)}" loading="lazy" decoding="async" alt=""></span>` : '';
+  };
+  const tichHtml = (id) => {
+    const t = TICH[id];
+    if (!t) return '';
+    return `
+      <figure class="kd-tich">
+        <div class="kd-tich-anh"><img src="${esc(t.anh)}-960.webp" srcset="${esc(t.anh)}-960.webp 960w, ${esc(t.anh)}-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="1536" height="1024" loading="lazy" decoding="async" alt="${esc(t.alt)}"></div>
+        <figcaption class="kd-tich-chu">
+          <p class="kd-tich-nhan">Tích truyện</p>
+          <h3 class="kd-tich-ten">${esc(t.ten)}</h3>
+          ${t.loi.map((p) => `<p class="kd-tich-loi">${esc(p)}</p>`).join('')}
+          <p class="kd-tich-nguon"><span class="kd-tich-nguon-nhan">Xuất xứ</span>${esc(t.nguon)}</p>
+        </figcaption>
+      </figure>`;
+  };
+
   const TAB = [...kd.thua.map((t) => ({ id: t.id, ten: t.ten, phu: t.phu, dem: `${demThua(t.id)} bộ` })),
     ...(nhomPhatHoc.length ? [{ id: 'phat-hoc', ten: 'Sách Phật học', phu: 'Ngoài Tam tạng', dem: `${nhomPhatHoc.reduce((n, g) => n + ke[`phat-hoc:${g.id}`].length, 0)} cuốn` }] : [])];
 
@@ -112,7 +133,7 @@
     <div class="kd-dau">
       <div class="kd-tab" role="tablist" aria-label="Kinh sách theo ba thừa">
         ${TAB.map((t, i) => `<button class="kd-tab-nut" type="button" role="tab" id="kd-tab-${t.id}" aria-controls="kd-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
-          <span class="kd-tab-ten">${esc(t.ten)}</span>${t.phu ? `<span class="kd-tab-phu">${esc(t.phu)}</span>` : ''}<span class="kd-tab-dem">${esc(t.dem)}</span></button>`).join('')}
+          ${anhTab(t.id)}<span class="kd-tab-ten">${esc(t.ten)}</span>${t.phu ? `<span class="kd-tab-phu">${esc(t.phu)}</span>` : ''}<span class="kd-tab-dem">${esc(t.dem)}</span></button>`).join('')}
       </div>
       <label class="kd-tim"><span class="sr-only">Tra cứu kinh sách</span>
         <input type="search" placeholder="Tên kinh, dịch giả, số hiệu" autocomplete="off" spellcheck="false" data-kd-tim>
@@ -120,11 +141,13 @@
     </div>
     ${kd.thua.map((t, i) => `
     <section class="kd-thua kd-thua-${t.id}" role="tabpanel" id="kd-${t.id}" aria-labelledby="kd-tab-${t.id}"${i === 0 ? '' : ' hidden'}>
+      ${tichHtml(t.id)}
       <div class="kd-gioi"><p>${esc(t.gioiThieu)}</p>${t.chu ? `<p class="kd-gioi-chu">${esc(t.chu)}</p>` : ''}</div>
       ${kd.tang.map((g) => keHtml(`${t.id}-${g.id}`, `${g.ten} · ${t.ten}`)).join('')}
     </section>`).join('')}
     ${nhomPhatHoc.length ? `
     <section class="kd-thua kd-thua-phat-hoc" role="tabpanel" id="kd-phat-hoc" aria-labelledby="kd-tab-phat-hoc" hidden>
+      ${tichHtml('phat-hoc')}
       <div class="kd-gioi"><p>Sách Phật học nhà chùa sưu tầm, giới thiệu, đọc trọn từng trang như sách in.</p></div>
       ${nhomPhatHoc.map((n) => keHtml(`phat-hoc:${n.id}`, n.ten)).join('')}
     </section>` : ''}

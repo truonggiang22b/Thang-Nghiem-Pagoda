@@ -260,6 +260,28 @@ def kiem_mang(bo):
         ghi(u, dat, chi_tiet)
 
 
+TICH = ["thanh-van", "dai-thua", "kim-cuong-thua", "phat-hoc"]  # một tích cho mỗi tab của trang Kinh sách
+
+
+def kiem_tich(d):
+    """Tích truyện đầu mỗi tab (3/12/2026): tranh GPT không người, lời ngắn, ghi xuất xứ kinh văn."""
+    tich = d.get("tich", {})
+    ghi("tích truyện: đủ bốn tab, đúng thứ tự", list(tich) == TICH, ", ".join(tich))
+    for k in TICH:
+        t = tich.get(k, {})
+        loi = t.get("loi")
+        ghi(f"tích {k}: có tên, 1–3 đoạn lời, mỗi đoạn ≤ 420 ký tự",
+            isinstance(t.get("ten"), str) and t["ten"] and isinstance(loi, list) and 1 <= len(loi) <= 3
+            and all(isinstance(p, str) and 40 < len(p) <= 420 for p in loi),
+            str([len(p) for p in loi]) if isinstance(loi, list) else "")
+        ghi(f"tích {k}: ghi xuất xứ kinh văn", bool(re.search(r"\bT\d{3,4}\b|Tương Ưng Bộ", t.get("nguon", ""))), t.get("nguon", ""))
+        thieu = [s for s in ("480", "960", "1536")
+                 if not os.path.exists(os.path.join(THU_MUC, f"{t.get('anh', '')}-{s}.webp"))]
+        ghi(f"tích {k}: có đủ ảnh 480/960/1536", not thieu, "thiếu " + ", ".join(thieu) if thieu else "")
+        ghi(f"tích {k}: có lời tả tranh và vị trí cắt ảnh",
+            str(t.get("alt", "")).startswith("Tranh: ") and re.fullmatch(r"\d{1,3}% \d{1,3}%", str(t.get("viTri", ""))) is not None)
+
+
 def main():
     try:
         d = doc_js(DU_LIEU, "KinhDien")
@@ -273,6 +295,7 @@ def main():
         ghi("đọc được window.ThuVienSach", False, str(e))
         ma_sach = set()
     bo = kiem_cau_truc(d, ma_sach)
+    kiem_tich(d)
     if "--mang" in sys.argv[1:]:
         kiem_mang(bo)
     so_loi = ket_qua.count(False)
