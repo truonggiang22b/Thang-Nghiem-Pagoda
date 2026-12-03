@@ -111,20 +111,30 @@
     const t = TICH[id];
     return t ? `<span class="kd-tab-anh" aria-hidden="true"><img src="${esc(t.anh)}-480.webp" srcset="${esc(t.anh)}-480.webp 480w, ${esc(t.anh)}-960.webp 960w" sizes="(max-width: 900px) 46vw, 24vw" width="480" height="320" style="object-position:${esc(t.viTri)}" loading="lazy" decoding="async" alt=""></span>` : '';
   };
-  const tichHtml = (id) => {
+  // Dải tích truyện (3/12/2026): một dải tràn hai mép màn hình như một khung phim. Tranh bên trái tan dần vào nền,
+  // lời tích ở phần tối bên phải; tầng dưới cùng dải là lời giới thiệu và số bộ của từng kệ (chọn để xuống kệ đó).
+  const daiHtml = (id, tenThua, gioi, chu, so) => {
     const t = TICH[id];
-    if (!t) return '';
-    return `
-      <figure class="kd-tich">
-        <div class="kd-tich-anh"><img src="${esc(t.anh)}-960.webp" srcset="${esc(t.anh)}-960.webp 960w, ${esc(t.anh)}-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="1536" height="1024" style="object-position:${esc(t.viTri)}" loading="lazy" decoding="async" alt="${esc(t.alt)}"></div>
-        <figcaption class="kd-tich-chu">
-          <p class="kd-tich-nhan">Tích truyện</p>
-          <h3 class="kd-tich-ten">${esc(t.ten)}</h3>
+    const tich = t ? `
+        <div class="kd-dai-tich">
+          <p class="kd-dai-nhan">Tích truyện<span aria-hidden="true">·</span>${esc(tenThua)}</p>
+          <h3 class="kd-dai-ten" id="kd-dai-${id}">${esc(t.ten)}</h3>
           ${t.loi.map((p, i) => `<p class="kd-tich-loi${i === 0 ? ' kd-tich-mo' : ''}" style="--i:${i}">${esc(p)}</p>`).join('')}
           <button class="kd-tich-them" type="button" aria-expanded="false">Đọc trọn tích</button>
           <p class="kd-tich-nguon" style="--i:${t.loi.length}"><span class="kd-tich-nguon-nhan">Xuất xứ</span>${esc(t.nguon)}${t.ghiChu ? `<span class="kd-tich-ghi">${esc(t.ghiChu)}</span>` : ''}</p>
-        </figcaption>
-      </figure>`;
+        </div>` : '';
+    return `
+      <section class="kd-dai${t ? '' : ' kd-dai-tron'}"${t ? ` aria-labelledby="kd-dai-${id}"` : ''}>
+        <div class="kd-dai-tren">${t ? `<div class="kd-dai-tranh"><img src="${esc(t.anh)}-960.webp" srcset="${esc(t.anh)}-960.webp 960w, ${esc(t.anh)}-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 64vw" width="1536" height="1024" style="object-position:${esc(t.viTri)}" loading="lazy" decoding="async" alt="${esc(t.alt)}"></div>` : ''}
+          <div class="kd-dai-trong">${tich}</div>
+        </div>
+        <div class="kd-dai-trong">
+          <div class="kd-dai-duoi">
+            <div class="kd-gioi"><p class="kd-gioi-nhan">Về ${esc(tenThua)}</p><p>${esc(gioi)}</p>${chu ? `<p class="kd-gioi-chu">${esc(chu)}</p>` : ''}</div>
+            <ul class="kd-dai-so">${so.map((x) => `<li><button class="kd-dai-so-nut" type="button" data-den="${esc(x.khoa)}"><span class="kd-dai-so-dem">${x.dem}</span><span class="kd-dai-so-ten">${esc(x.ten)}</span></button></li>`).join('')}</ul>
+          </div>
+        </div>
+      </section>`;
   };
 
   const TAB = [...kd.thua.map((t) => ({ id: t.id, ten: t.ten, phu: t.phu, dem: `${demThua(t.id)} bộ` })),
@@ -142,14 +152,12 @@
     </div>
     ${kd.thua.map((t, i) => `
     <section class="kd-thua kd-thua-${t.id}" role="tabpanel" id="kd-${t.id}" aria-labelledby="kd-tab-${t.id}"${i === 0 ? '' : ' hidden'}>
-      ${tichHtml(t.id)}
-      <div class="kd-gioi"><p>${esc(t.gioiThieu)}</p>${t.chu ? `<p class="kd-gioi-chu">${esc(t.chu)}</p>` : ''}</div>
+      ${daiHtml(t.id, t.ten, t.gioiThieu, t.chu, kd.tang.map((g) => ({ khoa: `${t.id}-${g.id}`, ten: g.ten, dem: ke[`${t.id}-${g.id}`].length })))}
       ${kd.tang.map((g) => keHtml(`${t.id}-${g.id}`, `${g.ten} · ${t.ten}`)).join('')}
     </section>`).join('')}
     ${nhomPhatHoc.length ? `
     <section class="kd-thua kd-thua-phat-hoc" role="tabpanel" id="kd-phat-hoc" aria-labelledby="kd-tab-phat-hoc" hidden>
-      ${tichHtml('phat-hoc')}
-      <div class="kd-gioi"><p>Sách Phật học nhà chùa sưu tầm, giới thiệu, đọc trọn từng trang như sách in.</p></div>
+      ${daiHtml('phat-hoc', 'Sách Phật học', 'Sách Phật học nhà chùa sưu tầm, giới thiệu, đọc trọn từng trang như sách in.', '', nhomPhatHoc.map((n) => ({ khoa: `phat-hoc:${n.id}`, ten: n.ten, dem: ke[`phat-hoc:${n.id}`].length })))}
       ${nhomPhatHoc.map((n) => keHtml(`phat-hoc:${n.id}`, n.ten)).join('')}
     </section>` : ''}
     <section class="kd-ket" aria-live="polite" hidden>
@@ -210,11 +218,19 @@
     if (dangTim()) { o.value = ''; timKiem(); }
     chonTab(n.id.replace('kd-tab-', ''));
   });
+  // Số bộ trong dải tích: xuống kệ tương ứng (cuộn mượt qua Lenis của site.js nếu có)
+  goc.addEventListener('click', (e) => {
+    const n = e.target.closest('.kd-dai-so-nut');
+    if (!n) return;
+    const den = n.closest('.kd-thua').querySelector(`.kd-ke[data-ke="${n.dataset.den}"]`);
+    if (!den) return;
+    if (document.dispatchEvent(new CustomEvent('cuon-toi', { detail: den, cancelable: true }))) den.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   // Điện thoại: tích chỉ hiện đoạn mở màn; nút "Đọc trọn tích" mở phần còn lại (máy tính không có nút này)
   goc.addEventListener('click', (e) => {
     const n = e.target.closest('.kd-tich-them');
     if (!n) return;
-    const mo = n.closest('.kd-tich').classList.toggle('is-mo');
+    const mo = n.closest('.kd-dai').classList.toggle('is-mo');
     n.setAttribute('aria-expanded', String(mo));
     n.textContent = mo ? 'Thu gọn' : 'Đọc trọn tích';
   });
