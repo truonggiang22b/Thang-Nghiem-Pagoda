@@ -41,6 +41,7 @@
       const [y, m] = album.thang.split('-').map(Number);
       return `Tháng ${m}/${y}`;
     }
+    if (album.nam) return `Năm ${album.nam}`;
     return '';
   }
 

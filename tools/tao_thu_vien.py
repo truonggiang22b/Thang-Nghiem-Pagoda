@@ -1,9 +1,11 @@
-"""Dựng Thư viện ảnh của bản demo từ bộ tư liệu thangnghiem.vn (8 album, 497 ảnh).
+"""Dựng Thư viện ảnh của bản demo từ bộ tư liệu thangnghiem.vn (8 album, 497 ảnh) và từ Thư viện ảnh
+của trang cũ thangnghiem.com (13 album 2019 – 2023, ảnh gốc đã tải về ổ tư liệu, xem COM_ALBUMS).
 
 Mỗi ảnh album có ba bản WebP: bản lớn (cạnh dài 1600 px) để xem trong hộp phóng ảnh, bản gốc
 (giữ độ phân giải ảnh gốc, tối đa 2560 px) cho hộp phóng ảnh trên màn hình lớn, và bản nhỏ
 (cạnh dài 480 px) cho lưới ảnh. Album "Không gian chùa" dùng lại 9 ảnh kiến trúc đã có trong
-assets/images/chua, chỉ tạo thêm bản nhỏ.
+assets/images/chua, chỉ tạo thêm bản nhỏ. Album từ thangnghiem.com chỉ có bản lớn và bản nhỏ
+(ảnh gốc chỉ 2048 px, và để giữ số tệp dưới hạn 20.000 tệp của Cloudflare Pages).
 
 Script ghi:
   - assets/images/album/<id>/NNN.webp, NNN-goc.webp và NNN-nho.webp
@@ -198,6 +200,132 @@ ANH_RIENG_ALBUMS = [
 ]
 
 
+# Album trong Thư viện ảnh của trang cũ thangnghiem.com (14 album; "Cảnh chùa Thắng Nghiêm" đã có trong
+# canh-chua-2021 nên không lấy lại). Ảnh gốc tải ngày 3/12/2026 về KHO_COM/<thu_muc>/NNN.jpg, đánh số theo
+# thứ tự trong trang album gốc; manifest.json ở KHO_COM ghi đường dẫn nguồn từng ảnh. Ảnh không có EXIF:
+# ngày lấy từ tên album hoặc từ thông báo của chùa (bài "Thông báo chuỗi sự kiện Phật sự tháng Tư
+# PL.2566" ghi hoa đăng tối 14/4, Tắm Phật 15/4, húy kỵ Tổ sư 19/4 Nhâm Dần); không chắc tháng thì chỉ ghi năm.
+# `bia` và `bo` đánh số theo ảnh gốc; `bo` là ảnh thiệp chúc gửi kèm, không phải ảnh buổi lễ.
+KHO_COM = 'D:/Chua_Thang_Nghiem_Tu_Lieu/thangnghiem-com/thu-vien-anh'
+COM = 'https://thangnghiem.com/hinh-anh/'
+COM_ALBUMS = [
+    {
+        'id': 'khanh-dan-quan-the-am-2023', 'thu_muc': 'le-khanh-dan-duc-quan-the-am-bo-tat-2023',
+        'ten': 'Lễ Khánh đản Đức Quán Thế Âm Bồ Tát 2023',
+        'thang': '2023-03',
+        'moTa': 'Đạo tràng thắp đèn hoa sen dâng lên Đức Quán Thế Âm Bồ Tát trong lễ Khánh đản, '
+                'ngày hoàn mãn chuỗi Phật sự tháng Hai năm Quý Mão.',
+        'phatSu': 'phat-su-thang-hai', 'bia': 3,
+    },
+    {
+        'id': 'phap-hoi-zambhala-2023', 'thu_muc': 'phap-hoi-zambhala-tai-bao-thien-vuong-dl-2023-pl-2567',
+        'ten': 'Pháp hội Zambhala – Tài Bảo Thiên Vương 2023',
+        'thang': '2023-03',
+        'moTa': 'Pháp hội Zambhala – Tài Bảo Thiên Vương trong chuỗi Phật sự tháng Hai năm Quý Mão, '
+                'có đàn Hỏa thực giữa chính điện.',
+        'phatSu': 'phat-su-thang-hai', 'bia': 8,
+    },
+    {
+        'id': 'tuong-niem-huong-tich-dong-chu-2022', 'thu_muc': 'le-tuong-niem-20-nam-ngay-thi-tich-huong-tich-dong-chu-doi-thu-11',
+        'ten': 'Lễ tưởng niệm 20 năm ngày thị tịch Hương Tích Động Chủ đời thứ 11',
+        'thang': '2022-05',
+        'moTa': 'Lễ húy kỵ Tổ sư tháng Tư năm Nhâm Dần, tưởng niệm 20 năm ngày thị tịch Cố Hòa thượng '
+                'Thích Viên Thành (1950 – 2002), Đệ thập nhất thế Tổ sư Hương Tích động chủ.',
+        'phatSu': 'phat-dan-thang-tu', 'bia': 49,
+    },
+    {
+        'id': 'dai-le-phat-dan-2022', 'thu_muc': 'dai-le-phat-dan-pl-2566-dl-2022',
+        'ten': 'Đại lễ Phật Đản 2022',
+        'ngay': '2022-05-15',
+        'moTa': 'Đại lễ Phật Đản PL.2566 cùng lễ Tắm Phật sáng Rằm tháng Tư năm Nhâm Dần.',
+        'phatSu': 'phat-dan-thang-tu', 'bia': 17,
+    },
+    {
+        'id': 'dem-hoi-hoa-dang-2022', 'thu_muc': 'dem-hoi-hoa-dang-pl-2566-dl-2022',
+        'ten': 'Đêm hội Hoa đăng mùa Phật Đản 2022',
+        'ngay': '2022-05-14',
+        'moTa': 'Đêm 14 tháng Tư năm Nhâm Dần, đạo tràng thả hoa đăng cầu nguyện quốc thái dân an, bệnh dịch '
+                'tiêu trừ, cùng chương trình văn nghệ chào mừng Phật Đản.',
+        'phatSu': 'phat-dan-thang-tu', 'bia': 14,
+    },
+    {
+        'id': 'dai-gioi-dan-iv-2021', 'thu_muc': 'thang-nghiem-dai-gioi-dan-iv-pl-2565-dl-2021',
+        'ten': 'Thắng Nghiêm Đại giới đàn IV 2021',
+        'nam': 2021,
+        'moTa': 'Đại giới đàn lần thứ tư tại Luật Mật Viện Thắng Nghiêm, truyền trao giới pháp cho các giới tử.',
+        'bia': 8,
+    },
+    {
+        'id': 'phap-hoi-tara-2020', 'thu_muc': 'phap-hoi-luc-do-mau-tara-le-huy-ky-to-su-pl-2564-dl-2020',
+        'ten': 'Pháp hội Lục Độ Mẫu Tara – Lễ húy kỵ Tổ sư 2020',
+        'nam': 2020,
+        'moTa': 'Pháp hội Lục Độ Mẫu Tara cử hành cùng Lễ húy kỵ Tổ sư năm Canh Tý.',
+        'bia': 13,
+    },
+    {
+        'id': 'le-khai-phap-2020', 'thu_muc': 'le-khai-phap-pl-2564-dl-2020',
+        'ten': 'Lễ Khai pháp 2020',
+        'nam': 2020,
+        'moTa': 'Lễ Khai pháp trong chuỗi Phật sự tháng Tư năm Canh Tý (PL.2564).',
+        'phatSu': 'phat-dan-thang-tu', 'bia': 8, 'bo': [20],
+    },
+    {
+        'id': 'phat-dan-vesak-2020', 'thu_muc': 'phat-dan-vesak-day-pl-2564-dl-2020',
+        'ten': 'Phật Đản – Vesak 2020',
+        'thang': '2020-05',
+        'moTa': 'Đại lễ Phật Đản – Vesak PL.2564 tại Luật Mật Viện Thắng Nghiêm.',
+        'phatSu': 'phat-dan-thang-tu', 'bia': 14, 'bo': [6, 29],
+    },
+    {
+        'id': 'khoa-tu-amitabha-2019', 'thu_muc': 'khoa-tu-amitabha-a-di-da-phat-ngay-14-12-2019-part-1',
+        'ten': 'Khóa tu Amitabha – A Di Đà Phật 2019',
+        'ngay': '2019-12-14',
+        'moTa': 'Khóa tu Amitabha – A Di Đà Phật trong mùa lễ húy kỵ Tổ sư mùa đông năm Kỷ Hợi.',
+        'phatSu': 'huy-ky-to-su-mua-dong', 'bia': 8,
+    },
+    {
+        'id': 'khoa-tu-amitabha-hoa-thuc-quan-dinh-2019', 'thu_muc': 'khoa-tu-amitabha-dai-dan-hoa-thuc-le-quan-dinh-14-12-2019',
+        'ten': 'Khóa tu Amitabha – Đại đàn Hỏa thực – Lễ Quán đỉnh 2019',
+        'ngay': '2019-12-14',
+        'moTa': 'Đại đàn Hỏa thực và Lễ Quán đỉnh trong Khóa tu Amitabha – A Di Đà Phật năm Kỷ Hợi.',
+        'phatSu': 'huy-ky-to-su-mua-dong', 'bia': 25,
+    },
+    {
+        'id': 'the-phat-huy-ky-to-su-thu-2019', 'thu_muc': 'le-the-phat-tai-dai-le-huy-ki-su-to-mua-thu-2019',
+        'ten': 'Lễ thế phát tại Đại lễ húy kỵ Tổ sư mùa thu 2019',
+        'thang': '2019-10',
+        'moTa': 'Lễ thế phát xuất gia trong Khóa tu Vajrasattva – Kim Cương Tát Đỏa và Đại lễ húy kỵ Tổ sư '
+                'mùa thu năm Kỷ Hợi.',
+        'phatSu': 'huy-ky-to-su-mua-thu', 'bia': 35,
+    },
+    {
+        'id': 'le-truyen-phap-2019', 'thu_muc': 'le-truyen-phap-2019-part-1',
+        'ten': 'Lễ Truyền pháp 2019',
+        'nam': 2019,
+        'moTa': 'Lễ Truyền pháp năm 2019 tại chính điện Luật Mật Viện Thắng Nghiêm.',
+        'bia': 2,
+    },
+]
+
+
+def dung_album_com(cfg):
+    thu_muc = os.path.join(DEMO, 'assets', 'images', 'album', cfg['id'])
+    os.makedirs(thu_muc, exist_ok=True)
+    bo = set(cfg.get('bo', []))
+    goc = sorted(f for f in os.listdir(os.path.join(KHO_COM, cfg['thu_muc'])) if f.endswith('.jpg'))
+    giu = [i for i in range(1, len(goc) + 1) if i not in bo]
+    anh = []
+    for so, i in enumerate(giu, 1):
+        anh.append(tao_cac_ban(os.path.join(KHO_COM, cfg['thu_muc'], goc[i - 1]), thu_muc, so, co_goc=False))
+    album = {k: cfg[k] for k in ('id', 'ten', 'ngay', 'thang', 'nam', 'moTa') if k in cfg}
+    album['nguon'] = COM + cfg['thu_muc'] + '/'
+    if 'phatSu' in cfg:
+        album['phatSu'] = cfg['phatSu']
+    album['bia'] = giu.index(cfg['bia']) + 1
+    album['anh'] = anh
+    return album
+
+
 def dung_album_rieng(cfg):
     thu_muc = os.path.join(DEMO, 'assets', 'images', 'album', cfg['id'])
     os.makedirs(thu_muc, exist_ok=True)
@@ -231,14 +359,14 @@ def thu_nho(src, dst, canh, chat_luong, method=6):
         anh.save(dst, 'WEBP', quality=chat_luong, method=method)
 
 
-def tao_cac_ban(src, thu_muc, so):
-    """Tạo bản lớn, bản gốc, bản nhỏ của một ảnh; trả về kích thước bản lớn."""
+def tao_cac_ban(src, thu_muc, so, co_goc=True):
+    """Tạo bản lớn, bản gốc (nếu co_goc), bản nhỏ của một ảnh; trả về kích thước bản lớn."""
     lon = os.path.join(thu_muc, f'{so:03d}.webp')
     goc = os.path.join(thu_muc, f'{so:03d}-goc.webp')
     nho = os.path.join(thu_muc, f'{so:03d}-nho.webp')
     if can_lam(lon, src):
         thu_nho(src, lon, LON, CHAT_LUONG_LON)
-    if can_lam(goc, src):
+    if co_goc and can_lam(goc, src):
         thu_nho(src, goc, GOC, CHAT_LUONG_GOC, method=4)
     if can_lam(nho, src):
         thu_nho(src, nho, NHO, CHAT_LUONG_NHO)
@@ -331,6 +459,8 @@ def ngay_hien_thi(album):
     if album.get('thang'):
         y, m = album['thang'].split('-')
         return f'Tháng {int(m)}/{y}'
+    if album.get('nam'):
+        return f'Năm {album["nam"]}'
     return ''
 
 
@@ -372,6 +502,9 @@ def main():
         print(f'{len(albums[-1]["anh"]):4d} ảnh  {cfg["id"]}')
     for cfg in ALBUMS:
         albums.append(dung_album(cfg, goc[cfg['slug']], tu_lieu))
+        print(f'{len(albums[-1]["anh"]):4d} ảnh  {cfg["id"]}')
+    for cfg in COM_ALBUMS:
+        albums.append(dung_album_com(cfg))
         print(f'{len(albums[-1]["anh"]):4d} ảnh  {cfg["id"]}')
     ghi_du_lieu(albums)
     ghi_trang(albums)
