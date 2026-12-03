@@ -24,11 +24,11 @@
   // Màu chữ in trên ô tên của từng bìa (lấy mẫu từ ô trống của tranh, tương phản ≥ 4,5:1): assets/anh/bia-kinh/bia-kinh.json
   const MAU_BIA = {
     'thanh-van-kinh': ['#160e09', '#482d1b'], 'thanh-van-luat': ['#22160e', '#4f321d'], 'thanh-van-luan': ['#120c08', '#462c1a'],
-    'dai-thua-kinh': ['#e2cfb1', '#ceab70'], 'dai-thua-luat': ['#e3cfb1', '#ceab70'], 'dai-thua-luan': ['#e3cfb1', '#ceab70'],
+    'dai-thua-kinh': ['#e0ceb0', '#ccab70'], 'dai-thua-luat': ['#e0ceb0', '#ccaa6f'], 'dai-thua-luan': ['#e2cfb1', '#cdab70'],
     'kim-cuong-thua-kinh': ['#dad0b5', '#c5ac74'], 'kim-cuong-thua-luat': ['#d9d0b5', '#c5ac74'], 'kim-cuong-thua-luan': ['#dad0b5', '#c6ac74'],
     'phat-hoc': ['#3d2f22', '#68472e'],
   };
-  const BIA_V = '2'; // 3/12/2026: bìa Đại thừa vẽ lại với mây lửa của chùa
+  const BIA_V = '3'; // 3/12/2026: bìa Đại thừa trở lại bản đầu (mây lửa v2 không dùng)
   const TANG = Object.fromEntries(kd.tang.map((t) => [t.id, t.ten]));
   const THUA = Object.fromEntries(kd.thua.map((t) => [t.id, t]));
   const BAN_QUYEN = {
