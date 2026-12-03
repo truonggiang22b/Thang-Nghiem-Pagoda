@@ -116,12 +116,13 @@
     if (!t) return '';
     return `
       <figure class="kd-tich">
-        <div class="kd-tich-anh"><img src="${esc(t.anh)}-960.webp" srcset="${esc(t.anh)}-960.webp 960w, ${esc(t.anh)}-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="1536" height="1024" loading="lazy" decoding="async" alt="${esc(t.alt)}"></div>
+        <div class="kd-tich-anh"><img src="${esc(t.anh)}-960.webp" srcset="${esc(t.anh)}-960.webp 960w, ${esc(t.anh)}-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="1536" height="1024" style="object-position:${esc(t.viTri)}" loading="lazy" decoding="async" alt="${esc(t.alt)}"></div>
         <figcaption class="kd-tich-chu">
           <p class="kd-tich-nhan">Tích truyện</p>
           <h3 class="kd-tich-ten">${esc(t.ten)}</h3>
-          ${t.loi.map((p) => `<p class="kd-tich-loi">${esc(p)}</p>`).join('')}
-          <p class="kd-tich-nguon"><span class="kd-tich-nguon-nhan">Xuất xứ</span>${esc(t.nguon)}</p>
+          ${t.loi.map((p, i) => `<p class="kd-tich-loi${i === 0 ? ' kd-tich-mo' : ''}" style="--i:${i}">${esc(p)}</p>`).join('')}
+          <button class="kd-tich-them" type="button" aria-expanded="false">Đọc trọn tích</button>
+          <p class="kd-tich-nguon" style="--i:${t.loi.length}"><span class="kd-tich-nguon-nhan">Xuất xứ</span>${esc(t.nguon)}${t.ghiChu ? `<span class="kd-tich-ghi">${esc(t.ghiChu)}</span>` : ''}</p>
         </figcaption>
       </figure>`;
   };
@@ -208,6 +209,14 @@
     if (!n) return;
     if (dangTim()) { o.value = ''; timKiem(); }
     chonTab(n.id.replace('kd-tab-', ''));
+  });
+  // Điện thoại: tích chỉ hiện đoạn mở màn; nút "Đọc trọn tích" mở phần còn lại (máy tính không có nút này)
+  goc.addEventListener('click', (e) => {
+    const n = e.target.closest('.kd-tich-them');
+    if (!n) return;
+    const mo = n.closest('.kd-tich').classList.toggle('is-mo');
+    n.setAttribute('aria-expanded', String(mo));
+    n.textContent = mo ? 'Thu gọn' : 'Đọc trọn tích';
   });
   goc.querySelector('.kd-tab').addEventListener('keydown', (e) => {
     const i = nutTab.indexOf(document.activeElement);

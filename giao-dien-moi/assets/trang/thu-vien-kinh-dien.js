@@ -8,10 +8,11 @@ window.KinhDien = {
     "thanh-van": {
       "ten": "Chuyển pháp luân ở Lộc Uyển",
       "loi": [
-        "Thành đạo dưới cội Bồ-đề rồi, đức Phật đến vườn Lộc Uyển gần thành Ba-la-nại, giảng cho năm vị Tỳ-kheo đứng đầu là ngài Kiều-trần-như bài pháp đầu tiên: xa lìa hai cực đoan, đi theo Trung đạo, thấy rõ Tứ diệu đế.",
-        "Nghe xong, ngài Kiều-trần-như chứng pháp nhãn thanh tịnh; bánh xe Chánh pháp từ đó bắt đầu lăn và Tăng-già đầu tiên thành hình. Nghệ thuật Phật giáo buổi đầu không tạc tượng Phật, chỉ khắc bánh xe pháp giữa hai con nai để ghi nhớ giờ phút ấy."
+        "Từ cội Bồ-đề, đức Phật một mình lên đường đến vườn nai Lộc Uyển bên thành Ba-la-nại, nơi năm người bạn tu năm xưa đang ở. Thấy ngài từ xa, năm vị hẹn nhau sẽ không đứng dậy đón. Ngài càng đến gần, lời hẹn càng không giữ nổi.",
+        "Tại đó, ngài giảng bài pháp đầu tiên: xa lìa hai cực đoan, đi theo Trung đạo, thấy rõ bốn sự thật cao quý. Lời giảng vừa dứt, ngài Kiều-trần-như chợt thấy: cái gì có sinh, cái ấy có diệt.",
+        "Chư thiên cõi đất cất tiếng, tiếng truyền lên tận cõi Phạm thiên: bánh xe Chánh pháp vô thượng đã chuyển ở Lộc Uyển, không ai trong đời có thể chuyển ngược lại. Mười nghìn thế giới rúng động, một hào quang vô lượng tỏa khắp thế gian."
       ],
-      "nguon": "Kinh Chuyển Pháp Luân, Tương Ưng Bộ 56.11",
+      "nguon": "Kinh Chuyển Pháp Luân (Tương Ưng Bộ 56.11); Luật tạng, Đại phẩm",
       "anh": "assets/anh/tich-thanh-van",
       "alt": "Tranh: bánh xe pháp vàng trên bệ đá phủ vải giữa hai con nai, năm tấm tọa cụ để trống, vườn cây lúc rạng đông và ngôi tháp xa.",
       "viTri": "50% 55%"
@@ -19,8 +20,9 @@ window.KinhDien = {
     "dai-thua": {
       "ten": "Long Thọ vào Long cung",
       "loi": [
-        "Truyện ngài Long Thọ do ngài Cưu-ma-la-thập dịch kể: khi ngài đã đọc khắp kinh điển ở cõi người, vị Đại Long Bồ-tát thương xót, đón ngài xuống cung điện dưới biển, mở các kho bảy báu và những hòm hoa bảy báu, trao cho vô lượng kinh điển Phương Đẳng sâu xa.",
-        "Ngài đọc trong chín mươi ngày, thông hiểu rất nhiều, rồi được đưa trở lại Nam Thiên Trúc, hoằng truyền Phật pháp rộng khắp. Đời sau tương truyền kinh Hoa Nghiêm cũng do ngài ghi nhớ từ long cung mà truyền ra."
+        "Ngài Long Thọ đã tìm khắp cõi Diêm-phù-đề, đọc hết kinh điển mà vẫn chưa thông suốt nghĩa sâu. Tâm kiêu mạn khởi lên, ngài toan tự đặt giới, may áo, lập một giáo pháp riêng, chọn ngày ngồi một mình trong căn phòng thủy tinh.",
+        "Đại Long Bồ-tát thương xót, đón ngài xuống biển. Trong long cung, các kho bảy báu lần lượt mở ra, những hòm hoa bảy báu bật nắp, kinh điển Phương Đẳng sâu xa nhiều vô lượng. Ngài đọc suốt chín mươi ngày.",
+        "Đại Long Bồ-tát hỏi: “Ngài đã xem hết kinh chưa?” Ngài đáp: “Kinh trong các hòm nhiều vô lượng, đọc không thể hết; phần tôi đọc được đã gấp mười cả cõi Diêm-phù-đề.” Đại Long Bồ-tát nói: “Những kho kinh như trong cung ta, còn nhiều nơi không đếm xuể.” Rồi ngài trở về Nam Thiên Trúc, khiến giáo pháp Đại thừa hưng thịnh khắp đất Ấn."
       ],
       "nguon": "Long Thọ Bồ-tát truyện, ngài Cưu-ma-la-thập dịch (T2047)",
       "anh": "assets/anh/tich-dai-thua",
@@ -30,19 +32,22 @@ window.KinhDien = {
     "kim-cuong-thua": {
       "ten": "Nam Thiên Thiết Tháp",
       "loi": [
-        "Ngài Bất Không chép: ở Nam Thiên Trúc có ngôi tháp sắt, cửa sắt khóa kín mấy trăm năm, trong tháp cất kinh Kim Cương Đỉnh. Một vị đại đức trì tụng chân ngôn Tỳ-lô-giá-na thành tựu, đi nhiễu tháp tụng niệm bảy ngày, rồi lấy bảy hạt cải trắng ném vào cửa tháp, cửa liền mở.",
-        "Chư thần trong tháp không cho vào; ngài chí tâm sám hối, phát đại thệ nguyện mới được bước vào, thấy hương đèn sáng rực, nghe lời tán thán kinh vương, được chư Phật, Bồ-tát chỉ dạy và ghi nhớ không quên. Truyền thừa Mật giáo về sau cho vị đại đức ấy chính là ngài Long Thọ."
+        "Ở Nam Thiên Trúc có một ngôi tháp sắt, cửa sắt, khóa sắt. Bên trong cất quảng bản kinh Kim Cương Đỉnh: những xấp kinh rộng dài như chiếc giường, dày bốn năm thước, vô lượng bài tụng. Mấy trăm năm sau Phật nhập diệt, không ai mở nổi cửa tháp.",
+        "Một vị đại đức trì chân ngôn Đại Tỳ-lô-giá-na đến thành tựu. Ngài đi nhiễu quanh tháp, tụng niệm suốt bảy ngày, rồi lấy bảy hạt cải trắng đánh vào cửa. Cửa tháp mở. Hương đèn sáng xa một hai trượng, hoa quý lọng báu treo đầy, tiếng tán thán kinh vương vọng ra. Chư thần giữ tháp đồng loạt nổi giận, không cho bước vào.",
+        "Ngài chí tâm sám hối, phát nguyện lớn, mới qua được ngưỡng cửa; vừa vào, cửa tháp đóng lại sau lưng. Ngài tụng trọn quảng bản kinh vương, nhiều ngày mà như chỉ một bữa ăn, được chư Phật, Bồ-tát chỉ dạy, ghi nhớ không quên. Ra khỏi tháp, cửa lại khép như cũ. Ngài chép lại được trăm nghìn bài tụng; đèn trong tháp, kinh chép, đến nay vẫn chưa tắt."
       ],
       "nguon": "Kim Cương Đỉnh kinh Đại Du-già bí mật tâm địa pháp môn nghĩa quyết, ngài Bất Không soạn (T1798)",
       "anh": "assets/anh/tich-kim-cuong-thua",
       "alt": "Tranh: ngôi tháp sắt cổ giữa đồi đá và hàng dừa, cửa tháp vừa mở, ánh vàng tràn ra bậc đá, trên trời mây năm sắc.",
-      "viTri": "45% 62%"
+      "viTri": "45% 62%",
+      "ghiChu": "Kinh không nêu tên vị đại đức. Truyền thừa Mật giáo Đông Á về sau cho đó là ngài Long Mãnh, tức Long Thọ; chi tiết mỗi bản kể có chỗ khác nhau."
     },
     "phat-hoc": {
       "ten": "Vô tận đăng",
       "loi": [
-        "Trong kinh Duy-ma-cật, cư sĩ Duy-ma-cật dạy các thiên nữ pháp môn Vô tận đăng: như một ngọn đèn mồi sáng trăm nghìn ngọn đèn, chỗ tối đều sáng mà ánh sáng không bao giờ cạn. Một vị Bồ-tát dẫn dắt trăm nghìn chúng sinh phát tâm Bồ-đề cũng như thế, đạo tâm của chính mình không vì thế mà vơi.",
-        "Những cuốn sách Phật học của các bậc thầy đi trước là những ngọn đèn nối nhau như thế, soi đường cho người hôm nay bước vào Tam tạng."
+        "Ma vương giả làm trời Đế Thích, dẫn một vạn hai nghìn thiên nữ, đàn ca trống nhạc, đến dâng Bồ-tát Trì Thế. Cư sĩ Duy-ma-cật bước tới, nói rõ đó là ma, xin nhận các thiên nữ, rồi dạy họ niềm vui của Chánh pháp.",
+        "Đến lúc phải theo Ma vương trở về, các nàng hỏi: “Sống giữa cung ma, chúng con biết làm sao?” Duy-ma-cật đáp: “Có pháp môn tên Vô tận đăng. Như một ngọn đèn mồi sáng trăm nghìn ngọn đèn, chỗ tối thảy đều sáng, mà ánh sáng không bao giờ cạn.”",
+        "Các thiên nữ đảnh lễ, theo Ma vương trở về cung, mang theo ngọn đèn ấy. Những cuốn sách nơi đây cũng là những ngọn đèn như thế, do các bậc thầy đi trước mồi sáng, chuyền qua bao thế hệ, đến tay người đọc hôm nay."
       ],
       "nguon": "Kinh Duy-ma-cật, phẩm Bồ-tát (T475)",
       "anh": "assets/anh/tich-phat-hoc",

@@ -56,25 +56,45 @@
 .kd-tim input::placeholder { color: var(--on-dark-muted); opacity: .8; }
 .kd-tim input:focus { outline: none; border-bottom-color: var(--gold-hi); }
 
-/* ---------- Tích truyện đầu mỗi tab: tranh lớn bên trái, lời tích bên phải ---------- */
+/* ---------- Tích truyện đầu mỗi tab: tranh lớn bên trái, lời tích bên phải ----------
+   Kể như một trường đoạn phim: tranh từ từ lùi về khung (một lần, không lặp), tên tích lớn,
+   đoạn mở màn to hơn, các đoạn sau hiện lần lượt. */
 .kd-tich {
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); gap: clamp(28px, 4vw, 64px); align-items: stretch;
   margin: clamp(40px, 4.4vw, 60px) 0 0;
 }
-.kd-thua:not([hidden]) .kd-tich { animation: kd-tich-vao .8s var(--ease); }
-@keyframes kd-tich-vao { from { opacity: 0; transform: translateY(16px); } }
-.kd-tich-anh { aspect-ratio: 3 / 2; overflow: hidden; background: #2a1d16; }
-.kd-tich-anh img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Tranh cao bằng cột lời (ít nhất 3:2), cắt rìa theo viTri, để tranh và lời đứng thành một khung */
+.kd-tich-anh { position: relative; overflow: hidden; background: #2a1d16; }
+.kd-tich-anh::before { content: ""; display: block; padding-top: 66.667%; } /* tối thiểu 3:2; cao hơn khi cột lời dài */
+.kd-tich-anh img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.kd-tich-chu { align-self: center; }
+.kd-thua:not([hidden]) .kd-tich-anh img { animation: kd-tich-tranh 2.6s var(--ease) both; }
+@keyframes kd-tich-tranh { from { opacity: 0; transform: scale(1.07); } 30% { opacity: 1; } }
 .kd-tich-nhan { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-hi); }
-.kd-tich-ten { margin: 0 0 22px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.1; color: var(--on-dark); }
-.kd-tich-loi { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(1.06rem, 1.25vw, 1.18rem); line-height: 1.7; color: var(--on-dark); }
+.kd-tich-ten {
+  margin: 0 0 24px; font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.04;
+  letter-spacing: -.005em; color: var(--on-dark); text-wrap: balance;
+}
+.kd-tich-loi { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(1.04rem, 1.2vw, 1.14rem); line-height: 1.72; color: rgba(239, 230, 214, .86); }
+.kd-tich-mo { font-size: clamp(1.16rem, 1.45vw, 1.34rem); line-height: 1.6; color: var(--on-dark); }
+.kd-thua:not([hidden]) :is(.kd-tich-nhan, .kd-tich-ten, .kd-tich-loi, .kd-tich-nguon) {
+  animation: kd-tich-chu .9s var(--ease) both; animation-delay: calc(.25s + var(--i, 0) * .16s);
+}
+.kd-thua:not([hidden]) .kd-tich-nhan { --i: -1; }
+.kd-thua:not([hidden]) .kd-tich-ten { animation-delay: .18s; }
+@keyframes kd-tich-chu { from { opacity: 0; transform: translateY(14px); } }
 .kd-tich-nguon {
   display: grid; gap: 4px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line-dark);
   font-size: 13.5px; line-height: 1.55; color: var(--on-dark-muted);
 }
 .kd-tich-nguon-nhan { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(239, 230, 214, .5); }
+.kd-tich-ghi { margin-top: 6px; font-size: 12.5px; color: rgba(239, 230, 214, .52); }
+.kd-tich-them {
+  display: none; margin: 4px 0 0; padding: 8px 0; border: 0; border-bottom: 1px solid var(--gold-hi); border-radius: 0;
+  background: none; color: var(--gold-hi); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+}
 @media (prefers-reduced-motion: reduce) {
-  .kd-thua:not([hidden]) .kd-tich { animation: none; }
+  .kd-thua:not([hidden]) :is(.kd-tich-anh img, .kd-tich-nhan, .kd-tich-ten, .kd-tich-loi, .kd-tich-nguon) { animation: none; }
   .kd-tab-anh img { transition: none; }
 }
 
@@ -196,6 +216,15 @@
   .kd-tab-ten { font-size: 1.32rem; }
   .kd-tab-phu { font-size: 10.5px; letter-spacing: .12em; }
   .kd-tab-dem { font-size: 13.5px; }
+  /* Điện thoại: chỉ phần cốt yếu (3/12) — tab: tranh, tên, số bộ; tích: tên + đoạn mở màn, phần còn lại sau nút;
+     bỏ dòng chú dưới lời giới thiệu và dòng tên gốc dưới mỗi bìa (vẫn có trong hộp thông tin) */
+  .kd-tab-phu, .kd-tich-nhan, .kd-gioi .kd-gioi-chu, .kd-sach .kd-phu { display: none; }
+  .kd-tich:not(.is-mo) :is(.kd-tich-loi:not(.kd-tich-mo), .kd-tich-nguon) { display: none; }
+  .kd-tich-them { display: inline-block; justify-self: start; }
+  .kd-tich-chu { display: grid; }
+  .kd-tich-mo { margin-bottom: 10px; }
+  .kd-tich.is-mo .kd-tich-them { order: 9; margin-top: 18px; }
+  .kd-tich.is-mo .kd-tich-nguon { order: 8; }
   .kd-hop-trong { grid-template-columns: minmax(0, 1fr); }
   .kd-hop-bia { width: 132px; }
   .kd-hop-lk-loai { width: 92px; }

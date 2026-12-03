@@ -278,6 +278,7 @@ def kiem_tich(d):
         thieu = [s for s in ("480", "960", "1536")
                  if not os.path.exists(os.path.join(THU_MUC, f"{t.get('anh', '')}-{s}.webp"))]
         ghi(f"tích {k}: có đủ ảnh 480/960/1536", not thieu, "thiếu " + ", ".join(thieu) if thieu else "")
+        ghi(f"tích {k}: ghi chú (nếu có) là một chuỗi ngắn", "ghiChu" not in t or (isinstance(t["ghiChu"], str) and 20 < len(t["ghiChu"]) <= 240))
         ghi(f"tích {k}: có lời tả tranh và vị trí cắt ảnh",
             str(t.get("alt", "")).startswith("Tranh: ") and re.fullmatch(r"\d{1,3}% \d{1,3}%", str(t.get("viTri", ""))) is not None)
 
