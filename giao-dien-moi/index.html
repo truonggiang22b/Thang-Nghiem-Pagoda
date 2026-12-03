@@ -502,10 +502,15 @@
     <!-- 11. Viếng chùa -->
     <section class="visit" id="vieng-chua" data-theme="light" aria-labelledby="visit-title">
       <div class="visit-map">
-        <!-- Bản đồ nạp khi người xem dừng lại ở phần này (home.js, initMap): bản đồ Google tự chạy WebGL riêng,
-             nạp giữa lúc đang cuộn làm trang khựng nửa giây. Không có JavaScript thì dùng bản trong noscript. -->
-        <iframe data-src="https://www.google.com/maps?q=Ch%C3%B9a+Th%E1%BA%AFng+Nghi%C3%AAm+Kh%C3%BAc+Th%E1%BB%A7y+C%E1%BB%B1+Kh%C3%AA+Thanh+Oai&amp;hl=vi&amp;z=16&amp;output=embed" title="Bản đồ đường đến Luật Mật Viện Thắng Nghiêm, 38 Khúc Thủy, xã Bình Minh, Hà Nội" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-map></iframe>
-        <noscript><iframe src="https://www.google.com/maps?q=Ch%C3%B9a+Th%E1%BA%AFng+Nghi%C3%AAm+Kh%C3%BAc+Th%E1%BB%A7y+C%E1%BB%B1+Kh%C3%AA+Thanh+Oai&amp;hl=vi&amp;z=16&amp;output=embed" title="Bản đồ đường đến Luật Mật Viện Thắng Nghiêm, 38 Khúc Thủy, xã Bình Minh, Hà Nội" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></noscript>
+        <!-- Bản đồ vẽ sẵn từ dữ liệu OpenStreetMap (tools/ve-ban-do-duong-den.py), hiện ngay cùng trang. Bản đồ Google
+             nhúng trước đây nặng gần 1 MB, khoảng 3 giây mới hiện và làm trang khựng. Bấm vào bản đồ mở Google Maps. -->
+        <a class="visit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%B9a%20Th%E1%BA%AFng%20Nghi%C3%AAm%20Kh%C3%BAc%20Th%E1%BB%A7y%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps: đường đến Luật Mật Viện Thắng Nghiêm, 38 Khúc Thủy, xã Bình Minh, Hà Nội">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/anh/ban-do-duong-den-nho.svg" width="400" height="300">
+            <img src="assets/anh/ban-do-duong-den.svg" width="1000" height="750" alt="Bản đồ đường đến chùa: Luật Mật Viện Thắng Nghiêm bên đường Khúc Thủy, ven sông Nhuệ; bến xe buýt 85 ở Khu đô thị Thanh Hà phía tây." loading="lazy" decoding="async">
+          </picture>
+        </a>
+        <a class="visit-map-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
       </div>
       <div class="visit-copy">
         <p class="kicker">Thông tin liên hệ</p>

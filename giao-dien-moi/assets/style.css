@@ -899,6 +899,13 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
   filter: saturate(.75) sepia(.12) contrast(.98);
 }
 .visit-map::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset -1px 0 0 var(--line); }
+/* Bản đồ vẽ sẵn (SVG từ OpenStreetMap, tools/ve-ban-do-duong-den.py); bấm vào mở Google Maps. */
+.visit-map-link, .visit-map-link picture { position: absolute; inset: 0; display: block; }
+.visit-map-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.visit-map-osm {
+  position: absolute; right: 10px; bottom: 8px; z-index: 1; padding: 1px 6px;
+  font-size: 10.5px; line-height: 1.5; color: var(--muted); text-decoration: none; background: rgba(236, 227, 211, .82);
+}
 /* Trong lúc chờ bản đồ (nạp khi người xem dừng cuộn ở đây): một dòng chữ nhỏ ở giữa khung. */
 .visit-map:has(iframe[data-src])::before {
   content: "Đang mở bản đồ…"; position: absolute; inset: 0; display: grid; place-items: center;
