@@ -24,10 +24,11 @@
   // Màu chữ in trên ô tên của từng bìa (lấy mẫu từ ô trống của tranh, tương phản ≥ 4,5:1): assets/anh/bia-kinh/bia-kinh.json
   const MAU_BIA = {
     'thanh-van-kinh': ['#160e09', '#482d1b'], 'thanh-van-luat': ['#22160e', '#4f321d'], 'thanh-van-luan': ['#120c08', '#462c1a'],
-    'dai-thua-kinh': ['#e0ceb0', '#ccab70'], 'dai-thua-luat': ['#e0ceb0', '#ccaa6f'], 'dai-thua-luan': ['#e2cfb1', '#cdab70'],
+    'dai-thua-kinh': ['#e2cfb1', '#ceab70'], 'dai-thua-luat': ['#e3cfb1', '#ceab70'], 'dai-thua-luan': ['#e3cfb1', '#ceab70'],
     'kim-cuong-thua-kinh': ['#dad0b5', '#c5ac74'], 'kim-cuong-thua-luat': ['#d9d0b5', '#c5ac74'], 'kim-cuong-thua-luan': ['#dad0b5', '#c6ac74'],
     'phat-hoc': ['#3d2f22', '#68472e'],
   };
+  const BIA_V = '2'; // 3/12/2026: bìa Đại thừa vẽ lại với mây lửa của chùa
   const TANG = Object.fromEntries(kd.tang.map((t) => [t.id, t.ten]));
   const THUA = Object.fromEntries(kd.thua.map((t) => [t.id, t]));
   const BAN_QUYEN = {
@@ -81,8 +82,10 @@
     }
     const [chu, phu] = MAU_BIA[m.bia] || MAU_BIA['phat-hoc'];
     const anh = `assets/anh/bia-kinh/${m.bia}`;
+    // Ảnh trong assets/anh được lưu đệm 30 ngày: đổi BIA_V mỗi khi vẽ lại bìa để trình duyệt tải bản mới.
+    const v = `?v=${BIA_V}`;
     return `<span class="kd-bia kd-bia-${m.bia.startsWith('kim-cuong') ? 'mat' : m.bia.split('-')[0]}" style="--chu:${chu};--phu:${phu}" aria-hidden="true">
-      <img src="${anh}-360.webp" srcset="${anh}-360.webp 360w, ${anh}-720.webp 720w" sizes="(max-width: 640px) 44vw, 210px" width="360" height="540" loading="lazy" decoding="async" alt="">
+      <img src="${anh}-360.webp${v}" srcset="${anh}-360.webp${v} 360w, ${anh}-720.webp${v} 720w" sizes="(max-width: 640px) 44vw, 210px" width="360" height="540" loading="lazy" decoding="async" alt="">
       <span class="kd-bia-o"><span class="kd-bia-ten${m.ten.length > 56 ? ' kd-bia-ten-dai' : ''}">${esc(m.ten)}</span></span>
     </span>`;
   };
