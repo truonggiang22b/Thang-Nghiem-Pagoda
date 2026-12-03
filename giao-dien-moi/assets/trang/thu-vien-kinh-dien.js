@@ -60,7 +60,7 @@ window.KinhDien = {
       "id": "thanh-van",
       "ten": "Thanh văn thừa",
       "phu": "Kinh điển Nguyên thủy",
-      "chu": "Hán tạng xưa gọi là Tiểu thừa; nay thường gọi Nam truyền",
+      "chu": "Hán tạng xưa gọi là Tiểu thừa; luận Đại thừa gọi phần kinh điển này là Thanh văn tạng. Riêng Tam tạng Pāli là kinh điển của Phật giáo Nam truyền (Theravāda).",
       "gioiThieu": "Thanh văn thừa gồm kinh, luật, luận của truyền thống Nguyên thủy, lấy con đường giới, định, tuệ đưa đến giải thoát làm cốt lõi. Phần Nam truyền là Tam tạng Pāli với năm bộ Nikāya, Luật tạng và bảy bộ Vi Diệu Pháp; phần Bắc truyền là bốn bộ A-hàm, các bộ luật và luận Tỳ-đàm trong Hán tạng. Tứ Phần Luật mà Tăng Ni Bắc truyền Việt Nam hành trì cũng thuộc phần này."
     },
     {
@@ -81,15 +81,15 @@ window.KinhDien = {
   "tang": [
     {
       "id": "kinh",
-      "ten": "Kinh"
+      "ten": "Kinh tạng"
     },
     {
       "id": "luat",
-      "ten": "Luật"
+      "ten": "Luật tạng"
     },
     {
       "id": "luan",
-      "ten": "Luận"
+      "ten": "Luận tạng"
     }
   ],
   "bo": [

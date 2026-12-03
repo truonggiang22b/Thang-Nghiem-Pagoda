@@ -516,11 +516,11 @@ def kiem_kinh_dien(b):
         return { r, sach: window.ThuVienSach.sach.map((s) => s.id), doc: d.bo.filter((b) => b.docTaiChua).map((b) => [b.id, b.docTaiChua]),
                  mat: d.bo.filter((b) => b.muc === 'mo-ta').map((b) => b.id) }; }""")
     gom = pg.evaluate(GOM_KE)
-    ghi("mỗi thừa đủ ba kệ Kinh, Luật, Luận", all(list(gom[f"kd-{t}"].keys()) == ["Kinh", "Luật", "Luận"] for t in ("thanh-van", "dai-thua", "kim-cuong-thua")),
+    ghi("mỗi thừa đủ ba kệ Kinh tạng, Luật tạng, Luận tạng", all(list(gom[f"kd-{t}"].keys()) == ["Kinh tạng", "Luật tạng", "Luận tạng"] for t in ("thanh-van", "dai-thua", "kim-cuong-thua")),
         str({k: list(v.keys()) for k, v in gom.items()}))
     thieu = []
     for t in ("thanh-van", "dai-thua", "kim-cuong-thua"):
-        for g, ten in (("kinh", "Kinh"), ("luat", "Luật"), ("luan", "Luận")):
+        for g, ten in (("kinh", "Kinh tạng"), ("luat", "Luật tạng"), ("luan", "Luận tạng")):
             bo = [x for x in gom[f"kd-{t}"][ten] if x.startswith("bo:")]
             if len(bo) != du["r"].get(f"{t}/{g}", 0) or len(set(bo)) != len(bo):
                 thieu.append(f"{t}/{g}: {len(bo)} / {du['r'].get(f'{t}/{g}', 0)}")
@@ -528,7 +528,7 @@ def kiem_kinh_dien(b):
     tat = [x for p in gom.values() for k in p.values() for x in k]
     doc_duoc = {x.split("sach=")[1] for x in tat if x.startswith("doc-sach.html?sach=")} | {d for i, d in du["doc"] if f"bo:{i}" in tat}
     ghi("đủ 15 cuốn đọc tại chùa (trực tiếp hoặc qua bộ kinh)", set(du["sach"]) <= doc_duoc, str(sorted(set(du["sach"]) - doc_duoc)))
-    mat = gom["kd-kim-cuong-thua"]["Kinh"]
+    mat = gom["kd-kim-cuong-thua"]["Kinh tạng"]
     ghi("Kim Cương thừa có Kinh Đại Nhật, Tô Tất Địa, Kim Cương Đỉnh", pg.evaluate("""(ds) => ['T848', 'T893', 'T865'].every((so) =>
         window.KinhDien.bo.some((b) => b.thua === 'kim-cuong-thua' && b.goc.includes(so) && ds.includes('bo:' + b.id)))""", mat))
 
@@ -536,7 +536,7 @@ def kiem_kinh_dien(b):
     k = pg.locator("#kd-thanh-van .kd-ke").first
     cot = pg.evaluate("parseInt(getComputedStyle(document.querySelector('#kd-thanh-van .kd-hang')).getPropertyValue('--cot'))")
     n1 = k.locator(".kd-sach").count()
-    ghi("một trang kệ đúng hai hàng", n1 == min(2 * cot, len(gom["kd-thanh-van"]["Kinh"])), f"{n1} cuốn, {cot} cột")
+    ghi("một trang kệ đúng hai hàng", n1 == min(2 * cot, len(gom["kd-thanh-van"]["Kinh tạng"])), f"{n1} cuốn, {cot} cột")
 
     # Hộp thông tin
     pg.goto(GOC + "kinh-sach.html#dai-thua", wait_until="load")

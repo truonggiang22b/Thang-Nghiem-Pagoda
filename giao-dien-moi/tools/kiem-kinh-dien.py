@@ -21,7 +21,7 @@ DU_LIEU = os.path.join(THU_MUC, "assets", "trang", "thu-vien-kinh-dien.js")
 KE_SACH = os.path.join(THU_MUC, "assets", "trang", "thu-vien-sach.js")
 
 THUA = [("thanh-van", "Thanh văn thừa"), ("dai-thua", "Đại thừa"), ("kim-cuong-thua", "Kim Cương thừa")]
-TANG = [("kinh", "Kinh"), ("luat", "Luật"), ("luan", "Luận")]
+TANG = [("kinh", "Kinh tạng"), ("luat", "Luật tạng"), ("luan", "Luận tạng")]  # 3/12: ghi đủ "tạng" theo ý nhà chùa
 BAN_QUYEN = {"het-han", "mo", "lien-ket", "chua-co-ban-viet"}
 MUC = {"mo", "mo-ta"}
 LOAI = {"viet", "pdf", "nguyen-dien", "luu-tru"}

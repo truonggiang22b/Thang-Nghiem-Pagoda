@@ -167,7 +167,7 @@
       <nav class="kd-trang" aria-label="Các trang kết quả tra cứu" hidden></nav>
     </section>`;
 
-  // Tên các kệ: "Kinh", "Luật", "Luận" (tên thừa chỉ để trình đọc màn hình phân biệt)
+  // Tên các kệ: "Kinh tạng", "Luật tạng", "Luận tạng" (tên thừa chỉ để trình đọc màn hình phân biệt)
   goc.querySelectorAll('.kd-thua:not(.kd-thua-phat-hoc) .kd-ke-ten').forEach((h) => {
     const [tang] = h.firstChild.textContent.split(' · ');
     h.firstChild.textContent = tang;
