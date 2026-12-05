@@ -23,6 +23,8 @@ GOC_MAC_DINH = "https://thang-nghiem.pages.dev/giao-dien-moi/"
 TEN_CHUA = "Luật Mật Viện Thắng Nghiêm"
 RONG, CAO = 1200, 630
 THU_MUC_ANH = "assets/anh/chia-se"
+# Đổi ảnh chia sẻ thì tăng số này: Zalo giữ ảnh theo địa chỉ tới 90 ngày, trình duyệt 30 ngày (5/12/2026: v2 = JPEG thường).
+ANH_V = "2"
 # Trang không cần thẻ: trang lỗi, trang mẫu, bản thử; hai trang đang giấu (người dùng chưa cho đưa lên).
 BO = {"404.html", "_mau-trang.html", "tang-doan.html", "tri-an-cong-duc.html"}
 # Trang không có ảnh đầu trang trong HTML: mượn ảnh đầu trang (và điểm nhìn) của trang khác.
@@ -78,7 +80,7 @@ def cat_anh(nguon, dich, diem):
         if cw > RONG:
             im = im.resize((RONG, CAO), Image.LANCZOS)
         os.makedirs(os.path.dirname(dich), exist_ok=True)
-        im.save(dich, "JPEG", quality=82, optimize=True, progressive=True)
+        im.save(dich, "JPEG", quality=82, optimize=True)  # JPEG thường (không nạp dần): ứng dụng nhắn tin nào cũng đọc được
         return im.size
 
 
@@ -87,7 +89,8 @@ def khoi_the(goc, ten, tieu_de, mo_ta, anh, co, alt):
     thuoc = [
         ('property="og:type"', "website"), ('property="og:site_name"', TEN_CHUA), ('property="og:locale"', "vi_VN"),
         ('property="og:title"', tieu_de), ('property="og:description"', mo_ta), ('property="og:url"', duong),
-        ('property="og:image"', goc + anh), ('property="og:image:width"', str(co[0])),
+        ('property="og:image"', goc + anh + "?v=" + ANH_V), ('property="og:image:secure_url"', goc + anh + "?v=" + ANH_V),
+        ('property="og:image:type"', "image/jpeg"), ('property="og:image:width"', str(co[0])),
         ('property="og:image:height"', str(co[1])), ('property="og:image:alt"', alt),
         ('name="twitter:card"', "summary_large_image"),
     ]

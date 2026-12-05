@@ -19,8 +19,8 @@ test('mọi trang công khai có thẻ chia sẻ đủ và đúng', () => {
     for (const k of ['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) assert.ok(the(s, `property="${k}"`), `${t}: ${k}`);
     assert.equal(the(s, 'name="twitter:card"'), 'summary_large_image', t);
     const anh = the(s, 'property="og:image"');
-    assert.match(anh, /^https:\/\/[^/]+\/giao-dien-moi\/assets\/anh\/chia-se\/[a-z0-9-]+\.jpg$/, t);
-    const tep = path.join(ROOT, anh.replace(/^https:\/\/[^/]+\/giao-dien-moi\//, ''));
+    assert.match(anh, /^https:\/\/[^/]+\/giao-dien-moi\/assets\/anh\/chia-se\/[a-z0-9-]+\.jpg(\?v=\d+)?$/, t);
+    const tep = path.join(ROOT, anh.replace(/^https:\/\/[^/]+\/giao-dien-moi\//, '').replace(/\?.*$/, ''));
     assert.ok(existsSync(tep), tep);
     assert.ok(statSync(tep).size < 400 * 1024, `${t}: ảnh chia sẻ quá nặng`);
     const rong = Number(the(s, 'property="og:image:width"'));

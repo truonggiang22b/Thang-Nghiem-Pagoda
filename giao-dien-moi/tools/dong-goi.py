@@ -74,6 +74,9 @@ HEADERS = """/*
 /giao-dien-moi/assets/images/*
   Cache-Control: public, max-age=2592000
 
+/giao-dien-moi/assets/anh/chia-se/*
+  ! X-Robots-Tag
+
 /thang-nghiem-public-demo/assets/images/*
   Cache-Control: public, max-age=2592000
 
