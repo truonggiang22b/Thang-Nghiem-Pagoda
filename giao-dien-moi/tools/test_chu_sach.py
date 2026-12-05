@@ -158,6 +158,36 @@ def test_noi_trang():
     assert ra[1][0]["k"] == "p+" and ra[1][1]["k"] == "p"
 
 
+def test_vni_sot():
+    # Chữ VNI nằm trong phông không mang tên VNI (Đại thừa khởi tín luận, Phật học phổ thông): sửa từng từ.
+    assert cs.sua_vni_sot("Công đức saün có trong Như Lai tàng") == "Công đức sẵn có trong Như Lai tàng"
+    assert cs.sua_vni_sot("Saün có") == "Sẵn có"
+    for sai, dung in [("triønh", "trình"), ("phaiû", "phải"), ("nghiêïp", "nghiệp"), ("ngoaiø", "ngoài"),
+                      ("Trầøn", "Trần"), ("Ơû", "Ở"), ("đoạï", "đọa"), ("vaø", "và")]:
+        assert cs.sua_vni_sot(sai) == dung, (sai, cs.sua_vni_sot(sai))
+    # chữ đúng, chữ Phạn có "ñ" thì giữ nguyên
+    assert cs.sua_vni_sot("prajñā và Bát Nhã") == "prajñā và Bát Nhã"
+    # dấu rơi sang đầu mẩu sau: ["va", 2], "ø có" → ["và", 2], " có"
+    assert cs.sua_vni_doan(["p", "chơn như ", ["va", 2], "ø có đủ"]) == ["p", "chơn như ", ["và", 2], " có đủ"]
+
+
+def test_de_muc_hong():
+    ra = [
+        [["h", ["Bài thứ hai", 2]], ["p", ["I", 2], ". Phật dạy: chơn tâm phi tất cả tướng"],
+         ["h", ["III. A Nan hỏi: tại sao bị sanh tử luân hồi hay được tự tại giải thoát cũng vì sáu căn?", 2]],
+         ["h", ["IV. Hai mươi lăm vị Thánh đều thuật lại pháp tu của mình được chứng đạo quả", 2]]],
+        [["h", ["I. Pht dy: chn t̂m phi tt c tng", 1]], ["p", "Phật dạy: ..."]],
+        [["h", ["*III. A Nan hi: ti sao b sanh t lûn hi hay c t ti gii thốt", 1]], ["h", ["cng vì ŝ́u cn?", 1]],
+         ["h", ["*IV. Hai mi lm v Tĥ́nh u thut li pĥ́p tu ca mình c chng o qu ", 1], "1. DO THANH TRẦN"]],
+    ]
+    doi = cs.sua_de_muc_hong(ra)
+    assert len(doi) == 3
+    assert ra[1][0] == ["h", ["I. Phật dạy: chơn tâm phi tất cả tướng", 1]]
+    assert ra[2][0] == ["h", ["III. A Nan hỏi: tại sao bị sanh tử luân hồi hay được tự tại giải thoát cũng vì sáu căn?", 1]]
+    assert ra[2][1] == ["h", ["IV. Hai mươi lăm vị Thánh đều thuật lại pháp tu của mình được chứng đạo quả", 1]]
+    assert ra[2][2] == ["h", "1. DO THANH TRẦN"] and len(ra[2]) == 3
+
+
 if __name__ == "__main__":
     ok = 0
     for ten, ham in list(globals().items()):

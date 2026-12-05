@@ -5,7 +5,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { DEMO_ROOT } from '../lib/load-demo.mjs';
 
-const PAGES = readdirSync(DEMO_ROOT).filter((f) => f.endsWith('.html') && f !== 'font-preview.html').sort();
+// bat-nha-tam-kinh.html của bản demo cũ do nhánh origin thêm (commit 83dab19), không theo khuôn 14 trang demo và
+// không được đưa lên Cloudflare (dong-goi chỉ chép thang-nghiem-public-demo/assets). Trang Bát Nhã đang chạy là
+// giao-dien-moi/bat-nha-tam-kinh.html, có kiểm riêng; không kiểm bản cũ ở đây.
+const NGOAI_KHUON = new Set(['font-preview.html', 'bat-nha-tam-kinh.html']);
+const PAGES = readdirSync(DEMO_ROOT).filter((f) => f.endsWith('.html') && !NGOAI_KHUON.has(f)).sort();
 const read = (p) => readFileSync(path.join(DEMO_ROOT, p), 'utf8');
 const navOf = (h) => h.match(/<div class="nav-links"[\s\S]*?<\/nav>/)[0];
 const MENU = {

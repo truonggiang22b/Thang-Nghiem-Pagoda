@@ -65,6 +65,185 @@ def sua_ma_hong(s):
     return s.translate(MA_HONG)
 
 
+# ---------- Chữ VNI sót (5/12/2026) ----------
+# Một số đoạn chữ VNI nằm trong phông không mang tên VNI nên lay_dong không chuyển ("saün có" thay vì "sẵn có").
+# Chỉ đổi những từ có ký tự không bao giờ có trong chữ Việt Unicode (ø ï û ü ë å æ), rồi đặt lại dấu thanh:
+# đúng một dấu, đúng nguyên âm ("phaiû" → "phải", "Trầøn" → "Trần"). Không đụng "ñ", "ö" (có trong chữ Phạn, chữ Đức).
+_DAU_SOT = "øïûüëåæØÏÛÜËÅÆ"
+_TU_SOT = re.compile(r"\w*[" + _DAU_SOT + r"]\w*")
+_THANH = (_SAC, _HUYEN, _HOI, _NGA, _NANG)
+_BIEN_AM = ("̆", "̂", "̛")  # trăng, mũ, móc
+
+
+def dat_dau_thanh(tu):
+    """Đặt lại dấu thanh của một từ tiếng Việt (giữ dấu thanh đầu tiên, bỏ dấu thừa) theo cách bỏ dấu cũ ("hòa")."""
+    nhom = []  # [chữ gốc, [dấu biến âm]]
+    thanh = None
+    for c in unicodedata.normalize("NFD", tu):
+        if c in _THANH:
+            thanh = thanh or c
+        elif unicodedata.combining(c) and nhom:
+            nhom[-1][1].append(c)
+        else:
+            nhom.append([c, []])
+    if not thanh:
+        return unicodedata.normalize("NFC", "".join(g + "".join(d) for g, d in nhom))
+    thuong = "".join(g for g, _ in nhom).lower()
+    nguyen = [i for i, (g, _) in enumerate(nhom) if g.lower() in "aeiouy"]
+    if thuong.startswith("qu") and 1 in nguyen and len(nguyen) > 1:
+        nguyen.remove(1)
+    if thuong.startswith("gi") and 1 in nguyen and len(nguyen) > 1:
+        nguyen.remove(1)
+    if not nguyen:
+        return tu
+    cum = [nguyen[0]]
+    for i in nguyen[1:]:
+        if i == cum[-1] + 1:
+            cum.append(i)
+    co_bien = [i for i in cum if any(d in _BIEN_AM for d in nhom[i][1])]
+    if co_bien:
+        cho = co_bien[-1]
+    elif cum[-1] + 1 < len(nhom):  # còn phụ âm cuối
+        cho = cum[-1]
+    elif len(cum) == 3:
+        cho = cum[1]
+    else:
+        cho = cum[0]
+    nhom[cho][1].append(thanh)
+    return unicodedata.normalize("NFC", "".join(g + "".join(d) for g, d in nhom))
+
+
+_DOI_SOT = {"ø": _HUYEN, "ï": _NANG, "û": _HOI, "ü": _TRANG + _NGA, "ë": _TRANG + _NANG, "å": _MU + _HOI}
+_DOI_SOT.update({k.upper(): v for k, v in list(_DOI_SOT.items())})
+
+
+def _doi_tu_sot(tu):
+    # Chỉ đổi đúng các ký tự sót; chữ khác trong từ đã là Unicode ("nghiêïp": "ê" giữ nguyên, "ï" là dấu nặng).
+    ra = []
+    for ch in tu:
+        if ch in _DOI_SOT and ra:
+            ra.append(_DOI_SOT[ch])
+        elif ch in "æÆ":
+            ra.append(("i" if ch == "æ" else "I") + _HOI)
+        else:
+            ra.append(ch)
+    return dat_dau_thanh(unicodedata.normalize("NFC", "".join(ra)))
+
+
+def sua_vni_sot(s):
+    return _TU_SOT.sub(lambda m: _doi_tu_sot(m.group(0)), s)
+
+
+def _chu_mau(m):
+    return m if isinstance(m, str) else m[0]
+
+
+def _dat_mau(m, chu):
+    return chu if isinstance(m, str) else [chu] + list(m[1:])
+
+
+def sua_vni_doan(doan):
+    """Sửa chữ VNI sót trong một đoạn [kiểu, mẩu...]; dấu VNI rơi sang đầu mẩu sau ("va" | "ø ") thì trả về mẩu trước."""
+    mau = list(doan[1:])
+    for i, m in enumerate(mau):
+        t = _chu_mau(m)
+        if i and t[:1] in _DAU_SOT:
+            truoc = _chu_mau(mau[i - 1])
+            if truoc[-1:].isalpha():
+                k = re.search(r"\w+$", truoc)
+                mau[i - 1] = _dat_mau(mau[i - 1], truoc[:k.start()] + sua_vni_sot(k.group(0) + t[0]))
+                t = t[1:]
+        mau[i] = _dat_mau(m, sua_vni_sot(t))
+    return [doan[0]] + mau
+
+
+# ---------- Đề mục in bằng phông hỏng (5/12/2026) ----------
+# Phật học phổ thông: đề mục trong thân bài lấy ra mất nguyên âm có dấu ("I. Pht dy: chn t̂m phi tt c tng"),
+# còn mục lục đầu bài in đúng ("I. Phật dạy: chơn tâm phi tất cả tướng"). Ghép đề mục hỏng với dòng mục lục cùng
+# số La Mã trong 25 trang trước đó, giống nhau nhất theo khung phụ âm; dòng hỏng gãy sang đoạn sau thì gộp lại.
+_SO_LA_MA = re.compile(r"^\s*\*?\s*([IVXL]+)\.\s*(.*)$", re.S)
+
+
+def chu_hong(s):
+    return bool(re.search(r"[̀-ͯ]|ĝ", s)) or len(re.findall(r"(?<!\w)[bcdghklmnpqrstvx]{1,3}(?!\w)", s)) >= 3
+
+
+def _khung_chu(s):
+    s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D").replace("Ð", "D"))
+    return re.sub(r"[^a-z]", "", "".join(c for c in s if not unicodedata.combining(c)).lower())
+
+
+def _chu_doan(doan):
+    return re.sub(r"\s+", " ", "".join(_chu_mau(m) for m in doan[1:])).strip()
+
+
+def sua_de_muc_hong(ra, nguong=0.72):
+    """ra: danh sách trang của doc.json. Sửa tại chỗ; trả về [(trang, chữ hỏng, chữ đúng)]."""
+    import difflib
+    muc = []
+    for i, t in enumerate(ra):
+        for doan in t if isinstance(t, list) else []:
+            s = _chu_doan(doan)
+            m = _SO_LA_MA.match(s)
+            if m and not chu_hong(s):
+                muc.append((i, m.group(1), re.sub(r"^([IVXL]+)\.(?=\S)", r"\1. ", s)))
+    doi = []
+    for i, t in enumerate(ra):
+        if not isinstance(t, list):
+            continue
+        j = 0
+        while j < len(t):
+            doan = t[j]
+            mau = doan[1:]
+            # phần hỏng: các mẩu đầu còn chữ hỏng; phần sau (nếu có) là chữ đúng, tách thành đoạn riêng
+            n_hong = len(mau)
+            while n_hong > 1 and not chu_hong(_chu_mau(mau[n_hong - 1])):
+                n_hong -= 1
+            s = re.sub(r"\s+", " ", "".join(_chu_mau(m) for m in mau[:n_hong])).strip()
+            m = _SO_LA_MA.match(s)
+            if not (m and chu_hong(s)):
+                j += 1
+                continue
+            ung = [x for ti, so, x in muc if so == m.group(1) and i - 25 <= ti <= i]
+            sau = _chu_doan(t[j + 1]) if j + 1 < len(t) and n_hong == len(mau) else ""
+            gop = bool(sau) and chu_hong(sau) and not _SO_LA_MA.match(sau) and len(sau) < 80
+            tot = None
+            for ghep, co_gop in ([(s + " " + sau, True)] if gop else []) + [(s, False)]:
+                for x in ung:
+                    r = difflib.SequenceMatcher(None, _khung_chu(ghep), _khung_chu(x)).ratio()
+                    if not tot or r > tot[0]:
+                        tot = (r, x, co_gop)
+            if not tot or tot[0] < nguong:
+                j += 1
+                continue
+            kieu_chu = next((m2[1] for m2 in mau[:n_hong] if isinstance(m2, list) and len(m2) > 1), None)
+            moi = [doan[0], [tot[1], kieu_chu] if kieu_chu else tot[1]]
+            con_lai = [m2 for m2 in mau[n_hong:]]
+            t[j] = moi
+            if tot[2]:
+                del t[j + 1]
+            if con_lai:
+                dau = _chu_mau(con_lai[0]).lstrip()
+                con_lai[0] = _dat_mau(con_lai[0], dau)
+                t.insert(j + 1, [doan[0]] + con_lai)
+            doi.append((i + 1, s + (" " + sau if tot[2] else ""), tot[1]))
+            j += 1
+    return doi
+
+
+def sua_sau_xuat(ra):
+    """Hai bước sửa chữ sau khi dựng đoạn: chữ VNI sót, đề mục in bằng phông hỏng. Trả về số chỗ đã sửa."""
+    n_vni = 0
+    for t in ra:
+        if isinstance(t, list):
+            for j, doan in enumerate(t):
+                moi = sua_vni_doan(doan)
+                if moi != doan:
+                    n_vni += 1
+                    t[j] = moi
+    return {"doanVni": n_vni, "deMucHong": sua_de_muc_hong(ra)}
+
+
 def co_ma_hong(tai_lieu, so_trang=30):
     return any(c in tai_lieu[i].get_text() for i in range(min(len(tai_lieu), so_trang)) for c in "ƣƢ")
 
@@ -434,6 +613,7 @@ def xuat_doc(tai_lieu, nguon_trang, thu_muc, bia_that=False, sach_chu=False):
     co_thut = bool(nhieu_dong) and sum(p["thut"] for p in nhieu_dong) / len(nhieu_dong) >= 0.3
     danh_dau_noi(trang_doan, co_thut)
     ra = [t if t == "anh" else [[p["k"]] + mau_json(p) for p in t] for t in trang_doan]
+    sua_sau_xuat(ra)
     with open(os.path.join(thu_muc, "doc.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"v": 1, "trang": ra}, f, ensure_ascii=False, separators=(",", ":"))
     doan = [p for t in ra if t != "anh" for p in t]

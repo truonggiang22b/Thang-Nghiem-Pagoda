@@ -15,7 +15,7 @@ function napDuLieu() {
   return JSON.parse(JSON.stringify(window.ThuVienSach)); // đưa về mảng, đối tượng của vùng này để so sánh chặt
 }
 
-const NHOM = ['kinh-chu', 'phat-hoc', 'thien', 'lich-su'];
+const NHOM = ['kinh-chu', 'luan', 'phat-hoc', 'thien', 'lich-su'];
 const SACH = {
   'chu-dai-bi': ['Chú Đại Bi', 'kinh-chu'],
   'kinh-vu-lan-bon': ['Phật Nói Kinh Vu Lan Bổn', 'kinh-chu'],
@@ -28,16 +28,21 @@ const SACH = {
   '100-ngay-doc-cu': ['100 Ngày Độc Cư', 'thien'],
   '2500-nam-lich-su-phat-giao': ['2500 Năm Lịch Sử Phật Giáo', 'lich-su'],
   'an-do-phat-giao-su-luan': ['Ấn Độ Phật Giáo Sử Luận', 'lich-su'],
+  // bốn cuốn bản quyền tự do thêm 3/12/2026 (Thiều Chửu, Thiện Hoa)
+  'kinh-thu-lang-nghiem': ['Kinh Thủ Lăng Nghiêm', 'kinh-chu'],
+  'dai-thua-khoi-tin-luan': ['Luận Đại Thừa Khởi Tín', 'luan'],
+  'duy-thuc-hoc': ['Duy Thức Học và Nhơn Minh Luận', 'luan'],
+  'phat-hoc-pho-thong': ['Phật Học Phổ Thông', 'phat-hoc'],
 };
 // Hai tập 100 Câu hỏi: trang PDF nằm ngang chứa trang sách ở hai nửa, được cắt thành trang dọc.
 const SACH_CAT_DOI = ['100-cau-hoi-phat-phap-1', '100-cau-hoi-phat-phap-2'];
 const CO_BIA_THAT = ['30-ngay-thien-quan', '100-ngay-doc-cu', '2500-nam-lich-su-phat-giao', 'an-do-phat-giao-su-luan', '10-tam-niem-huynh-truong'];
 
-test('có đúng 11 cuốn, mã duy nhất, đúng tên và nhóm', () => {
+test('có đúng 15 cuốn, mã duy nhất, đúng tên và nhóm', () => {
   const tv = napDuLieu();
   assert.deepEqual(tv.nhom.map((n) => n.id), NHOM);
   tv.nhom.forEach((n) => assert.ok(n.ten && n.ten.trim()));
-  assert.equal(tv.sach.length, 11);
+  assert.equal(tv.sach.length, 15);
   const ids = tv.sach.map((s) => s.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const s of tv.sach) {
@@ -72,7 +77,7 @@ test('ảnh đủ từng trang, không thừa', () => {
   for (const s of tv.sach) {
     const dir = path.join(ROOT, s.thuMuc);
     assert.ok(existsSync(dir), dir);
-    const trang = readdirSync(dir).filter((f) => /^\d{3}\.webp$/.test(f)).sort();
+    const trang = readdirSync(dir).filter((f) => /^\d{3,4}\.webp$/.test(f)).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     const mongDoi = Array.from({ length: s.soTrang }, (_, i) => `${String(i + 1).padStart(3, '0')}.webp`);
     assert.deepEqual(trang, mongDoi, s.id);
   }
@@ -115,7 +120,8 @@ test('ba sách chữ có lời từng trang (chu.json) cho trình đọc màn h�
 
 // Đọc dạng chữ (doc.json do giao-dien-moi/tools/chu_sach.py dựng) và ảnh nét gấp đôi (thư mục hd/).
 const CO_DANG_CHU = ['chu-dai-bi', 'kinh-vu-lan-bon', 'tung-chu-duoc-su', '100-cau-hoi-phat-phap-1', '100-cau-hoi-phat-phap-2',
-  '100-dieu-dao-duc-tai-gia', '100-ngay-doc-cu', '2500-nam-lich-su-phat-giao'];
+  '100-dieu-dao-duc-tai-gia', '100-ngay-doc-cu', '2500-nam-lich-su-phat-giao',
+  'kinh-thu-lang-nghiem', 'dai-thua-khoi-tin-luan', 'duy-thuc-hoc', 'phat-hoc-pho-thong'];
 const KIEU_DOAN = new Set(['p', 'p+', 'h', 'c', 'n']);
 
 test('dạng chữ: đúng các cuốn có, cuốn chưa có thì không có doc.json', () => {
@@ -166,7 +172,7 @@ test('ảnh nét gấp đôi (hd/) đủ từng trang cho cuốn có hd', () => 
   for (const s of tv.sach.filter((x) => x.hd)) {
     assert.ok(s.hd.rong > s.rong && s.hd.cao > s.cao, s.id);
     const dir = path.join(ROOT, s.thuMuc, 'hd');
-    const trang = readdirSync(dir).filter((f) => /^\d{3}\.webp$/.test(f)).sort();
+    const trang = readdirSync(dir).filter((f) => /^\d{3,4}\.webp$/.test(f)).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     const mongDoi = Array.from({ length: s.soTrang }, (_, i) => `${String(i + 1).padStart(3, '0')}.webp`);
     assert.deepEqual(trang, mongDoi, s.id);
   }
