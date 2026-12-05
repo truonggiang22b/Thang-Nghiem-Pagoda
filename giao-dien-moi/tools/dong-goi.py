@@ -5,8 +5,16 @@ và có ba thư mục nối (junction) trỏ ra ngoài: assets/images, assets/ic
 Cloudflare không hiểu thư mục nối, nên ở đây chép thật ra một cây thư mục:
 
   <ra>/giao-dien-moi/…                       trang mới (bỏ tools, trang thử, tài liệu .md, tệp .py)
-  <ra>/thang-nghiem-public-demo/assets/…     phần dùng chung của bản demo cũ
+  <ra>/thang-nghiem-public-demo/assets/…     phần dùng chung của bản demo cũ (trừ images/, icons/: xem dưới)
   <ra>/_redirects, <ra>/_headers             "/" chuyển tới /giao-dien-moi/; không cho máy tìm kiếm lập chỉ mục
+
+Ảnh bản demo cũ chỉ đưa lên một bản (5/12/2026): assets/images và assets/icons của giao-dien-moi là thư mục nối tới đúng hai
+thư mục đó, nên trước đây mỗi ảnh có hai đường dẫn, tính hai tệp vào hạn 20 000 tệp (17 654 tệp, gần 5 000 là bản trùng).
+Nay chỉ đưa lên bản trong giao-dien-moi; đường dẫn cũ (../thang-nghiem-public-demo/assets/images/…, trang chủ và site.js
+còn dùng) được Cloudflare trả về bản đó nhờ luật viết lại 200 trong _redirects, trình duyệt không thấy khác.
+
+Ra mắt chính thức: --cong-khai --ten-mien https://<tên miền> bỏ "noindex" (thẻ meta và X-Robots-Tag), ghi robots.txt và
+sitemap.xml các trang công khai. Mặc định vẫn giấu khỏi máy tìm kiếm.
 
 Ảnh trong thư mục nối được nối cứng (hardlink) với bản đã chép khi cùng ổ đĩa, nên không tốn thêm chỗ; Cloudflare cũng chỉ
 tải một lần những tệp trùng nội dung. Chạy lại thì chỉ chép tệp mới hoặc đã đổi, và xóa tệp không còn dùng.
@@ -17,6 +25,7 @@ Chạy (ở thư mục gốc dự án):
     --quan-tri    gồm cả bản thử trang quản trị (mặc định bỏ)
     --khong-sach  bỏ ảnh trang kinh (8 cuốn chờ nhà chùa đồng ý); trang Đọc sách khi đó báo không mở được sách
     --hien tang-doan,tri-an-cong-duc   đưa lên cả trang đang làm dở (mặc định giấu, xem CHUA_XONG)
+    --cong-khai --ten-mien https://…   cho máy tìm kiếm lập chỉ mục (chỉ khi nhà chùa ra mắt trang chính thức)
 Xem thử bản đã gom: python -m http.server 8002 --bind 127.0.0.1 --directory <ra>
 """
 import argparse
@@ -44,10 +53,13 @@ CHUA_XONG = {
     "tang-doan": ("tang-doan.html", "assets/trang/tang-doan", "assets/anh/tang-doan-"),
     "tri-an-cong-duc": ("tri-an-cong-duc.html", "assets/trang/tri-an", "assets/anh/tri-an-"),
 }
+# Thư mục của bản demo cũ mà giao-dien-moi đã có thư mục nối tới: chỉ đưa lên qua giao-dien-moi (xem đầu tệp).
+QUA_NOI = ("images/", "icons/")
 GIOI_HAN_TEP = 20000           # Cloudflare Pages gói miễn phí: tối đa 20 000 tệp mỗi trang
 GIOI_HAN_CO = 25 * 1024 * 1024  # mỗi tệp tối đa 25 MiB
 
-REDIRECTS = "/  /giao-dien-moi/  302\n/index.html  /giao-dien-moi/  302\n"
+REDIRECTS = ("/  /giao-dien-moi/  302\n/index.html  /giao-dien-moi/  302\n"
+             + "".join(f"/thang-nghiem-public-demo/assets/{t}*  /giao-dien-moi/assets/{t}:splat  200\n" for t in QUA_NOI))
 HEADERS = """/*
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
@@ -57,6 +69,9 @@ HEADERS = """/*
   Cache-Control: public, max-age=2592000
 
 /giao-dien-moi/assets/sach/*
+  Cache-Control: public, max-age=2592000
+
+/giao-dien-moi/assets/images/*
   Cache-Control: public, max-age=2592000
 
 /thang-nghiem-public-demo/assets/images/*
@@ -125,7 +140,11 @@ def main():
     ap.add_argument("--quan-tri", action="store_true")
     ap.add_argument("--khong-sach", action="store_true")
     ap.add_argument("--hien", default="", help="trang đang làm dở vẫn đưa lên, cách nhau dấu phẩy")
+    ap.add_argument("--cong-khai", action="store_true", help="cho máy tìm kiếm lập chỉ mục (ra mắt chính thức)")
+    ap.add_argument("--ten-mien", default="", help="địa chỉ trang khi --cong-khai, ví dụ https://thangnghiem.org")
     a = ap.parse_args()
+    if a.cong_khai and not a.ten_mien.startswith("https://"):
+        sys.exit("--cong-khai cần --ten-mien https://… (địa chỉ chính thức, dùng cho sitemap.xml)")
     hien = {x.strip() for x in a.hien.split(",") if x.strip()}
     if hien - set(CHUA_XONG):
         sys.exit(f"Không biết trang: {', '.join(sorted(hien - set(CHUA_XONG)))}")
@@ -138,7 +157,7 @@ def main():
 
     can = {}  # đích -> (nguồn, bản đã chép để nối cứng)
     cu_ra = os.path.join(ra, "thang-nghiem-public-demo", "assets")
-    for nguon, dich in ke_tep(CU, cu_ra, a.quan_tri):
+    for nguon, dich in ke_tep(CU, cu_ra, a.quan_tri, an=QUA_NOI):
         can[dich] = (nguon, None)
     noi = []
     for nguon, dich in ke_tep(MOI, os.path.join(ra, "giao-dien-moi"), a.quan_tri, noi, an):
@@ -165,6 +184,14 @@ def main():
         if sot:
             sys.exit("Còn liên kết tới trang đang giấu (" + ", ".join(giau) + ") trong: " + ", ".join(sot)
                      + "\nSửa công cụ (dong_menu) hoặc chạy với --hien khi người dùng đã cho đưa lên.")
+    if a.cong_khai:
+        bo_meta = re.compile(r'^[ \t]*<meta name="robots" content="noindex[^"]*">[ \t]*\r?\n', re.M)
+        for dich, v in list(can.items()):
+            if dich.endswith(".html") and v and os.path.normcase(v[0]).startswith(os.path.normcase(MOI)):
+                viet[dich] = bo_meta.sub("", open(v[0], encoding="utf-8", newline="").read())
+                del can[dich]
+        for dich in list(viet):
+            viet[dich] = bo_meta.sub("", viet[dich])
     for that, dich_noi in noi:
         if a.khong_sach and os.path.basename(dich_noi) == "sach":
             continue
@@ -198,7 +225,21 @@ def main():
         if os.path.getsize(nguon) > GIOI_HAN_CO:
             sys.exit(f"Tệp quá 25 MiB, Cloudflare Pages không nhận: {nguon}")
         ghi += dat(nguon, dich, ban if ban and os.path.exists(ban) else None)
-    for ten, noi_dung in (("_redirects", REDIRECTS), ("_headers", HEADERS), (DAU, "Tạo bởi giao-dien-moi/tools/dong-goi.py\n")):
+    them = []
+    headers = HEADERS
+    if a.cong_khai:
+        headers = HEADERS.replace("  X-Robots-Tag: noindex, nofollow\n", "")
+        goc_web = a.ten_mien.rstrip("/") + "/giao-dien-moi/"
+        trang_moi = os.path.join(ra, "giao-dien-moi")
+        cac = sorted({os.path.basename(d)[:-5] for d in list(can) + list(viet)
+                      if d.endswith(".html") and os.path.dirname(d) == trang_moi})
+        cac = [c for c in cac if not c.startswith(("_", "404")) and (not c.startswith("thu-") or c == "thu-vien")]
+        them = [("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {a.ten_mien.rstrip('/')}/sitemap.xml\n"),
+                ("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                 + "".join(f"  <url><loc>{goc_web}{'' if c == 'index' else c}</loc></url>\n" for c in cac) + "</urlset>\n")]
+        for ten, _ in them:
+            can[os.path.join(ra, ten)] = None
+    for ten, noi_dung in (("_redirects", REDIRECTS), ("_headers", headers), (DAU, "Tạo bởi giao-dien-moi/tools/dong-goi.py\n"), *them):
         with open(os.path.join(ra, ten), "w", encoding="utf-8", newline="\n") as f:
             f.write(noi_dung)
 
@@ -219,6 +260,7 @@ def main():
     print(f"Đã gom vào {ra}: {so_tep} tệp, {co / 1024 / 1024:.0f} MB (ghi mới {ghi}, xóa {xoa}).")
     if giau:
         print(f"Đang giấu (chưa đưa lên): {', '.join(giau)}; bỏ dòng menu trỏ tới ở {len(viet)} tệp.")
+    print("Máy tìm kiếm: " + (f"CÔNG KHAI, sitemap {a.ten_mien.rstrip('/')}/sitemap.xml" if a.cong_khai else "giấu (noindex)"))
     if so_tep > GIOI_HAN_TEP:
         sys.exit(f"Quá {GIOI_HAN_TEP} tệp: gói miễn phí của Cloudflare Pages không nhận.")
 

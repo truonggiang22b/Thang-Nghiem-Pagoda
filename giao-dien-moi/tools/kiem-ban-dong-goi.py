@@ -2,7 +2,7 @@
 bị lỗi (4xx/5xx hoặc không tải được) và lỗi JavaScript.
 
 Chạy (ở thư mục gốc dự án): python giao-dien-moi/tools/kiem-ban-dong-goi.py [--ra D:/Chua_Thang_Nghiem_Tu_Lieu/trien-khai/dist]
-Tự bật máy chủ tĩnh ở một cổng còn trống (phiên khác có thể đang dùng 8002; trùng cổng thì Windows để hai máy chủ cùng nghe và bài kiểm đọc nhầm tệp) phục vụ thư mục đã gom (không có quy tắc _redirects: trang gốc "/" không kiểm ở đây).
+Tự bật máy chủ tĩnh ở một cổng còn trống (phiên khác có thể đang dùng 8002; trùng cổng thì Windows để hai máy chủ cùng nghe và bài kiểm đọc nhầm tệp) phục vụ thư mục đã gom bằng may_chu_dist.py (có luật viết lại 200 của _redirects; trang gốc "/" không kiểm ở đây).
 Kiểm trang đã đưa lên: --goc https://thang-nghiem.pages.dev/giao-dien-moi/ (không bật máy chủ; Cloudflare bỏ đuôi .html).
 """
 import argparse
@@ -30,8 +30,9 @@ def main():
     with socket.socket() as s_:
         s_.bind(("127.0.0.1", 0))  # hệ điều hành cấp một cổng đang trống
         CONG = s_.getsockname()[1]
-    may = None if a.goc else subprocess.Popen([sys.executable, "-m", "http.server", str(CONG), "--bind", "127.0.0.1", "--directory", a.ra],
-                                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # may_chu_dist: hiểu luật viết lại 200 của _redirects như Cloudflare, chịu nhiều yêu cầu cùng lúc (5/12/2026)
+    may = None if a.goc else subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "may_chu_dist.py"),
+                                               str(CONG), a.ra], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     goc = a.goc or f"http://127.0.0.1:{CONG}/giao-dien-moi/"
     nguon = "/".join(goc.split("/")[:3]) + "/"
     for _ in range(50):

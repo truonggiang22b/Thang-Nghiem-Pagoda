@@ -133,6 +133,7 @@ function initHero() {
   const show = (i) => {
     index = (i + images.length) % images.length;
     elapsed = 0;
+    napQuanh(index);
     setUi(index);
     runBar();
     if (gl) gl.goTo(index);
@@ -152,14 +153,23 @@ function initHero() {
     syncBar();
   };
 
-  // Ảnh 2–6 (data-src trong index.html) chỉ nạp sau khi trang tải xong: lúc mở trang đường truyền dành cho ảnh đầu,
-  // phông chữ và mã (điện thoại 4G chậm: 2,3 MB ảnh chưa cần tới từng tranh băng thông với ảnh đầu trang).
-  const napAnhSau = () => images.forEach((img) => {
+  // Ảnh 2–6 (data-src trong index.html) nạp dần: lúc mở trang đường truyền dành cho ảnh đầu, phông chữ và mã; trang tải
+  // xong mới nạp ảnh kế tiếp, và mỗi lần đổi ảnh thì nạp trước ảnh sau nó, sớm 7,5 giây. 5/12/2026: trước đây trang tải
+  // xong là nạp cả 5 ảnh (khoảng 3 MB trên điện thoại) dù khách thường chỉ ở vài giây. Bấm thẳng tới ảnh chưa về thì
+  // show() vẫn chờ được: goTo của hero-gl đợi ảnh, bản không có WebGL đổi ảnh khi 'load'.
+  let daTaiXong = false;
+  function napAnh(k) {
+    const img = images[(k + images.length) % images.length];
     if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
     if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-  });
-  if (document.readyState === 'complete') napAnhSau();
-  else window.addEventListener('load', napAnhSau, { once: true });
+  }
+  function napQuanh(k) {
+    napAnh(k);
+    if (daTaiXong) napAnh(k + 1);
+  }
+  const sauKhiTai = () => { daTaiXong = true; napQuanh(index); };
+  if (document.readyState === 'complete') sauKhiTai();
+  else window.addEventListener('load', sauKhiTai, { once: true });
 
   bars.forEach((b, k) => b.addEventListener('click', () => show(k)));
   pauseButton.addEventListener('click', () => setPlaying(!playing));
