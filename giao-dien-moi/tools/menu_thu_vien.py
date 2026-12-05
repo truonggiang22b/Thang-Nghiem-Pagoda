@@ -1,4 +1,5 @@
-"""Menu "Thư viện ▾" ở mọi trang (3/12/2026): bốn mục con Kinh sách, Pháp thoại, Kênh YouTube, Kênh ảnh.
+"""Menu "Thư viện ▾" ở mọi trang (3/12/2026): bốn mục con Tam tạng thánh điển, Pháp thoại, Kênh YouTube, Thư viện ảnh
+(tên đổi 5/12/2026, trước là Kinh sách, Kênh ảnh; đường dẫn kinh-sach.html, kenh-anh.html giữ nguyên).
 
 Thay mục Thư viện trong menu máy tính (nav.hdr-nav) bằng khối .nav-item có .submenu như "Giới thiệu", và thêm
 <ul class="menu-sub"> cho mục Thư viện trong menu điện thoại. Chân trang giữ nguyên. Chạy lại bao nhiêu lần cũng
@@ -16,10 +17,10 @@ GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # giao-dien-m
 
 CHA = "thu-vien.html"
 CON = [
-    ("kinh-sach.html", "Kinh sách"),
+    ("kinh-sach.html", "Tam tạng thánh điển"),
     ("phap-thoai.html", "Pháp thoại"),
     ("kenh-youtube.html", "Kênh YouTube"),
-    ("kenh-anh.html", "Kênh ảnh"),
+    ("kenh-anh.html", "Thư viện ảnh"),
 ]
 # Trang thuộc một phần của Thư viện nhưng không phải trang con: chỉ gạch dưới mục Thư viện.
 LIEN_QUAN = {"doc-sach.html", "bat-nha-tam-kinh.html", "chu-lang-nghiem.html", "dai-bi.html", "album.html"}

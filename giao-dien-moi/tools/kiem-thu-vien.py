@@ -306,7 +306,7 @@ def kiem_doc_moi(b):
 # ---------- Trang Thư viện ----------
 
 CON = ["kinh-sach.html", "phap-thoai.html", "kenh-youtube.html", "kenh-anh.html"]
-TEN_CON = {"kinh-sach.html": "Kinh sách", "phap-thoai.html": "Pháp thoại", "kenh-youtube.html": "Kênh YouTube", "kenh-anh.html": "Kênh ảnh"}
+TEN_CON = {"kinh-sach.html": "Tam tạng thánh điển", "phap-thoai.html": "Pháp thoại", "kenh-youtube.html": "Kênh YouTube", "kenh-anh.html": "Thư viện ảnh"}
 DU_LIEU = {"ThuVienSach": "kinh-sach.html", "ThuVienVideo": ("phap-thoai.html", "kenh-youtube.html"), "ThangNghiemThuVien": "kenh-anh.html"}
 
 

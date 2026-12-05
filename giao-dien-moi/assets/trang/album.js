@@ -320,7 +320,7 @@
   if (!hero) return;
 
   const crumbs = (last) => '<nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span class="sep" aria-hidden="true">/</span>'
-    + `<a href="thu-vien.html">Thư viện</a><span class="sep" aria-hidden="true">/</span><a href="kenh-anh.html">Kênh ảnh</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(last)}</span></nav>`;
+    + `<a href="thu-vien.html">Thư viện</a><span class="sep" aria-hidden="true">/</span><a href="kenh-anh.html">Thư viện ảnh</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(last)}</span></nav>`;
 
   // Năm ở cuối tên album viết nghiêng màu vàng như các tiêu đề khác; chữ giữ nguyên.
   const titleHtml = (name) => esc(name).replace(/ (\d{4})$/, ' <em>$1</em>');

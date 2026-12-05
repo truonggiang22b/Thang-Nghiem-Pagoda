@@ -142,7 +142,7 @@
 
   goc.innerHTML = `
     <div class="kd-dau">
-      <div class="kd-tab" role="tablist" aria-label="Kinh sách theo ba thừa">
+      <div class="kd-tab" role="tablist" aria-label="Tam tạng thánh điển theo ba thừa">
         ${TAB.map((t, i) => `<button class="kd-tab-nut" type="button" role="tab" id="kd-tab-${t.id}" aria-controls="kd-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
           ${anhTab(t.id)}<span class="kd-tab-ten">${esc(t.ten)}</span>${t.phu ? `<span class="kd-tab-phu">${esc(t.phu)}</span>` : ''}<span class="kd-tab-dem">${esc(t.dem)}</span></button>`).join('')}
       </div>

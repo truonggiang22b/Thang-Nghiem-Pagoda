@@ -52,7 +52,7 @@ def test_chen_menu_dien_thoai():
     ra = mt.sua_menu(mau(), "lien-he.html")
     dt = ra[ra.index('<div class="menu"'):]
     assert '<li><a href="thu-vien.html"><span>04</span>Thư viện</a>\n          <ul class="menu-sub">' in dt
-    for t, ten in (("kinh-sach.html", "Kinh sách"), ("kenh-anh.html", "Kênh ảnh")):
+    for t, ten in (("kinh-sach.html", "Tam tạng thánh điển"), ("kenh-anh.html", "Thư viện ảnh")):
         assert f'<li><a href="{t}">{ten}</a></li>' in dt
 
 
@@ -68,17 +68,17 @@ def test_chay_lai_khong_doi():
     hai = mt.sua_menu(mot, "kenh-anh.html")
     assert hai.count('aria-current="page"') == 2 and 'href="kenh-anh.html" aria-current="page"' in hai
     may = hai[hai.index('class="hdr-nav"'):hai.index("</nav>")]
-    assert '<a href="kenh-anh.html" aria-current="page">Kênh ảnh</a>' in may and may.count("Trang con thư viện") == 1
+    assert '<a href="kenh-anh.html" aria-current="page">Thư viện ảnh</a>' in may and may.count("Trang con thư viện") == 1
 
 
 def test_danh_dau_trang_con():
     ra = mt.sua_menu(mau(' aria-current="page"'), "kinh-sach.html")
     may = ra[ra.index('class="hdr-nav"'):ra.index("</nav>")]
     assert '<div class="nav-item is-current">' in may
-    assert '<a href="kinh-sach.html" aria-current="page">Kinh sách</a>' in may
+    assert '<a href="kinh-sach.html" aria-current="page">Tam tạng thánh điển</a>' in may
     assert '<a class="nav-parent" href="thu-vien.html">' in may  # trang cha không mang aria-current
     dt = ra[ra.index('<div class="menu"'):]
-    assert '<li><a href="kinh-sach.html" aria-current="page">Kinh sách</a></li>' in dt
+    assert '<li><a href="kinh-sach.html" aria-current="page">Tam tạng thánh điển</a></li>' in dt
     assert '<li><a href="thu-vien.html"><span>04</span>' in dt
 
 
