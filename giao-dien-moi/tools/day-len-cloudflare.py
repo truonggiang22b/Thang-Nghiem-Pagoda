@@ -11,6 +11,8 @@ Chạy (ở thư mục gốc dự án, sau khi đã `wrangler login`):
   python giao-dien-moi/tools/dong-goi.py
   python giao-dien-moi/tools/kiem-ban-dong-goi.py
   python giao-dien-moi/tools/day-len-cloudflare.py [--thong-diep "nội dung đợt này"]
+Xem thử trên Cloudflare mà không đụng trang thật (5/12/2026): --nhanh xem-thu --thu-muc dist-thu
+  → bản xem thử ở https://xem-thu.thang-nghiem.pages.dev/ (trang thật chỉ đổi khi nhánh là main).
 """
 import argparse
 import os
@@ -40,10 +42,14 @@ def sua_co_goi():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thong-diep", default="Giao dien moi")
+    ap.add_argument("--thu-muc", default="dist", help="thư mục đã gom, trong " + TRIEN_KHAI)
+    ap.add_argument("--nhanh", default="main", help="main = trang thật; tên khác = bản xem thử <tên>.thang-nghiem.pages.dev")
     a = ap.parse_args()
+    if not re.fullmatch(r"[a-z0-9-]+", a.nhanh) or not re.fullmatch(r"[A-Za-z0-9_-]+", a.thu_muc):
+        sys.exit("--nhanh chỉ gồm chữ thường, số, gạch nối; --thu-muc là tên một thư mục trong " + TRIEN_KHAI)
     sua_co_goi()
     env = dict(os.environ, NODE_OPTIONS="--dns-result-order=ipv4first")
-    lenh = ["node", CLI, "pages", "deploy", "dist", "--project-name", DU_AN, "--branch", "main",
+    lenh = ["node", CLI, "pages", "deploy", a.thu_muc, "--project-name", DU_AN, "--branch", a.nhanh,
             "--commit-dirty=true", "--commit-message", a.thong_diep]
     # Chạy trong thư mục triển khai: Wrangler không đọc nhầm tệp cấu hình của dự án và không tạo .wrangler trong kho mã.
     sys.exit(subprocess.run(lenh, cwd=TRIEN_KHAI, env=env).returncode)
